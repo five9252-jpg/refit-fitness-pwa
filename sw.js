@@ -1,4 +1,4 @@
-const CACHE_NAME = 'refit-shell-v113-member-trainer-20261125';
+const CACHE_NAME = 'refit-shell-v114-soft-ui-20261130';
 const SHELL_ASSETS = [
   './pacefit-services-core.js?v=20261117-services-1',
   './pacefit-services.js?v=20261117-services-1',
@@ -39,7 +39,7 @@ const SHELL_ASSETS = [
   './account.js?v=20261121-management-1',
   './operator-dashboard.js?v=20261113-raw-sync-1',
   './voice-journal.js?v=20261121-voice-ui-1',
-  './diet-journal.js?v=20261121-management-1',
+  './diet-journal.js?v=20261130-soft-ui-1',
   './diet-plan.js?v=20261121-management-1',
   './diet-journal.css?v=20261121-diet-plan-3',
   './docs/diet-guidance.md',
