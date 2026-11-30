@@ -100,7 +100,8 @@
     if(!target){intro.textContent='프로필에 기초대사량과 체중을 입력하면 계산할 수 있어요.';root.innerHTML='<p class="diet-empty">프로필 설정에서 기초대사량·체중을 입력해 주세요.</p>';document.querySelectorAll('[data-nutrient-progress]').forEach(node=>{node.dataset.target=0;node.querySelector('span').textContent='목표 미설정';node.querySelector('i').style.width='0%';});return;}
     goal.value=target.mode;
     intro.textContent='선택한 식단 목표의 참고 열량입니다.';
-    root.innerHTML='<article class="nutrition-target-card selected"><strong>'+escape(target.label)+' 목표</strong><b>'+target.kcal.toLocaleString()+'<small>kcal/일</small></b></article><details class="nutrition-target-reason"><summary>계산 기준·자료 날짜 보기</summary><p>'+escape(target.reason)+'</p>'+(target.trend?.message?'<p>'+escape(target.trend.message)+'</p>':'')+'</details>';
+    const sourceDate=date=>date||'프로필 입력';
+    root.innerHTML='<article class="nutrition-target-card selected"><strong>'+escape(target.label)+' 목표</strong><b>'+target.kcal.toLocaleString()+'<small>kcal/일</small></b></article><details class="nutrition-target-reason"><summary>계산 기준·자료 날짜 보기</summary><dl class="nutrition-reason-list"><div><dt>체중</dt><dd><strong>'+escape(target.weight)+'kg</strong><small>'+escape(sourceDate(target.sourceDates?.weight))+'</small></dd></div><div><dt>기초대사량</dt><dd><strong>'+escape(target.bmr)+'kcal</strong><small>'+escape(sourceDate(target.sourceDates?.bmr))+'</small></dd></div><div><dt>활동량</dt><dd>주간 운동 목표 기준 추정</dd></div></dl><p class="nutrition-reason-note">체중 추세에 따른 열량 자동 증감은 하지 않습니다.</p>'+(target.trend?.message?'<p class="nutrition-reason-note">'+escape(target.trend.message)+'</p>':'')+'</details>';
     document.querySelectorAll('[data-nutrient-progress]').forEach(node=>{const key=node.dataset.nutrientProgress,amount=target[key],value=Number($('diet'+({kcal:'Kcal',protein:'Protein',carbs:'Carbs',fat:'Fat'}[key])).textContent)||0,percent=Math.round(value/amount*100);node.dataset.target=amount;node.querySelector('span').textContent='목표 '+amount+(key==='kcal'?'kcal':'g')+' · '+percent+'%';node.querySelector('i').style.width=Math.min(100,Math.max(0,percent))+'%';});
   }
   async function getRows() {
@@ -210,5 +211,3 @@
   window.dispatchEvent(new Event('pacefit:diet-updated'));
   render();renderTargets();
 })();
-
-
