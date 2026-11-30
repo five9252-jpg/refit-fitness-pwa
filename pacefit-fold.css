@@ -1,0 +1,29 @@
+/* A single prominent task, with quieter secondary panels. */
+.pf-fold-shell{padding:0!important;overflow:hidden}
+.pf-fold{display:block;width:100%;margin:0}
+.pf-fold>summary{display:flex;align-items:center;gap:10px;min-height:66px;padding:16px 18px;list-style:none;cursor:pointer;color:#123e36}
+.pf-fold>summary::-webkit-details-marker{display:none}
+.pf-fold>summary::after{content:'⌄';margin-left:auto;font-size:20px;line-height:1;color:#315b50;transition:transform .15s}
+.pf-fold[open]>summary::after{transform:rotate(180deg)}
+.pf-fold-title{font-size:15px;font-weight:800;line-height:1.3}
+.pf-fold-status{font-size:12px;font-weight:650;color:#315b50;white-space:nowrap}
+.pf-fold-body{padding:0 18px 18px}
+.pf-fold-body>.diet-card-heading{margin-top:0}
+.pf-fold-body>.diet-card-heading h3,.pf-fold-body>h3:first-child{display:none}
+body[data-view='diet'] .nutrition-targets.pf-fold-shell,
+body[data-view='diet'] .weekly-diet-plan.pf-fold-shell,
+body[data-view='diet'] .diet-advice.pf-fold-shell,
+.trainer-panel .tw-tasks.pf-fold-shell,
+.trainer-panel .tw-recent.pf-fold-shell{background:#c9d9d0!important;border-color:transparent!important;box-shadow:none!important}
+body[data-view='diet'] .diet-summary,
+.trainer-panel .tw-next-class{background:#e9f0e9!important;box-shadow:0 12px 28px rgba(0,27,22,.13)!important}
+body[data-view='diet'] .diet-advice.pf-fold-shell .diet-advice-more{border:0}
+body[data-view='diet'] .diet-advice.pf-fold-shell .diet-advice-more>summary{display:none}
+.trainer-panel .pf-fold-body>h3:first-child{display:none}
+.trainer-panel .pf-fold-status{font-variant-numeric:tabular-nums}
+body[data-view='diet'] #dietPage,
+body[data-view='journal'] .grid,
+body[data-view='workout'] .grid{padding-bottom:calc(130px + env(safe-area-inset-bottom,0px))}
+.trainer-panel #trainerContent{padding-bottom:calc(126px + env(safe-area-inset-bottom,0px))}
+@media(max-width:600px){.pf-fold>summary{min-height:60px;padding:13px 15px}.pf-fold-body{padding:0 15px 15px}.pf-fold-status{font-size:11px}}
+
