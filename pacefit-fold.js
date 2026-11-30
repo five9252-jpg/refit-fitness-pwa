@@ -1,0 +1,79 @@
+(() => {
+  'use strict';
+  const descriptions = new Map();
+  function fold(section, title, status) {
+    if (!section || section.classList.contains('pf-fold-shell')) return;
+    const details = document.createElement('details');
+    details.className = 'pf-fold';
+    const summary = document.createElement('summary');
+    const titleEl = document.createElement('span');
+    titleEl.className = 'pf-fold-title';
+    titleEl.textContent = title;
+    const statusEl = document.createElement('span');
+    statusEl.className = 'pf-fold-status';
+    statusEl.textContent = status;
+    summary.append(titleEl, statusEl);
+    const body = document.createElement('div');
+    body.className = 'pf-fold-body';
+    while (section.firstChild) body.append(section.firstChild);
+    details.append(summary, body);
+    section.append(details);
+    section.classList.add('pf-fold-shell');
+    descriptions.set(section, statusEl);
+  }
+  function updateStatus() {
+    const goal = document.querySelector('#nutritionGoal');
+    const goalNames = {maintain:'유지', gain:'증량', loss:'감량'};
+    const kcal = document.querySelector('#nutritionTargetCards')?.textContent.match(/[\d,]+\s*kcal/);
+    const target = descriptions.get(document.querySelector('.nutrition-targets'));
+    if (target) target.textContent = [goalNames[goal?.value] || '목표', kcal?.[0]].filter(Boolean).join(' · ');
+    const week = descriptions.get(document.querySelector('#weeklyDietPlan'));
+    if (week) week.textContent = document.querySelector('#dietPlanWeek')?.value || '7일 계획';
+  }
+  function prepareMember() {
+    fold(document.querySelector('.nutrition-targets'), '내 목표 칼로리', '목표 설정');
+    fold(document.querySelector('#weeklyDietPlan'), '이번 주 식단표', '7일 계획');
+    fold(document.querySelector('.diet-advice'), '식사 팁', '필요할 때 보기');
+    const advice = document.querySelector('.diet-advice-more');
+    if (advice) advice.open = true;
+    updateStatus();
+    document.querySelector('#nutritionGoal')?.addEventListener('change', updateStatus);
+    document.querySelector('#dietPlanWeek')?.addEventListener('change', updateStatus);
+    const targetCards = document.querySelector('#nutritionTargetCards');
+    if (targetCards) new MutationObserver(updateStatus).observe(targetCards,{childList:true,subtree:true,characterData:true});
+    document.addEventListener('pacefit:view-changed', event => {
+      if (event.detail?.view !== 'diet') document.querySelectorAll('#dietPage .pf-fold').forEach(item => item.open = false);
+    });
+  }
+  function prepareTrainer() {
+    const content = document.querySelector('#trainerContent');
+    if (!content) return;
+    fold(content.querySelector('.tw-recent'), '최근 회원 기록', '펼쳐 보기');
+    fold(content.querySelector('.tw-tasks'), '오늘 확인할 일', '펼쳐 보기');
+    const recent = content.querySelector('.tw-recent .pf-fold-status');
+    if (recent) { const value = `${content.querySelectorAll('.tw-recent-row').length}건`; if (recent.textContent !== value) recent.textContent = value; }
+    const tasks = content.querySelector('.tw-tasks .pf-fold-status');
+    if (tasks) {
+      const values = [...content.querySelectorAll('.tw-tasks p')].map(p => p.textContent.match(/\d+건/g) || []).flat();
+      const value = values.length ? values.slice(0,2).join(' · ') : '상태 보기';
+      if (tasks.textContent !== value) tasks.textContent = value;
+    }
+  }
+  function init() {
+    prepareMember();
+    const overlay = document.querySelector('#trainerOverlay');
+    if (overlay) {
+      overlay.addEventListener('click', event => {
+        if (event.target.closest('[data-task="records"]')) {
+          const recent = overlay.querySelector('.tw-recent .pf-fold');
+          if (recent) recent.open = true;
+        }
+      }, true);
+      new MutationObserver(() => prepareTrainer()).observe(overlay,{childList:true,subtree:true});
+      prepareTrainer();
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',init,{once:true});
+  else init();
+})();
+
