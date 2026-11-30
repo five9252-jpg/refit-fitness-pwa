@@ -1,0 +1,15 @@
+/* Shared mobile text rhythm and soft controls. Keep existing pill and round icon shapes. */
+.nutrition-target-reason{min-width:0}
+.nutrition-target-reason>summary{line-height:1.45;word-break:keep-all}
+.nutrition-reason-list{display:grid;gap:0;margin:10px 0 0;padding:0}
+.nutrition-reason-list>div{display:grid;grid-template-columns:minmax(78px,34%) minmax(0,1fr);gap:12px;align-items:start;padding:9px 0;border-bottom:1px solid rgba(21,79,70,.14)}
+.nutrition-reason-list dt{font-size:12px;font-weight:700;line-height:1.5;color:#365c53}
+.nutrition-reason-list dd{min-width:0;margin:0;font-size:12px;line-height:1.55;overflow-wrap:anywhere;word-break:keep-all;color:#163f38}
+.nutrition-reason-list dd strong{font-size:13px;font-weight:700}
+.nutrition-reason-list dd small{display:block;margin-top:2px;font-size:11px;color:#52746b}
+.nutrition-reason-note{margin:10px 0 0;font-size:12px;line-height:1.55;word-break:keep-all;color:#365c53}
+.diet-plan-day [data-plan-allocate]{display:inline-flex;align-items:center;justify-content:center;min-height:36px;margin-top:10px;padding:8px 12px;border:1px solid #a5c5b7;border-radius:12px;background:#e8f1e9;color:#164d42;font:inherit;font-size:12px;font-weight:700;line-height:1.35;white-space:normal;word-break:keep-all;cursor:pointer}
+.diet-plan-day [data-plan-allocate]:hover{background:#dcebdd}
+.diet-plan-day [data-plan-allocate]:focus-visible{outline:3px solid #dafa4f;outline-offset:2px}
+:where(.app,.trainer-panel,.dialog) button:not([class]):not([aria-label]),:where(.app,.trainer-panel,.dialog) input:not([type=checkbox]):not([type=radio]),:where(.app,.trainer-panel,.dialog) select,:where(.app,.trainer-panel,.dialog) textarea{border-radius:12px}
+@media(max-width:480px){.nutrition-reason-list>div{grid-template-columns:90px minmax(0,1fr)}.diet-plan-day [data-plan-allocate]{max-width:100%}}
