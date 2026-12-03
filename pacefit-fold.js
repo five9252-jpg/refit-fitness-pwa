@@ -60,6 +60,16 @@
     }
   }
   function init() {
+    document.addEventListener('click', event => {
+      const summary = event.target.closest('summary');
+      if (!summary || summary.parentElement?.tagName !== 'DETAILS') return;
+      const details = summary.parentElement;
+      if (details.open) return;
+      window.setTimeout(() => {
+        if (!details.open || !details.isConnected) return;
+        details.scrollIntoView({behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});
+      }, 70);
+    });
     prepareMember();
     const overlay = document.querySelector('#trainerOverlay');
     if (overlay) {
