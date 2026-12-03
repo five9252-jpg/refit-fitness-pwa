@@ -60,15 +60,25 @@
     }
   }
   function init() {
+    const reveal = element => {
+      if (!element?.isConnected || element.closest('[hidden], [aria-hidden="true"]')) return;
+      element.scrollIntoView({behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start', inline: 'nearest'});
+    };
+    // Native and scripted disclosures share one rule, including content rendered later.
+    document.addEventListener('toggle', event => {
+      const details = event.target;
+      if (details.tagName !== 'DETAILS' || !details.open) return;
+      window.setTimeout(() => reveal(details), 90);
+    }, true);
     document.addEventListener('click', event => {
-      const summary = event.target.closest('summary');
-      if (!summary || summary.parentElement?.tagName !== 'DETAILS') return;
-      const details = summary.parentElement;
-      if (details.open) return;
+      const control = event.target.closest('button[aria-controls], a[href^="#"]');
+      if (!control || control.closest('summary')) return;
+      const id = control.getAttribute('aria-controls') || control.hash?.slice(1);
+      if (!id) return;
       window.setTimeout(() => {
-        if (!details.open || !details.isConnected) return;
-        details.scrollIntoView({behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});
-      }, 70);
+        const target = document.getElementById(id);
+        if (target && !target.hidden && control.getAttribute('aria-expanded') !== 'false') reveal(target);
+      }, 90);
     });
     prepareMember();
     const overlay = document.querySelector('#trainerOverlay');
