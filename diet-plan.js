@@ -53,7 +53,7 @@
         if(canWrite){const adjust=document.createElement('button');adjust.type='button';adjust.dataset.planAllocate=String(i);adjust.textContent='남은 목표에 분량 맞추기';article.append(adjust);}
         const sums=day.foods.map(items=>window.PacefitNutrition?.sumFoods(items));
         const known=sums.filter(s=>s?.kcal!=null),unknown=3-known.length,total=known.reduce((n,s)=>n+s.kcal,0);
-        const note=document.createElement('p');note.className='diet-plan-help';note.textContent=`DB 분량 확인 ${known.length}/3끼 · 확인된 열량 ${Math.round(total)} kcal${unknown?' (부분 합계)':''}${target?` · 하루 참고 목표 ${target.kcal} kcal${unknown?` · 미확인 ${unknown}끼에 남은 참고량 ${Math.max(0,Math.round(target.kcal-total))} kcal`:''}`:''}. ${total>Number(target?.kcal)&&target?'확인된 열량이 목표를 넘었습니다. 자동으로 다른 끼니를 줄이지 않습니다.':''} 메뉴 또는 분량을 바꾸면 다시 확인하세요.`;article.append(note);
+        // The weekly status above explains partial DB totals once; each meal keeps its own details.
       });
     }
     const key=week=>`pacefitWeeklyDietPlanV1:${owner()}:${week}`;
@@ -61,13 +61,16 @@
     const foodKey=()=>`pacefitDietAvoidV1:${owner()}`;
     const readFoods=()=>{try{return cleaned(JSON.parse(localStorage.getItem(foodKey())||'[]'));}catch{return [];}};
     const saveFoods=()=>{try{localStorage.setItem(foodKey(),JSON.stringify(foods));return true;}catch{return false;}};
-    const saveLocal=()=>{try{localStorage.setItem(key(plan.week),JSON.stringify(plan));return true;}catch{status.textContent='이 기기에 저장하지 못했습니다. 저장 공간을 확인해 주세요.';return false;}};
+    const signalPlanUpdate=()=>{if(!trainer&&typeof Event!=='undefined')window.dispatchEvent(new Event('pacefit:weekly-plan-updated'));};
+    const saveLocal=()=>{try{localStorage.setItem(key(plan.week),JSON.stringify(plan));signalPlanUpdate();return true;}catch{status.textContent='이 기기에 저장하지 못했습니다. 저장 공간을 확인해 주세요.';return false;}};
+    if(!trainer)window.PacefitDietPlan.getMeal=(date,meal)=>{const index=labels.indexOf(meal);if(index<0)return '';const week=monday(date);const saved=plan?.week===week?plan:readLocal(week);return saved?.days?.find(day=>day.date===date)?.meals?.[index]?.trim()||'';};
     function draw(){
       const week=weekInput.value;if(!plan||plan.week!==week)plan=readLocal(week)||blank(week);
       const target=getTarget();
-      daysRoot.innerHTML=plan.days.map((day,i)=>`<article class="diet-plan-day"><div class="diet-plan-day-head"><strong>${day.name}요일 <small>${day.date.slice(5)}</small></strong></div>${target?`<p class="diet-plan-help">하루 ${Math.round(target.kcal).toLocaleString()} kcal 참고 · 분량 미확인 일반식 한 끼는 약 ${Math.round(target.kcal/3)} kcal로 가정</p>`:''}<div class="diet-plan-meals">${labels.map((label,j)=>`<div class="diet-plan-meal"><label>${label}<input data-plan-meal="${i}:${j}" value="${esc(day.meals[j]||'')}" maxlength="120" placeholder="추천 또는 직접 입력" ${canWrite?'':'readonly'}></label><label class="diet-plan-fixed"><input type="checkbox" data-plan-fixed="${i}:${j}" ${day.planned[j]?'checked':''} ${canWrite?'':'disabled'}> 직접 정한 식사</label></div>`).join('')}</div></article>`).join('');
+      daysRoot.innerHTML=plan.days.map((day,i)=>`<article class="diet-plan-day"><div class="diet-plan-day-head"><strong>${day.name}요일 <small>${day.date.slice(5)}</small></strong></div><div class="diet-plan-meals">${labels.map((label,j)=>`<div class="diet-plan-meal"><label>${label}<input data-plan-meal="${i}:${j}" value="${esc(day.meals[j]||'')}" maxlength="120" placeholder="추천 또는 직접 입력" ${canWrite?'':'readonly'}></label><label class="diet-plan-fixed"><input type="checkbox" data-plan-fixed="${i}:${j}" ${day.planned[j]?'checked':''} ${canWrite?'':'disabled'}> 직접 정한 식사</label></div>`).join('')}</div></article>`).join('');
       if(!trainer)status.textContent=target?`하루 참고 목표 ${target.kcal.toLocaleString()} kcal를 세 끼에 나눈 계획입니다. 직접 정한 식사는 일반식 한 끼로 가정합니다. DB 음식과 분량을 추가한 끼니만 실제 합산하며, 나머지는 일반식 가정입니다. 실제 섭취 기록과 계획은 별개입니다.`:'식단표는 참고 아이디어입니다. 실제 섭취량은 식단 기록에 남겨 주세요.';
       addNutritionEditors();
+      signalPlanUpdate();
     }
     async function loadServer(){
       serverReady=false;serverBaseline=null;const token=++loadToken,revision=editRevision,week=weekInput.value,s=session(),ctx=context();plan=readLocal(week)||blank(week);draw();
