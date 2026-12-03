@@ -1,4 +1,4 @@
-const CACHE_NAME = 'refit-shell-v121-reveal-all-20261203';
+const CACHE_NAME = 'refit-shell-v122-input-visibility-20261203';
 const SHELL_ASSETS = [
   './pacefit-services-core.js?v=20261117-services-1',
   './pacefit-services.js?v=20261117-services-1',
