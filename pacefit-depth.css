@@ -56,6 +56,22 @@ body :is(.card,.home-recommend,.home-options > button,.library-card,.save-btn,.s
 @keyframes pf-view-appear { from { opacity: .6; transform: translate3d(0, 5px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
 .pf-onboard-panel.pf-step-forward :is(h2,.pf-onboard-hint,.pf-onboard-content,.pf-onboard-actions) { animation: pf-step-next .27s cubic-bezier(.22,1,.36,1) both; }
 .pf-onboard-panel.pf-step-back :is(h2,.pf-onboard-hint,.pf-onboard-content,.pf-onboard-actions) { animation: pf-step-previous .27s cubic-bezier(.22,1,.36,1) both; }
+.account-panel.pf-signup-screen { border-radius: 24px; background: linear-gradient(160deg,#0d3d36,#062e2a); color: #f9f8ef; box-shadow: 0 24px 70px #06241f66; }
+.account-panel.pf-signup-screen .eyebrow { color: #d6f954; font-weight: 800; letter-spacing: .08em; }
+.account-panel.pf-signup-screen h1 { line-height: 1.2; }
+.account-panel.pf-signup-screen > p { color: #e3eee8; }
+.account-panel.pf-signup-screen .account-footnote { color: #c5d8d1; }
+.account-panel.pf-signup-screen .field input { min-height: 48px; border: 1px solid #b4d1c4; border-radius: 14px; background: #faf9f1; color: #173b34; }
+.account-panel.pf-signup-screen .field small { color: #c5d8d1; }
+.account-panel.pf-signup-screen .notice-list { background: #f5f6ec; color: #173b34; }
+.account-panel.pf-signup-screen .consent-check { padding: 12px; border-radius: 14px; background: #f5f6ec; color: #173b34; }
+.account-panel.pf-signup-screen .save-manual { background: #d6f954; color: #133b2f; }
+.account-panel.pf-signup-screen .cancel { background: #dceae2; color: #163a32; }
+.account-panel.pf-signup-screen .field { margin-block: 16px; }
+.account-panel.pf-signup-screen .account-actions { gap: 10px; }
+.account-panel.pf-signup-screen .account-actions button { min-height: 48px; border-radius: 14px; }
+.account-panel.pf-signup-screen.pf-step-forward > :is(.eyebrow,h1,p,.field,.notice-list,.consent-check,.account-actions) { animation: pf-step-next .27s cubic-bezier(.22,1,.36,1) both; }
+.account-panel.pf-signup-screen.pf-step-back > :is(.eyebrow,h1,p,.field,.notice-list,.consent-check,.account-actions) { animation: pf-step-previous .27s cubic-bezier(.22,1,.36,1) both; }
 body.pf-view-enter[data-view="home"] .pace-home,
 body.pf-view-enter:is([data-view="workout"],[data-view="journal"],[data-view="progress"]) .grid,
 body.pf-view-enter[data-view="diet"] #dietPage,
@@ -64,6 +80,8 @@ body.pf-view-enter[data-view="library"] #exerciseLibrary { animation: pf-view-ap
 @media (prefers-reduced-motion: reduce) {
   .pf-onboard-panel.pf-step-forward :is(h2,.pf-onboard-hint,.pf-onboard-content,.pf-onboard-actions),
   .pf-onboard-panel.pf-step-back :is(h2,.pf-onboard-hint,.pf-onboard-content,.pf-onboard-actions),
+  .account-panel.pf-signup-screen.pf-step-forward > :is(.eyebrow,h1,p,.field,.notice-list,.consent-check,.account-actions),
+  .account-panel.pf-signup-screen.pf-step-back > :is(.eyebrow,h1,p,.field,.notice-list,.consent-check,.account-actions),
   body.pf-view-enter[data-view="home"] .pace-home,
   body.pf-view-enter:is([data-view="workout"],[data-view="journal"],[data-view="progress"]) .grid,
   body.pf-view-enter[data-view="diet"] #dietPage,
