@@ -351,7 +351,7 @@
     const storageCard=Array.from(document.querySelectorAll('.card')).find(card=>card.textContent.includes('기록은 어디에 저장되나요?'));
     const storageText=storageCard&&storageCard.querySelector('.coach-text');if(storageText)storageText.innerHTML=cloudExerciseConsent?'프로필과 운동 기록은 로그인한 계정의 서버 데이터베이스에 동기화됩니다. 운동 사진은 이 기기에만 저장됩니다.':'프로필 기본 정보만 계정 서버에 저장됩니다. 운동 기록과 사진은 이 기기에만 남으며 운영자 서버에는 올라가지 않습니다.';
     document.documentElement.classList.remove('refit-backend-on');
-    gate.hidden=true;userBadge.textContent=isInternalEmail(currentUser.email)?(loginId||'아이디 계정'):(currentUser.email||'로그인됨');accountButton.textContent='계정';pill.textContent=cloudExerciseConsent?'서버에 저장됨':'프로필만 서버 저장';
+    gate.hidden=true;userBadge.textContent=isInternalEmail(currentUser.email)?(currentUser.user_metadata?.pacefit_username||'아이디 계정'):(currentUser.email||'로그인됨');accountButton.textContent='계정';pill.textContent=cloudExerciseConsent?'서버에 저장됨':'프로필만 서버 저장';
     window.RefitAccountSession={client,user:currentUser,exerciseConsent:cloudExerciseConsent};
     window.dispatchEvent(new CustomEvent('refit:session-ready'));
     accountButton.onclick=accountMenu;
