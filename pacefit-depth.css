@@ -49,3 +49,24 @@ body :is(.card,.home-recommend,.home-options > button,.library-card,.save-btn,.s
 .pf-onboard-back { border: 2px solid #cbded5; background: #fff; color: #174b42; }
 .pf-onboard-next { flex: 1; border: 2px solid #165b4b; background: #165b4b; color: #fff; }
 .pf-onboard-foot { margin: 18px 0 0; color: #627774; font-size: 11px; line-height: 1.6; word-break: keep-all; }
+
+/* Signup moves between questions; regular navigation stays restrained. */
+@keyframes pf-step-next { from { opacity: .35; transform: translate3d(22px, 0, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+@keyframes pf-step-previous { from { opacity: .35; transform: translate3d(-22px, 0, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+@keyframes pf-view-appear { from { opacity: .6; transform: translate3d(0, 5px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+.pf-onboard-panel.pf-step-forward :is(h2,.pf-onboard-hint,.pf-onboard-content,.pf-onboard-actions) { animation: pf-step-next .27s cubic-bezier(.22,1,.36,1) both; }
+.pf-onboard-panel.pf-step-back :is(h2,.pf-onboard-hint,.pf-onboard-content,.pf-onboard-actions) { animation: pf-step-previous .27s cubic-bezier(.22,1,.36,1) both; }
+body.pf-view-enter[data-view="home"] .pace-home,
+body.pf-view-enter:is([data-view="workout"],[data-view="journal"],[data-view="progress"]) .grid,
+body.pf-view-enter[data-view="diet"] #dietPage,
+body.pf-view-enter[data-view="library"] #exerciseLibrary { animation: pf-view-appear .18s ease-out both; }
+.trainer-panel #trainerContent { animation: pf-view-appear .18s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .pf-onboard-panel.pf-step-forward :is(h2,.pf-onboard-hint,.pf-onboard-content,.pf-onboard-actions),
+  .pf-onboard-panel.pf-step-back :is(h2,.pf-onboard-hint,.pf-onboard-content,.pf-onboard-actions),
+  body.pf-view-enter[data-view="home"] .pace-home,
+  body.pf-view-enter:is([data-view="workout"],[data-view="journal"],[data-view="progress"]) .grid,
+  body.pf-view-enter[data-view="diet"] #dietPage,
+  body.pf-view-enter[data-view="library"] #exerciseLibrary,
+  .trainer-panel #trainerContent { animation: none; }
+}
