@@ -124,11 +124,12 @@
     if (/database error saving new user/.test(text)) return '가입 정보를 저장하지 못했어요. 잠시 후 다시 시도해주세요.';
     return '요청을 처리하지 못했어요. 잠시 후 다시 시도해주세요. 문제가 계속되면 운영자에게 문의해주세요.';
   }
-  function authView(message = '', tone = 'error') {
+  function authView(message = '', tone = 'error', direction = '') {
     adminButton.hidden = true;
     document.documentElement.classList.add('refit-backend-on');
     const notice=message?`<p class="${tone==='success'?'account-info':'account-error'}" role="${tone==='success'?'status':'alert'}">${escapeHtml(message)}</p>`:'';
     show(gate, `<section class="account-panel" role="dialog" aria-modal="true" aria-labelledby="accountTitle"><div class="eyebrow">개인 운동 기록</div><h1 id="accountTitle">로그인</h1><p>아이디 또는 가입 이메일로 로그인하세요.</p>${notice}<div class="field"><label for="loginId">아이디 또는 이메일</label><input id="loginId" type="text" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="254" required></div><div class="field"><label for="accountPassword">비밀번호</label><input id="accountPassword" type="password" autocomplete="current-password" minlength="8" required></div><label class="account-remember"><input id="rememberLogin" type="checkbox" ${rememberLogin()?'checked':''}> 이 기기에서 자동 로그인</label><div class="account-actions"><button class="save-manual" id="signInButton">로그인</button><button class="cancel" id="signUpButton">새 계정 만들기</button></div><div class="account-actions account-help-links"><button class="account-link" id="findLoginId">아이디 찾기</button><button class="account-link" id="resetPassword">비밀번호 찾기</button><button class="account-link" id="resendEmailLink">인증 메일 다시 받기</button></div></section>`);
+    if(direction) gate.querySelector('.account-panel')?.classList.add('pf-signup-screen',`pf-step-${direction}`);
     gate.querySelector('#signInButton').onclick = async () => {
       const identifier=gate.querySelector('#loginId').value.trim().toLowerCase();
       const password=gate.querySelector('#accountPassword').value;
@@ -209,21 +210,28 @@
     };
     gate.querySelector('#resendEmailBack').onclick=()=>authView();
   }
-  function signupView(message='') {
-    show(gate, `<section class="account-panel" role="dialog" aria-modal="true"><div class="eyebrow">1단계 · 계정 만들기</div><h1>아이디와 비밀번호</h1><p>이메일 인증 없이 가입할 수 있어요. 현재 이메일 없는 계정은 아이디·비밀번호 찾기를 사용할 수 없으니 안전하게 보관해 주세요.</p>${message?`<p class="account-error" role="alert">${escapeHtml(message)}</p>`:''}<div class="field"><label for="newLoginId">로그인 아이디</label><input id="newLoginId" type="text" autocomplete="username" autocapitalize="off" spellcheck="false" minlength="4" maxlength="20" required><small>영문 소문자로 시작, 영문·숫자·밑줄 4~20자</small></div><div class="field"><label for="newPassword">비밀번호</label><input id="newPassword" type="password" autocomplete="new-password" minlength="8" required></div><div class="field"><label for="newPasswordAgain">비밀번호 확인</label><input id="newPasswordAgain" type="password" autocomplete="new-password" minlength="8" required></div><div class="account-actions"><button id="signupNext" class="save-manual">다음 · 동의 확인</button><button id="signupBack" class="cancel">돌아가기</button></div></section>`);
+  function signupView(message='', direction='forward', prefillUsername='') {
+    show(gate, `<section class="account-panel pf-signup-screen pf-step-${direction}" role="dialog" aria-modal="true"><div class="eyebrow">01 / 02 · 계정 만들기</div><h1>아이디와 비밀번호</h1><p>이메일 인증 없이 바로 시작할 수 있어요.</p>${message?`<p class="account-error" role="alert">${escapeHtml(message)}</p>`:''}<div class="field"><label for="newLoginId">로그인 아이디</label><input id="newLoginId" type="text" autocomplete="username" autocapitalize="off" spellcheck="false" minlength="4" maxlength="20" required><small>영문 소문자로 시작, 영문·숫자·밑줄 4~20자</small></div><div class="field"><label for="newPassword">비밀번호</label><input id="newPassword" type="password" autocomplete="new-password" minlength="8" required></div><div class="field"><label for="newPasswordAgain">비밀번호 확인</label><input id="newPasswordAgain" type="password" autocomplete="new-password" minlength="8" required></div><p class="account-footnote">이메일 없는 계정은 현재 아이디·비밀번호 찾기를 사용할 수 없어요. 로그인 정보를 안전하게 보관해 주세요.</p><div class="account-actions"><button id="signupNext" class="save-manual">다음 · 동의 확인</button><button id="signupBack" class="cancel">로그인으로 돌아가기</button></div></section>`);
+    if(signupCredentials){gate.querySelector('#newLoginId').value=signupCredentials.username;gate.querySelector('#newPassword').value=signupCredentials.password;gate.querySelector('#newPasswordAgain').value=signupCredentials.password;}
+    else if(prefillUsername)gate.querySelector('#newLoginId').value=prefillUsername;
+    const showSignupError=text=>{let notice=gate.querySelector('.account-error');if(!notice){notice=document.createElement('p');notice.className='account-error';notice.setAttribute('role','alert');gate.querySelector('h1').after(notice);}notice.textContent=text;};
     gate.querySelector('#signupNext').onclick=async()=>{
       const username=gate.querySelector('#newLoginId').value.trim().toLowerCase();
       const password=gate.querySelector('#newPassword').value;
       const repeated=gate.querySelector('#newPasswordAgain').value;
-      if(!loginIdPattern.test(username)){signupView('아이디는 영문 소문자로 시작하고 영문·숫자·밑줄 4~20자로 입력해주세요.');return;}
-      if(password.length<8||password!==repeated){signupView('비밀번호는 8자 이상으로 입력하고 확인란과 같게 적어주세요.');return;}
-      const {data,error}=await client.rpc('login_id_available',{proposed:username});
-      if(error){signupView('아이디 확인 서버에 연결하지 못했어요. 다시 시도해주세요.');return;}
-      if(!data){signupView('이미 사용 중인 아이디입니다. 다른 아이디를 입력해주세요.');return;}
+      if(!loginIdPattern.test(username)){showSignupError('아이디는 영문 소문자로 시작하고 영문·숫자·밑줄 4~20자로 입력해주세요.');return;}
+      if(password.length<8||password!==repeated){showSignupError('비밀번호는 8자 이상으로 입력하고 확인란과 같게 적어주세요.');return;}
+      const button=gate.querySelector('#signupNext');button.disabled=true;
+      let data,error;
+      try {({data,error}=await client.rpc('login_id_available',{proposed:username}));} catch (cause) {error=cause;}
+      if(gate.querySelector('#signupNext')!==button)return;
+      button.disabled=false;
+      if(error){showSignupError('아이디 확인 서버에 연결하지 못했어요. 다시 시도해주세요.');return;}
+      if(!data){showSignupError('이미 사용 중인 아이디입니다. 다른 아이디를 입력해주세요.');return;}
       signupCredentials={username,password};
       consentView('signup');
     };
-    gate.querySelector('#signupBack').onclick=()=>authView();
+    gate.querySelector('#signupBack').onclick=()=>{signupCredentials=null;authView('','error','back');};
   }
   function verificationView(email, message='') {
     show(gate, `<section class="account-panel" role="dialog" aria-modal="true"><div class="eyebrow">2단계 · 이메일 확인</div><h1>인증 메일을 확인해주세요</h1><p>새 계정이라면 ${escapeHtml(email)}로 인증 메일이 발송됩니다. 이미 가입·인증한 이메일에는 새 가입 메일이 오지 않으니 로그인하거나 비밀번호 찾기를 이용해주세요.</p>${message?`<p class="account-info" role="status">${escapeHtml(message)}</p>`:''}<div class="field"><label for="emailCode">이메일 인증번호</label><input id="emailCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" pattern="[0-9]{6,8}" required></div><div class="account-actions"><button id="verifyEmailCode" class="save-manual">이메일 인증 완료</button><button id="resendSignupEmail" class="cancel">인증 메일 다시 보내기</button><button id="verificationBack" class="cancel">로그인 화면</button></div></section>`);
@@ -243,6 +251,11 @@
   async function consentView(mode) {
     const consentOwner=currentUser?.id;
     show(gate, `<section class="account-panel" role="dialog" aria-modal="true" aria-labelledby="consentTitle"><div class="eyebrow">${mode==='signup'?'회원가입 · 개인정보 확인':'계정 이용 · 개인정보 확인'}</div><h1 id="consentTitle">개인정보 수집·이용 동의</h1><p>운영자: <b>${escapeHtml(privacy.operatorName)}</b> · 문의: <b>${escapeHtml(privacy.contactEmail)}</b></p><dl class="notice-list"><dt>필수 정보</dt><dd>로그인 아이디, 계정 인증 정보, 별명·운동 경험·목표·주간 목표. 비밀번호는 인증 서비스에서 처리합니다. 기존 이메일 계정은 이메일 주소를 함께 사용합니다.</dd><dt>이용 목적</dt><dd>계정 로그인, 프로필 저장, 운동 서비스 제공과 계정 관리. 기존 이메일 계정은 계정 찾기와 비밀번호 재설정에 이메일을 사용합니다.</dd><dt>보유 기간</dt><dd>${escapeHtml(privacy.retention)}</dd><dt>거부 권리</dt><dd>필수 항목 동의를 거부하면 온라인 계정을 만들거나 사용할 수 없습니다. 이 기기 전용으로 사용할 수 있습니다.</dd></dl><label class="consent-check"><input id="basicConsent" type="checkbox"><span><b>[필수]</b> 위 개인정보 수집·이용 내용을 확인했고 동의합니다.</span></label><dl class="notice-list"><dt>운동·신체 정보</dt><dd>운동 종목·날짜·무게·세트·횟수·난이도·운동 시간·예상 칼로리·메모, 선택 입력한 성별·키·체중·기초대사량·1RM 참고 기록을 서버에 저장합니다. 동의하면 이 기기에 이미 저장된 기록도 해당 계정으로 동기화될 수 있습니다. 운동 사진은 서버에 올리지 않습니다.</dd><dt>이용 목적</dt><dd>운동 일지 동기화와 개인화된 다음 운동·참고 중량 표시. 트레이너와 기록을 공유하려면 별도로 연결 코드와 공유 권한을 선택합니다.</dd><dt>보유 기간</dt><dd>${escapeHtml(privacy.retention)}</dd><dt>거부 시</dt><dd>동의를 거부해도 계정 기본 기능은 쓸 수 있지만, 운동·신체 기록은 서버에 동기화되지 않아 운영자 조회와 기기 간 기록 동기화를 사용할 수 없습니다.</dd></dl><label class="consent-check"><input id="exerciseConsent" type="checkbox"><span><b>[선택]</b> 운동·신체 정보의 서버 저장과 이용에 동의합니다.</span></label><dl class="notice-list"><dt>저장·처리 위치</dt><dd>${escapeHtml(privacy.dataRegion)}의 Supabase 데이터베이스/Auth에 저장됩니다. ${escapeHtml(privacy.processorNotice)}</dd></dl><div class="account-actions"><button class="save-manual" id="acceptConsent">확인하고 계속</button><button class="cancel" id="consentBack">돌아가기</button></div><p class="account-footnote">동의는 계정 설정에서 철회할 수 있으며, 철회 시 서버 운동 기록 동기화를 중단합니다. 기록 삭제 요청은 운영자 연락처로 접수할 수 있습니다.</p></section>`);
+    if(mode==='signup'){
+      const panel=gate.querySelector('.account-panel');
+      panel?.classList.add('pf-signup-screen','pf-step-forward');
+      const eyebrow=panel?.querySelector('.eyebrow');if(eyebrow)eyebrow.textContent='02 / 02 · 동의 확인';
+    }
     const fullNotice=document.createElement('p');fullNotice.className='account-footnote';fullNotice.innerHTML='<a href="./privacy.html" target="_blank" rel="noopener">개인정보 처리 안내 전체 보기</a>';
     gate.querySelector('.account-actions').before(fullNotice);
     gate.querySelector('#acceptConsent').onclick = async () => {
@@ -254,7 +267,7 @@
         sessionStorage.setItem('refit-pending-consent',JSON.stringify({basic,exercise,acceptedAt}));authView();
       } else if (mode === 'signup') {
         sessionStorage.setItem('refit-pending-consent',JSON.stringify({basic,exercise,acceptedAt}));
-        if(!signupCredentials){signupView('아이디와 비밀번호를 먼저 입력해주세요.');return;}
+        if(!signupCredentials){signupView('아이디와 비밀번호를 먼저 입력해주세요.','back');return;}
         await performSignup(signupCredentials,{basic,exercise,acceptedAt});
       } else if (currentUser) {
         const result=await storeConsent(currentUser.id,basic,exercise,acceptedAt);
@@ -262,7 +275,7 @@
         cloudExerciseConsent=exercise; await loadCloudState();
       }
     };
-    gate.querySelector('#consentBack').onclick = () => currentUser?accountMenu():mode==='signup'?signupView():authView();
+    gate.querySelector('#consentBack').onclick = () => currentUser?accountMenu():mode==='signup'?signupView('','back'):authView();
     if(mode==='existing') {
       const save=gate.querySelector('#acceptConsent'),basic=gate.querySelector('#basicConsent'),exercise=gate.querySelector('#exerciseConsent');
       save.disabled=basic.disabled=exercise.disabled=true;
@@ -280,11 +293,11 @@
   }
   async function performSignup(credentials,choices) {
     const {username,password}=credentials;
-    if(!loginIdPattern.test(username)||!password||password.length<8){signupView('아이디와 비밀번호를 다시 입력해주세요.');return;}
+    if(!loginIdPattern.test(username)||!password||password.length<8){signupView('아이디와 비밀번호를 다시 입력해주세요.','back',username);return;}
     const acceptedAt=choices.acceptedAt||new Date().toISOString();
     const {data,error}=await client.functions.invoke('username-signup',{body:{username,password,consent:{basic:choices.basic===true,exercise:choices.exercise===true,acceptedAt}}});
     signupCredentials=null;
-    if(error||!data?.access_token||!data?.refresh_token){signupView(data?.error==='username_taken'?'이미 사용 중인 아이디입니다.':data?.error==='rate_limited'?'가입 요청이 많아요. 잠시 후 다시 시도해주세요.':'가입 서버에 연결하지 못했어요. 잠시 후 다시 시도해주세요.');return;}
+    if(error||!data?.access_token||!data?.refresh_token){signupView(data?.error==='username_taken'?'이미 사용 중인 아이디입니다.':data?.error==='rate_limited'?'가입 요청이 많아요. 잠시 후 다시 시도해주세요.':'가입 서버에 연결하지 못했어요. 잠시 후 다시 시도해주세요.','back',username);return;}
     const {data:sessionData,error:sessionError}=await client.auth.setSession({access_token:data.access_token,refresh_token:data.refresh_token});
     if(sessionError||!sessionData.user){authView('계정은 생성됐지만 로그인하지 못했어요. 만든 아이디와 비밀번호로 로그인해주세요.');return;}
     sessionStorage.removeItem('refit-pending-consent');await finishSession(sessionData.user);
@@ -522,5 +535,4 @@
   });
   }
 })();
-
 
