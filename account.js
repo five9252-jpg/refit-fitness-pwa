@@ -33,6 +33,7 @@
   let lastCloudUpdatedAt = 0, cloudVersion = null, cloudOwner = null, editRevision = 0, localDirty = false, loadingCloud = false, refreshBusy = false, lastRefreshAt = 0;
   let signupCredentials = null;
   const loginIdPattern = /^[a-z][a-z0-9_]{3,19}$/;
+  const isInternalEmail = value => /^pacefit-[a-z][a-z0-9_]{3,19}@example\.invalid$/i.test(String(value || ''));
   const authAction = new URLSearchParams(location.search).get('auth');
   const authRedirect = action => `${location.origin}${location.pathname}?auth=${action}`;
   function clearAuthAction() {
@@ -159,7 +160,7 @@
   function recoveryEmailView(kind, message='', error=false) {
     const isId=kind==='id';
     const title=isId?'아이디 찾기':'비밀번호 찾기';
-    show(gate, `<section class="account-panel" role="dialog" aria-modal="true"><div class="eyebrow">계정 복구</div><h1>${title}</h1><p>가입할 때 인증한 이메일을 입력하세요. 본인 확인 링크를 보내드립니다.</p>${message?`<p class="${error?'account-error':'account-info'}" role="${error?'alert':'status'}">${escapeHtml(message)}</p>`:''}<div class="field"><label for="recoveryEmail">가입 이메일</label><input id="recoveryEmail" type="email" autocomplete="email" maxlength="254" required></div><div class="account-actions"><button id="sendRecovery" class="save-manual">확인 메일 보내기</button><button id="recoveryBack" class="cancel">로그인으로 돌아가기</button></div><p class="account-footnote">가입된 이메일인지 여부는 화면에 표시하지 않습니다. 메일이 오지 않으면 스팸함도 확인해 주세요.</p></section>`);
+    show(gate, `<section class="account-panel" role="dialog" aria-modal="true"><div class="eyebrow">계정 복구</div><h1>${title}</h1><p>이 기능은 이메일을 인증한 기존 계정에서만 사용할 수 있어요. 인증한 이메일로 본인 확인 링크를 보내드립니다.</p>${message?`<p class="${error?'account-error':'account-info'}" role="${error?'alert':'status'}">${escapeHtml(message)}</p>`:''}<div class="field"><label for="recoveryEmail">인증한 이메일</label><input id="recoveryEmail" type="email" autocomplete="email" maxlength="254" required></div><div class="account-actions"><button id="sendRecovery" class="save-manual">확인 메일 보내기</button><button id="recoveryBack" class="cancel">로그인으로 돌아가기</button></div><p class="account-footnote">이메일 없이 만든 계정은 현재 아이디·비밀번호 찾기를 사용할 수 없어요. 인증된 이메일인지 여부는 화면에 표시하지 않습니다.</p></section>`);
     gate.querySelector('#sendRecovery').onclick=async()=>{
       const input=gate.querySelector('#recoveryEmail');
       if(!input.checkValidity()){input.reportValidity();return;}
@@ -209,19 +210,17 @@
     gate.querySelector('#resendEmailBack').onclick=()=>authView();
   }
   function signupView(message='') {
-    show(gate, `<section class="account-panel" role="dialog" aria-modal="true"><div class="eyebrow">1단계 · 계정 만들기</div><h1>아이디와 비밀번호</h1><p>이메일은 다음 단계에서 별도로 인증합니다.</p>${message?`<p class="account-error" role="alert">${escapeHtml(message)}</p>`:''}<div class="field"><label for="newLoginId">로그인 아이디</label><input id="newLoginId" type="text" autocomplete="username" autocapitalize="off" spellcheck="false" minlength="4" maxlength="20" required><small>영문 소문자로 시작, 영문·숫자·밑줄 4~20자</small></div><div class="field"><label for="newPassword">비밀번호</label><input id="newPassword" type="password" autocomplete="new-password" minlength="8" required></div><div class="field"><label for="newPasswordAgain">비밀번호 확인</label><input id="newPasswordAgain" type="password" autocomplete="new-password" minlength="8" required></div><div class="field"><label for="newEmail">인증받을 이메일</label><input id="newEmail" type="email" autocomplete="email" maxlength="254" required></div><div class="account-actions"><button id="signupNext" class="save-manual">다음 · 동의 확인</button><button id="signupBack" class="cancel">돌아가기</button></div></section>`);
+    show(gate, `<section class="account-panel" role="dialog" aria-modal="true"><div class="eyebrow">1단계 · 계정 만들기</div><h1>아이디와 비밀번호</h1><p>이메일 인증 없이 가입할 수 있어요. 현재 이메일 없는 계정은 아이디·비밀번호 찾기를 사용할 수 없으니 안전하게 보관해 주세요.</p>${message?`<p class="account-error" role="alert">${escapeHtml(message)}</p>`:''}<div class="field"><label for="newLoginId">로그인 아이디</label><input id="newLoginId" type="text" autocomplete="username" autocapitalize="off" spellcheck="false" minlength="4" maxlength="20" required><small>영문 소문자로 시작, 영문·숫자·밑줄 4~20자</small></div><div class="field"><label for="newPassword">비밀번호</label><input id="newPassword" type="password" autocomplete="new-password" minlength="8" required></div><div class="field"><label for="newPasswordAgain">비밀번호 확인</label><input id="newPasswordAgain" type="password" autocomplete="new-password" minlength="8" required></div><div class="account-actions"><button id="signupNext" class="save-manual">다음 · 동의 확인</button><button id="signupBack" class="cancel">돌아가기</button></div></section>`);
     gate.querySelector('#signupNext').onclick=async()=>{
       const username=gate.querySelector('#newLoginId').value.trim().toLowerCase();
       const password=gate.querySelector('#newPassword').value;
       const repeated=gate.querySelector('#newPasswordAgain').value;
-      const email=gate.querySelector('#newEmail').value.trim();
       if(!loginIdPattern.test(username)){signupView('아이디는 영문 소문자로 시작하고 영문·숫자·밑줄 4~20자로 입력해주세요.');return;}
       if(password.length<8||password!==repeated){signupView('비밀번호는 8자 이상으로 입력하고 확인란과 같게 적어주세요.');return;}
-      if(!gate.querySelector('#newEmail').checkValidity()){signupView('인증받을 이메일 주소를 확인해주세요.');return;}
       const {data,error}=await client.rpc('login_id_available',{proposed:username});
       if(error){signupView('아이디 확인 서버에 연결하지 못했어요. 다시 시도해주세요.');return;}
       if(!data){signupView('이미 사용 중인 아이디입니다. 다른 아이디를 입력해주세요.');return;}
-      signupCredentials={username,password,email};
+      signupCredentials={username,password};
       consentView('signup');
     };
     gate.querySelector('#signupBack').onclick=()=>authView();
@@ -243,7 +242,7 @@
   }
   async function consentView(mode) {
     const consentOwner=currentUser?.id;
-    show(gate, `<section class="account-panel" role="dialog" aria-modal="true" aria-labelledby="consentTitle"><div class="eyebrow">${mode==='signup'?'회원가입 · 개인정보 확인':'계정 이용 · 개인정보 확인'}</div><h1 id="consentTitle">개인정보 수집·이용 동의</h1><p>운영자: <b>${escapeHtml(privacy.operatorName)}</b> · 문의: <b>${escapeHtml(privacy.contactEmail)}</b></p><dl class="notice-list"><dt>필수 정보</dt><dd>로그인 아이디, 이메일 계정 정보, 별명·운동 경험·목표·주간 목표. 비밀번호는 인증 서비스에서 처리합니다.</dd><dt>이용 목적</dt><dd>계정 로그인, 이메일 주소 확인, 프로필 저장, 운동 서비스 제공과 계정 관리</dd><dt>보유 기간</dt><dd>${escapeHtml(privacy.retention)}</dd><dt>거부 권리</dt><dd>필수 항목 동의를 거부하면 온라인 계정을 만들거나 사용할 수 없습니다. 이 기기 전용으로 사용할 수 있습니다.</dd></dl><label class="consent-check"><input id="basicConsent" type="checkbox"><span><b>[필수]</b> 위 개인정보 수집·이용 내용을 확인했고 동의합니다.</span></label><dl class="notice-list"><dt>운동·신체 정보</dt><dd>운동 종목·날짜·무게·세트·횟수·난이도·운동 시간·예상 칼로리·메모, 선택 입력한 성별·키·체중·기초대사량·1RM 참고 기록을 서버에 저장합니다. 동의하면 이 기기에 이미 저장된 기록도 해당 계정으로 동기화될 수 있습니다. 운동 사진은 서버에 올리지 않습니다.</dd><dt>이용 목적</dt><dd>운동 일지 동기화와 개인화된 다음 운동·참고 중량 표시. 트레이너와 기록을 공유하려면 별도로 연결 코드와 공유 권한을 선택합니다.</dd><dt>보유 기간</dt><dd>${escapeHtml(privacy.retention)}</dd><dt>거부 시</dt><dd>동의를 거부해도 계정 기본 기능은 쓸 수 있지만, 운동·신체 기록은 서버에 동기화되지 않아 운영자 조회와 기기 간 기록 동기화를 사용할 수 없습니다.</dd></dl><label class="consent-check"><input id="exerciseConsent" type="checkbox"><span><b>[선택]</b> 운동·신체 정보의 서버 저장과 이용에 동의합니다.</span></label><dl class="notice-list"><dt>저장·처리 위치</dt><dd>${escapeHtml(privacy.dataRegion)}의 Supabase 데이터베이스/Auth에 저장됩니다. ${escapeHtml(privacy.processorNotice)}</dd></dl><div class="account-actions"><button class="save-manual" id="acceptConsent">확인하고 계속</button><button class="cancel" id="consentBack">돌아가기</button></div><p class="account-footnote">동의는 계정 설정에서 철회할 수 있으며, 철회 시 서버 운동 기록 동기화를 중단합니다. 기록 삭제 요청은 운영자 연락처로 접수할 수 있습니다.</p></section>`);
+    show(gate, `<section class="account-panel" role="dialog" aria-modal="true" aria-labelledby="consentTitle"><div class="eyebrow">${mode==='signup'?'회원가입 · 개인정보 확인':'계정 이용 · 개인정보 확인'}</div><h1 id="consentTitle">개인정보 수집·이용 동의</h1><p>운영자: <b>${escapeHtml(privacy.operatorName)}</b> · 문의: <b>${escapeHtml(privacy.contactEmail)}</b></p><dl class="notice-list"><dt>필수 정보</dt><dd>로그인 아이디, 계정 인증 정보, 별명·운동 경험·목표·주간 목표. 비밀번호는 인증 서비스에서 처리합니다. 기존 이메일 계정은 이메일 주소를 함께 사용합니다.</dd><dt>이용 목적</dt><dd>계정 로그인, 프로필 저장, 운동 서비스 제공과 계정 관리. 기존 이메일 계정은 계정 찾기와 비밀번호 재설정에 이메일을 사용합니다.</dd><dt>보유 기간</dt><dd>${escapeHtml(privacy.retention)}</dd><dt>거부 권리</dt><dd>필수 항목 동의를 거부하면 온라인 계정을 만들거나 사용할 수 없습니다. 이 기기 전용으로 사용할 수 있습니다.</dd></dl><label class="consent-check"><input id="basicConsent" type="checkbox"><span><b>[필수]</b> 위 개인정보 수집·이용 내용을 확인했고 동의합니다.</span></label><dl class="notice-list"><dt>운동·신체 정보</dt><dd>운동 종목·날짜·무게·세트·횟수·난이도·운동 시간·예상 칼로리·메모, 선택 입력한 성별·키·체중·기초대사량·1RM 참고 기록을 서버에 저장합니다. 동의하면 이 기기에 이미 저장된 기록도 해당 계정으로 동기화될 수 있습니다. 운동 사진은 서버에 올리지 않습니다.</dd><dt>이용 목적</dt><dd>운동 일지 동기화와 개인화된 다음 운동·참고 중량 표시. 트레이너와 기록을 공유하려면 별도로 연결 코드와 공유 권한을 선택합니다.</dd><dt>보유 기간</dt><dd>${escapeHtml(privacy.retention)}</dd><dt>거부 시</dt><dd>동의를 거부해도 계정 기본 기능은 쓸 수 있지만, 운동·신체 기록은 서버에 동기화되지 않아 운영자 조회와 기기 간 기록 동기화를 사용할 수 없습니다.</dd></dl><label class="consent-check"><input id="exerciseConsent" type="checkbox"><span><b>[선택]</b> 운동·신체 정보의 서버 저장과 이용에 동의합니다.</span></label><dl class="notice-list"><dt>저장·처리 위치</dt><dd>${escapeHtml(privacy.dataRegion)}의 Supabase 데이터베이스/Auth에 저장됩니다. ${escapeHtml(privacy.processorNotice)}</dd></dl><div class="account-actions"><button class="save-manual" id="acceptConsent">확인하고 계속</button><button class="cancel" id="consentBack">돌아가기</button></div><p class="account-footnote">동의는 계정 설정에서 철회할 수 있으며, 철회 시 서버 운동 기록 동기화를 중단합니다. 기록 삭제 요청은 운영자 연락처로 접수할 수 있습니다.</p></section>`);
     const fullNotice=document.createElement('p');fullNotice.className='account-footnote';fullNotice.innerHTML='<a href="./privacy.html" target="_blank" rel="noopener">개인정보 처리 안내 전체 보기</a>';
     gate.querySelector('.account-actions').before(fullNotice);
     gate.querySelector('#acceptConsent').onclick = async () => {
@@ -255,7 +254,7 @@
         sessionStorage.setItem('refit-pending-consent',JSON.stringify({basic,exercise,acceptedAt}));authView();
       } else if (mode === 'signup') {
         sessionStorage.setItem('refit-pending-consent',JSON.stringify({basic,exercise,acceptedAt}));
-        if(!signupCredentials){signupView('아이디·비밀번호·이메일을 먼저 입력해주세요.');return;}
+        if(!signupCredentials){signupView('아이디와 비밀번호를 먼저 입력해주세요.');return;}
         await performSignup(signupCredentials,{basic,exercise,acceptedAt});
       } else if (currentUser) {
         const result=await storeConsent(currentUser.id,basic,exercise,acceptedAt);
@@ -280,15 +279,15 @@
     }
   }
   async function performSignup(credentials,choices) {
-    const {username,email,password}=credentials;
-    if(!loginIdPattern.test(username)||!email||!password||password.length<8){signupView('아이디·이메일·비밀번호를 다시 입력해주세요.');return;}
+    const {username,password}=credentials;
+    if(!loginIdPattern.test(username)||!password||password.length<8){signupView('아이디와 비밀번호를 다시 입력해주세요.');return;}
     const acceptedAt=choices.acceptedAt||new Date().toISOString();
-    const {data,error}=await client.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname,data:{pacefit_username:username,refit_consent:{version:privacy.noticeVersion,basic:choices.basic===true,exercise:choices.exercise===true,acceptedAt,operator:privacy.operatorName,contact:privacy.contactEmail,retention:privacy.retention}}}});
+    const {data,error}=await client.functions.invoke('username-signup',{body:{username,password,consent:{basic:choices.basic===true,exercise:choices.exercise===true,acceptedAt}}});
     signupCredentials=null;
-    if(error){signupView(authErrorKo(error));return;}
-    if(!data.session){verificationView(email,'가입 요청을 접수했어요. 새 계정이면 인증 메일이 도착합니다. 이미 가입한 이메일이라면 새 메일이 오지 않으니 로그인하거나 비밀번호 찾기를 이용해주세요.');return;}
-    if(data.user){const saved=await storeConsent(data.user.id,choices.basic===true,choices.exercise===true,acceptedAt);if(saved.error){authView('계정은 만들었지만 동의 기록을 저장하지 못했어요. 로그인 후 다시 확인해주세요.');return;}}
-    sessionStorage.removeItem('refit-pending-consent');await finishSession(data.session.user);
+    if(error||!data?.access_token||!data?.refresh_token){signupView(data?.error==='username_taken'?'이미 사용 중인 아이디입니다.':data?.error==='rate_limited'?'가입 요청이 많아요. 잠시 후 다시 시도해주세요.':'가입 서버에 연결하지 못했어요. 잠시 후 다시 시도해주세요.');return;}
+    const {data:sessionData,error:sessionError}=await client.auth.setSession({access_token:data.access_token,refresh_token:data.refresh_token});
+    if(sessionError||!sessionData.user){authView('계정은 생성됐지만 로그인하지 못했어요. 만든 아이디와 비밀번호로 로그인해주세요.');return;}
+    sessionStorage.removeItem('refit-pending-consent');await finishSession(sessionData.user);
   }
   async function storeConsent(userId,basic,exercise,acceptedAt) {
     const {error}=await client.from('consent_events').insert({user_id:userId,notice_version:privacy.noticeVersion,basic_data_accepted:basic,exercise_data_accepted:exercise,accepted_at:acceptedAt,operator_name:privacy.operatorName,contact_email:privacy.contactEmail,retention_text:privacy.retention});
@@ -352,7 +351,7 @@
     const storageCard=Array.from(document.querySelectorAll('.card')).find(card=>card.textContent.includes('기록은 어디에 저장되나요?'));
     const storageText=storageCard&&storageCard.querySelector('.coach-text');if(storageText)storageText.innerHTML=cloudExerciseConsent?'프로필과 운동 기록은 로그인한 계정의 서버 데이터베이스에 동기화됩니다. 운동 사진은 이 기기에만 저장됩니다.':'프로필 기본 정보만 계정 서버에 저장됩니다. 운동 기록과 사진은 이 기기에만 남으며 운영자 서버에는 올라가지 않습니다.';
     document.documentElement.classList.remove('refit-backend-on');
-    gate.hidden=true;userBadge.textContent=currentUser.email||'로그인됨';accountButton.textContent='계정';pill.textContent=cloudExerciseConsent?'서버에 저장됨':'프로필만 서버 저장';
+    gate.hidden=true;userBadge.textContent=isInternalEmail(currentUser.email)?(loginId||'아이디 계정'):(currentUser.email||'로그인됨');accountButton.textContent='계정';pill.textContent=cloudExerciseConsent?'서버에 저장됨':'프로필만 서버 저장';
     window.RefitAccountSession={client,user:currentUser,exerciseConsent:cloudExerciseConsent};
     window.dispatchEvent(new CustomEvent('refit:session-ready'));
     accountButton.onclick=accountMenu;
@@ -464,7 +463,7 @@
       client.from('admin_memberships').select('user_id').eq('user_id',currentUser.id).maybeSingle(),
       client.rpc('my_login_id')
     ]);
-    show(gate,`<section class="account-panel"><div class="eyebrow">로그인 중</div><h1>${escapeHtml(loginId||currentUser.email||'계정')}</h1><p>인증 이메일: ${escapeHtml(currentUser.email||'—')}<br>운동·신체 정보 ${cloudExerciseConsent?'서버 동기화에 동의함':'서버 동기화에 동의하지 않음'}</p><label class="account-remember"><input id="menuRememberLogin" type="checkbox" ${rememberLogin()?'checked':''}> 이 기기에서 자동 로그인</label><p class="account-footnote">공용 기기에서는 끄고 사용하세요. 끄면 브라우저를 닫을 때 로그인 상태가 해제됩니다.</p><div class="account-actions">${membership?'<button id="openAdmin" class="save-manual">운영자 데이터 보기</button>':''}${!loginId?'<button id="claimLoginId" class="save-manual">로그인 아이디 만들기</button>':''}<button id="refreshCloudRecords" class="cancel">다른 기기 기록 불러오기</button><button id="openConsentHub" class="cancel">동의·공유 설정</button>${privacy.recoveryEnabled===true?'<button id="restoreRecords" class="cancel">탈퇴 전 기록 복구</button>':''}<button id="signOut" class="cancel">로그아웃</button><button id="withdrawAccount" class="cancel">계정 탈퇴</button><button id="closeAccountMenu" class="cancel">닫기</button></div><p class="account-footnote">동의를 철회하거나 기록 삭제를 요청하려면 운영자에게 문의하세요: ${escapeHtml(privacy.contactEmail)}</p></section>`);
+    show(gate,`<section class="account-panel"><div class="eyebrow">로그인 중</div><h1>${escapeHtml(loginId||currentUser.email||'계정')}</h1><p>복구 이메일: ${isInternalEmail(currentUser.email)?'미등록 (아이디·비밀번호 찾기 사용 불가)':escapeHtml(currentUser.email||'—')}<br>운동·신체 정보 ${cloudExerciseConsent?'서버 동기화에 동의함':'서버 동기화에 동의하지 않음'}</p><label class="account-remember"><input id="menuRememberLogin" type="checkbox" ${rememberLogin()?'checked':''}> 이 기기에서 자동 로그인</label><p class="account-footnote">공용 기기에서는 끄고 사용하세요. 끄면 브라우저를 닫을 때 로그인 상태가 해제됩니다.</p><div class="account-actions">${membership?'<button id="openAdmin" class="save-manual">운영자 데이터 보기</button>':''}${!loginId?'<button id="claimLoginId" class="save-manual">로그인 아이디 만들기</button>':''}<button id="refreshCloudRecords" class="cancel">다른 기기 기록 불러오기</button><button id="openConsentHub" class="cancel">동의·공유 설정</button>${privacy.recoveryEnabled===true?'<button id="restoreRecords" class="cancel">탈퇴 전 기록 복구</button>':''}<button id="signOut" class="cancel">로그아웃</button><button id="withdrawAccount" class="cancel">계정 탈퇴</button><button id="closeAccountMenu" class="cancel">닫기</button></div><p class="account-footnote">동의를 철회하거나 기록 삭제를 요청하려면 운영자에게 문의하세요: ${escapeHtml(privacy.contactEmail)}</p></section>`);
     gate.querySelector('#openConsentHub').onclick=()=>{
       show(gate,`<section class="account-panel account-consent-hub"><div class="eyebrow">내 정보</div><h1>동의·공유 설정</h1><p>필요한 항목만 선택해 설정할 수 있어요. 선택 동의는 자동으로 켜지지 않습니다.</p><div class="account-actions"><button id="changeConsent" class="cancel">운동·신체 서버 저장</button><button id="menuTrainerPermissions" class="cancel">트레이너 공유·대리 작성</button><button id="menuDietPermissions" class="cancel">식단 저장·공유·사진 인식</button><button id="menuBodyPermissions" class="cancel">체성분 사진 공유</button></div><details><summary>동의 항목과 개인정보 안내 보기</summary><p>각 항목에서 저장·공유 범위를 확인하고 변경할 수 있습니다. <a href="./privacy.html" target="_blank" rel="noopener">개인정보 처리 안내 전체 보기</a></p></details><button id="consentHubBack" class="cancel">계정으로 돌아가기</button></section>`);
       gate.querySelector('#changeConsent').onclick=()=>consentView('existing');
@@ -523,4 +522,5 @@
   });
   }
 })();
+
 
