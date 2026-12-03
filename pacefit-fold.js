@@ -60,6 +60,50 @@
     }
   }
   function init() {
+    let focusedField = null;
+    let focusTimer = 0;
+    const keepFieldVisible = () => {
+      const field = focusedField;
+      if (!field?.isConnected || document.activeElement !== field) return;
+      const viewport = window.visualViewport;
+      const visibleTop = (viewport?.offsetTop || 0) + 12;
+      let top = visibleTop;
+      let bottom = (viewport?.offsetTop || 0) + (viewport?.height || window.innerHeight) - 16;
+      document.querySelectorAll('.pf-bottom-nav, .trainer-bottom-nav').forEach(nav => {
+        if (!nav.getClientRects().length) return;
+        const rect = nav.getBoundingClientRect();
+        if (rect.top > top && rect.top < bottom && rect.bottom > top) bottom = Math.min(bottom, rect.top - 12);
+      });
+      let scrollParent = null;
+      for (let parent = field.parentElement; parent; parent = parent.parentElement) {
+        const style = getComputedStyle(parent);
+        if (!/(auto|scroll)/.test(style.overflowY) || parent.scrollHeight <= parent.clientHeight + 2) continue;
+        const rect = parent.getBoundingClientRect();
+        top = Math.max(top, rect.top + 12);
+        bottom = Math.min(bottom, rect.bottom - 12);
+        scrollParent = parent;
+        break;
+      }
+      if (bottom <= top) return;
+      const rect = field.getBoundingClientRect();
+      const delta = rect.bottom > bottom ? rect.bottom - bottom : rect.top < top ? rect.top - top : 0;
+      if (Math.abs(delta) < 2) return;
+      (scrollParent || window).scrollBy({top: delta, behavior: 'auto'});
+    };
+    const queueFieldCheck = () => {
+      clearTimeout(focusTimer);
+      focusTimer = window.setTimeout(keepFieldVisible, 180);
+    };
+    document.addEventListener('focusin', event => {
+      if (!event.target.matches?.('input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]), textarea, [contenteditable="true"]')) return;
+      focusedField = event.target;
+      queueFieldCheck();
+    });
+    document.addEventListener('focusout', event => {
+      if (event.target === focusedField) focusedField = null;
+    });
+    window.visualViewport?.addEventListener('resize', queueFieldCheck);
+    window.visualViewport?.addEventListener('scroll', queueFieldCheck);
     const reveal = element => {
       if (!element?.isConnected || !element.getClientRects().length || element.closest('[hidden], [aria-hidden="true"]')) return;
       element.scrollIntoView({behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start', inline: 'nearest'});
