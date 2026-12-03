@@ -61,7 +61,7 @@
   }
   function init() {
     const reveal = element => {
-      if (!element?.isConnected || element.closest('[hidden], [aria-hidden="true"]')) return;
+      if (!element?.isConnected || !element.getClientRects().length || element.closest('[hidden], [aria-hidden="true"]')) return;
       element.scrollIntoView({behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start', inline: 'nearest'});
     };
     // Native and scripted disclosures share one rule, including content rendered later.
