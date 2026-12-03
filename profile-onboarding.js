@@ -51,10 +51,10 @@
     const target = root?.querySelector('.pf-onboard-error');
     if (target) target.textContent = message;
   }
-  function render() {
+  function render(direction = 0) {
     const step = steps[current];
     root.replaceChildren();
-    const panel = node('section', { class: 'pf-onboard-panel' });
+    const panel = node('section', { class: `pf-onboard-panel${direction > 0 ? ' pf-step-forward' : direction < 0 ? ' pf-step-back' : ''}` });
     const top = node('div', { class: 'pf-onboard-top' });
     top.append(node('span', { class: 'pf-onboard-brand' }, 'PACEFIT · 첫 설정'));
     const skip = node('button', { class: 'pf-onboard-skip', type: 'button' }, '나중에 하기');
@@ -87,7 +87,7 @@
     const actions = node('div', { class: 'pf-onboard-actions' });
     if (current > 0) {
       const previous = node('button', { type: 'button', class: 'pf-onboard-back' }, '이전');
-      previous.addEventListener('click', () => { current -= 1; render(); });
+      previous.addEventListener('click', () => { current -= 1; render(-1); });
       actions.append(previous);
     }
     const next = node('button', { type: 'button', class: 'pf-onboard-next' }, current === steps.length - 1 ? '설정 완료' : '다음');
@@ -111,7 +111,7 @@
       return finish();
     }
     current += 1;
-    render();
+    render(1);
   }
   function finish() {
     const values = {
