@@ -1,9 +1,9 @@
-const CACHE_NAME = 'refit-shell-v117-transitions-20261203';
+const CACHE_NAME = 'refit-shell-v118-signup-flow-20261203';
 const SHELL_ASSETS = [
   './pacefit-services-core.js?v=20261117-services-1',
   './pacefit-services.js?v=20261117-services-1',
   './pacefit-services.css?v=20261117-services-1',
-  './pacefit-depth.css?v=20261203-transitions-1',
+  './pacefit-depth.css?v=20261203-signup-flow-1',
   './navigation.css?v=20261121-report-nav-1',
   './pacefit-premium.css?v=20261121-management-1',
   './profile-onboarding.js?v=20261203-transitions-1',
@@ -36,7 +36,7 @@ const SHELL_ASSETS = [
   './nutrition-targets.js?v=20261121-management-1',
   './member-insights.js?v=20261121-management-1',
   './body-records.js?v=20261116-prototype-1',
-  './account.js?v=20261203-email-optional-2',
+  './account.js?v=20261203-signup-flow-1',
   './operator-dashboard.js?v=20261113-raw-sync-1',
   './voice-journal.js?v=20261121-voice-ui-1',
   './diet-journal.js?v=20261130-soft-ui-1',
@@ -120,7 +120,6 @@ self.addEventListener('fetch', (event) => {
     }
   })());
 });
-
 
 
 
