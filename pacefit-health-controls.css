@@ -1,0 +1,19 @@
+/* PACEFIT control language: calm depth, clear actions, and a compact mobile dock. */
+body :is(.pf-bottom-nav,.trainer-bottom-nav){border-radius:24px!important;padding:7px!important;gap:5px!important}
+body :is(.pf-bottom-nav,.trainer-bottom-nav) button{position:relative;min-width:0;min-height:56px!important;border:1px solid rgba(216,238,223,.38)!important;border-radius:17px!important;background:rgba(255,255,255,.035)!important;box-shadow:inset 0 1px rgba(255,255,255,.08);transition:transform .18s ease,background-color .18s ease,box-shadow .18s ease,border-color .18s ease!important}
+body :is(.pf-bottom-nav,.trainer-bottom-nav) button:is([aria-current="page"],[aria-current="true"]){background:linear-gradient(160deg,#285d49,#16483e)!important;border-color:#d3ed62!important;box-shadow:inset 0 1px rgba(255,255,255,.22),0 4px 12px rgba(0,24,18,.22)!important}
+body :is(.pf-bottom-nav,.trainer-bottom-nav) button img{width:27px;height:27px;object-fit:contain;transition:transform .18s ease}
+body :is(.pf-bottom-nav,.trainer-bottom-nav) button small{font-size:11px!important;font-weight:700;letter-spacing:-.02em;line-height:1.2;white-space:nowrap}
+body :is(.pf-bottom-nav,.trainer-bottom-nav) button:active{transform:scale(.94)!important}
+body :is(.pf-bottom-nav,.trainer-bottom-nav) button:active img{transform:translateY(1px) scale(.94)}
+body :is(.app,.trainer-panel) :is(.home-primary,.diet-primary,.trainer-primary,.save-btn){border-radius:16px!important;min-height:46px;box-shadow:0 5px 12px rgba(0,31,23,.18),inset 0 1px rgba(255,255,255,.24)!important;transition:transform .18s ease,box-shadow .18s ease,filter .18s ease!important}
+body :is(.app,.trainer-panel) :is(.home-primary,.diet-primary,.trainer-primary,.save-btn):active{transform:translateY(2px) scale(.985)!important;box-shadow:0 2px 5px rgba(0,31,23,.18)!important}
+body :is(.app,.trainer-panel) :is(button,[role="button"],summary):focus-visible{outline:2px solid #c8ec5b!important;outline-offset:3px!important}
+body :is(.app,.trainer-panel) :is(button,[role="button"],summary){-webkit-tap-highlight-color:transparent}
+body :is(.app,.trainer-panel) :is(.pf-fold>summary,.trainer-card>summary){border-radius:18px;transition:background-color .18s ease,transform .18s ease}
+body :is(.app,.trainer-panel) :is(.pf-fold>summary,.trainer-card>summary):active{transform:scale(.992)}
+body :is(.app,.trainer-panel) :is(.pf-fold>summary,.trainer-card>summary)::marker{color:#a7c76d}
+@media (hover:hover){body :is(.pf-bottom-nav,.trainer-bottom-nav) button:not([aria-current="page"]):not([aria-current="true"]):hover{background:rgba(218,242,224,.12)!important}}
+@media (max-width:600px){body :is(.pf-bottom-nav,.trainer-bottom-nav){width:min(438px,calc(100% - 24px))!important}body :is(.app,.trainer-panel){padding-bottom:calc(205px + env(safe-area-inset-bottom))!important}}
+@media (prefers-reduced-motion:reduce){body :is(.pf-bottom-nav,.trainer-bottom-nav) button,body :is(.pf-bottom-nav,.trainer-bottom-nav) button img,body :is(.app,.trainer-panel) :is(.pf-fold>summary,.trainer-card>summary,.home-primary,.diet-primary,.trainer-primary,.save-btn){transition:none!important}}
+
