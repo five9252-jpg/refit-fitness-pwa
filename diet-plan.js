@@ -64,6 +64,7 @@
     const signalPlanUpdate=()=>{if(!trainer&&typeof Event!=='undefined')window.dispatchEvent(new Event('pacefit:weekly-plan-updated'));};
     const saveLocal=()=>{try{localStorage.setItem(key(plan.week),JSON.stringify(plan));signalPlanUpdate();return true;}catch{status.textContent='이 기기에 저장하지 못했습니다. 저장 공간을 확인해 주세요.';return false;}};
     if(!trainer)window.PacefitDietPlan.getMeal=(date,meal)=>{const index=labels.indexOf(meal);if(index<0)return '';const week=monday(date);const saved=plan?.week===week?plan:readLocal(week);return saved?.days?.find(day=>day.date===date)?.meals?.[index]?.trim()||'';};
+    if(!trainer)window.PacefitDietPlan.getMealDetails=(date,meal)=>{const index=labels.indexOf(meal);if(index<0)return null;const week=monday(date);const saved=plan?.week===week?plan:readLocal(week);const day=saved?.days?.find(item=>item.date===date);if(!day)return null;const foods=Array.isArray(day.foods?.[index])?day.foods[index]:[];return {name:day.meals?.[index]?.trim()||'',foods,nutrients:window.PacefitNutrition?.sumFoods(foods)||null};};
     function draw(){
       const week=weekInput.value;if(!plan||plan.week!==week)plan=readLocal(week)||blank(week);
       const target=getTarget();
