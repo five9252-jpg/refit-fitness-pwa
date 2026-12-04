@@ -49,7 +49,11 @@
   document.head.append(compactStyle);
 
   const editor = $('.routine-editor');
-  editor.insertAdjacentHTML('afterbegin', `<div class="add-search-ui"><label for="addExerciseSearch">운동 이름 검색</label><input id="addExerciseSearch" type="search" autocomplete="off" placeholder="예: 스쿼트, 프레스" aria-describedby="addExerciseHint"><div class="add-part-chips" role="group" aria-label="운동 부위 선택"></div><div class="add-search-results" id="addExerciseResults" aria-live="polite"></div><small class="add-search-empty" id="addExerciseHint">이름을 모르겠다면 운동할 부위를 눌러보세요.</small></div>`);
+  editor.insertAdjacentHTML('afterbegin', `<details class="add-search-fold"><summary>운동 찾기·추가</summary><div class="add-search-ui"><label for="addExerciseSearch">운동 이름 검색</label><input id="addExerciseSearch" type="search" autocomplete="off" placeholder="예: 스쿼트, 프레스" aria-describedby="addExerciseHint"><div class="add-part-chips" role="group" aria-label="운동 부위 선택"></div><div class="add-search-results" id="addExerciseResults" aria-live="polite"></div><small class="add-search-empty" id="addExerciseHint">이름을 모르겠다면 운동할 부위를 눌러보세요.</small></div></details>`);
+  const workoutOverview=$('#workoutCard .workout-overview');
+  const exerciseList=$('#exerciseList');
+  if(workoutOverview&&exerciseList){workoutOverview.insertAdjacentElement('afterend',editor);editor.insertAdjacentElement('afterend',exerciseList);}
+  style.textContent += `.add-search-fold{margin:12px 0;border-radius:17px;background:#e6eee9;color:#173d35}.add-search-fold>summary{min-height:44px;display:flex;align-items:center;padding:10px 15px;cursor:pointer;font-size:13px;font-weight:800;list-style:none}.add-search-fold>summary::-webkit-details-marker{display:none}.add-search-fold .add-search-ui{padding:0 14px 13px}.add-search-fold:not([open]){background:#e3ece6}`;
   const search = $('#addExerciseSearch');
   const chips = $('.add-part-chips');
   const results = $('#addExerciseResults');
@@ -67,7 +71,7 @@
   }
   chips.onclick = event => { const button=event.target.closest('[data-category]'); if(!button)return; chosenCategory=button.dataset.category; renderChips(); searchOptions(); };
   search.oninput = searchOptions;
-  results.onclick = event => { const button=event.target.closest('[data-add-name]'); if(!button)return; const select=$('#addRoutineSelect'); select.value=button.dataset.addName; $('#addRoutineExercise').click(); search.value=''; searchOptions(); };
+  results.onclick = event => { const button=event.target.closest('[data-add-name]'); if(!button)return; const select=$('#addRoutineSelect'); select.value=button.dataset.addName; $('#addRoutineExercise').click(); search.value=''; searchOptions(); editor.querySelector('.add-search-fold').open=false; requestAnimationFrame(()=>exerciseList.scrollIntoView({block:'start',behavior:'smooth'})); };
   const oldPlan = window.renderPlan;
   window.renderPlan = function () { oldPlan(); renderChips(); searchOptions(); };
 
@@ -214,5 +218,3 @@
   };
   window.renderPlan();window.renderLogs();
 })();
-
-
