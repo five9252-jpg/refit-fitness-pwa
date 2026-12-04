@@ -1,0 +1,32 @@
+/* Calm PACEFIT palette: keep the deep green identity with softer reading surfaces. */
+:root{
+  --bg:#102d2b;
+  --surface:#e5ece7;
+  --ink:#17342f;
+  --muted:#456259;
+  --green:#17483f;
+  --green-2:#dce6df;
+  --line:#b8cfc3;
+  --pf-deep:#102d2b;
+  --pf-deeper:#0b2524;
+  --pf-card:#e5ece7;
+  --pf-card-alt:#dce6df;
+  --pf-reading:#17342f;
+  --pf-reading-muted:#456259;
+  --pf-soft-line:#b8cfc3;
+}
+html{background:#0b2524}
+body{background:radial-gradient(circle at 50% 0%,#23463f 0%,#102d2b 50%,#0b2524 100%) fixed}
+body .app{background:linear-gradient(180deg,#103a35 0%,#102d2b 55%,#0b2524 100%)!important}
+body .trainer-overlay .trainer-panel{background:linear-gradient(180deg,#103a35,#102d2b 60%,#0b2524)!important}
+body :is(.card,.diet-card,.library-card,.trainer-card,.dialog,.diet-dialog,.pose-dialog,.lj-panel,.body-records-panel,.lesson-editor-section,.trainer-detail-section){background:#e5ece7!important;color:#17342f!important;border-color:#b8cfc3!important;box-shadow:0 10px 25px rgba(0,24,22,.16)!important}
+body :is(.metric-card,.exercise-actual,.log-details,.journal-disclosure,.log-extra-disclosure,.diet-nutrients>div,.nutrition-target-grid>*,.diet-advice-grid article,.pf-fold-body,.nutrition-target-card,.diet-planned-meal){background:#dce6df!important;color:#17342f!important;border-color:#c0d2c7!important;box-shadow:none!important}
+body #workoutCard{background:#e5ece7!important}
+body[data-view='diet'] .nutrition-targets.pf-fold-shell .pf-fold-body,
+body[data-view='diet'] .nutrition-targets .nutrition-target-card,
+body[data-view='diet'] .diet-planned-meal{background:#dce6df!important}
+body .pf-header-menu-items,body .class-quick-popover{background:#e5ece7!important;color:#17342f!important}
+body :is(.card,.diet-card,.trainer-card,.dialog,.pf-fold-body) :is(h1,h2,h3,h4,p,span,small,label){text-shadow:none}
+body :is(.card,.diet-card,.trainer-card,.dialog,.pf-fold-body):not(.pf-fold-shell) > :is(h1,h2,h3,h4){color:#17342f}
+body .pf-fold-shell{background:#17483f!important;border-color:#386b5e!important;color:#f3f7f1!important}
+body .pf-fold-shell>summary,body .pf-fold-shell>.pf-fold>summary{color:#f3f7f1!important}
