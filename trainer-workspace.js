@@ -20,7 +20,7 @@
       return {id:link.member_id,name:available ? String(payload.profile?.name || `이름 미입력 ${index + 1}`) : `연결 회원 ${index + 1}`,canWrite:link.can_write === true,available,recent,status,count:logs.length};
     });
   }
-  const labels = {all:'전체',attention:'7일 이상 기록 없음',recent:'최근 7일 기록',empty:'공유 운동 기록 없음',unavailable:'공유 데이터 없음'};
+  const labels = {all:'전체',attention:'최근 7일 기록 공백',recent:'최근 7일 기록',empty:'공유 운동 기록 없음',unavailable:'공유 데이터 없음'};
   const groupLabels={all:'전체',pt:'PT 회원',ot:'OT 회원',management:'관리 회원'};
   const normalizeGroup=group=>group==='focus'?'pt':group==='regular'||!group?'management':group;
   function loadGroups(ownerId) {
@@ -51,11 +51,11 @@
   function markup(rows, state) {
     const query = String(state.query || '').trim().normalize('NFKC').toLocaleLowerCase('ko');
     const scoped = rows.filter(row => !state.group || state.group==='all' || normalizeGroup(row.group)===state.group);
-    const filtered = scoped.filter(row => (state.filter === 'all' || row.status === state.filter) && [row.name,row.originalName||''].some(name=>name.normalize('NFKC').toLocaleLowerCase('ko').includes(query)));
+    const filtered = scoped.filter(row => (state.filter === 'all' || (state.filter === 'attention' ? ['attention','empty'].includes(row.status) : row.status === state.filter)) && [row.name,row.originalName||''].some(name=>name.normalize('NFKC').toLocaleLowerCase('ko').includes(query)));
     filtered.sort((a,b) => a.name.localeCompare(b.name,'ko',{numeric:true}) || a.id.localeCompare(b.id));
     const pageSize = 20, pages = Math.max(1,Math.ceil(filtered.length/pageSize));
     state.page = Math.min(Math.max(1,state.page || 1),pages);
-    const counts = key => scoped.filter(row => row.status === key).length;
+    const counts = key => scoped.filter(row => key === 'attention' ? ['attention','empty'].includes(row.status) : row.status === key).length;
     const cards = [['all',scoped.length],['attention',counts('attention')],['empty',counts('empty')],['unavailable',counts('unavailable')]];
     return `<div class="tw-group-tabs" role="group" aria-label="트레이너가 지정한 회원 분류">${Object.entries(groupLabels).map(([key,label])=>`<button type="button" data-group="${key}" aria-pressed="${(state.group||'all')===key}">${label} ${key==='all'?rows.length:rows.filter(row=>normalizeGroup(row.group)===key).length}명</button>`).join('')}</div><details class="tw-extra-filters"><summary>기록 상태별로 보기</summary><p class="trainer-note">회원 분류와 상태로 목록을 좁힐 수 있어요.</p><div class="tw-stats">${cards.map(([key,count])=>`<button type="button" data-filter="${key}" aria-pressed="${state.filter===key}"><span>${labels[key]}</span><strong>${count}<small>명</small></strong></button>`).join('')}</div>
       <div class="tw-filters" role="group" aria-label="회원 기록 상태">${Object.entries(labels).map(([key,label])=>`<button type="button" data-filter="${key}" aria-pressed="${state.filter===key}">${label}</button>`).join('')}</div></details>
