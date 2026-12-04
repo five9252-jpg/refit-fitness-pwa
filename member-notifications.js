@@ -24,16 +24,18 @@
     if(result.error){list.innerHTML='<p>일지를 불러오지 못했어요.</p>';return}
     entries=result.data||[];render();
   }
+  const closeList=()=>{list.hidden=true;button.setAttribute('aria-expanded','false');};
   button.onclick=()=>{list.hidden=!list.hidden;button.setAttribute('aria-expanded',String(!list.hidden));if(!list.hidden)refresh()};
+  document.addEventListener('pointerdown',event=>{if(!list.hidden&&!button.contains(event.target)&&!list.contains(event.target))closeList();});
+  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!list.hidden)closeList();});
   list.onclick=event=>{
     const target=event.target.closest('[data-journal-id]');if(!target||!owner)return;
-    const read=seen();read.add(target.dataset.journalId);localStorage.setItem(seenKey(),JSON.stringify([...read]));render();list.hidden=true;button.setAttribute('aria-expanded','false');
+    const read=seen();read.add(target.dataset.journalId);localStorage.setItem(seenKey(),JSON.stringify([...read]));render();closeList();
     document.querySelector('[data-view-target="journal"]')?.click();
     const date=target.dataset.journalDate;
     setTimeout(()=>window.PacefitJournalSelectDate?.(date),120);
   };
   window.addEventListener('refit:session-ready',refresh);
-  window.addEventListener('refit:session-ended',()=>{owner='';entries=[];render();list.hidden=true});
+  window.addEventListener('refit:session-ended',()=>{owner='';entries=[];render();closeList()});
   setTimeout(refresh,500);
 })();
-
