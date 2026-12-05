@@ -1,7 +1,8 @@
-const CACHE_NAME = 'refit-shell-v130-part-screen-20261205';
+const CACHE_NAME = 'refit-shell-v131-encouragement-push-20261205';
 const SHELL_ASSETS = [
   './pacefit-services-core.js?v=20261117-services-1',
-  './pacefit-services.js?v=20261117-services-1',
+  './pacefit-services.js?v=20261205-encouragement-1',
+  './pacefit-push.js?v=20261205-1',
   './pacefit-services.css?v=20261117-services-1',
   './pacefit-depth.css?v=20261203-signup-flow-1',
   './navigation.css?v=20261121-report-nav-1',
@@ -120,5 +121,30 @@ self.addEventListener('fetch', (event) => {
       }
       return Response.error();
     }
+  })());
+});
+
+self.addEventListener('push', (event) => {
+  let message = {};
+  try { message = event.data?.json() || {}; } catch { /* Ignore malformed payloads. */ }
+  const title = typeof message.title === 'string' ? message.title.slice(0, 80) : 'PACEFIT에서 응원해요 💪';
+  const body = typeof message.body === 'string' ? message.body.slice(0, 180) : '오늘도 내 페이스로 움직여봐요!';
+  event.waitUntil(self.registration.showNotification(title, {
+    body,
+    icon: './assets/pwa/icon-192.png',
+    badge: './assets/pwa/icon-192.png',
+    tag: typeof message.id === 'string' ? message.id : 'pacefit-encouragement',
+    data: { url: './index.html?open=workout' }
+  }));
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  event.waitUntil((async () => {
+    const url = new URL('./index.html?open=workout', self.registration.scope).href;
+    const windows = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    const existing = windows.find(client => new URL(client.url).origin === self.location.origin);
+    if (existing) { await existing.navigate(url); return existing.focus(); }
+    return self.clients.openWindow(url);
   })());
 });
