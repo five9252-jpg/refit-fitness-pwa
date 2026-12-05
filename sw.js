@@ -1,4 +1,4 @@
-const CACHE_NAME = 'refit-shell-v128-calm-palette-20261204';
+const CACHE_NAME = 'refit-shell-v129-part-choice-20261205';
 const SHELL_ASSETS = [
   './pacefit-services-core.js?v=20261117-services-1',
   './pacefit-services.js?v=20261117-services-1',
@@ -51,7 +51,7 @@ const SHELL_ASSETS = [
   './assets/diet/fruit.svg',
   './assets/diet/seafood.svg',
   './assets/diet/dairy.svg',
-  './routine-by-part.js?v=20261120-ui-1',
+  './routine-by-part.js?v=20261205-part-choice-1',
   './workout-enhancements.js?v=20261125-1',
   './member-notifications.js?v=20261125-1',
   './calorie-estimate.js',
