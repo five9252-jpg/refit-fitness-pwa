@@ -105,17 +105,20 @@
   };
 
   const style = document.createElement('style');
-  style.textContent = `.routine-choice-row,.routine-choice-hint{display:none!important}.part-choice-row{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 5px}.part-choice{border:1px solid #dbe5d9;border-radius:999px;background:#fff;color:#315b43;padding:9px 15px;font-size:12px;font-weight:800;cursor:pointer}.part-choice[aria-pressed="true"]{background:#315b43;border-color:#315b43;color:#fff}.part-choice:focus-visible,.set-add:focus-visible{outline:2px solid #315b43;outline-offset:2px}.home-parts{margin:14px 0 17px}.home-parts-label{display:block;color:#647369;font-size:11px;font-weight:800;margin-bottom:7px}.set-entry{display:grid;grid-template-columns:62px minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:end;padding:10px 0;border-top:1px solid #e7ece5}.set-entry:first-child{border-top:0}.set-number{align-self:center;font-size:12px;font-weight:850;color:#315b43}.set-entry label{display:block;font-size:10px;font-weight:750;color:#6a756c}.set-entry input[type=number]{display:block;width:100%;min-width:0;margin-top:4px;padding:9px 10px;border:1px solid #dce5da;border-radius:9px;background:#fff;color:#203022;font-size:12px}.set-entry input[type=number]:disabled{background:#f1f5ef;color:#55715c;opacity:1}.set-same{grid-column:2/-1;display:flex!important;align-items:center;gap:7px;margin-top:2px;font-size:11px!important;color:#395e46!important}.set-same input{accent-color:#315b43}.set-actions{display:flex;align-items:center;gap:9px;margin-top:8px}.set-add{border:1px solid #d7e4d4;border-radius:9px;background:#fff;color:#315b43;padding:8px 11px;font-size:11px;font-weight:800}.set-help{font-size:10px;color:#718074}.set-entry-list{margin-top:8px}.set-detail-line{display:block;margin-top:3px;font-size:11px;line-height:1.5}@media(max-width:560px){.part-choice{padding:9px 13px}.set-entry{grid-template-columns:50px minmax(0,1fr) minmax(0,1fr);gap:6px}}`;
+  style.textContent = `.routine-choice-row,.routine-choice-hint{display:none!important}.part-choice-row{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 5px}.part-choice{border:1px solid #dbe5d9;border-radius:999px;background:#fff;color:#315b43;padding:9px 15px;font-size:12px;font-weight:800;cursor:pointer}.part-choice[aria-pressed="true"]{background:#315b43;border-color:#315b43;color:#fff}.part-choice:focus-visible,.set-add:focus-visible{outline:2px solid #315b43;outline-offset:2px}.part-select-screen{max-width:820px;margin:22px auto 80px}.part-select-screen .part-select-intro{margin-bottom:18px}.part-select-screen .part-select-intro h2{margin:7px 0;font-size:clamp(26px,5vw,34px);color:#f5f7ed}.part-select-screen .part-select-intro p{margin:0;color:#bfd8cd;font-size:14px}.part-select-screen .home-parts{padding:18px;border-radius:22px;background:#e5ece7;box-shadow:0 9px 28px rgba(0,31,25,.13)}.part-select-screen .home-parts-label{display:block;margin-bottom:12px;color:#234b41;font-size:13px;font-weight:800}.part-select-screen .part-choice-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}.part-select-screen .part-choice{min-height:74px;border:1px solid #aec7b9;border-radius:16px;background:#f5f8f3;color:#17483f;font-size:17px;text-align:left;padding:16px}.part-select-screen .part-choice[aria-pressed="true"]{background:#17483f;color:#fff}.part-select-screen .part-choice:hover{border-color:#315b43}.part-select-screen .part-select-note{margin:15px 2px 0;color:#bfd8cd;font-size:12px}body:not([data-view="part-select"]) .part-select-screen{display:none!important}body[data-view="part-select"] .profile-strip,body[data-view="part-select"] .demo-note,body[data-view="part-select"] .grid,body[data-view="part-select"] .exercise-library,body[data-view="part-select"] #dietPage{display:none!important}.set-entry{display:grid;grid-template-columns:62px minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:end;padding:10px 0;border-top:1px solid #e7ece5}.set-entry:first-child{border-top:0}.set-number{align-self:center;font-size:12px;font-weight:850;color:#315b43}.set-entry label{display:block;font-size:10px;font-weight:750;color:#6a756c}.set-entry input[type=number]{display:block;width:100%;min-width:0;margin-top:4px;padding:9px 10px;border:1px solid #dce5da;border-radius:9px;background:#fff;color:#203022;font-size:12px}.set-entry input[type=number]:disabled{background:#f1f5ef;color:#55715c;opacity:1}.set-same{grid-column:2/-1;display:flex!important;align-items:center;gap:7px;margin-top:2px;font-size:11px!important;color:#395e46!important}.set-same input{accent-color:#315b43}.set-actions{display:flex;align-items:center;gap:9px;margin-top:8px}.set-add{border:1px solid #d7e4d4;border-radius:9px;background:#fff;color:#315b43;padding:8px 11px;font-size:11px;font-weight:800}.set-help{font-size:10px;color:#718074}.set-entry-list{margin-top:8px}.set-detail-line{display:block;margin-top:3px;font-size:11px;line-height:1.5}@media(max-width:560px){.part-choice{padding:9px 13px}.set-entry{grid-template-columns:50px minmax(0,1fr) minmax(0,1fr);gap:6px}}`;
   document.head.appendChild(style);
 
   const home = document.getElementById('paceHome');
   document.querySelector('#homeChoose strong').textContent = '운동 부위 선택';
   document.querySelector('#homeChoose small').textContent = '가슴·등·어깨·팔·하체 중 선택';
   document.getElementById('homeStart').firstChild.textContent = '선택한 부위 운동 시작 ';
-  const homeParts = document.createElement('div');
-  homeParts.className = 'home-parts';
-  homeParts.innerHTML = '<span class="home-parts-label">운동할 부위를 선택하세요</span><div class="part-choice-row" id="homePartChoices"></div>';
-  home.querySelector('.home-recommend').after(homeParts);
+  const partScreen = document.createElement('section');
+  partScreen.className = 'part-select-screen';
+  partScreen.id = 'partSelectScreen';
+  partScreen.setAttribute('aria-labelledby', 'partSelectTitle');
+  partScreen.innerHTML = '<div class="part-select-intro"><span class="eyebrow">TODAY · MY PACE</span><h2 id="partSelectTitle">오늘은 어디를 운동할까요?</h2><p>부위를 고르면 바로 운동 기록 화면으로 이어져요.</p></div><div class="home-parts"><span class="home-parts-label">운동 부위 선택</span><div class="part-choice-row" id="homePartChoices"></div></div><p class="part-select-note">자유롭게 기록하려면 홈에서 자유 운동 기록을 선택하세요.</p>';
+  home.after(partScreen);
+  const homeParts = partScreen.querySelector('.home-parts');
   const workoutParts = document.createElement('div');
   workoutParts.className = 'part-choice-row';
   workoutParts.id = 'workoutPartChoices';
@@ -336,11 +339,6 @@
     }
   }, true);
 
-  document.getElementById('homeChoose').addEventListener('click', event => {
-    event.stopImmediatePropagation();
-    homeParts.scrollIntoView({behavior:'smooth', block:'center'});
-    homeParts.querySelector('.part-choice')?.focus({preventScroll:true});
-  }, true);
-
   window.persist();
 })();
+
