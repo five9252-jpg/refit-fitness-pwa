@@ -336,5 +336,11 @@
     }
   }, true);
 
+  document.getElementById('homeChoose').addEventListener('click', event => {
+    event.stopImmediatePropagation();
+    homeParts.scrollIntoView({behavior:'smooth', block:'center'});
+    homeParts.querySelector('.part-choice')?.focus({preventScroll:true});
+  }, true);
+
   window.persist();
 })();
