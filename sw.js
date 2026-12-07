@@ -1,4 +1,4 @@
-const CACHE_NAME = 'refit-shell-v149-routine-remove-20261207';
+const CACHE_NAME = 'refit-shell-v150-schedule-report-20261207';
 const SHELL_ASSETS = [
   './pacefit-services-core.js?v=20261117-services-1',
   './pacefit-services.js?v=20261205-encouragement-1',
@@ -68,7 +68,7 @@ const SHELL_ASSETS = [
   './docs/운동-칼로리-추정-근거.md',
   './trainer-workspace.css?v=20261207-trainer-entry-1',
   './trainer-workspace.js?v=20261119-trainer-workspace-2',
-  './trainer.js?v=20261207-context-search-2',
+  './trainer.js?v=20261207-schedule-report-1',
   './trainer-plans.js?v=20261105-plans-2',
   './pose-check.js?v=18',
   './data/burnfit-library.js',
