@@ -13,7 +13,7 @@
   const finishButton = $('finishPoseCheck');
   const exerciseSelect = $('poseExercise');
   const viewSelect = $('poseView');
-  const cameraSelect = $('poseCameraFacing');
+  const cameraButton = $('switchPoseCamera');
   const replay = $('poseReplay');
   const replayPanel = $('poseReplayPanel');
   const replayNote = $('poseReplayNote');
@@ -73,6 +73,12 @@
     $('posePhase').textContent = '대기 중';
     $('poseKneeAngle').textContent = '—';
     resultPanel.hidden = true;
+  }
+
+  function updateCameraButton() {
+    const usingRear = cameraButton.dataset.facing === 'environment';
+    cameraButton.textContent = usingRear ? '↻ 전면으로 전환' : '↻ 후면으로 전환';
+    cameraButton.setAttribute('aria-label', usingRear ? '전면 카메라로 전환' : '후면 카메라로 전환');
   }
 
   const status = (message, feedback = '') => {
@@ -316,7 +322,7 @@
     finishButton.disabled = true;
     exerciseSelect.disabled = false;
     viewSelect.disabled = false;
-    cameraSelect.disabled = false;
+    cameraButton.disabled = false;
     $('posePhase').textContent = '대기 중';
     $('poseKneeAngle').textContent = '—';
     if (showMessage) status('카메라가 꺼졌어요. 필요할 때 다시 시작할 수 있습니다.', '영상은 저장되지 않았어요.');
@@ -340,7 +346,7 @@
     $('poseRepCount').textContent = activeView === 'front' ? '—' : '0회';
     exerciseSelect.disabled = true;
     viewSelect.disabled = true;
-    cameraSelect.disabled = true;
+    cameraButton.disabled = false;
     trackedFrames = 0;
     frontSamples = 0;
     frontDifferenceSum = 0;
@@ -351,16 +357,17 @@
     resultPanel.hidden = true;
     status('카메라 권한을 확인하고 있어요. 브라우저의 허용을 눌러주세요.');
     try {
-      const facing = cameraSelect.value === 'environment' ? 'environment' : 'user';
-      stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: facing === 'environment' ? {exact:facing} : {ideal:facing}, width: { ideal: 640 }, height: { ideal: 480 } } });
+      const facing = cameraButton.dataset.facing === 'environment' ? 'environment' : 'user';
+      const requestedStream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: facing === 'environment' ? {exact:facing} : {ideal:facing}, width: { ideal: 640 }, height: { ideal: 480 } } });
       if (generation !== startGeneration) {
-        stream.getTracks().forEach((track) => track.stop());
-        stream = null;
+        requestedStream.getTracks().forEach((track) => track.stop());
         return;
       }
+      stream = requestedStream;
       video.srcObject = stream;
       $('poseStage').classList.toggle('is-front-camera', facing === 'user');
       await video.play();
+      if (generation !== startGeneration) return;
       status('관절 분석 모델을 준비 중이에요. 첫 실행은 잠시 걸릴 수 있어요.');
       const vision = await import(`${CDN}/vision_bundle.mjs`);
       if (generation !== startGeneration) return;
@@ -373,19 +380,20 @@
         minPosePresenceConfidence: 0.5,
         minTrackingConfidence: 0.5,
       };
+      let createdLandmarker;
       try {
-        landmarker = await vision.PoseLandmarker.createFromOptions(fileset, options);
+        createdLandmarker = await vision.PoseLandmarker.createFromOptions(fileset, options);
       } catch (gpuError) {
         if (generation !== startGeneration) return;
         console.info('GPU pose delegate unavailable; retrying with CPU.', gpuError);
         options.baseOptions = { modelAssetPath: MODEL, delegate: 'CPU' };
-        landmarker = await vision.PoseLandmarker.createFromOptions(fileset, options);
+        createdLandmarker = await vision.PoseLandmarker.createFromOptions(fileset, options);
       }
       if (generation !== startGeneration) {
-        try { landmarker.close(); } catch { /* already closed */ }
-        landmarker = null;
+        try { createdLandmarker.close(); } catch { /* already closed */ }
         return;
       }
+      landmarker = createdLandmarker;
       cameraRunning = true;
       stopButton.disabled = false;
       for (let remaining = 3; remaining >= 1; remaining -= 1) {
@@ -414,7 +422,7 @@
       startButton.disabled = false;
       exerciseSelect.disabled = false;
       viewSelect.disabled = false;
-      cameraSelect.disabled = false;
+      cameraButton.disabled = false;
     }
   }
 
@@ -488,6 +496,13 @@
     if (event.key === 'Escape' && backdrop.classList.contains('open')) $('closePoseCheck').click();
   });
   startButton.addEventListener('click', startCamera);
+  cameraButton.addEventListener('click', async () => {
+    const wasRunning = startButton.disabled || cameraRunning;
+    if (wasRunning) await stopCamera(false);
+    cameraButton.dataset.facing = cameraButton.dataset.facing === 'environment' ? 'user' : 'environment';
+    updateCameraButton();
+    if (wasRunning) startCamera();
+  });
   stopButton.addEventListener('click', () => stopCamera());
   finishButton.addEventListener('click', finishCheck);
   speakButton.addEventListener('click', () => {
@@ -505,4 +520,5 @@
   exerciseSelect.addEventListener('change', updateExerciseCopy);
   viewSelect.addEventListener('change', updateExerciseCopy);
   updateExerciseCopy();
+  updateCameraButton();
 })();
