@@ -40,6 +40,15 @@ body[data-view="home"] .home-intro p{color:#bed3c9;font-size:15px}
 .home-entry-card strong{font-size:20px;line-height:1.25}
 .home-entry-card small{margin-top:4px;color:#506d62;font-size:13px}
 .home-entry-arrow{display:grid;place-items:center;flex:none;width:35px;height:35px;border-radius:50%;background:#194b41;color:#fff;font-size:21px;line-height:1}
+.home-entry-card[hidden]{display:none!important}
+.home-feature-search{display:block;margin:0 0 18px;color:#c9ded2;font-size:13px;font-weight:750}
+.home-feature-search input{display:block;width:100%;min-height:48px;margin-top:8px;padding:11px 14px;border:1px solid #92b8a8;border-radius:13px;background:#e7eee9;color:#173f38;font:inherit}
+.home-feature-search input:focus-visible{outline:3px solid #d6f75b;outline-offset:2px}
+.home-search-status{min-height:18px;margin:10px 2px 0;color:#c6d9cc;font-size:12px}
+.part-select-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.part-select-actions button{min-height:46px;padding:11px 16px;border:1px solid #6e9d8a;border-radius:12px;background:#d6f75b;color:#163f35;font-weight:850;cursor:pointer}
+.part-select-actions #startFreeWorkout{background:#f2f6f1}
+.part-select-actions button:disabled{opacity:.5;cursor:not-allowed}
 @media(max-width:560px){body[data-view="welcome"] .hello{min-height:calc(100svh - 100px);padding:18px 8px 72px}body[data-view="home"] .pace-home{min-height:calc(100svh - 95px);padding:20px 4px 64px}.home-entry-card{min-height:96px;padding:14px 16px}.home-entry-card img{width:46px;height:46px}}
 @media(prefers-reduced-motion:reduce){.home-entry-card{transition:none}}
 
