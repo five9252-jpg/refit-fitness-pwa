@@ -62,6 +62,7 @@
         status.textContent = event.error === 'not-allowed' ? '마이크 권한을 확인해주세요.' :
           event.error === 'network' ? '브라우저 음성 인식 서비스에 연결하지 못했어요. 입력칸에서 휴대폰 키보드의 마이크를 사용하거나 직접 입력해주세요.' :
           '음성을 인식하지 못했어요. 다시 시도하거나 문장을 직접 입력해주세요.';
+        if (event.error === 'network') transcript.focus();
       };
       current.onend = () => { if (recognition === current) recognition = null;start.setAttribute('aria-pressed','false');start.textContent='🎙 말하기'; };
       try { current.start(); } catch { current.onend();status.textContent='음성 인식을 시작하지 못했어요. 문장을 직접 입력할 수 있습니다.'; }
