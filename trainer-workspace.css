@@ -14,7 +14,38 @@
 .tw-member{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px;background:#fff;border:1px solid #dce6e2;border-radius:13px;margin-bottom:10px}
 .tw-member strong{font-size:16px;color:#153c3f}.tw-member p{font-size:12px;color:#607078;margin:7px 0 10px}.tw-badge{display:inline-block;padding:4px 7px;border-radius:6px;background:#eef4f1;color:#47635a;font-size:11px}.tw-attention{background:#fff2d9;color:#7a5015}.tw-permission{margin-left:8px;display:inline-block}.tw-pages{align-items:center;justify-content:center;margin:22px 0}.tw-pages span{font-size:12px;padding:8px}.tw-pages button:disabled{opacity:.45;cursor:default}
 .tw-search input{max-width:540px;font-size:15px;padding:12px;border:1px solid #bdcec7}.tw-detail-nav{position:sticky;top:0;z-index:2;padding:12px 0;background:#f3f7f5;margin-top:12px}.tw-detail-section{scroll-margin-top:78px}.tw-detail-section:focus{outline:2px solid #164d46;outline-offset:4px}.trainer-workspace button:focus-visible,.trainer-workspace input:focus-visible{outline:3px solid #659c89;outline-offset:3px}
-@media(max-width:850px){.tw-layout{grid-template-columns:1fr}.tw-sidebar{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tw-member{align-items:flex-start;flex-direction:column}.tw-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.trainer-workspace .trainer-panel{padding:18px 14px}.trainer-workspace .trainer-head h2{font-size:23px}.tw-sidebar{grid-template-columns:1fr}.tw-actions{width:100%}.tw-actions button{flex:1}.tw-permission{margin:8px 0 0;display:block}.tw-stats button{padding:12px}.tw-detail-nav{gap:4px}}
+.trainer-entry{max-width:720px;margin:clamp(25px,9vh,85px) auto}
+.trainer-panel:has(.trainer-entry) .trainer-bottom-nav{display:none}
+.trainer-entry-search{display:block;margin-bottom:20px;color:#234d49;font-weight:800;font-size:14px}
+.trainer-entry-search input{display:block;width:100%;min-height:50px;margin-top:9px;padding:12px 15px;border:1px solid #a8c8b8;border-radius:14px;background:#fff;color:#173f38;font:inherit}
+.trainer-entry-grid{display:grid;gap:12px}
+.trainer-entry-grid button{display:flex;align-items:center;gap:18px;min-height:104px;padding:18px 21px;border:1px solid #b7cfc2;border-radius:20px;background:#e5eee8;color:#173f38;text-align:left;box-shadow:0 8px 22px #0d35241a;cursor:pointer}
+.trainer-entry-grid button[hidden]{display:none}
+.trainer-entry-grid img{width:52px;height:52px;object-fit:contain}
+.trainer-entry-grid strong,.trainer-entry-grid small{display:block}
+.trainer-entry-grid strong{font-size:19px}.trainer-entry-grid small{margin-top:5px;color:#547167;font-size:12px}
+.trainer-entry-status{color:#547167;font-size:12px}
+.trainer-recipient-panel{padding:12px;border:1px solid #bed4c9;border-radius:13px;background:#ecf3ee}
+.trainer-recipient-panel[hidden],.trainer-recipient[hidden]{display:none}
+.trainer-recipient-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;max-height:220px;overflow:auto}
+.trainer-recipient{display:flex;align-items:center;gap:8px;padding:9px;border:1px solid #ccddd3;border-radius:10px;background:#fff;color:#173f38;font-size:12px}
+.trainer-recipient input{width:18px;height:18px;accent-color:#164d46}
+.trainer-file-picker{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:15px 0;color:#234d49;cursor:pointer}
+.trainer-file-heading{width:100%;font-size:12px;font-weight:800}
+.trainer-file-button{display:inline-flex;align-items:center;gap:9px;min-height:42px;padding:9px 14px;border:1px solid #9cbbaa;border-radius:11px;background:#e8f1e9;font-size:13px;font-weight:850}
+.trainer-file-button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.trainer-file-picker input{position:absolute;width:1px;height:1px;opacity:0}
+.trainer-file-picker:focus-within .trainer-file-button{outline:3px solid #659c89;outline-offset:3px}
+.trainer-file-picker small{color:#58716a;font-size:12px;overflow-wrap:anywhere}
 .tw-member-overview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tw-member-overview-grid button{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0;padding:14px;border:1px solid #d9e8e2;border-radius:14px;background:#f4faf7;color:#153c3f;text-align:left;cursor:pointer}.tw-member-overview-grid button:nth-child(2){background:#fff9ef;border-color:#e9d9ba}.tw-member-overview-grid strong{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tw-member-overview-grid small,.tw-member-overview-grid span{font-size:12px;color:#607078}
 @media(max-width:560px){.tw-member-overview-grid{grid-template-columns:1fr}}
+@media(max-width:850px){.tw-layout{grid-template-columns:1fr}.tw-sidebar{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tw-member{align-items:flex-start;flex-direction:column}.tw-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.trainer-workspace .trainer-panel{padding:18px 14px}.trainer-workspace .trainer-head h2{font-size:23px}.tw-sidebar{grid-template-columns:1fr}.tw-actions{width:100%}.tw-actions button{flex:1}.tw-permission{margin:8px 0 0;display:block}.tw-stats button{padding:12px}.tw-detail-nav{gap:4px}.trainer-recipient-list{grid-template-columns:1fr}.trainer-entry-grid button{min-height:90px;padding:14px}.trainer-entry-grid img{width:44px;height:44px}}
+/* Keep the current lesson set prominent; earlier sets remain available on demand. */
+#trainerContent .class-lesson-editor .class-set-list:not(.show-all) .class-set-row:not(:last-child){display:none}
+#trainerContent .class-lesson-editor .class-set-history[hidden]{display:none}
+#trainerContent .class-lesson-editor .class-set-history{display:block;margin:10px 0;padding:8px 12px;border:0;border-radius:10px;background:#e4efea;color:#184940;font-weight:700;text-align:left}
+#trainerContent .class-lesson-editor .class-editor-section{background:#faf9f3;color:#173c39}
+#trainerContent .class-lesson-editor .class-editor-section h4{color:#173c39}
+#trainerContent .class-lesson-editor .class-editor-section p,#trainerContent .class-lesson-editor .class-favorite-exercises small{color:#48635b}
+
