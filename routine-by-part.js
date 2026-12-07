@@ -4,7 +4,7 @@
   if (!bridge || typeof window.getPlan !== 'function' || typeof window.renderPlan !== 'function') return;
 
   const bodyParts = ['가슴', '등', '어깨', '팔', '하체'];
-  const parts = [...bodyParts, '자유'];
+  const parts = [...bodyParts, '자유', '조합'];
   const defaults = {
     가슴: ['체스트 프레스', '인클라인 덤벨 프레스', '덤벨 체스트 프레스'],
     등: ['랫 풀다운', '시티드 로우', '시티드 하이백 로우'],
@@ -78,6 +78,10 @@
 
   window.getCurrentRoutine = function (part) {
     if (!parts.includes(part)) return oldCurrentRoutine(part);
+    if (part === '조합') {
+      const chosen = (state().routineChoice?.parts || []).filter(value => bodyParts.includes(value));
+      return [...new Map(chosen.flatMap(value => window.getCurrentRoutine(value)).map(item => [item.name,item])).values()].slice(0,12);
+    }
     if (part === '자유') {
       const edits = state().routineEdits?.자유;
       return Array.isArray(edits) ? edits.map(row => catalog.get(row?.name)).filter(Boolean).slice(0, 12) : [];
@@ -116,9 +120,20 @@
   partScreen.className = 'part-select-screen';
   partScreen.id = 'partSelectScreen';
   partScreen.setAttribute('aria-labelledby', 'partSelectTitle');
-  partScreen.innerHTML = '<div class="part-select-intro"><span class="eyebrow">TODAY · MY PACE</span><h2 id="partSelectTitle">오늘은 어디를 운동할까요?</h2><p>부위를 고르면 바로 운동 기록 화면으로 이어져요.</p></div><div class="home-parts"><span class="home-parts-label">운동 부위 선택</span><div class="part-choice-row" id="homePartChoices"></div></div><p class="part-select-note">선택한 부위의 운동을 확인하고 기록할 수 있어요.</p>';
+  partScreen.innerHTML = '<div class="part-select-intro"><span class="eyebrow">TODAY · MY PACE</span><h2 id="partSelectTitle">오늘은 어디를 운동할까요?</h2><p>한 부위 또는 여러 부위를 조합해 기록하세요.</p></div><div class="home-parts"><span class="home-parts-label">운동 부위 선택</span><div class="part-choice-row" id="homePartChoices"></div><div class="part-select-actions"><button type="button" id="startSelectedParts">선택한 부위 운동 시작</button><button type="button" id="startFreeWorkout">자유 운동</button></div></div><p class="part-select-note">선택한 부위의 운동을 확인하고 기록할 수 있어요.</p>';
   home.after(partScreen);
   const homeParts = partScreen.querySelector('.home-parts');
+  let selectedParts = [];
+  const syncPartSelection = () => {
+    homeParts.querySelectorAll('[data-part]').forEach(button => button.setAttribute('aria-pressed',String(selectedParts.includes(button.dataset.part))));
+    partScreen.querySelector('#startSelectedParts').disabled = !selectedParts.length;
+  };
+  partScreen.querySelector('#startSelectedParts').onclick = () => {
+    if (!selectedParts.length) return;
+    const next = {...state(),routineChoice:{date:today(),part:selectedParts.length>1?'조합':selectedParts[0],parts:[...selectedParts]}};
+    if (window.commitState(next,`${selectedParts.join('·')} 운동을 준비했어요.`)) document.getElementById('homeStart').click();
+  };
+  partScreen.querySelector('#startFreeWorkout').onclick = () => document.getElementById('homeFree').click();
   const workoutParts = document.createElement('div');
   workoutParts.className = 'part-choice-row';
   workoutParts.id = 'workoutPartChoices';
@@ -131,8 +146,17 @@
     if (window.commitState(next, `${part} 운동을 준비했어요.`) && goToWorkout) document.getElementById('homeStart').click();
   }
   function partButtons(root, current, fromHome) {
-    root.innerHTML = bodyParts.map(part => `<button class="part-choice" type="button" data-part="${part}" aria-pressed="${part === current}">${part}</button>`).join('');
-    root.querySelectorAll('[data-part]').forEach(button => button.onclick = () => choosePart(button.dataset.part, fromHome));
+    if (fromHome) {
+      const saved=state().routineChoice;
+      selectedParts=(saved?.part==='조합'?saved.parts:[saved?.part]).filter(value=>bodyParts.includes(value));
+    }
+    root.innerHTML = bodyParts.map(part => `<button class="part-choice" type="button" data-part="${part}" aria-pressed="${fromHome?selectedParts.includes(part):part === current}">${part}</button>`).join('');
+    root.querySelectorAll('[data-part]').forEach(button => button.onclick = () => {
+      if (!fromHome) return choosePart(button.dataset.part, false);
+      selectedParts=selectedParts.includes(button.dataset.part)?selectedParts.filter(value=>value!==button.dataset.part):[...selectedParts,button.dataset.part];
+      syncPartSelection();
+    });
+    if (fromHome) syncPartSelection();
   }
   function setMarkup(number, reps, weight = '', inherited = false) {
     return `<div class="set-entry" data-set-number="${number}"><strong class="set-number">${number}세트</strong><label>무게 kg<input ${number === 1 ? 'data-weight' : ''} data-set-weight type="number" min="0" max="1000" step="0.5" value="${escapeText(weight)}" placeholder="무게" ${inherited ? 'disabled' : ''}></label><label>횟수<input data-set-reps type="number" min="1" max="100" step="1" value="${escapeText(reps)}" placeholder="횟수"></label>${number > 1 ? `<label class="set-same"><input data-same-weight type="checkbox" ${inherited ? 'checked' : ''}>이전 세트와 같은 무게</label>` : ''}</div>`;
@@ -154,7 +178,7 @@
     if (rows.length >= 30) { if (!automatic) window.toast('한 운동은 최대 30세트까지 기록할 수 있어요.'); return; }
     const weight = setValue(last), reps = last.querySelector('[data-set-reps]').value.trim();
     if (weight === '' || reps === '') { if (!automatic) window.toast('현재 세트의 무게와 횟수를 먼저 적어주세요.'); return; }
-    list.insertAdjacentHTML('beforeend', setMarkup(rows.length + 1, '', weight, true));
+    list.insertAdjacentHTML('beforeend', setMarkup(rows.length + 1, '', '', false));
     if (!automatic) list.lastElementChild.querySelector('[data-set-reps]').focus();
     section.querySelector('.set-add').textContent = `＋ ${rows.length + 2}세트 추가`;
   }
@@ -197,6 +221,12 @@
     document.getElementById('planTitle').textContent = trainerPlan ? `${split} · 트레이너 제안` : `${split} 운동`;
     document.getElementById('planDesc').textContent = trainerPlan ? `${trainerPlan.trainerName || '트레이너'}님의 제안을 오늘 운동에 적용했어요. 무게는 참고값이며 실제 운동은 직접 기록해 주세요.` : latest ? `${dateLabel(latest.date)} ${split} 운동 기록에서 종목을 골랐어요. 종목별 무게는 같은 운동·기구의 지난 기록을 참고해요.` : `${split} 운동을 처음 기록해요. 가벼운 무게로 시작하고 종목은 자유롭게 바꿀 수 있어요.`;
     document.getElementById('basisText').textContent = `선택한 ${split} 부위에서 최근에 한 종목을 먼저 보여줍니다. 중량은 같은 종목·기구의 기록을 따로 확인해요.`;
+    if (split === '조합') {
+      const names=(state().routineChoice?.parts||[]).filter(value=>bodyParts.includes(value)).join('·');
+      document.getElementById('planTitle').textContent = `${names} 운동`;
+      document.getElementById('planDesc').textContent = '선택한 부위의 종목을 함께 보여줘요. 실제 세트는 직접 기록하세요.';
+      document.getElementById('basisText').textContent = `${names} 부위의 운동을 조합했습니다. 같은 종목은 한 번만 표시해요.`;
+    }
     if (split === '자유') {
       document.getElementById('planTitle').textContent = '자유 운동 기록';
       document.getElementById('planDesc').textContent = '빈 목록에서 원하는 종목을 검색하거나 부위별로 찾아 추가하세요.';
