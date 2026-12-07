@@ -1,0 +1,83 @@
+(() => {
+  'use strict';
+  const clips = {
+    '바벨 백스쿼트': 'squat',
+    '컨벤셔널(바벨) 데드리프트': 'deadlift',
+    '벤치프레스': 'bench-press',
+    '오버헤드 프레스': 'overhead-press',
+    '바벨 로우': 'barbell-row',
+  };
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const css = document.createElement('style');
+  css.textContent = '.exercise-sketch-tile video,.library-visual video{width:100%;height:100%;object-fit:contain;display:block}.library-detail-visual video,#exerciseDialogBody figure video{display:block;width:min(100%,360px);aspect-ratio:1;object-fit:contain;margin:auto;border-radius:12px;background:#003447}';
+  document.head.append(css);
+
+  const visible = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      const video = entry.target;
+      if (entry.isIntersecting && !reduced.matches) video.play().catch(() => {});
+      else video.pause();
+    }
+  }, { rootMargin: '100px' });
+  const makeVideo = (name, className = '') => {
+    const id = clips[name];
+    if (!id) return null;
+    const video = document.createElement('video');
+    video.className = className;
+    video.src = `./assets/exercises/videos/pacefit-${id}-loop.mp4`;
+    video.poster = `./assets/exercises/videos/pacefit-${id}-poster.jpg`;
+    video.muted = true;
+    video.defaultMuted = true;
+    video.loop = true;
+    video.autoplay = !reduced.matches;
+    video.playsInline = true;
+    video.preload = 'metadata';
+    video.setAttribute('aria-label', `${name} 동작 반복 영상`);
+    video.addEventListener('error', () => {
+      video.parentElement.dataset.loopVideoFailed = id;
+      const img = document.createElement('img');
+      img.src = video.poster;
+      img.alt = `${name} 자세 그림`;
+      img.className = className;
+      video.replaceWith(img);
+    }, { once: true });
+    visible.observe(video);
+    return video;
+  };
+  const update = () => {
+    document.querySelectorAll('#exerciseList .exercise').forEach(row => {
+      const tile = row.querySelector('.exercise-sketch-tile');
+      if (tile && clips[row.dataset.name] && !tile.querySelector('video') && tile.dataset.loopVideoFailed !== clips[row.dataset.name]) {
+        tile.replaceChildren(makeVideo(row.dataset.name, 'exercise-sketch'));
+      }
+    });
+    document.querySelectorAll('#libraryGrid .library-card').forEach(card => {
+      const name = card.querySelector('.library-card-copy strong')?.textContent?.trim();
+      const tile = card.querySelector('.library-visual');
+      if (tile && clips[name] && !tile.querySelector('video') && tile.dataset.loopVideoFailed !== clips[name]) tile.replaceChildren(makeVideo(name));
+    });
+    const dialog = document.getElementById('exerciseBackdrop');
+    if (!dialog?.classList.contains('open')) return;
+    const name = document.getElementById('exerciseDialogTitle')?.textContent?.trim();
+    if (!clips[name]) return;
+    const target = dialog.querySelector('.library-detail-visual, #exerciseDialogBody figure');
+    if (target && !target.querySelector('video') && target.dataset.loopVideoFailed !== clips[name]) {
+      const old = target.querySelector('img');
+      if (old) old.replaceWith(makeVideo(name));
+      else target.prepend(makeVideo(name));
+    }
+  };
+  let scheduled = false;
+  const schedule = () => {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(() => { scheduled = false; update(); });
+  };
+  for (const id of ['exerciseList', 'libraryGrid', 'exerciseDialogBody', 'exerciseBackdrop']) {
+    const node = document.getElementById(id);
+    if (node) new MutationObserver(schedule).observe(node, { childList: true, subtree: true, attributes: id === 'exerciseBackdrop', attributeFilter: id === 'exerciseBackdrop' ? ['class'] : undefined });
+  }
+  reduced.addEventListener('change', () => document.querySelectorAll('video[src*="pacefit-"][src$="-loop.mp4"]').forEach(video => reduced.matches ? video.pause() : video.play().catch(() => {})));
+  schedule();
+})();
+
