@@ -116,7 +116,7 @@
   partScreen.className = 'part-select-screen';
   partScreen.id = 'partSelectScreen';
   partScreen.setAttribute('aria-labelledby', 'partSelectTitle');
-  partScreen.innerHTML = '<div class="part-select-intro"><span class="eyebrow">TODAY · MY PACE</span><h2 id="partSelectTitle">오늘은 어디를 운동할까요?</h2><p>부위를 고르면 바로 운동 기록 화면으로 이어져요.</p></div><div class="home-parts"><span class="home-parts-label">운동 부위 선택</span><div class="part-choice-row" id="homePartChoices"></div></div><p class="part-select-note">자유롭게 기록하려면 홈에서 자유 운동 기록을 선택하세요.</p>';
+  partScreen.innerHTML = '<div class="part-select-intro"><span class="eyebrow">TODAY · MY PACE</span><h2 id="partSelectTitle">오늘은 어디를 운동할까요?</h2><p>부위를 고르면 바로 운동 기록 화면으로 이어져요.</p></div><div class="home-parts"><span class="home-parts-label">운동 부위 선택</span><div class="part-choice-row" id="homePartChoices"></div></div><p class="part-select-note">선택한 부위의 운동을 확인하고 기록할 수 있어요.</p>';
   home.after(partScreen);
   const homeParts = partScreen.querySelector('.home-parts');
   const workoutParts = document.createElement('div');
