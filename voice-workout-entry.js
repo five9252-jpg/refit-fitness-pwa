@@ -1,6 +1,7 @@
 (() => {
   'use strict';
   const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const Recorder = window.PacefitVoiceTranscribe;
   const parse = spoken => {
     const text = String(spoken || '').trim().replace(/,/g, '').replace(/킬로그램|키로그램|킬로|키로/gi, 'kg');
     const sets = /(\d{1,2})\s*세트/.exec(text);
@@ -16,7 +17,7 @@
   window.PacefitVoiceWorkout = {parse};
   const overlay = document.getElementById('trainerOverlay');
   if (!overlay) return;
-  let recognition = null;
+  let recognition = null, recording = null, recordingStarting = false;
   const css = document.createElement('style');
   css.textContent = '.voice-workout{margin:12px 0;padding:14px;border:1px solid #b7d2c8;border-radius:14px;background:#edf5f1}.voice-workout h5{margin:0 0 8px;color:#12463f;font-size:14px}.voice-workout p{margin:6px 0 10px;color:#486960;font-size:12px}.voice-workout textarea{display:block;width:100%;min-height:60px;padding:10px;border:1px solid #a9c7bc;border-radius:10px;background:#fff;color:#123b36;font:inherit}.voice-workout-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.voice-workout-actions button{min-height:42px;padding:9px 12px;border:1px solid #7da99a;border-radius:10px;background:#e2efe8;color:#123e37;font:inherit;font-weight:750;cursor:pointer}.voice-workout-actions button:disabled{opacity:.5;cursor:not-allowed}.voice-workout-actions button[aria-pressed=true]{background:#17544a;color:white}.voice-workout [role=status]{display:block;min-height:18px;margin-top:9px;color:#275d51;font-size:12px}';
   document.head.appendChild(css);
@@ -27,14 +28,24 @@
     if (!list) return;
     const box = document.createElement('section');
     box.className = 'voice-workout';
-    box.innerHTML = '<h5>운동 내용 말하기</h5><p>예: “바벨 스쿼트 4세트 50kg 10개”</p><textarea aria-label="인식한 운동 내용" placeholder="말한 내용을 확인하거나 직접 고쳐주세요"></textarea><div class="voice-workout-actions"><button type="button" data-voice-start>🎙 말하기</button><button type="button" data-voice-apply disabled>운동 칸에 넣기</button></div><span role="status">인식 결과를 확인한 뒤 운동 칸에 넣을 수 있어요.</span><small>브라우저 음성 인식 서비스로 음성이 전송될 수 있습니다. 음성 파일은 페이스핏에 저장하지 않아요.</small>';
+    box.innerHTML = '<h5>운동 내용 말하기</h5><p>예: “바벨 스쿼트 4세트 50kg 10개”</p><textarea aria-label="인식한 운동 내용" placeholder="말한 내용을 확인하거나 직접 고쳐주세요"></textarea><label><input type="checkbox" data-voice-consent> 녹음 음성을 OpenAI에 전송 동의</label><div class="voice-workout-actions"><button type="button" data-voice-start>🎙 말하기</button><button type="button" data-voice-apply disabled>운동 칸에 넣기</button></div><span role="status">인식 결과를 확인한 뒤 운동 칸에 넣을 수 있어요.</span><small>로그인 후 녹음한 음성은 글로 바꾸기 위해 OpenAI에 전송됩니다. 음성 파일은 페이스핏에 저장하지 않아요. 운동 칸 반영 전 결과를 확인해주세요.</small>';
     list.before(box);
     const transcript = box.querySelector('textarea');
     const start = box.querySelector('[data-voice-start]');
     const apply = box.querySelector('[data-voice-apply]');
     const status = box.querySelector('[role=status]');
-    start.disabled = !Recognition;
-    if (!Recognition) status.textContent = '이 브라우저는 음성 인식을 지원하지 않아요. 입력칸에서 휴대폰 키보드의 마이크를 사용하거나 직접 입력해주세요.';
+    const consentInput = box.querySelector('[data-voice-consent]');
+    const refreshAvailability = () => {
+      if (!box.isConnected) return;
+      const needsServer = Boolean(window.RefitAccountSession?.user);
+      const available = needsServer ? Recorder?.canRecord() : Boolean(Recognition);
+      start.disabled = !available;
+      start.textContent = available ? '🎙 말하기' : needsServer ? '음성 입력 준비 중' : '음성 입력 미지원';
+      consentInput.closest('label').hidden = !needsServer || !available;
+      if (!available) status.textContent = needsServer ? '서버 음성 인식 키 설정 전이에요. 키보드로 입력해주세요.' : '이 브라우저에서는 키보드로 입력해주세요.';
+    };
+    refreshAvailability();
+    Recorder?.ready().then(refreshAvailability);
     transcript.addEventListener('input', () => {
       const parsed = parse(transcript.value);
       apply.disabled = !parsed;
@@ -43,7 +54,25 @@
         : '운동명, 세트 수, 무게, 횟수를 모두 적어주세요. 예: 바벨 스쿼트 4세트 50kg 10개';
     });
     start.addEventListener('click', () => {
-      if (!Recognition) return;
+      if (window.RefitAccountSession?.user && !Recorder?.canRecord()) { status.textContent = '서버 음성 인식 키 설정 전이에요. 키보드로 입력해주세요.'; return; }
+      if (recording) { recording.stop(); return; }
+      if (recordingStarting) return;
+      if (Recorder?.canRecord() && window.RefitAccountSession?.user) {
+        if (!consentInput.checked) { status.textContent = '녹음 음성 전송에 동의한 뒤 마이크를 눌러주세요.'; return; }
+        recordingStarting = true;
+        start.disabled = true;
+        status.textContent = '마이크를 연결하고 있어요…';
+        Recorder.start({
+          onListening() { start.textContent = '■ 녹음 끝내기'; status.textContent = '운동명, 세트, 무게, 횟수를 말한 뒤 녹음 끝내기를 누르세요.'; },
+          onProcessing() { start.disabled = true; status.textContent = '음성을 글로 바꾸고 있어요…'; },
+          onText(text) { if (box.isConnected) { transcript.value = text; transcript.dispatchEvent(new Event('input',{bubbles:true})); } },
+          onError(message) { if (box.isConnected) status.textContent = message; },
+          onEnd() { recording = null; recordingStarting = false; start.disabled = false; start.textContent = '🎙 말하기'; },
+        }).then(controller => { if (!box.isConnected) controller.abort(); else { recording = controller; recordingStarting = false; start.disabled = false; } })
+          .catch(error => { recordingStarting = false; start.disabled = false; start.textContent = '🎙 말하기'; status.textContent = error?.message || '녹음을 시작하지 못했어요.'; });
+        return;
+      }
+      if (!Recognition) { status.textContent = '로그인 후 마이크를 사용할 수 있어요. 지금은 키보드로 입력해주세요.'; transcript.focus(); return; }
       if (recognition) { recognition.stop(); return; }
       const current = new Recognition();
       recognition = current;
@@ -89,7 +118,8 @@
   new MutationObserver(() => {
     overlay.querySelectorAll('.class-journal-form').forEach(mount);
     if (recognition && !overlay.querySelector('.voice-workout')) { recognition.abort(); recognition=null; }
+    if (recording && !overlay.querySelector('.voice-workout')) { recording.abort(); recording=null; }
   }).observe(overlay,{childList:true,subtree:true});
   overlay.querySelectorAll('.class-journal-form').forEach(mount);
+  window.addEventListener('refit:session-ended', () => { recording?.abort(); recording=null; recognition?.abort(); recognition=null; });
 })();
-
