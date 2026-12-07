@@ -38,11 +38,14 @@
     const refreshAvailability = () => {
       if (!box.isConnected) return;
       const needsServer = Boolean(window.RefitAccountSession?.user);
-      const available = needsServer ? Recorder?.canRecord() : Boolean(Recognition);
-      start.disabled = !available;
-      start.textContent = available ? '🎙 말하기' : needsServer ? '음성 입력 준비 중' : '음성 입력 미지원';
+      const available = Boolean(needsServer && Recorder?.canRecord());
+      start.disabled = false;
+      start.textContent = available ? '🎙 말하기' : '키보드 마이크로 입력';
       consentInput.closest('label').hidden = !needsServer || !available;
-      if (!available) status.textContent = needsServer ? '서버 음성 인식 키 설정 전이에요. 키보드로 입력해주세요.' : '이 브라우저에서는 키보드로 입력해주세요.';
+      box.querySelector('small').textContent = available && needsServer
+        ? '녹음한 음성은 동의 후 OpenAI에 전송됩니다. 인식된 글을 확인한 뒤 운동 칸에 넣어주세요.'
+        : '입력칸을 열고 휴대폰 키보드의 마이크를 눌러 말하세요. 페이스핏 자체 녹음은 사용하지 않습니다.';
+      if (!available) status.textContent = '입력칸을 연 뒤 키보드의 마이크를 누르세요. 인식된 글을 확인하고 운동 칸에 넣을 수 있어요.';
     };
     refreshAvailability();
     Recorder?.ready().then(refreshAvailability);
@@ -54,7 +57,7 @@
         : '운동명, 세트 수, 무게, 횟수를 모두 적어주세요. 예: 바벨 스쿼트 4세트 50kg 10개';
     });
     start.addEventListener('click', () => {
-      if (window.RefitAccountSession?.user && !Recorder?.canRecord()) { status.textContent = '서버 음성 인식 키 설정 전이에요. 키보드로 입력해주세요.'; return; }
+      if (!window.RefitAccountSession?.user || !Recorder?.canRecord()) { transcript.focus(); status.textContent = '키보드가 열리면 키보드의 마이크를 눌러주세요.'; return; }
       if (recording) { recording.stop(); return; }
       if (recordingStarting) return;
       if (Recorder?.canRecord() && window.RefitAccountSession?.user) {
