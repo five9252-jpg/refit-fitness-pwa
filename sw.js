@@ -1,4 +1,4 @@
-const CACHE_NAME = 'refit-shell-v137-context-ui-hotfix-20261207';
+const CACHE_NAME = 'refit-shell-v138-voice-workout-20261207';
 const SHELL_ASSETS = [
   './pacefit-services-core.js?v=20261117-services-1',
   './pacefit-services.js?v=20261205-encouragement-1',
@@ -46,6 +46,8 @@ const SHELL_ASSETS = [
   './account.js?v=20261203-signup-flow-1',
   './operator-dashboard.js?v=20261113-raw-sync-1',
   './voice-journal.js?v=20261121-voice-ui-1',
+  './voice-workout-entry.js?v=20261207-voice-sets-1',
+  './pacefit-fold.js?v=20261207-trainer-fold-fix-1',
   './diet-journal.js?v=20261130-soft-ui-1',
   './diet-plan.js?v=20261121-management-1',
   './diet-journal.css?v=20261121-diet-plan-3',
