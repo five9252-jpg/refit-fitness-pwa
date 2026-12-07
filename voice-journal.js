@@ -45,7 +45,7 @@
     const label = document.createElement('span');
     label.className = 'voice-journal-status';
     label.setAttribute('role', 'status');
-    label.textContent = Recognition ? '말한 내용은 확인 후 저장할 수 있어요.' : '이 브라우저에서는 키보드로 입력해주세요.';
+    label.textContent = Recognition ? '말한 내용은 확인 후 저장할 수 있어요.' : '입력칸을 눌러 휴대폰 키보드의 마이크로 말하거나 직접 입력해주세요.';
     entry.append(button, label);
     const container = field.closest('label') || field;
     container.insertAdjacentElement('afterend', entry);
@@ -96,7 +96,7 @@
         if (active !== current) return;
         current.failed = true;
         entry.classList.remove('is-listening');
-        const messages = {'not-allowed':'마이크 권한이 없어요. 브라우저 설정을 확인해주세요.','audio-capture':'마이크를 찾지 못했어요.','no-speech':'음성이 들리지 않았어요. 다시 시도해주세요.','network':'음성 인식 서비스에 연결하지 못했어요.','language-not-supported':'한국어 음성 인식을 사용할 수 없어요.'};
+        const messages = {'not-allowed':'마이크 권한이 없어요. 브라우저 설정을 확인해주세요.','audio-capture':'마이크를 찾지 못했어요.','no-speech':'음성이 들리지 않았어요. 다시 시도해주세요.','network':'브라우저 음성 인식 서비스에 연결하지 못했어요. 입력칸에서 휴대폰 키보드의 마이크를 사용하거나 직접 입력해주세요.','language-not-supported':'한국어 음성 인식을 사용할 수 없어요.'};
         status(entry, messages[event.error] || '음성을 인식하지 못했어요. 다시 시도해주세요.');
       };
       recognition.onend = () => {
