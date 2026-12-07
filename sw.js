@@ -1,4 +1,4 @@
-const CACHE_NAME = 'refit-shell-v151-schedule-report-20261207';
+const CACHE_NAME = 'refit-shell-v152-detail-refresh-20261207';
 const SHELL_ASSETS = [
   './pacefit-services-core.js?v=20261117-services-1',
   './pacefit-services.js?v=20261205-encouragement-1',
@@ -13,6 +13,7 @@ const SHELL_ASSETS = [
   './pacefit-premium.css?v=20261121-management-1',
   './pacefit-unified-ui.css?v=20261203-calendar-fold-2',
   './pacefit-palette.css?v=20261204-1',
+  './pacefit-detail-refresh.css?v=20261207-detail-1',
   './profile-onboarding.js?v=20261203-transitions-1',
   './pacefit-ui-details.js?v=20261207-home-entry-1',
   './prototype-planners.js?v=20261117-services-1',
@@ -51,9 +52,9 @@ const SHELL_ASSETS = [
   './voice-journal.js?v=20261207-keyboard-1',
   './voice-workout-entry.js?v=20261207-auto-fill-1',
   './pacefit-fold.js?v=20261207-trainer-fold-fix-1',
-  './diet-journal.js?v=20261207-clay-icons-1',
+  './diet-journal.js?v=20261207-detail-1',
   './diet-plan.js?v=20261121-management-1',
-  './diet-journal.css?v=20261207-clay-icons-1',
+  './diet-journal.css?v=20261207-detail-1',
   './docs/diet-guidance.md',
   './assets/diet/grain-clay.png',
   './assets/diet/protein-clay.png',
