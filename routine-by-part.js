@@ -80,6 +80,14 @@
     if (!parts.includes(part)) return oldCurrentRoutine(part);
     if (part === '조합') {
       const chosen = (state().routineChoice?.parts || []).filter(value => bodyParts.includes(value));
+      const key = `조합:${bodyParts.filter(value => chosen.includes(value)).join('|')}`;
+      const edits = state().routineEdits?.[key];
+      if (Array.isArray(edits)) return edits.map(row => {
+        const original = catalog.get(row?.name);
+        return original ? {...original,
+          sets:Number.isInteger(row.sets) && row.sets >= 1 && row.sets <= 30 ? row.sets : original.sets,
+          reps:Number.isInteger(row.reps) && row.reps >= 1 && row.reps <= 100 ? row.reps : original.reps} : null;
+      }).filter(Boolean).slice(0,12);
       return [...new Map(chosen.flatMap(value => window.getCurrentRoutine(value)).map(item => [item.name,item])).values()].slice(0,12);
     }
     if (part === '자유') {
@@ -371,4 +379,3 @@
 
   window.persist();
 })();
-
