@@ -13,6 +13,11 @@
   const finishButton = $('finishPoseCheck');
   const exerciseSelect = $('poseExercise');
   const viewSelect = $('poseView');
+  const cameraSelect = $('poseCameraFacing');
+  const replay = $('poseReplay');
+  const replayPanel = $('poseReplayPanel');
+  const replayNote = $('poseReplayNote');
+  const speakButton = $('poseSpeakFeedback');
   const resultPanel = $('poseResult');
   const stageMessage = $('poseStageMessage');
   const CDN = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.1.1';
@@ -35,6 +40,10 @@
   let activeView = 'side';
   let frontSamples = 0;
   let frontDifferenceSum = 0;
+  let frontMetric = null;
+  let recorder = null;
+  let recordedChunks = [];
+  let replayUrl = '';
   const SQUAT_DEPTH_REFERENCE = '스쿼트 깊이의 참고 예시는 무릎 굽힘 약 90°–120°(다리를 편 상태 0° 기준)예요. 연구마다 깊이 정의가 다르고, 목표는 체형·경험·운동 목적에 따라 달라지므로 모든 사람의 정답이나 안전 기준은 아니에요.';
 
   const EXERCISES = {
@@ -54,14 +63,13 @@
 
   function updateExerciseCopy() {
     const exercise = EXERCISES[exerciseSelect.value] || EXERCISES.squat;
-    const front = exerciseSelect.value === 'squat' && viewSelect.value === 'front';
-    $('poseViewField').hidden = exerciseSelect.value !== 'squat';
+    const front = viewSelect.value === 'front';
     $('poseTitle').textContent = `${exercise.name} 자세 체크`;
-    $('poseGuideText').textContent = front ? '정면에서 양쪽 골반·무릎·발목과 전신이 보이게 촬영하세요. 화면상 좌우 무릎 위치만 비교해요.' : exercise.guide;
+    $('poseGuideText').textContent = front ? '정면에서 양쪽 관절과 전신이 보이게 촬영하세요. 화면상의 좌우 위치만 비교하며 굽힘 각도는 측면 촬영에서 확인해요.' : exercise.guide;
     $('poseGuideAngle').textContent = front ? '① 정면에서 촬영' : '① 옆면에서 촬영';
-    $('poseMetricLabel').textContent = front ? '좌우 무릎 위치 차이' : exercise.label;
-    $('poseResultMetricLabel').textContent = front ? '좌우 무릎 위치 차이' : exerciseSelect.value === 'squat' ? '감지된 무릎 굽힘 범위' : exercise.maxLabel;
-    $('poseFeedback').textContent = front ? '양쪽 무릎과 발목이 화면에 보이면 위치 차이를 추정해요.' : exercise.cue;
+    $('poseMetricLabel').textContent = front ? '좌우 관절 위치 차이' : exercise.label;
+    $('poseResultMetricLabel').textContent = front ? '좌우 관절 위치 차이' : exercise.label + ' 범위';
+    $('poseFeedback').textContent = front ? '양쪽 관절이 보이면 화면상 위치 차이를 추정해요. 깊이와 체중 분배는 측정하지 않아요.' : exercise.cue;
     $('posePhase').textContent = '대기 중';
     $('poseKneeAngle').textContent = '—';
     resultPanel.hidden = true;
@@ -161,26 +169,28 @@
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       $('poseKneeAngle').textContent = '—';
       $('posePhase').textContent = '인식 중';
-      $('poseFeedback').textContent = activeExercise === 'squat' && activeView === 'front'
-        ? '관절이 보이지 않아요. 정면에서 양쪽 골반·무릎·발목이 모두 보이게 촬영하세요.'
+      $('poseFeedback').textContent = activeView === 'front'
+        ? '관절이 보이지 않아요. 정면에서 양쪽 관절과 전신이 보이게 촬영하세요.'
         : `관절이 보이지 않아요. ${exercise.guide}`;
       return;
     }
 
-    if (activeExercise === 'squat' && activeView === 'front') {
-      const difference = window.PacefitSquatMetrics?.frontKneeDifference(points);
-      if (difference === null || difference === undefined) {
+    if (activeView === 'front') {
+      const comparison = window.PacefitSquatMetrics?.frontComparison(points, activeExercise);
+      if (!comparison) {
         $('poseKneeAngle').textContent = '—';
         $('posePhase').textContent = '확인 중';
-        $('poseFeedback').textContent = '양쪽 골반·무릎·발목이 모두 보이도록 정면에서 촬영하세요.';
+        $('poseFeedback').textContent = '양쪽 관절이 모두 보이도록 정면에서 촬영하세요.';
         return;
       }
-      drawPose(points, [23, 24, 25, 26, 27, 28]);
+      drawPose(points, ['squat', 'deadlift', 'lunge'].includes(activeExercise) ? [23, 24, 25, 26, 27, 28] : activeExercise === 'overhead' ? [11, 12, 15, 16] : [11, 12, 13, 14]);
       frontSamples += 1;
-      frontDifferenceSum += difference;
-      $('poseKneeAngle').textContent = `${Math.round(difference)}%`;
+      frontDifferenceSum += comparison.value;
+      frontMetric = comparison;
+      $('poseMetricLabel').textContent = comparison.label;
+      $('poseKneeAngle').textContent = `${Math.round(comparison.value)}%`;
       $('posePhase').textContent = '정면 비교 중';
-      $('poseFeedback').textContent = '화면상 무릎 위치 차이예요. 실제 체중 분배나 부상 위험은 측정하지 않아요.';
+      $('poseFeedback').textContent = `${comparison.detail}예요. 실제 깊이·체중 분배는 측정하지 않아요.`;
       return;
     }
 
@@ -239,11 +249,59 @@
     frameRequest = requestAnimationFrame(renderLoop);
   }
 
+  function clearReplay() {
+    if (replayUrl) URL.revokeObjectURL(replayUrl);
+    replayUrl = '';
+    replay.removeAttribute('src');
+    replay.load();
+    replayPanel.hidden = true;
+    speakButton.hidden = true;
+    if ('speechSynthesis' in window) speechSynthesis.cancel();
+  }
+
+  function beginRecording() {
+    recordedChunks = [];
+    if (!window.MediaRecorder || !stream) {
+      replayNote.textContent = '이 브라우저는 영상 다시 보기를 지원하지 않아요. 수치 분석은 계속됩니다.';
+      return;
+    }
+    try {
+      const mimeType = ['video/mp4', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm']
+        .find(type => MediaRecorder.isTypeSupported(type));
+      recorder = new MediaRecorder(stream, mimeType ? {mimeType, videoBitsPerSecond: 1200000} : {videoBitsPerSecond: 1200000});
+      recorder.ondataavailable = event => { if (event.data?.size) recordedChunks.push(event.data); };
+      recorder.start(1000);
+      replayNote.textContent = '촬영 영상은 이 화면에서만 다시 볼 수 있어요. 닫으면 삭제됩니다.';
+    } catch (error) {
+      console.warn('Pose replay unavailable', error);
+      recorder = null;
+      replayNote.textContent = '영상 다시 보기를 시작할 수 없어요. 수치 분석은 계속됩니다.';
+    }
+  }
+
+  async function finishRecording() {
+    const activeRecorder = recorder;
+    recorder = null;
+    if (!activeRecorder || activeRecorder.state === 'inactive') return;
+    await new Promise(resolve => {
+      activeRecorder.addEventListener('stop', resolve, {once:true});
+      try { activeRecorder.stop(); } catch { resolve(); }
+    });
+    if (!recordedChunks.length) return;
+    const blob = new Blob(recordedChunks, {type:activeRecorder.mimeType || recordedChunks[0].type || 'video/webm'});
+    recordedChunks = [];
+    replayUrl = URL.createObjectURL(blob);
+    replay.src = replayUrl;
+    replayPanel.hidden = false;
+  }
+
   async function stopCamera(showMessage = true) {
     startGeneration += 1;
     cameraRunning = false;
+    stageMessage.classList.remove('is-countdown');
     cancelAnimationFrame(frameRequest);
     frameRequest = 0;
+    await finishRecording();
     if (stream) stream.getTracks().forEach((track) => track.stop());
     stream = null;
     video.pause();
@@ -258,6 +316,7 @@
     finishButton.disabled = true;
     exerciseSelect.disabled = false;
     viewSelect.disabled = false;
+    cameraSelect.disabled = false;
     $('posePhase').textContent = '대기 중';
     $('poseKneeAngle').textContent = '—';
     if (showMessage) status('카메라가 꺼졌어요. 필요할 때 다시 시작할 수 있습니다.', '영상은 저장되지 않았어요.');
@@ -269,6 +328,7 @@
       return;
     }
     const generation = ++startGeneration;
+    clearReplay();
     startButton.disabled = true;
     $('poseRepCount').textContent = '0회';
     repCount = 0;
@@ -276,26 +336,30 @@
     lastRepAt = 0;
     lastVideoTime = -1;
     activeExercise = exerciseSelect.value in EXERCISES ? exerciseSelect.value : 'squat';
-    activeView = activeExercise === 'squat' && viewSelect.value === 'front' ? 'front' : 'side';
+    activeView = viewSelect.value === 'front' ? 'front' : 'side';
     $('poseRepCount').textContent = activeView === 'front' ? '—' : '0회';
     exerciseSelect.disabled = true;
     viewSelect.disabled = true;
+    cameraSelect.disabled = true;
     trackedFrames = 0;
     frontSamples = 0;
     frontDifferenceSum = 0;
+    frontMetric = null;
     deepestBend = 0;
     smallestMetric = Infinity;
     startedAt = 0;
     resultPanel.hidden = true;
     status('카메라 권한을 확인하고 있어요. 브라우저의 허용을 눌러주세요.');
     try {
-      stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } } });
+      const facing = cameraSelect.value === 'environment' ? 'environment' : 'user';
+      stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: facing === 'environment' ? {exact:facing} : {ideal:facing}, width: { ideal: 640 }, height: { ideal: 480 } } });
       if (generation !== startGeneration) {
         stream.getTracks().forEach((track) => track.stop());
         stream = null;
         return;
       }
       video.srcObject = stream;
+      $('poseStage').classList.toggle('is-front-camera', facing === 'user');
       await video.play();
       status('관절 분석 모델을 준비 중이에요. 첫 실행은 잠시 걸릴 수 있어요.');
       const vision = await import(`${CDN}/vision_bundle.mjs`);
@@ -323,22 +387,34 @@
         return;
       }
       cameraRunning = true;
-      startedAt = performance.now();
-      stageMessage.hidden = true;
       stopButton.disabled = false;
+      for (let remaining = 3; remaining >= 1; remaining -= 1) {
+        stageMessage.classList.add('is-countdown');
+        stageMessage.hidden = false;
+        stageMessage.textContent = `${remaining}초 후 분석과 영상 촬영을 시작해요. 촬영 위치를 잡아주세요.`;
+        $('posePhase').textContent = '촬영 준비';
+        await new Promise(resolve => setTimeout(resolve, 1000));
+        if (generation !== startGeneration) return;
+      }
+      startedAt = performance.now();
+      stageMessage.classList.remove('is-countdown');
+      stageMessage.hidden = true;
       finishButton.disabled = false;
       $('posePhase').textContent = '인식 중';
       $('poseFeedback').textContent = EXERCISES[activeExercise].cue;
+      beginRecording();
       renderLoop();
     } catch (error) {
       if (generation !== startGeneration) return;
       console.error('Pose camera setup failed', error);
       await stopCamera(false);
       const denied = error?.name === 'NotAllowedError' || error?.name === 'PermissionDeniedError';
-      status(denied ? '카메라 권한이 허용되지 않았어요. 주소창의 카메라 권한을 확인해주세요.' : '카메라 또는 분석 모델을 불러오지 못했어요. 인터넷 연결과 카메라를 확인한 뒤 다시 시도해주세요.', denied ? '브라우저 설정에서 카메라를 허용한 뒤 다시 시도하세요.' : '오류가 계속되면 다른 최신 브라우저에서 열어보세요.');
+      const noCamera = error?.name === 'OverconstrainedError' || error?.name === 'NotFoundError';
+      status(denied ? '카메라 권한이 허용되지 않았어요. 주소창의 카메라 권한을 확인해주세요.' : noCamera ? '선택한 방향의 카메라를 찾지 못했어요. 다른 카메라를 선택해주세요.' : '카메라 또는 분석 모델을 불러오지 못했어요. 인터넷 연결과 카메라를 확인한 뒤 다시 시도해주세요.', denied ? '브라우저 설정에서 카메라를 허용한 뒤 다시 시도하세요.' : noCamera ? '기기에 후면 카메라가 없거나 브라우저에서 선택할 수 없을 수 있어요.' : '오류가 계속되면 다른 최신 브라우저에서 열어보세요.');
       startButton.disabled = false;
       exerciseSelect.disabled = false;
-    viewSelect.disabled = false;
+      viewSelect.disabled = false;
+      cameraSelect.disabled = false;
     }
   }
 
@@ -349,34 +425,36 @@
     const frames = trackedFrames;
     const maxBend = Math.round(deepestBend);
     const exercise = EXERCISES[activeExercise];
-    const front = activeExercise === 'squat' && activeView === 'front';
+    const front = activeView === 'front';
     await stopCamera(false);
     resultPanel.hidden = false;
+    speakButton.hidden = !('speechSynthesis' in window);
+    speakButton.textContent = replayPanel.hidden ? '결과 음성으로 듣기' : '영상과 결과 함께 보기·듣기';
     $('poseResultTitle').textContent = `${exercise.name} 분석 결과`;
     $('poseResultCount').textContent = front ? '측정 안 함' : `${count}회`;
     $('poseResultTime').textContent = `${seconds}초`;
     if (front) {
       $('poseDepthSource').hidden = true;
       const average = frontSamples >= 10 ? Math.round(frontDifferenceSum / frontSamples) : null;
-      $('poseResultMetricLabel').textContent = '좌우 무릎 위치 차이';
+      $('poseResultMetricLabel').textContent = frontMetric?.label || '좌우 관절 위치 차이';
       $('poseResultBend').textContent = average === null ? '—' : `${average}%`;
-      $('poseReference').textContent = '정면 촬영에서는 양쪽 무릎이 발목에 대해 움직이는 화면상 위치를 비교해요. 좌우 체중 분배나 관절의 실제 3D 움직임은 이 카메라로 측정할 수 없어요.';
+      $('poseReference').textContent = `정면 촬영은 ${frontMetric?.detail || '양쪽 관절의 위치 차이'}를 화면의 어깨·골반 너비 기준으로 비교해요. 실제 굽힘 깊이와 체중 분배는 측정할 수 없어요. 굽힘 각도와 움직임 범위는 측면에서 다시 촬영해주세요.`;
       $('poseObserved').textContent = average === null
         ? '양쪽 관절이 충분히 보인 화면이 적어요. 정면에서 전신과 발을 화면에 넣고 다시 촬영해주세요.'
-        : `화면상 양쪽 무릎 위치 차이는 평균 약 ${average}%였어요(골반 너비를 기준으로 환산). 이 값만으로 좌우 균형의 좋고 나쁨을 판단할 수 없어요.`;
+        : `${frontMetric?.label || '좌우 관절 위치 차이'}는 평균 약 ${average}%였어요. ${frontSamples}개 화면에서 관절을 확인했습니다. 촬영 위치와 카메라 각도에 따라 달라질 수 있는 화면상 값이에요.`;
       $('poseResultMessage').textContent = average === null
         ? '좌우 비교에 필요한 관절이 충분히 보이지 않았어요.'
-        : '정면에서 좌우 무릎 움직임을 참고용으로 비교했어요. 무릎 굽힘 각도와 반복 횟수는 측면 촬영에서 확인해주세요.';
+        : `정면에서 ${frontMetric?.detail || '좌우 관절 위치'}를 비교했어요. 좋고 나쁨은 판정하지 않아요.`;
       status('정면 비교를 마쳤어요. 아래 결과를 확인해주세요.');
       resultPanel.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       return;
     }
-    $('poseResultMetricLabel').textContent = activeExercise === 'squat' ? '감지된 무릎 굽힘 범위' : exercise.maxLabel;
+    $('poseResultMetricLabel').textContent = exercise.label + ' 범위';
     $('poseDepthSource').hidden = activeExercise !== 'squat';
-    $('poseResultBend').textContent = frames ? activeExercise === 'squat' ? `${Math.round(smallestMetric)}°–${maxBend}°` : `${maxBend}°` : '—';
-    $('poseReference').textContent = `${MOVEMENT_GUIDES[activeExercise]}${activeExercise === 'squat' ? ` ${SQUAT_DEPTH_REFERENCE}` : ''}`;
+    $('poseResultBend').textContent = frames ? `${Math.round(smallestMetric)}°–${maxBend}°` : '—';
+    $('poseReference').textContent = `${MOVEMENT_GUIDES[activeExercise]}${activeExercise === 'squat' ? ` ${SQUAT_DEPTH_REFERENCE}` : ' 이 운동에 모두에게 적당한 단일 각도는 정할 수 없어요. 개인의 운동 목적과 관절 범위에 따라 달라집니다.'}`;
     $('poseObserved').textContent = frames
-      ? `${exercise.label}: 약 ${Math.round(smallestMetric)}°–${maxBend}° 범위가 감지됐고, 완성된 반복은 ${count}회로 추정됐어요. 화면에 보인 관절 한 곳의 움직임만 측정한 값이에요.`
+      ? `${exercise.label}: 약 ${Math.round(smallestMetric)}°–${maxBend}° 범위가 감지됐고, 완성된 반복은 ${count}회로 추정됐어요. ${frames}개 화면에서 보이는 쪽 관절 한 곳을 추적한 값이에요. 좌우 굽힘 차이는 이 촬영만으로 측정하지 않았어요.`
       : '관절이 충분히 보이지 않아 움직임 범위를 표시할 수 없어요. 촬영 위치를 조정해 다시 확인해주세요.';
     $('poseResultMessage').textContent = !frames
       ? `관절을 인식하지 못했어요. ${exercise.guide}`
@@ -384,7 +462,7 @@
         ? `${exercise.name} 관절 움직임은 감지했지만 완성된 반복은 세지 못했어요. ${exercise.guide}`
         : activeExercise === 'squat'
           ? `스쿼트 ${count}회의 움직임을 감지했어요. 화면에서 추정한 무릎 굽힘은 약 ${Math.round(smallestMetric)}°–${maxBend}°예요. 이 수치만으로 자세의 안전성이나 정확도를 판정할 수는 없어요.`
-          : `${exercise.name} ${count}회의 움직임을 감지했어요. ${exercise.maxLabel}은 약 ${maxBend}°로 추정됩니다. 이 수치만으로 자세의 안전성이나 정확도를 판정할 수는 없어요.`;
+          : `${exercise.name} ${count}회의 움직임을 감지했어요. ${exercise.label}은 약 ${Math.round(smallestMetric)}°–${maxBend}°로 추정됩니다. 이 수치만으로 자세의 안전성이나 정확도를 판정할 수는 없어요.`;
     if (frames) {
       const summary={id:`pose-${Date.now()}`,exercise:exercise.name,reps:count,seconds,maxAngle:maxBend,observed:$('poseObserved').textContent,createdAt:new Date().toISOString()};
       try { const rows=JSON.parse(localStorage.getItem('pacefitPoseSummariesV1')||'[]');rows.unshift(summary);localStorage.setItem('pacefitPoseSummariesV1',JSON.stringify(rows.slice(0,100))); } catch {}
@@ -398,6 +476,7 @@
   $('openPoseCheck').addEventListener('click', openDialog);
   $('closePoseCheck').addEventListener('click', async () => {
     await stopCamera();
+    clearReplay();
     backdrop.classList.remove('open');
     backdrop.setAttribute('aria-hidden', 'true');
     $('openPoseCheck').focus();
@@ -411,6 +490,18 @@
   startButton.addEventListener('click', startCamera);
   stopButton.addEventListener('click', () => stopCamera());
   finishButton.addEventListener('click', finishCheck);
+  speakButton.addEventListener('click', () => {
+    if (!('speechSynthesis' in window) || resultPanel.hidden) return;
+    speechSynthesis.cancel();
+    if (!replayPanel.hidden) {
+      replay.currentTime = 0;
+      replay.play().catch(() => { /* playback remains available through video controls */ });
+    }
+    const utterance = new SpeechSynthesisUtterance(`${$('poseResultMessage').textContent} ${$('poseObserved').textContent} ${$('poseReference').textContent}`);
+    utterance.lang = 'ko-KR';
+    utterance.rate = 0.95;
+    speechSynthesis.speak(utterance);
+  });
   exerciseSelect.addEventListener('change', updateExerciseCopy);
   viewSelect.addEventListener('change', updateExerciseCopy);
   updateExerciseCopy();
