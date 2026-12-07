@@ -31,4 +31,17 @@ body[data-view='diet'] .plan-food-details>summary{font-size:12px;font-weight:700
 body[data-view='diet'] .plan-food-details[open]{display:grid;gap:9px}
 body[data-view='diet'] .plan-food-details :is(input,button){min-height:41px}
 body[data-view='diet'] .weekly-plan-controls{flex-wrap:wrap}
+body :is(.library-detail-grid>section,.mi-history,.mi-report-grid>details,.journal-performance,.performance-exercise-detail,.trainer-detail-section,.class-editor-section,.class-exercise-entry){background:var(--pf-detail-inset)!important;color:var(--pf-detail-ink)!important;border:1px solid var(--pf-detail-line)!important;border-radius:15px!important;box-shadow:none!important}
+body :is(.library-detail-grid>section,.mi-history,.mi-report-grid>details,.trainer-detail-section,.class-editor-section,.class-exercise-entry) :is(p,small,label,span){color:var(--pf-detail-muted);line-height:1.55}
+body :is(.library-detail-grid>section,.mi-history,.mi-report-grid>details,.trainer-detail-section,.class-editor-section,.class-exercise-entry) :is(h3,h4,strong,summary){color:var(--pf-detail-ink);line-height:1.4}
+body .library-detail-grid>section{padding:14px 16px;margin-top:9px}
+body .library-detail-grid>section h3{font-size:15px}
+body .library-detail-grid>section p{font-size:13px}
+body .mi-history summary,body .mi-report-grid summary{min-height:42px;display:flex;align-items:center;cursor:pointer}
+body .mi-stat,body .mi-nutrition{background:#edf3ee;border:1px solid var(--pf-detail-line);border-radius:13px}
+body .mi-stat small,body .mi-nutrition :is(small,span){color:var(--pf-detail-muted)}
+body .mi-stat strong,body .mi-nutrition strong{color:var(--pf-detail-ink)}
+body .trainer-panel .tw-member{background:var(--pf-detail-surface);border-color:var(--pf-detail-line)}
+body .trainer-panel .tw-member p,body .trainer-panel .tw-permission{color:var(--pf-detail-muted)}
+body .trainer-panel .tw-member strong{color:var(--pf-detail-ink)}
 @media(max-width:390px){body .diet-nutrient-value strong{font-size:19px}}
