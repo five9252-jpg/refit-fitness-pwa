@@ -1,4 +1,4 @@
-const CACHE_NAME = 'refit-shell-v155-detail-refresh-20261207';
+const CACHE_NAME = 'refit-shell-v156-exercise-loops-20261207';
 const SHELL_ASSETS = [
   './pacefit-services-core.js?v=20261117-services-1',
   './pacefit-services.js?v=20261205-encouragement-1',
@@ -64,6 +64,17 @@ const SHELL_ASSETS = [
   './assets/diet/dairy-clay.png',
   './routine-by-part.js?v=20261207-routine-remove-1',
   './workout-enhancements.js?v=20261207-journal-spacing-1',
+  './exercise-loop-videos.js?v=20261207-five-loops-1',
+  './assets/exercises/videos/pacefit-squat-loop.mp4',
+  './assets/exercises/videos/pacefit-squat-poster.jpg',
+  './assets/exercises/videos/pacefit-deadlift-loop.mp4',
+  './assets/exercises/videos/pacefit-deadlift-poster.jpg',
+  './assets/exercises/videos/pacefit-bench-press-loop.mp4',
+  './assets/exercises/videos/pacefit-bench-press-poster.jpg',
+  './assets/exercises/videos/pacefit-overhead-press-loop.mp4',
+  './assets/exercises/videos/pacefit-overhead-press-poster.jpg',
+  './assets/exercises/videos/pacefit-barbell-row-loop.mp4',
+  './assets/exercises/videos/pacefit-barbell-row-poster.jpg',
   './member-notifications.js?v=20261125-1',
   './calorie-estimate.js',
   './docs/운동-칼로리-추정-근거.md',
