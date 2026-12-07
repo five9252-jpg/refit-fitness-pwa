@@ -507,8 +507,10 @@
     const gridScroll=overlay.querySelector('.class-grid-scroll');
     const selectedHeader=overlay.querySelector(`[data-grid-day="${selected}"]`);
     if(gridScroll&&selectedHeader&&mode==='week')(window.requestAnimationFrame||setTimeout)(()=>{if(!gridScroll.isConnected)return;const left=selectedHeader.getBoundingClientRect().left-gridScroll.getBoundingClientRect().left+gridScroll.scrollLeft;gridScroll.scrollLeft=Math.max(0,left-(gridScroll.clientWidth-selectedHeader.offsetWidth)/2);});
-    const focusSchedule=()=>{const card=overlay.querySelector(".trainer-card");if(card)overlay.scrollTop+=card.getBoundingClientRect().top-overlay.getBoundingClientRect().top-10;};
-    focusSchedule();
+    const addDetails=overlay.querySelector("#classScheduleForm")?.closest("details");
+    if(addDetails)addDetails.open=false;
+    const focusSchedule=()=>{const panel=overlay.querySelector(".trainer-panel"),card=overlay.querySelector("#trainerContent .trainer-card");if(panel&&card)panel.scrollTop+=card.getBoundingClientRect().top-panel.getBoundingClientRect().top-10;};
+    (window.requestAnimationFrame||setTimeout)(focusSchedule);
     const browseSchedule=(day,nextMode)=>{trainerScheduleView(day,nextMode);};
     overlay.querySelector("#scheduleJumpDate").onchange=event=>{if(event.target.value)browseSchedule(event.target.value,mode);};
     overlay.querySelectorAll('[data-schedule-day]').forEach(button=>button.onclick=()=>browseSchedule(button.dataset.scheduleDay,mode));
