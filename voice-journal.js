@@ -2,6 +2,7 @@
   'use strict';
 
   const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const Recorder = window.PacefitVoiceTranscribe;
   let active = null;
   let audioContext = null;
   function chime(frequency) {
@@ -27,6 +28,22 @@
   document.head.appendChild(styles);
 
   const status = (entry, message) => { entry.querySelector('.voice-journal-status').textContent = message; };
+  const mounted = new Set();
+  function refreshAvailability() {
+    for (const item of mounted) {
+      if (!item.field.isConnected) { mounted.delete(item); continue; }
+      if (active?.button === item.button) continue;
+      const needsServer = Boolean(window.RefitAccountSession?.user);
+      const available = needsServer ? Recorder?.canRecord() : Boolean(Recognition);
+      item.button.disabled = !available;
+      item.consentLabel.hidden = !needsServer || !available;
+      item.button.textContent = available ? '🎙 음성으로 메모' : needsServer ? '음성 입력 준비 중' : '음성 입력 미지원';
+      if (needsServer && !available) status(item.entry, '서버 음성 인식 키 설정 전이에요. 키보드로 입력해주세요.');
+    }
+  }
+  Recorder?.ready().then(refreshAvailability);
+  window.addEventListener('refit:session-ready', refreshAvailability);
+  window.addEventListener('refit:session-ended', refreshAvailability);
   function stopActive() {
     if (!active) return;
     try { active.recognition.stop(); } catch { /* already ended */ }
@@ -38,24 +55,32 @@
     entry.className = 'voice-journal';
     const button = document.createElement('button');
     button.type = 'button';
-    button.textContent = Recognition ? '🎙 음성으로 메모' : '음성 입력 미지원';
+    button.textContent = Recorder?.canRecord() || Recognition ? '🎙 음성으로 메모' : '음성 입력 미지원';
     button.setAttribute('aria-label', `${fieldName} 음성 입력`);
     button.setAttribute('aria-pressed', 'false');
-    button.disabled = !Recognition;
+    button.disabled = !(Recorder?.canRecord() || Recognition);
     const label = document.createElement('span');
     label.className = 'voice-journal-status';
     label.setAttribute('role', 'status');
-    label.textContent = Recognition ? '말한 내용은 확인 후 저장할 수 있어요.' : '입력칸을 눌러 휴대폰 키보드의 마이크로 말하거나 직접 입력해주세요.';
-    entry.append(button, label);
+    label.textContent = Recorder?.canRecord() || Recognition ? '말한 내용은 확인 후 저장할 수 있어요.' : '입력칸을 눌러 휴대폰 키보드의 마이크로 말하거나 직접 입력해주세요.';
+    const consentLabel = document.createElement('label');
+    const consentInput = document.createElement('input');
+    consentInput.type = 'checkbox';
+    consentInput.setAttribute('aria-label', `${fieldName} 음성을 OpenAI에 전송하는 데 동의`);
+    consentLabel.append(consentInput, ' 녹음 음성을 OpenAI에 전송 동의');
+    entry.append(consentLabel, button, label);
+    mounted.add({field, button, entry, consentLabel});
     const container = field.closest('label') || field;
     container.insertAdjacentElement('afterend', entry);
     const help = document.createElement('small');
     help.className = 'voice-journal-help';
-    help.textContent = '마이크를 누르면 브라우저에 따라 음성이 외부 인식 서비스로 전송될 수 있습니다. 페이스핏은 음성 파일을 저장하지 않으며, 인식된 글은 확인·수정 후 저장 버튼을 누를 때 저장됩니다.';
+    help.textContent = '로그인 후 마이크를 누르면 최대 30초 녹음이 OpenAI 음성 인식 서비스로 전송됩니다. 음성 파일은 저장하지 않으며, 인식된 글은 확인·수정 후 저장 버튼을 누를 때 저장됩니다. 로그인하지 않은 경우 브라우저 음성 인식을 사용합니다.';
     entry.insertAdjacentElement('afterend', help);
+    refreshAvailability();
 
     button.addEventListener('click', () => {
-      if (!Recognition) return;
+      if (window.RefitAccountSession?.user && !Recorder?.canRecord()) { status(entry, '서버 음성 인식 키 설정 전이에요. 키보드로 입력해주세요.'); return; }
+      if (!Recorder?.canRecord() && !Recognition) return;
       if (active?.button === button) { stopActive(); return; }
       try {
         const AudioContext = window.AudioContext || window.webkitAudioContext;
@@ -70,6 +95,31 @@
         status(previous.entry, '다른 메모로 음성 입력을 전환했어요.');
         try { previous.recognition.abort(); } catch { /* already ended */ }
       }
+      if (Recorder?.canRecord() && window.RefitAccountSession?.user) {
+        if (!consentInput.checked) { status(entry, '녹음 음성 전송에 동의한 뒤 마이크를 눌러주세요.'); return; }
+        const current = {recognition: {stop(){if(current.controller)current.controller.stop();else current.stopPending=true;},abort(){if(current.controller)current.controller.abort();else current.abortPending=true;}},button,field,entry};
+        active = current;
+        button.setAttribute('aria-pressed', 'true');
+        button.textContent = '■ 녹음 끝내기';
+        status(entry, '마이크를 연결하고 있어요…');
+        Recorder.start({
+          onListening() { if (active === current) { entry.classList.add('is-listening'); status(entry, `${fieldName} 내용을 말한 뒤 녹음 끝내기를 누르세요.`); } },
+          onProcessing() { if (active === current) { entry.classList.remove('is-listening'); status(entry, '음성을 글로 바꾸고 있어요…'); } },
+          onText(spoken) {
+            if (active !== current || !document.contains(field)) return;
+            const combined = [field.value.trim(), spoken.trim()].filter(Boolean).join(field.tagName === 'TEXTAREA' ? '\n' : ' ');
+            const limit = field.maxLength > 0 ? field.maxLength : 1000;
+            field.value = combined.slice(0, limit);
+            field.dispatchEvent(new Event('input', {bubbles:true}));
+            status(entry, '인식한 글을 확인한 뒤 기록을 저장하세요.');
+          },
+          onError(message) { if (active === current) { current.failed = true; status(entry, message); } },
+          onEnd() { if (active === current) { active = null; entry.classList.remove('is-listening'); button.setAttribute('aria-pressed', 'false'); button.textContent = '🎙 음성으로 메모'; } },
+        }).then(controller => { current.controller = controller; if (active !== current || current.abortPending) controller.abort(); else if (current.stopPending) controller.stop(); })
+          .catch(error => { if (active === current) { active = null; button.setAttribute('aria-pressed', 'false'); button.textContent = '🎙 음성으로 메모'; status(entry, error?.message || '녹음을 시작하지 못했어요.'); } });
+        return;
+      }
+      if (!Recognition) { status(entry, '로그인 후 마이크를 사용할 수 있어요. 지금은 키보드로 입력해주세요.'); field.focus(); return; }
       const recognition = new Recognition();
       recognition.lang = 'ko-KR';
       recognition.continuous = false;
@@ -131,6 +181,6 @@
     }
     if (active && !document.contains(active.field)) stopActive();
   }).observe(trainerOverlay, {childList:true,subtree:true});
-  document.addEventListener('visibilitychange', () => { if (document.hidden) stopActive(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && active) active.recognition.abort(); });
+  window.addEventListener('refit:session-ended', () => { if (active) active.recognition.abort(); });
 })();
-
