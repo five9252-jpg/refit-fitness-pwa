@@ -1,4 +1,4 @@
-const CACHE_NAME = 'refit-shell-v143-voice-auto-fill-20261207';
+const CACHE_NAME = 'refit-shell-v144-pose-detail-20261207';
 const SHELL_ASSETS = [
   './pacefit-services-core.js?v=20261117-services-1',
   './pacefit-services.js?v=20261205-encouragement-1',
@@ -45,8 +45,8 @@ const SHELL_ASSETS = [
   './body-records.js?v=20261116-prototype-1',
   './account.js?v=20261203-signup-flow-1',
   './operator-dashboard.js?v=20261113-raw-sync-1',
-  './pose-squat-metrics.js?v=20261207-balance-1',
-  './pose-check.js?v=20261207-balance-1',
+  './pose-squat-metrics.js?v=20261207-pose-detail-1',
+  './pose-check.js?v=20261207-pose-detail-1',
   './voice-transcribe.js?v=20261207-server-voice-1',
   './voice-journal.js?v=20261207-keyboard-1',
   './voice-workout-entry.js?v=20261207-auto-fill-1',
