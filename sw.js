@@ -1,10 +1,12 @@
-const CACHE_NAME = 'refit-shell-v135-entry-search-20261207';
+const CACHE_NAME = 'refit-shell-v136-context-ui-20261207';
 const SHELL_ASSETS = [
   './pacefit-services-core.js?v=20261117-services-1',
   './pacefit-services.js?v=20261205-encouragement-1',
   './pacefit-push.js?v=20261205-1',
   './home-entry.css?v=20261207-search-1',
-  './home-entry.js?v=20261207-search-1',
+  './home-entry.js?v=20261207-context-search-1',
+  './pacefit-file-ui.js?v=20261207-1',
+  './pacefit-file-ui.css?v=20261207-1',
   './pacefit-services.css?v=20261117-services-1',
   './pacefit-depth.css?v=20261203-signup-flow-1',
   './navigation.css?v=20261121-report-nav-1',
@@ -61,7 +63,7 @@ const SHELL_ASSETS = [
   './docs/운동-칼로리-추정-근거.md',
   './trainer-workspace.css?v=20261207-trainer-entry-1',
   './trainer-workspace.js?v=20261119-trainer-workspace-2',
-  './trainer.js?v=20261207-trainer-entry-1',
+  './trainer.js?v=20261207-context-search-1',
   './trainer-plans.js?v=20261105-plans-2',
   './pose-check.js?v=18',
   './data/burnfit-library.js',
