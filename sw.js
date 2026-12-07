@@ -1,4 +1,4 @@
-const CACHE_NAME = 'refit-shell-v141-voice-pose-20261207';
+const CACHE_NAME = 'refit-shell-v142-keyboard-voice-20261207';
 const SHELL_ASSETS = [
   './pacefit-services-core.js?v=20261117-services-1',
   './pacefit-services.js?v=20261205-encouragement-1',
@@ -48,8 +48,8 @@ const SHELL_ASSETS = [
   './pose-squat-metrics.js?v=20261207-balance-1',
   './pose-check.js?v=20261207-balance-1',
   './voice-transcribe.js?v=20261207-server-voice-1',
-  './voice-journal.js?v=20261207-server-voice-1',
-  './voice-workout-entry.js?v=20261207-server-voice-1',
+  './voice-journal.js?v=20261207-keyboard-1',
+  './voice-workout-entry.js?v=20261207-keyboard-1',
   './pacefit-fold.js?v=20261207-trainer-fold-fix-1',
   './diet-journal.js?v=20261130-soft-ui-1',
   './diet-plan.js?v=20261121-management-1',
@@ -157,6 +157,7 @@ self.addEventListener('notificationclick', (event) => {
     return self.clients.openWindow(url);
   })());
 });
+
 
 
 
