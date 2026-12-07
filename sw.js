@@ -1,4 +1,4 @@
-const CACHE_NAME = 'refit-shell-v148-clay-food-icons-20261207';
+const CACHE_NAME = 'refit-shell-v149-routine-remove-20261207';
 const SHELL_ASSETS = [
   './pacefit-services-core.js?v=20261117-services-1',
   './pacefit-services.js?v=20261205-encouragement-1',
@@ -61,7 +61,7 @@ const SHELL_ASSETS = [
   './assets/diet/fruit-clay.png',
   './assets/diet/seafood-clay.png',
   './assets/diet/dairy-clay.png',
-  './routine-by-part.js?v=20261207-parts-combo-1',
+  './routine-by-part.js?v=20261207-routine-remove-1',
   './workout-enhancements.js?v=20261207-journal-spacing-1',
   './member-notifications.js?v=20261125-1',
   './calorie-estimate.js',
