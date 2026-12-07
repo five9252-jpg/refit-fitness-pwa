@@ -109,8 +109,8 @@
   document.head.appendChild(style);
 
   const home = document.getElementById('paceHome');
-  document.querySelector('#homeChoose strong').textContent = '운동 부위 선택';
-  document.querySelector('#homeChoose small').textContent = '가슴·등·어깨·팔·하체 중 선택';
+  document.querySelector('#homeChoose strong').textContent = '운동';
+  document.querySelector('#homeChoose small').textContent = '운동 부위 선택';
   document.getElementById('homeStart').firstChild.textContent = '선택한 부위 운동 시작 ';
   const partScreen = document.createElement('section');
   partScreen.className = 'part-select-screen';
