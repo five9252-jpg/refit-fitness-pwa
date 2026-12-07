@@ -48,20 +48,6 @@
       if (event.detail?.view !== 'diet') document.querySelectorAll('#dietPage .pf-fold').forEach(item => item.open = false);
     });
   }
-  function prepareTrainer() {
-    const content = document.querySelector('#trainerContent');
-    if (!content) return;
-    fold(content.querySelector('.tw-recent'), '최근 회원 기록', '펼쳐 보기');
-    fold(content.querySelector('.tw-tasks'), '오늘 확인할 일', '펼쳐 보기');
-    const recent = content.querySelector('.tw-recent .pf-fold-status');
-    if (recent) { const value = `${content.querySelectorAll('.tw-recent-row').length}건`; if (recent.textContent !== value) recent.textContent = value; }
-    const tasks = content.querySelector('.tw-tasks .pf-fold-status');
-    if (tasks) {
-      const values = [...content.querySelectorAll('.tw-tasks p')].map(p => p.textContent.match(/\d+건/g) || []).flat();
-      const value = values.length ? values.slice(0,2).join(' · ') : '상태 보기';
-      if (tasks.textContent !== value) tasks.textContent = value;
-    }
-  }
   function init() {
     let focusedField = null;
     let focusTimer = 0;
@@ -128,17 +114,6 @@
       }, 90);
     });
     prepareMember();
-    const overlay = document.querySelector('#trainerOverlay');
-    if (overlay) {
-      overlay.addEventListener('click', event => {
-        if (event.target.closest('[data-task="records"]')) {
-          const recent = overlay.querySelector('.tw-recent .pf-fold');
-          if (recent) recent.open = true;
-        }
-      }, true);
-      new MutationObserver(() => prepareTrainer()).observe(overlay,{childList:true,subtree:true});
-      prepareTrainer();
-    }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',init,{once:true});
   else init();
