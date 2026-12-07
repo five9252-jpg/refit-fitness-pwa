@@ -28,13 +28,46 @@
     if (!list) return;
     const box = document.createElement('section');
     box.className = 'voice-workout';
-    box.innerHTML = '<h5>운동 내용 말하기</h5><p>예: “바벨 스쿼트 4세트 50kg 10개”</p><textarea aria-label="인식한 운동 내용" placeholder="말한 내용을 확인하거나 직접 고쳐주세요"></textarea><label><input type="checkbox" data-voice-consent> 녹음 음성을 OpenAI에 전송 동의</label><div class="voice-workout-actions"><button type="button" data-voice-start>🎙 말하기</button><button type="button" data-voice-apply disabled>운동 칸에 넣기</button></div><span role="status">인식 결과를 확인한 뒤 운동 칸에 넣을 수 있어요.</span><small>로그인 후 녹음한 음성은 글로 바꾸기 위해 OpenAI에 전송됩니다. 음성 파일은 페이스핏에 저장하지 않아요. 운동 칸 반영 전 결과를 확인해주세요.</small>';
+    box.innerHTML = '<h5>운동 내용 말하기</h5><p>예: “바벨 스쿼트 4세트 50kg 10개” · 문장이 완성되면 운동 칸에 자동 입력돼요.</p><textarea aria-label="인식한 운동 내용" placeholder="운동명·세트·무게·횟수를 말하거나 입력하세요"></textarea><label><input type="checkbox" data-voice-consent> 녹음 음성을 OpenAI에 전송 동의</label><div class="voice-workout-actions"><button type="button" data-voice-start>🎙 말하기</button><button type="button" data-voice-apply disabled>운동 칸에 다시 넣기</button></div><span role="status">운동명·세트·무게·횟수가 완성되면 운동 칸에 자동 입력돼요.</span><small>입력 내용을 확인한 뒤 수업일지를 저장하세요.</small>';
     list.before(box);
     const transcript = box.querySelector('textarea');
     const start = box.querySelector('[data-voice-start]');
     const apply = box.querySelector('[data-voice-apply]');
     const status = box.querySelector('[role=status]');
     const consentInput = box.querySelector('[data-voice-consent]');
+    let autoTimer = null, lastApplied = '', autoEntry = null;
+    const fillExercise = (parsed, scroll = false) => {
+      let entry = autoEntry?.isConnected ? autoEntry : null;
+      if (!entry) entry = [...list.querySelectorAll('[data-exercise-entry]')].find(item =>
+        !item.querySelector('[name=exercise_name]')?.value.trim() &&
+        ![...item.querySelectorAll('[name=set_weight],[name=set_reps]')].some(input => input.value));
+      if (!entry) { form.querySelector('[data-add-exercise]')?.click(); entry = [...list.querySelectorAll('[data-exercise-entry]')].at(-1); }
+      if (!entry) { status.textContent = '운동 칸을 만들지 못했어요. 다시 시도해주세요.'; return false; }
+      for (let i = entry.querySelectorAll('.class-set-row').length; i < parsed.sets; i++) entry.querySelector('[data-add-set]')?.click();
+      if (entry.querySelectorAll('.class-set-row').length < parsed.sets) { status.textContent = '세트 칸을 모두 만들지 못했어요. 다시 시도해주세요.'; return false; }
+      entry.querySelector('[name=exercise_name]').value = parsed.name;
+      [...entry.querySelectorAll('.class-set-row')].forEach((row, index) => {
+        row.querySelector('[name=set_weight]').value = index < parsed.sets ? String(parsed.weight) : '';
+        row.querySelector('[name=set_reps]').value = index < parsed.sets ? String(parsed.reps) : '';
+      });
+      autoEntry = entry;
+      lastApplied = transcript.value.trim();
+      status.textContent = `${parsed.name} ${parsed.sets}세트를 운동 칸에 넣었어요. 확인 후 수업일지를 저장해주세요.`;
+      if (scroll) entry.scrollIntoView({block:'nearest'});
+      return true;
+    };
+    const scheduleAutoFill = () => {
+      clearTimeout(autoTimer);
+      const text = transcript.value.trim();
+      const parsed = parse(text);
+      apply.disabled = !parsed;
+      if (!parsed) { status.textContent = '운동명, 세트 수, 무게, 횟수를 모두 말해주세요. 예: 바벨 스쿼트 4세트 50kg 10개'; return; }
+      if (text === lastApplied) return;
+      status.textContent = `${parsed.name} · ${parsed.sets}세트 · ${parsed.weight}kg · ${parsed.reps}회 확인 중…`;
+      autoTimer = setTimeout(() => {
+        if (box.isConnected && transcript.value.trim() === text) fillExercise(parsed);
+      }, 1800);
+    };
     const refreshAvailability = () => {
       if (!box.isConnected) return;
       const needsServer = Boolean(window.RefitAccountSession?.user);
@@ -45,17 +78,12 @@
       box.querySelector('small').textContent = available && needsServer
         ? '녹음한 음성은 동의 후 OpenAI에 전송됩니다. 인식된 글을 확인한 뒤 운동 칸에 넣어주세요.'
         : '입력칸을 열고 휴대폰 키보드의 마이크를 눌러 말하세요. 페이스핏 자체 녹음은 사용하지 않습니다.';
-      if (!available) status.textContent = '입력칸을 연 뒤 키보드의 마이크를 누르세요. 인식된 글을 확인하고 운동 칸에 넣을 수 있어요.';
+      if (!available) status.textContent = '입력칸을 연 뒤 키보드의 마이크를 누르세요. 문장이 완성되면 운동 칸에 자동 입력돼요.';
     };
     refreshAvailability();
     Recorder?.ready().then(refreshAvailability);
-    transcript.addEventListener('input', () => {
-      const parsed = parse(transcript.value);
-      apply.disabled = !parsed;
-      status.textContent = parsed
-        ? `${parsed.name} · ${parsed.sets}세트 · ${parsed.weight}kg · ${parsed.reps}회로 입력할게요. 내용을 확인해주세요.`
-        : '운동명, 세트 수, 무게, 횟수를 모두 적어주세요. 예: 바벨 스쿼트 4세트 50kg 10개';
-    });
+    transcript.addEventListener('input', event => { if (!event.isComposing) scheduleAutoFill(); });
+    transcript.addEventListener('compositionend', scheduleAutoFill);
     start.addEventListener('click', () => {
       if (!window.RefitAccountSession?.user || !Recorder?.canRecord()) { transcript.focus(); status.textContent = '키보드가 열리면 키보드의 마이크를 눌러주세요.'; return; }
       if (recording) { recording.stop(); return; }
@@ -100,22 +128,10 @@
       try { current.start(); } catch { current.onend();status.textContent='음성 인식을 시작하지 못했어요. 문장을 직접 입력할 수 있습니다.'; }
     });
     apply.addEventListener('click', () => {
+      clearTimeout(autoTimer);
       const parsed = parse(transcript.value);
       if (!parsed) return;
-      let entry = [...list.querySelectorAll('[data-exercise-entry]')].find(item =>
-        !item.querySelector('[name=exercise_name]')?.value.trim() &&
-        ![...item.querySelectorAll('[name=set_weight],[name=set_reps]')].some(input => input.value));
-      if (!entry) { form.querySelector('[data-add-exercise]')?.click(); entry = [...list.querySelectorAll('[data-exercise-entry]')].at(-1); }
-      if (!entry) { status.textContent='운동 칸을 만들지 못했어요. 다시 시도해주세요.';return; }
-      entry.querySelector('[name=exercise_name]').value = parsed.name;
-      for (let i=entry.querySelectorAll('.class-set-row').length;i<parsed.sets;i++) entry.querySelector('[data-add-set]')?.click();
-      if (entry.querySelectorAll('.class-set-row').length < parsed.sets) { status.textContent='세트 칸을 모두 만들지 못했어요. 다시 시도해주세요.';return; }
-      [...entry.querySelectorAll('.class-set-row')].slice(0,parsed.sets).forEach(row => {
-        row.querySelector('[name=set_weight]').value=String(parsed.weight);
-        row.querySelector('[name=set_reps]').value=String(parsed.reps);
-      });
-      status.textContent = `${parsed.name} ${parsed.sets}세트를 운동 칸에 넣었어요. 확인 후 수업일지를 저장해주세요.`;
-      entry.scrollIntoView({block:'nearest'});
+      fillExercise(parsed, true);
     });
   };
   new MutationObserver(() => {
