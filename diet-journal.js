@@ -24,7 +24,7 @@
     if (/단백질|육류|축산|닭고기|닭가슴살|쇠고기|소고기|돼지고기|달걀|계란|두부|콩류|두유|견과/.test(text)) return 'protein';
     return 'grain';
   }
-  const foodIcon = (name, group='', extra='') => `<img class="diet-food-icon ${extra}" src="./assets/diet/${foodIconKey(name,group)}.svg" alt="" loading="lazy" width="54" height="54">`;
+  const foodIcon = (name, group='', extra='') => `<img class="diet-food-icon ${extra}" src="./assets/diet/${foodIconKey(name,group)}-clay.png" alt="" loading="lazy" width="54" height="54">`;
   const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
   const owner = () => session?.user?.id || 'guest';
   const scopedKey = (key,id=owner()) => `${key}:${id}`;
