@@ -1,8 +1,9 @@
-const CACHE_NAME = 'refit-shell-v131-encouragement-push-20261205';
+const CACHE_NAME = 'refit-shell-v132-home-entry-20261207';
 const SHELL_ASSETS = [
   './pacefit-services-core.js?v=20261117-services-1',
   './pacefit-services.js?v=20261205-encouragement-1',
   './pacefit-push.js?v=20261205-1',
+  './home-entry.css?v=20261207-1',
   './pacefit-services.css?v=20261117-services-1',
   './pacefit-depth.css?v=20261203-signup-flow-1',
   './navigation.css?v=20261121-report-nav-1',
@@ -52,7 +53,7 @@ const SHELL_ASSETS = [
   './assets/diet/fruit.svg',
   './assets/diet/seafood.svg',
   './assets/diet/dairy.svg',
-  './routine-by-part.js?v=20261205-part-screen-1',
+  './routine-by-part.js?v=20261207-home-entry-1',
   './workout-enhancements.js?v=20261125-1',
   './member-notifications.js?v=20261125-1',
   './calorie-estimate.js',
