@@ -34,11 +34,15 @@
       if (!item.field.isConnected) { mounted.delete(item); continue; }
       if (active?.button === item.button) continue;
       const needsServer = Boolean(window.RefitAccountSession?.user);
-      const available = needsServer ? Recorder?.canRecord() : Boolean(Recognition);
-      item.button.disabled = !available;
+      const available = Boolean(needsServer && Recorder?.canRecord());
+      item.button.disabled = false;
       item.consentLabel.hidden = !needsServer || !available;
-      item.button.textContent = available ? '🎙 음성으로 메모' : needsServer ? '음성 입력 준비 중' : '음성 입력 미지원';
-      if (needsServer && !available) status(item.entry, '서버 음성 인식 키 설정 전이에요. 키보드로 입력해주세요.');
+      item.button.textContent = available ? '🎙 음성으로 메모' : '키보드 마이크로 입력';
+      if (!available) status(item.entry, '입력칸을 연 뒤 휴대폰 키보드의 마이크를 눌러주세요.');
+      const help = item.entry.nextElementSibling;
+      if (help?.classList.contains('voice-journal-help')) help.textContent = available && needsServer
+        ? '녹음한 음성은 동의 후 OpenAI에 전송됩니다. 인식된 글은 확인·수정 후 저장됩니다.'
+        : '키보드 마이크로 입력한 글을 확인한 뒤 저장하세요. 페이스핏 자체 녹음은 사용하지 않습니다.';
     }
   }
   Recorder?.ready().then(refreshAvailability);
@@ -58,7 +62,7 @@
     button.textContent = Recorder?.canRecord() || Recognition ? '🎙 음성으로 메모' : '음성 입력 미지원';
     button.setAttribute('aria-label', `${fieldName} 음성 입력`);
     button.setAttribute('aria-pressed', 'false');
-    button.disabled = !(Recorder?.canRecord() || Recognition);
+    button.disabled = false;
     const label = document.createElement('span');
     label.className = 'voice-journal-status';
     label.setAttribute('role', 'status');
@@ -79,8 +83,7 @@
     refreshAvailability();
 
     button.addEventListener('click', () => {
-      if (window.RefitAccountSession?.user && !Recorder?.canRecord()) { status(entry, '서버 음성 인식 키 설정 전이에요. 키보드로 입력해주세요.'); return; }
-      if (!Recorder?.canRecord() && !Recognition) return;
+      if (!window.RefitAccountSession?.user || !Recorder?.canRecord()) { field.focus(); status(entry, '키보드가 열리면 키보드의 마이크를 눌러주세요.'); return; }
       if (active?.button === button) { stopActive(); return; }
       try {
         const AudioContext = window.AudioContext || window.webkitAudioContext;
