@@ -1,4 +1,4 @@
-const CACHE_NAME = 'refit-shell-v144-pose-detail-20261207';
+const CACHE_NAME = 'refit-shell-v145-pose-detail-20261207';
 const SHELL_ASSETS = [
   './pacefit-services-core.js?v=20261117-services-1',
   './pacefit-services.js?v=20261205-encouragement-1',
