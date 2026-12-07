@@ -1,4 +1,4 @@
-const CACHE_NAME = 'refit-shell-v154-detail-refresh-20261207';
+const CACHE_NAME = 'refit-shell-v155-detail-refresh-20261207';
 const SHELL_ASSETS = [
   './pacefit-services-core.js?v=20261117-services-1',
   './pacefit-services.js?v=20261205-encouragement-1',
@@ -13,7 +13,7 @@ const SHELL_ASSETS = [
   './pacefit-premium.css?v=20261121-management-1',
   './pacefit-unified-ui.css?v=20261203-calendar-fold-2',
   './pacefit-palette.css?v=20261204-1',
-  './pacefit-detail-refresh.css?v=20261207-detail-2',
+  './pacefit-detail-refresh.css?v=20261207-detail-3',
   './profile-onboarding.js?v=20261203-transitions-1',
   './pacefit-ui-details.js?v=20261207-home-entry-1',
   './prototype-planners.js?v=20261117-services-1',
