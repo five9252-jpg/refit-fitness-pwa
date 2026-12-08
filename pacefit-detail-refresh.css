@@ -45,3 +45,12 @@ body .trainer-panel .tw-member{background:var(--pf-detail-surface);border-color:
 body .trainer-panel .tw-member p,body .trainer-panel .tw-permission{color:var(--pf-detail-muted)}
 body .trainer-panel .tw-member strong{color:var(--pf-detail-ink)}
 @media(max-width:390px){body .diet-nutrient-value strong{font-size:19px}}
+
+/* Keep the starting weight beside its opt-in control on narrow screens. */
+body .exercise-recommendation{justify-self:start;width:max-content;max-width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:3px 8px;padding:8px 10px;border-radius:12px}
+body .exercise-recommendation .recommendation-label{min-width:0;font-size:11px;line-height:1.25}
+body .exercise-recommendation .recommendation-value{margin:0;font-size:16px;white-space:nowrap}
+body .exercise-recommendation .use-recommendation{display:inline-flex;align-items:center;gap:4px;margin:0;padding:5px 7px;border:1px solid #adcbbd;border-radius:8px;background:#f8fbf9;color:#12483e;font-size:11px;line-height:1.2;white-space:nowrap;cursor:pointer}
+body .exercise-recommendation .use-recommendation input{width:15px;height:15px;margin:0;accent-color:#14584b}
+body .exercise-recommendation details{grid-column:1/-1;margin-top:2px}
+body .exercise-recommendation details summary{font-size:10px}
