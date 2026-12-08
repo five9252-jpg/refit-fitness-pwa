@@ -43,6 +43,7 @@
   style.textContent += `.performance-period{display:flex;gap:7px;margin:10px 0 14px}.performance-period button{padding:8px 14px;border:1px solid #cadbd6;border-radius:999px;background:#fff;color:#15534d;font:inherit;font-size:12px;font-weight:800;cursor:pointer}.performance-period button[aria-pressed="true"]{background:#15534d;color:#fff}.journal-performance label[for="performanceExercise"]{display:block;margin-top:16px;font-size:12px;font-weight:800}.journal-performance #performanceExercise{width:100%;margin-top:6px}`;
   style.textContent += `.overall-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.overall-stats>div,.overall-chart,.overall-diet{min-width:0;padding:11px;border:1px solid #e1e9e5;border-radius:12px;background:#fff}.overall-stats small{display:block;color:#607a76;font-size:10px}.overall-stats strong{display:block;margin:4px 0;color:#123b3f;font-size:13px;overflow-wrap:anywhere}.overall-chart>strong,.overall-diet>strong{display:block;color:#123b3f;font-size:12px}.overall-chart>small,.overall-diet p{font-size:10px;color:#607a76}.overall-bars{display:flex;align-items:end;gap:4px;min-height:112px;margin:9px 0 3px}.overall-bar{display:grid;align-items:end;justify-items:center;flex:1;min-width:0}.overall-bar i{display:block;width:min(80%,28px);min-height:3px;border-radius:5px 5px 0 0}.overall-bar small{white-space:nowrap;font-size:9px;color:#68817b}.overall-bar-value{font-size:9px;color:#315d53}.performance-exercise-detail{border-top:1px solid #e0e9e4;padding-top:10px}.performance-exercise-detail>summary{cursor:pointer;color:#15534d;font-size:12px;font-weight:800}`;
   style.textContent += `.journal-overview{grid-template-columns:minmax(0,1fr);width:100%;max-width:100%;box-sizing:border-box}.journal-overview>.journal-calendar,.journal-overview>.journal-performance{width:100%;min-width:0;height:auto;box-sizing:border-box}.journal-performance>*{max-width:100%;min-width:0}.performance-charts,.performance-chart{min-width:0;max-width:100%}.journal-performance>summary{display:flex;align-items:center;gap:14px;min-height:48px;padding:8px 4px;line-height:1.45}`;
+  style.textContent += `.overall-chart-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:5px;border-radius:14px;background:#e7efec}.overall-chart-tabs button{min-width:0;min-height:40px;padding:7px 3px;border:0;border-radius:10px;background:transparent;color:#315d53;font:inherit;font-size:11px;font-weight:800;cursor:pointer}.overall-chart-tabs button[aria-selected="true"]{background:#15534d;color:#fff;box-shadow:0 2px 7px #123b3f25}.overall-chart-panel[hidden]{display:none!important}.overall-chart-panel>.overall-chart,.overall-chart-panel>.overall-diet{margin:0}`;
   document.head.append(style);
   const compactStyle=document.createElement('style');
   compactStyle.textContent=`.calendar-session-exercises{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}.calendar-session-exercises li{padding:8px 10px;border-radius:9px;background:#edf4f3}.log-exercise-block{margin:9px 0;padding:11px;border-radius:12px;background:#f0f5f6;border:1px solid #e2ebeb}.log-exercise-block summary{cursor:pointer;list-style:none}.log-exercise-block summary::-webkit-details-marker{display:none}.log-exercise-title{font-weight:850;color:#173c42}.log-exercise-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:9px 0}.log-exercise-stats span{padding:7px;border-radius:8px;background:#fff;text-align:center;font-size:11px}.log-exercise-stats b{display:block;font-size:13px;color:#173c42}.log-exercise-more{font-size:11px;color:#315d53}.log-exercise-block .log-set-row{padding:6px 8px;margin-top:4px;border-radius:7px;background:#fff}@media(max-width:520px){.log-exercise-stats span{font-size:10px}.log-exercise-stats b{font-size:12px}}`;
@@ -163,12 +164,28 @@
     $('#performanceExerciseCharts').innerHTML=points.length<2?`<p class="add-search-empty">${points.length?'같은 운동을 한 번 더 기록하면 종목별 변화가 나타나요.':'운동을 기록하면 종목별 변화가 나타나요.'}</p>`:chart('세트 최고 무게',points,'weight','kg')+chart('그 무게에서의 반복',points,'reps','회');
     renderOverallPerformance();
   }
-  let overallRenderId=0;
+  let overallRenderId=0,overallChart='sessions';
   const periodStart=date=>performancePeriod==='month'?new Date(date.getFullYear(),date.getMonth(),1):new Date(date.getFullYear(),date.getMonth(),date.getDate()-(date.getDay()+6)%7);
   const periodLabel=date=>performancePeriod==='month'?`${date.getMonth()+1}월`:`${date.getMonth()+1}/${date.getDate()}`;
   function bars(title,rows,key,unit,color){
     const max=Math.max(1,...rows.map(row=>row[key]||0));
     return `<section class="overall-chart"><strong>${title}</strong><div class="overall-bars" role="img" aria-label="${esc(rows.map(row=>`${periodLabel(parseISO(row.date))} ${Math.round(row[key]||0)}${unit}`).join(', '))}">${rows.map(row=>`<div class="overall-bar"><span class="overall-bar-value">${Math.round(row[key]||0)}</span><i style="height:${Math.max(3,Math.round((row[key]||0)/max*78))}px;background:${color}"></i><small>${periodLabel(parseISO(row.date))}</small></div>`).join('')}</div><small>${unit} · ${performancePeriod==='month'?'월별':'주별'} 합계${key==='dietKcal'?'(기록한 식단 기준)':''}</small></section>`;
+  }
+  function showOverallChart(){
+    const root=$('#performanceCharts');
+    root.querySelectorAll('[data-overall-chart]').forEach(button=>button.setAttribute('aria-selected',String(button.dataset.overallChart===overallChart)));
+    root.querySelectorAll('[data-overall-panel]').forEach(panel=>{panel.hidden=panel.dataset.overallPanel!==overallChart;});
+  }
+  function compactOverallCharts(){
+    const root=$('#performanceCharts');
+    const charts=[...root.querySelectorAll(':scope > .overall-chart')];
+    const diet=root.querySelector(':scope > .overall-diet');
+    if(charts.length!==2||!diet)return;
+    const tabs=document.createElement('div');tabs.className='overall-chart-tabs';tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','기록 그래프 선택');
+    tabs.innerHTML='<button type="button" role="tab" data-overall-chart="sessions">운동 횟수</button><button type="button" role="tab" data-overall-chart="kcal">운동 열량</button><button type="button" role="tab" data-overall-chart="diet">식단 열량</button>';
+    charts[0].before(tabs);
+    [charts[0],charts[1],diet].forEach((chart,i)=>{const panel=document.createElement('div');panel.className='overall-chart-panel';panel.dataset.overallPanel=['sessions','kcal','diet'][i];chart.before(panel);panel.append(chart);});
+    showOverallChart();
   }
   async function renderOverallPerformance(){
     const run=++overallRenderId,now=new Date(),periods=performancePeriod==='month'?6:8,rows=[];
@@ -189,7 +206,14 @@
     const dietAverage=current.dietDays.size?Math.round(current.dietKcal/current.dietDays.size):null;
     const names=[...current.exercises].slice(0,5).map(esc).join(' · ');
     $('#performanceCharts').innerHTML=`<div class="overall-stats"><div><small>이번 ${performancePeriod==='month'?'달':'주'} 운동</small><strong>${current.sessions}회${attainment!==null?` · 목표 ${attainment}%`:''}</strong></div><div><small>기록된 운동</small><strong>${current.exercises.size}종목 · ${current.sets}세트</strong></div><div><small>추정 소모 열량</small><strong>${Math.round(current.kcal).toLocaleString()}kcal</strong><small>${estimated.length?`열량 추정 기록 ${estimated.length}회만 합산`:'열량 추정 기록 없음'}</small></div><div><small>수행 기록 변화</small><strong>${compared.length?`${improved}/${compared.length}종목 기록 증가`:current.sessions?'비교할 이전 기록 없음':'이번 기간 기록 없음'}</strong></div></div><p class="performance-note">${names||'이 기간의 운동 기록이 없어요.'}${current.exercises.size>5?` 외 ${current.exercises.size-5}종목`:''}${prior?` · 이전 기간 ${prior.sessions}회 운동`:''}</p>${bars('운동 횟수',rows,'sessions','회','#15534d')}${bars('추정 운동 소모 열량',rows,'kcal','kcal','#69a89b')}<section class="overall-diet"><strong>식단 목표 달성 흐름</strong>${dietError?`<p>${esc(dietError)}</p>`:dietRows.length?`<p>이번 기간 열량 기록 ${current.dietDays.size}일 · 기록일 평균 ${dietAverage===null?'—':dietAverage.toLocaleString()+'kcal'}${target?` / 목표 ${target.kcal.toLocaleString()}kcal · ${dietAverage===null?'—':Math.round(dietAverage/target.kcal*100)+'%'}`:''}</p>${bars('식단 열량 기록',rows,'dietKcal','kcal','#a8b987')}`:'<p>이 기간에 확인할 수 있는 식단 기록이 없어요. 서버 저장을 사용하지 않는 계정은 다른 기기의 식단이 표시되지 않습니다.</p>'}</section><p class="performance-note">목표 달성률은 기록 횟수와 선택한 목표를 비교한 값입니다. 소모 열량은 저장된 추정값만 합산하며, 중량·반복 증가도 자세와 운동 조건에 따라 해석이 달라집니다.</p>`;
+    compactOverallCharts();
   }
+  $('#performanceCharts').addEventListener('click',event=>{
+    const button=event.target.closest('[data-overall-chart]');
+    if(!button)return;
+    overallChart=button.dataset.overallChart;
+    showOverallChart();
+  });
   $('#performanceExercise').onchange=event=>{chosenExercise=event.target.value;renderPerformance()};
   window.addEventListener('refit:session-ready',()=>setTimeout(renderPerformance,0));
   window.addEventListener('pacefit:diet-updated',renderPerformance);
@@ -218,6 +242,5 @@
   };
   window.renderPlan();window.renderLogs();
 })();
-
 
 
