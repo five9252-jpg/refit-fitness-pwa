@@ -33,7 +33,8 @@
   function prepareMember() {
     const meals = document.querySelector('#dietMeals');
     const adviceSection = document.querySelector('.diet-advice');
-    if (meals && adviceSection) meals.before(adviceSection);
+    const dietHeader = document.querySelector('#dietPage .diet-header');
+    if (dietHeader && adviceSection) dietHeader.after(adviceSection);
     fold(document.querySelector('.nutrition-targets'), '내 목표 칼로리', '목표 설정');
     fold(document.querySelector('#weeklyDietPlan'), '이번 주 식단표', '7일 계획');
     fold(document.querySelector('.diet-advice'), '식사 팁', '필요할 때 보기');
