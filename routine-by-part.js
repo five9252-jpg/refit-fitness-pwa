@@ -215,7 +215,7 @@
     const recordedPain = recommendation?.querySelector('.recommendation-label')?.textContent.includes('통증을 기록');
     if (!recommendation || recordedPain || suggested?.weight == null || !Number.isFinite(Number(suggested.weight))) return;
     const weight = Number(suggested.weight);
-    recommendation.innerHTML = `<div class="recommendation-label">트레이너가 제안한 시작 참고 무게</div><strong class="recommendation-value">${escapeText(weight)}kg</strong><p>지난 기록과 오늘 몸 상태를 확인하고, 실제 운동 무게는 직접 조절하세요.</p><button class="use-recommendation" type="button" data-use-recommendation="${escapeText(weight)}">트레이너 참고 무게 사용</button>`;
+    recommendation.innerHTML = `<div class="recommendation-label">트레이너 시작 참고 무게</div><strong class="recommendation-value">${escapeText(weight)}kg</strong><label class="use-recommendation"><input type="checkbox" data-use-recommendation="${escapeText(weight)}"><span>이 무게 사용</span></label><details><summary>무게 안내</summary><p>지난 기록과 오늘 몸 상태를 확인하고, 실제 운동 무게는 직접 조절하세요.</p></details>`;
   }
 
   window.renderPlan = function () {
