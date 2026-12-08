@@ -1,4 +1,4 @@
-const CACHE_NAME = 'refit-shell-v158-diet-weight-20261208';
+const CACHE_NAME = 'refit-shell-v159-summary-tabs-20261208';
 const SHELL_ASSETS = [
   './pacefit-services-core.js?v=20261117-services-1',
   './pacefit-services.js?v=20261205-encouragement-1',
@@ -53,8 +53,8 @@ const SHELL_ASSETS = [
   './voice-workout-entry.js?v=20261207-auto-fill-1',
   './pacefit-fold.js?v=20261208-diet-tips-first-1',
   './diet-journal.js?v=20261207-detail-2',
-  './diet-plan.js?v=20261121-management-1',
-  './diet-journal.css?v=20261207-detail-1',
+  './diet-plan.js?v=20261208-summary-tabs-1',
+  './diet-journal.css?v=20261208-summary-tabs-1',
   './docs/diet-guidance.md',
   './assets/diet/grain-clay.png',
   './assets/diet/protein-clay.png',
@@ -63,7 +63,7 @@ const SHELL_ASSETS = [
   './assets/diet/seafood-clay.png',
   './assets/diet/dairy-clay.png',
   './routine-by-part.js?v=20261208-compact-weight-1',
-  './workout-enhancements.js?v=20261207-journal-spacing-1',
+  './workout-enhancements.js?v=20261208-summary-tabs-1',
   './exercise-loop-videos.js?v=20261207-five-loops-1',
   './assets/exercises/videos/pacefit-squat-loop.mp4',
   './assets/exercises/videos/pacefit-squat-poster.jpg',
