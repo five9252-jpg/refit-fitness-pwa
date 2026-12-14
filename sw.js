@@ -1,4 +1,4 @@
-const CACHE_NAME = 'refit-shell-v160-workout-focus-20261214';
+const CACHE_NAME = 'refit-shell-v161-workout-focus-20261214';
 const SHELL_ASSETS = [
   './pacefit-services-core.js?v=20261117-services-1',
   './pacefit-services.js?v=20261205-encouragement-1',
@@ -64,8 +64,8 @@ const SHELL_ASSETS = [
   './assets/diet/dairy-clay.png',
   './routine-by-part.js?v=20261208-compact-weight-1',
   './workout-enhancements.js?v=20261208-summary-tabs-1',
-  './workout-focus.css?v=20261214-focus-1',
-  './workout-focus.js?v=20261214-focus-1',
+  './workout-focus.css?v=20261214-focus-2',
+  './workout-focus.js?v=20261214-focus-2',
   './exercise-loop-videos.js?v=20261207-five-loops-1',
   './assets/exercises/videos/pacefit-squat-loop.mp4',
   './assets/exercises/videos/pacefit-squat-poster.jpg',
