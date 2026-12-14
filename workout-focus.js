@@ -88,8 +88,9 @@
     direct.min = isWeight ? '0' : '1';
     direct.max = isWeight ? '1000' : '100';
     direct.step = String(step);
+    const suggested = isWeight ? Number(currentRow()?.querySelector('[data-use-recommendation]')?.dataset.useRecommendation) : Number(window.getCurrentRoutine?.(window.getPlan().split)?.find(item => item.name === currentRow()?.dataset.name)?.reps);
+    pickerValue = Number(pickerInput.value || (Number.isFinite(suggested) && suggested > 0 ? suggested : (isWeight ? 0 : 10)));
     direct.value = pickerInput.value;
-    pickerValue = Number(pickerInput.value || (isWeight ? 0 : 1));
     wheel.innerHTML = Array.from({length: Math.round(max / step) + (isWeight ? 1 : 0)}, (_, index) => {
       const value = isWeight ? index * step : index + 1;
       return `<button type="button" class="pf-number-option" role="option" data-value="${value}" aria-selected="${value === pickerValue}">${value}</button>`;
