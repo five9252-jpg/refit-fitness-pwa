@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>첫 운동 준비 · 페이스핏 OT</title><link rel="stylesheet" href="./ot-intake.css?v=20261216-ot-1"><script src="./backend-config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.8/dist/umd/supabase.js" defer></script><script src="./ot-intake.js?v=20261216-ot-1" defer></script></head>
+<body class="ot-page"><main><div class="ot-brand">PACEFIT · 첫 운동 준비</div><section class="ot-card"><p class="ot-small">가입 없이 작성 · 약 2분</p><h1 id="otTitle">담당 트레이너 확인 중…</h1><p>처음부터 잘할 필요 없어요. 목표와 어려운 점을 알려주시면 첫 운동을 준비하는 데 도움이 됩니다.</p><p class="ot-small">작성만으로 PT가 신청되거나 앱 계정이 만들어지지 않습니다.</p></section><p id="otMessage" class="ot-card ot-status" role="status" aria-live="polite"></p>
+<form id="otForm" hidden>
+<section class="ot-card"><h2>1. 어떤 운동을 하고 싶으세요?</h2>
+<label class="ot-field">이름 · 필수<input name="name" autocomplete="name" required maxlength="40"></label>
+<label class="ot-field">연락처 · 필수<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="20" placeholder="010-0000-0000"></label><p class="ot-small">담당 트레이너의 OT 일정 확인과 후속 운동 안내에 사용합니다.</p>
+<label class="ot-field">운동 목표 · 필수<textarea name="goal" required maxlength="500" placeholder="예: 체력을 기르고 혼자서도 운동하고 싶어요"></textarea></label>
+<label class="ot-field">운동 경험 · 필수<select name="experience" required><option value="">선택해주세요</option><option>처음</option><option>6개월 미만</option><option>6개월 이상</option></select></label>
+<label class="ot-field">운동 가능한 횟수 · 필수<select name="frequency" required><option value="">선택해주세요</option><option>주 1회</option><option>주 2회</option><option>주 3회 이상</option><option>아직 모름</option></select></label>
+<label class="ot-field">혼자 운동할 때 어려운 점 · 선택<textarea name="difficulty" maxlength="500" placeholder="예: 기구 사용이 어렵고 무엇부터 해야 할지 모르겠어요. 건강 정보는 아래 별도 항목에 적어주세요."></textarea></label></section>
+<section class="ot-card"><h2>2. 운동 전 참고할 점 · 선택</h2><p class="ot-small">선택하지 않아도 문진을 제출할 수 있습니다. 운동 시 주의가 필요한 건강·부상 정보만 적어주세요. 진단이나 처방을 위한 문진이 아닙니다.</p>
+<label class="ot-check"><input name="health_consent" type="checkbox"><span>건강·부상 참고사항을 담당 트레이너와 페이스핏에 제공하는 데 별도로 동의합니다. 목적은 OT 준비·운동 주의사항 확인이며, 보관·삭제 기준은 아래와 같습니다. 거부해도 기본 OT 신청에는 영향이 없습니다.</span></label>
+<label class="ot-field">건강·부상 참고사항<textarea name="health_note" disabled maxlength="500" placeholder="동의한 경우에만 입력할 수 있어요. 자세한 내용은 대면 상담으로 알려주셔도 됩니다."></textarea></label></section>
+<section class="ot-card"><h2>3. 확인하고 보내기</h2><div id="otPrivacy" class="ot-small"></div><label class="ot-check"><input name="basic_consent" type="checkbox" required><span>위 내용을 읽고 이름·연락처·운동 목표·경험·횟수·선택 작성한 어려움의 수집·이용 및 담당 트레이너 제공에 동의합니다. 필수 동의를 거부하면 온라인 제출이 어려우며 트레이너에게 직접 상담할 수 있습니다.</span></label>
+<label class="ot-honey" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label><button id="otSubmit" class="ot-action" type="submit">담당 트레이너에게 보내기</button><p class="ot-small">마케팅 수신 동의나 기존 회원의 운동·식단 공유 동의를 대신하지 않습니다.</p></section></form>
+<section id="otDone" class="ot-card" hidden tabindex="-1"><h2>첫 운동 준비가 접수됐어요</h2><p>담당 트레이너가 답변을 확인합니다. OT 일정이 자동 확정된 것은 아니므로 약속한 시간과 장소를 따로 확인해주세요.</p><p>수정·삭제가 필요하면 담당 트레이너 또는 아래 문의처로 연락해주세요. 다시 제출하지 않아도 됩니다.</p><p id="otDoneContact" class="ot-small"></p><a class="ot-secondary" href="./index.html">페이스핏 둘러보기</a><p class="ot-small">가입 후 문진이 자동 연결되지는 않습니다. 담당 트레이너에게 문진 작성 사실을 알려주세요.</p></section></main></body></html>

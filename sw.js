@@ -1,5 +1,8 @@
-const CACHE_NAME = 'refit-shell-v170-food-volume-20261216';
+const CACHE_NAME = 'refit-shell-v171-ot-intake-20261216';
 const SHELL_ASSETS = [
+  './ot-intake.css?v=20261216-ot-1',
+  './ot-intake.js?v=20261216-ot-1',
+  './ot-guide.html',
   './pacefit-services-core.js?v=20261117-services-1',
   './pacefit-services.js?v=20261216-guide-1',
   './pacefit-select-ui.css?v=20261216-select-1',
