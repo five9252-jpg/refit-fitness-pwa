@@ -348,6 +348,12 @@
       else { exerciseIndex = Math.min(exerciseIndex, Math.max(0, all.length - 1)); setIndex = 0; phase = 'set'; stopRest(); }
       completedSets = new WeakSet();
       all.forEach(row => row.querySelectorAll('.set-entry').forEach((set, i) => { if (progress.get(row.dataset.name)?.[i]) completedSets.add(set); }));
+      const addedIndex = all.findIndex(row => !progress.has(row.dataset.name));
+      if (addedIndex >= 0 && phase !== 'saved') {
+        // Adding to a session reopens its recording flow, including from the finish screen.
+        if (phase === 'finish') { exerciseIndex = addedIndex; setIndex = 0; phase = 'set'; stopRest(); }
+        started = true;
+      }
       if (phase === 'next' && !all[exerciseIndex + 1]) phase = 'finish';
     }
     requestAnimationFrame(update); return result;
