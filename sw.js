@@ -1,4 +1,4 @@
-const CACHE_NAME = 'refit-shell-v162-mobile-number-20261216';
+const CACHE_NAME = 'refit-shell-v163-mobile-number-20261216';
 const SHELL_ASSETS = [
   './pacefit-services-core.js?v=20261117-services-1',
   './pacefit-services.js?v=20261205-encouragement-1',
@@ -65,7 +65,7 @@ const SHELL_ASSETS = [
   './routine-by-part.js?v=20261216-mobile-number-1',
   './workout-enhancements.js?v=20261208-summary-tabs-1',
   './workout-focus.css?v=20261216-mobile-number-1',
-  './workout-focus.js?v=20261216-mobile-number-1',
+  './workout-focus.js?v=20261216-mobile-number-2',
   './exercise-loop-videos.js?v=20261207-five-loops-1',
   './assets/exercises/videos/pacefit-squat-loop.mp4',
   './assets/exercises/videos/pacefit-squat-poster.jpg',
