@@ -167,7 +167,7 @@
     if (fromHome) syncPartSelection();
   }
   function setMarkup(number, reps, weight = '', inherited = false) {
-    return `<div class="set-entry" data-set-number="${number}"><strong class="set-number">${number}세트</strong><label>무게 kg<input ${number === 1 ? 'data-weight' : ''} data-set-weight type="number" min="0" max="1000" step="0.5" value="${escapeText(weight)}" placeholder="무게" ${inherited ? 'disabled' : ''}></label><label>횟수<input data-set-reps type="number" min="1" max="100" step="1" value="${escapeText(reps)}" placeholder="횟수"></label>${number > 1 ? `<label class="set-same"><input data-same-weight type="checkbox" ${inherited ? 'checked' : ''}>이전 세트와 같은 무게</label>` : ''}</div>`;
+    return `<div class="set-entry" data-set-number="${number}"><strong class="set-number">${number}세트</strong><label>무게 kg<input ${number === 1 ? 'data-weight' : ''} data-set-weight type="number" inputmode="decimal" min="0" max="1000" step="0.5" value="${escapeText(weight)}" placeholder="무게" ${inherited ? 'disabled' : ''}></label><label>횟수<input data-set-reps type="number" inputmode="numeric" min="1" max="100" step="1" value="${escapeText(reps)}" placeholder="횟수"></label>${number > 1 ? `<label class="set-same"><input data-same-weight type="checkbox" ${inherited ? 'checked' : ''}>이전 세트와 같은 무게</label>` : ''}</div>`;
   }
   function setValue(row) {
     const input = row.querySelector('[data-set-weight]');
