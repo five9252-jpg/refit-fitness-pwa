@@ -5,6 +5,8 @@
 
   let started = false;
   let begun = false;
+  let saving = false;
+  let selectedEffort = '적당했어요';
   let exerciseIndex = 0;
   let setIndex = 0;
   let pickerInput = null;
@@ -89,13 +91,21 @@
       flow.innerHTML = `<p class="pf-flow-kicker">다음 운동 · ${exerciseIndex + 2}/${rows().length}</p><h3>${name}</h3>${preview}<p>${meta}</p><div class="pf-flow-actions"><button type="button" class="pf-flow-quiet" data-flow-detail>자세 보기</button><button type="button" class="pf-flow-primary" data-flow-next>이 운동 시작</button></div>`;
       return;
     }
-    const effort = document.querySelector('input[name="sessionEffort"]:checked')?.value || '적당했어요';
-    flow.innerHTML = `<p class="pf-flow-kicker">오늘 운동 완료</p><h3>운동 강도는 어땠나요?</h3><div class="pf-effort-choices">${[['쉬웠어요','쉬움'],['적당했어요','적당함'],['힘들었어요','어려움'],['통증이 있었어요','통증']].map(([value,label]) => `<button type="button" data-focus-effort="${value}" aria-pressed="${value === effort}">${label}</button>`).join('')}</div><p>선택한 강도는 다음 운동 추천에 참고해요.</p><button type="button" class="pf-flow-primary" data-flow-save>오늘 운동 기록 저장</button>`;
+    if (phase === 'decision') {
+      const more = sets().length < 30;
+      flow.innerHTML = `<p class="pf-flow-kicker">${escape(currentRow()?.dataset.name || '')} · ${completedSetsCount()}세트 완료</p><h3>이 운동을 더 할까요?</h3><div class="pf-flow-actions">${more ? '<button type="button" class="pf-flow-quiet" data-flow-extra>세트 추가</button>' : ''}<button type="button" class="pf-flow-primary" data-flow-done>${exerciseIndex + 1 < rows().length ? '다음 운동' : '운동 마치기'}</button></div>`;
+      return;
+    }
+    if (phase === 'saved') {
+      flow.innerHTML = '<p class="pf-flow-kicker">저장 완료</p><h3>오늘 운동 기록을 저장했어요.</h3><button type="button" class="pf-flow-primary" data-flow-record>운동 기록 보기</button>';
+      return;
+    }
+    flow.innerHTML = `<p class="pf-flow-kicker">오늘 운동 완료</p><h3>운동 강도는 어땠나요?</h3><div class="pf-effort-choices">${[['쉬웠어요','쉬움'],['적당했어요','적당함'],['힘들었어요','어려움'],['통증이 있었어요','통증']].map(([value,label]) => `<button type="button" data-focus-effort="${value}" aria-pressed="${value === selectedEffort}">${label}</button>`).join('')}</div><p>선택한 강도는 다음 운동 추천에 참고해요.</p><button type="button" class="pf-flow-primary" data-flow-save ${saving ? 'disabled' : ''}>${saving ? '저장 중…' : '오늘 운동 기록 저장'}</button>`;
   }
 
   const panel = document.createElement('div');
   panel.className = 'pf-focus-set-panel';
-  panel.innerHTML = '<p class="pf-focus-set-title"></p><div class="pf-focus-pickers"><button type="button" data-focus-pick="weight"><small>무게</small><strong>선택</strong></button><button type="button" data-focus-pick="reps"><small>횟수</small><strong>선택</strong></button></div><button type="button" class="pf-focus-complete">세트 완료</button><p class="pf-focus-set-help">숫자를 직접 입력하거나 원하는 값을 눌러 선택하세요.</p>';
+  panel.innerHTML = '<p class="pf-focus-set-title"></p><div class="pf-focus-pickers"><button type="button" data-focus-pick="weight"><small>무게</small><strong>선택</strong></button><button type="button" data-focus-pick="reps"><small>횟수</small><strong>선택</strong></button></div><button type="button" class="pf-focus-complete">세트 완료</button><button type="button" class="pf-focus-skip">이 운동 마치기</button><p class="pf-focus-set-help">숫자를 직접 입력하거나 원하는 값을 눌러 선택하세요.</p>';
 
   const dialog = document.createElement('div');
   dialog.className = 'pf-number-backdrop';
@@ -108,12 +118,13 @@
   const pickerLabel = dialog.querySelector('#pfNumberTitle');
 
   function closePicker() { dialog.hidden = true; pickerInput = null; clearTimeout(scrollTimer); }
+  function completedSetsCount() { return sets().filter(set => completedSets.has(set)).length; }
   function update() {
     const all = rows();
     const nextRoutineKey = `${window.getPlan?.().split || ''}:${all.map(row => row.dataset.name).join('|')}`;
-    if (routineKey && routineKey !== nextRoutineKey) { exerciseIndex = 0; setIndex = 0; phase = 'set'; begun = false; completedSets = new WeakSet(); stopRest(); }
+    if (routineKey && routineKey !== nextRoutineKey) { exerciseIndex = 0; setIndex = 0; if (phase !== 'saved') { phase = 'set'; begun = false; } completedSets = new WeakSet(); stopRest(); }
     routineKey = nextRoutineKey;
-    if (!all.length) started = false;
+    if (!all.length && phase !== 'saved') started = false;
     exerciseIndex = Math.max(0, Math.min(exerciseIndex, all.length - 1));
     if (started && all[exerciseIndex]) {
       const active = all[exerciseIndex];
@@ -127,6 +138,7 @@
       controls.querySelector('.pf-focus-progress').textContent = `${exerciseIndex + 1}/${all.length}종목`;
       controls.querySelector('.pf-focus-title').textContent = active.dataset.name || '';
       panel.querySelector('.pf-focus-set-title').textContent = `${setIndex + 1}세트`;
+      panel.querySelector('.pf-focus-skip').textContent = exerciseIndex + 1 < all.length ? '다음 운동으로' : '운동 마치기';
       panel.querySelector('[data-focus-pick="weight"] strong').textContent = weight?.value !== '' ? `${weight?.value || '0'}kg` : '무게 선택';
       panel.querySelector('[data-focus-pick="reps"] strong').textContent = reps?.value ? `${reps.value}회` : '횟수 선택';
       panel.querySelector('[data-focus-pick="weight"]').disabled = !!weight?.disabled;
@@ -146,7 +158,7 @@
     startButton.hidden = started || !all.length;
     toolbar.hidden = !started;
     roster.hidden = started || !all.length;
-    if (!started && all.length) roster.innerHTML = `<p class="pf-review-title">오늘 운동 목록 <small>${all.length}개</small></p>${all.map((row, index) => `<article class="pf-review-item"><strong>${index + 1}. ${escape(row.dataset.name || '')}</strong><small>${escape(row.querySelector('.exercise-meta')?.textContent || '')}</small><div><button type="button" data-review-detail="${index}">자세 보기</button><button type="button" data-review-remove="${index}">빼기</button></div></article>`).join('')}`;
+    if (!started && all.length) roster.innerHTML = `<p class="pf-review-title">오늘 운동 목록 <small>${all.length}개</small></p>${all.map((row, index) => { const media = row.querySelector('.exercise-sketch'); const src = media?.getAttribute('src'); return `<article class="pf-review-item">${src ? `<img class="pf-review-image" src="${escape(src)}" alt="${escape(row.dataset.name || '')} 자세 이미지">` : ''}<div class="pf-review-copy"><strong>${index + 1}. ${escape(row.dataset.name || '')}</strong><small>${escape(row.querySelector('.exercise-meta')?.textContent || '')}</small><div class="pf-review-actions"><button type="button" data-review-detail="${index}">자세 보기</button><button type="button" data-review-up="${index}" ${index === 0 ? 'disabled' : ''}>위로</button><button type="button" data-review-down="${index}" ${index === all.length - 1 ? 'disabled' : ''}>아래로</button><button type="button" data-review-remove="${index}">빼기</button></div></div></article>`; }).join('')}`;
     renderPhase();
   }
 
@@ -221,7 +233,7 @@
       startRest();
       return;
     }
-    phase = exerciseIndex + 1 < rows().length ? 'next' : 'finish';
+    phase = 'decision';
     update();
     card.scrollIntoView({block: 'start', behavior: 'smooth'});
   }
@@ -229,8 +241,11 @@
   controls.addEventListener('click', event => {
     const detail = event.target.closest('[data-review-detail]');
     const remove = event.target.closest('[data-review-remove]');
+    const moveUp = event.target.closest('[data-review-up]');
+    const moveDown = event.target.closest('[data-review-down]');
     if (detail) { rows()[Number(detail.dataset.reviewDetail)]?.querySelector('[data-exercise-detail], .exercise-detail-link')?.click(); return; }
     if (remove) { rows()[Number(remove.dataset.reviewRemove)]?.querySelector('.remove-routine-exercise')?.click(); requestAnimationFrame(update); return; }
+    if (moveUp || moveDown) { const button = moveUp || moveDown; window.PacefitMoveExercise?.(rows()[Number(button.dataset.reviewUp ?? button.dataset.reviewDown)]?.dataset.name, moveUp ? -1 : 1); return; }
     if (event.target.closest('.pf-focus-start')) { started = true; phase = 'set'; if (!begun) { exerciseIndex = 0; setIndex = 0; completedSets = new WeakSet(); } begun = true; update(); card.scrollIntoView({block: 'start', behavior: 'smooth'}); }
     else if (event.target.closest('.pf-focus-end')) { started = false; phase = 'set'; stopRest(); update(); card.scrollIntoView({block: 'start', behavior: 'smooth'}); }
   });
@@ -252,14 +267,27 @@
       phase = 'set'; update(); card.scrollIntoView({block: 'start', behavior: 'smooth'});
       return;
     }
-    const effort = event.target.closest('[data-focus-effort]');
-    if (effort) {
-      const radio = [...document.querySelectorAll('input[name="sessionEffort"]')].find(input => input.value === effort.dataset.focusEffort);
-      if (radio) { radio.checked = true; radio.dispatchEvent(new Event('change', {bubbles: true})); renderPhase(); }
+    if (event.target.closest('[data-flow-extra]')) {
+      const section = currentRow()?.querySelector('.exercise-actual');
+      section?.querySelector('.set-add')?.click();
+      setIndex = sets().length - 1;
+      startRest();
       return;
     }
-    if (event.target.closest('[data-flow-save]')) { started = false; begun = false; phase = 'set'; update(); document.getElementById('saveWorkout')?.click(); }
+    if (event.target.closest('[data-flow-done]')) { phase = exerciseIndex + 1 < rows().length ? 'next' : 'finish'; update(); return; }
+    if (event.target.closest('[data-flow-record]')) { document.querySelector('.pf-bottom-nav [data-view-target="journal"], .pace-nav [data-view-target="journal"]')?.click(); return; }
+    const effort = event.target.closest('[data-focus-effort]');
+    if (effort) {
+      selectedEffort = effort.dataset.focusEffort;
+      const radio = [...document.querySelectorAll('input[name="sessionEffort"]')].find(input => input.value === effort.dataset.focusEffort);
+      if (radio) { radio.checked = true; radio.dispatchEvent(new Event('change', {bubbles: true})); }
+      renderPhase();
+      return;
+    }
+    if (event.target.closest('[data-flow-save]') && !saving) { saving = true; renderPhase(); const radio = [...document.querySelectorAll('input[name="sessionEffort"]')].find(input => input.value === selectedEffort); if (radio) radio.checked = true; awaitSave(); }
   });
+  async function awaitSave() { try { await document.getElementById('saveWorkout')?.onclick?.(); } catch { window.toast?.('저장하지 못했어요. 다시 시도해주세요.'); } finally { saving = false; if (phase !== 'saved') renderPhase(); } }
+  window.addEventListener('pacefit:workout-saved', () => { phase = 'saved'; begun = false; saving = false; update(); card.scrollIntoView({block:'start',behavior:'smooth'}); });
   flow.addEventListener('change', event => {
     if (!event.target.matches('.pf-rest-custom input')) return;
     const value = Number(event.target.value);
@@ -271,6 +299,7 @@
     const pick = event.target.closest('[data-focus-pick]');
     if (pick) openPicker(pick.dataset.focusPick);
     else if (event.target.closest('.pf-focus-complete')) completeSet();
+    else if (event.target.closest('.pf-focus-skip')) { phase = exerciseIndex + 1 < rows().length ? 'next' : 'finish'; update(); card.scrollIntoView({block:'start',behavior:'smooth'}); }
   });
   wheel.addEventListener('scroll', () => { clearTimeout(scrollTimer); scrollTimer = setTimeout(pickFromScroll, 80); }, {passive: true});
   wheel.addEventListener('click', event => { const option = event.target.closest('[data-value]'); if (!option) return; option.scrollIntoView({block: 'center', behavior: 'smooth'}); pickerValue = Number(option.dataset.value); direct.value = option.dataset.value; });

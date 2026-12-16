@@ -259,6 +259,17 @@
     });
   };
 
+  window.PacefitMoveExercise = (name, direction) => {
+    const part = window.getPlan().split, items = [...window.getCurrentRoutine(part)];
+    const index = items.findIndex(item => item.name === name), next = index + direction;
+    if (index < 0 || next < 0 || next >= items.length) return false;
+    captureDrafts();
+    [items[index], items[next]] = [items[next], items[index]];
+    const current = state();
+    const key = part === '조합' ? `조합:${(current.routineChoice?.parts || []).filter(value => bodyParts.includes(value)).join('|')}` : part;
+    return window.commitState({...current, routineEdits:{...(current.routineEdits || {}), [key]:items.map(item => ({name:item.name,sets:item.sets,reps:item.reps}))}}, '운동 순서를 바꿨어요.');
+  };
+
   window.renderLogs = function () {
     oldRenderLogs();
     const logs = state().logs || [];
@@ -365,6 +376,7 @@
     window.PacefitCalories?.afterSave(log);
     window.renderPlan();
     if (photos.error) window.toast('운동 기록은 저장했지만 사진은 저장되지 않았어요.');
+    window.dispatchEvent(new CustomEvent('pacefit:workout-saved', {detail:{logId:log.id}}));
     if (!profile && !current.onboardingSkipped) window.openProfile();
   };
 
