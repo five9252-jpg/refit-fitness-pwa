@@ -14,6 +14,8 @@
   const $ = id => document.getElementById(id);
   const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const showNutrient = (value, digits=1) => value === null || value === undefined || !Number.isFinite(Number(value)) ? '정보 없음' : Number(value).toFixed(digits);
+  const foodKind = f => f.kind==='cooked'?'조리 음식':f.kind==='raw'?'원재료 · 조리 상태 확인':f.kind==='processed'?'가공식품':'식품';
+  const foodMeta = f => [foodKind(f),f.manufacturer,f.origin,f.method?`자료: ${f.method}`:'',f.source_date?`기준일 ${f.source_date}`:'기준일 미확인'].filter(Boolean).join(' · ');
   function foodIconKey(name='', group='') {
     const text = `${name} ${group}`.toLowerCase();
     if (/과일|사과|배$|바나나|귤|오렌지|포도|딸기|수박|복숭아/.test(text)) return 'fruit';
@@ -55,7 +57,7 @@
     if(!name){toast('음식 이름을 입력하거나 검색 결과를 선택해 주세요.');return false;}
     if(!raw||!Number.isFinite(amount)||amount<=0||amount>10000){toast('먹은 양을 1~10000g 사이로 입력해 주세요.');return false;}
     const nutrients=selectedFood?Object.fromEntries(['kcal','protein','carbs','fat'].map(k=>[k,selectedFood[k]==null?null:Number(selectedFood[k])*amount/100])):{};
-    draftFoods.push({name,amount,code:selectedFood?.code||null,source:selectedFood?.source||null,nutrients});
+    draftFoods.push({name,amount,code:selectedFood?.code||null,source:selectedFood?.source||null,sourceDate:selectedFood?.source_date||null,sourceVersion:selectedFood?.source_version||null,kind:selectedFood?.kind||null,nutrients});
     selectedFood=null;$('dietFood').value='';$('dietAmount').value='';$('dietFoodSearch').value='';$('dietSearchResults').innerHTML='';$('dietSelectedFoods').innerHTML='';renderDraftFoods();$('dietFoodSearch').focus();return true;
   }
   const aiConfigured = () => window.REFIT_CONFIG?.features?.dietPhotoAnalysisEnabled === true;
@@ -79,7 +81,7 @@
       if (requestId !== searchSeq || !current(context)) return;
       if(error) throw error;
       const foods=Array.isArray(data?.foods)?data.foods:[];
-      results.innerHTML=foods.length?foods.map((f,i)=>`<button type="button" class="diet-search-result" data-food-index="${i}">${foodIcon(f.name,f.group)}<span class="diet-search-result-copy"><strong>${escape(f.name)}</strong><small>${escape(f.source || 'K-FIND')} · 100g ${showNutrient(f.kcal,0)}kcal · P ${showNutrient(f.protein)}g · C ${showNutrient(f.carbs)}g · F ${showNutrient(f.fat)}g</small></span></button>`).join(''):'<p class="diet-empty">검색 결과가 없습니다. 직접 입력해 기록할 수 있어요.</p>';
+      results.innerHTML=foods.length?foods.map((f,i)=>`<button type="button" class="diet-search-result" data-food-index="${i}">${foodIcon(f.name,f.group)}<span class="diet-search-result-copy"><strong>${escape(f.name)}</strong><small>${escape(foodMeta(f))}</small><small>${escape(f.source || 'K-FIND')} · 100g ${showNutrient(f.kcal,0)}kcal · P ${showNutrient(f.protein)}g · C ${showNutrient(f.carbs)}g · F ${showNutrient(f.fat)}g</small></span></button>`).join(''):'<p class="diet-empty">검색 결과가 없습니다. 직접 입력해 기록할 수 있어요.</p>';
       results._foods=foods;
     } catch { if (requestId === searchSeq && current(context)) results.innerHTML='<p class="diet-empty">식품 DB를 아직 사용할 수 없습니다. 관리자 설정 후 이용하거나 음식명을 직접 입력해 주세요.</p>'; }
   }
@@ -125,7 +127,7 @@
     for(const row of rows.filter(item=>item.photoId&&!item.server)){try{const saved=await photoGet(row.photoId,context.id);if(!current(context)||ticket!==renderSeq)return;const host=root.querySelector(`[data-photo-host="${CSS.escape(row.id)}"]`);if(saved?.blob&&host){const img=document.createElement('img');img.className='diet-entry-photo';img.alt=`${row.food||'식단'} 사진`;img.src=URL.createObjectURL(saved.blob);urls.push(img.src);host.prepend(img);}}catch{}}
     if(!current(context)||ticket!==renderSeq)return;
     $('dietStorageNote').textContent=lastLoadError?`서버 식단 기록을 불러오지 못했습니다: ${lastLoadError}`:cloudReady()?'식단 기록과 사진은 계정 서버에 저장됩니다. 오늘 기록을 보여줍니다. 연결된 트레이너에게는 별도 공유 설정을 켠 경우에만 표시됩니다.':session?'서버 저장 동의가 꺼져 있어 식단 기록과 사진은 이 브라우저에 저장됩니다.':'로그인 전에는 식단 기록과 사진이 이 브라우저에 저장됩니다.';
-    $('dietDbStatus').textContent=foodSearchConfigured()?'공식 K-FIND 검색 결과를 고르면 기준량에 맞춰 영양 합계에 반영합니다. 직접 입력 음식은 합계에서 제외됩니다.':'공식 K-FIND 데이터 동기화와 검색 함수 배포 후 영양 합계가 활성화됩니다.';
+    $('dietDbStatus').textContent=foodSearchConfigured()?'공식 K-FIND의 g 기준 자료입니다. 생재료와 조리 음식, 제품명을 확인하세요. ml 기준 자료는 제외하며 직접 입력 음식은 영양 합계에 포함되지 않습니다.':'공식 K-FIND 데이터 동기화와 검색 함수 배포 후 영양 합계가 활성화됩니다.';
     $('dietServerConsent').checked=consent().server;
   }
   window.addEventListener('pacefit:weekly-plan-updated',()=>{if(!backdrop.classList.contains('open'))render();});
@@ -151,7 +153,7 @@
       assertCurrent(context);localStorage.setItem(scopedKey(CONSENT_KEY,context.id),JSON.stringify(next));$('dietConsentBackdrop').classList.remove('open');assertCurrent(context);await render();if(current(context))toast(next.server?'서버 저장 동의를 적용했습니다.':'기기 저장으로 전환했습니다.');return;
     }
     if(event.target.closest('#dietDeleteServer')){if(!session||!window.confirm('서버에 저장된 식단 기록과 사진을 모두 삭제할까요? 삭제 후 복구할 수 없습니다.'))return;const button=$('dietDeleteServer');button.disabled=true;try{const {data,error}=await context.client.from('diet_entries').select('id,photo_path').eq('user_id',context.id);assertCurrent(context);if(error)throw error;const paths=(data||[]).map(row=>row.photo_path).filter(Boolean);if(paths.length){const {error:photoError}=await context.client.storage.from('diet-photos').remove(paths);assertCurrent(context);if(photoError)throw photoError;}if(data?.length){const {error:deleteError}=await context.client.from('diet_entries').delete().eq('user_id',context.id);assertCurrent(context);if(deleteError)throw deleteError;}$('dietConsentBackdrop').classList.remove('open');assertCurrent(context);await render();if(current(context))toast('서버 식단 기록과 사진을 삭제했습니다.');}catch{toast('서버 기록 삭제에 실패했습니다. 데이터베이스 설정을 확인해주세요.');}finally{button.disabled=false;}return;}
-    const foodButton=event.target.closest('[data-food-index]');if(foodButton){const results=$('dietSearchResults'),foods=results._foods||[];selectedFood=foods[Number(foodButton.dataset.foodIndex)]||null;if(selectedFood){clearTimeout(searchTimer);searchSeq++;$('dietFoodSearch').value=selectedFood.name;$('dietFood').value=selectedFood.name;results.innerHTML='';results._foods=[];$('dietSelectedFoods').innerHTML=`<div class="diet-selected-chip">선택: ${escape(selectedFood.name)} · 100g 기준 영양정보 <button type="button" id="clearSelectedFood">변경</button></div>`;$('dietAmount').focus();}return;}
+    const foodButton=event.target.closest('[data-food-index]');if(foodButton){const results=$('dietSearchResults'),foods=results._foods||[];selectedFood=foods[Number(foodButton.dataset.foodIndex)]||null;if(selectedFood){clearTimeout(searchTimer);searchSeq++;$('dietFoodSearch').value=selectedFood.name;$('dietFood').value=selectedFood.name;results.innerHTML='';results._foods=[];$('dietSelectedFoods').innerHTML=`<div class="diet-selected-chip">선택: ${escape(selectedFood.name)} · ${escape(foodKind(selectedFood))} · 100g 기준 영양정보 <button type="button" id="clearSelectedFood">변경</button></div>`;$('dietAmount').focus();}return;}
     if(event.target.closest('#clearSelectedFood')){selectedFood=null;$('dietFoodSearch').value='';$('dietFood').value='';$('dietSelectedFoods').innerHTML='';$('dietFoodSearch').focus();return;}
     if(event.target.closest('#dietAddFood')){addDraftFood();return;}
     const draftRemove=event.target.closest('[data-draft-remove]');if(draftRemove){draftFoods.splice(Number(draftRemove.dataset.draftRemove),1);renderDraftFoods();return;}
@@ -215,5 +217,6 @@
   window.dispatchEvent(new Event('pacefit:diet-updated'));
   render();renderTargets();
 })();
+
 
 

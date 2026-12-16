@@ -1,4 +1,4 @@
-const CACHE_NAME = 'refit-shell-v168-journal-after-save-20261216';
+const CACHE_NAME = 'refit-shell-v169-food-quality-20261216';
 const SHELL_ASSETS = [
   './pacefit-services-core.js?v=20261117-services-1',
   './pacefit-services.js?v=20261216-guide-1',
@@ -54,8 +54,8 @@ const SHELL_ASSETS = [
   './voice-journal.js?v=20261207-keyboard-1',
   './voice-workout-entry.js?v=20261207-auto-fill-1',
   './pacefit-fold.js?v=20261208-diet-tips-first-1',
-  './diet-journal.js?v=20261207-detail-2',
-  './diet-plan.js?v=20261208-summary-tabs-1',
+  './diet-journal.js?v=20261216-food-quality-1',
+  './diet-plan.js?v=20261216-food-quality-1',
   './diet-journal.css?v=20261208-summary-tabs-1',
   './docs/diet-guidance.md',
   './assets/diet/grain-clay.png',
@@ -173,3 +173,13 @@ self.addEventListener('notificationclick', (event) => {
     return self.clients.openWindow(url);
   })());
 });
+
+
+
+
+
+
+
+
+
+

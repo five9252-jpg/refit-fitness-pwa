@@ -6,7 +6,7 @@ const num = (value: unknown) => {
   if (value === null || value === undefined) return null;
   const raw = String(value).trim();
   if (!raw || /^(?:-|—|n\/?a|null|해당없음)$/i.test(raw)) return null;
-  const match = raw.replace(/,/g, '').match(/^[+-]?(?:\d+\.?\d*|\.\d+)/);
+  const match = raw.replace(/,/g, '').match(/^[+-]?(?:\d+\.?\d*|\.\d+)$/);
   if (!match) return null;
   const parsed = Number(match[0]);
   return Number.isFinite(parsed) ? parsed : null;
@@ -56,7 +56,7 @@ Deno.serve(async req => {
   const dataset: Dataset = body.dataset === 'raw' ? 'raw' : 'processed';
   const start = Number(body.start) || 1;
   let page = Math.max(1, Math.floor(Number(body.page) || Math.ceil(start / 100)));
-  let total = 0, imported = 0;
+  let total = 0, imported = 0, skipped = 0;
   const keyNames = dataset === 'raw'
     ? ['FOOD_SAFETY_RAW_API_KEY', 'FOOD_SAFETY_API_KEY', 'FOOD_SAFETY_API_KEY1']
     : ['FOOD_SAFETY_API_KEY', 'FOOD_SAFETY_API_KEY1'];
@@ -85,21 +85,24 @@ Deno.serve(async req => {
       const unit = unitMatch?.[2]?.toLowerCase();
       // The current meal logger records grams. Keep millilitre-based entries out
       // until the product supports volume units rather than silently treating ml as g.
-      if (unit !== 'g') return null;
+      if (unit !== 'g') { skipped++; return null; }
       const serving = num(unitMatch?.[1]);
       const sourceCode = pick(row, 'foodCd', 'foodCode'), name = pick(row, 'foodNm', 'foodName');
       // Raw and processed datasets can have overlapping source codes. Keep raw
       // rows in a separate key namespace without rewriting existing processed IDs.
       const code = sourceCode && dataset === 'raw' ? `R:${String(sourceCode)}` : sourceCode;
-      if (!code || !name || !serving || serving <= 0) return null;
+      if (!code || !name || !serving || serving <= 0) { skipped++; return null; }
       const sourceDate = String(pick(row, 'crtrYmd', 'crtYmd') || '').replace(/^(\d{4})(\d{2})(\d{2})$/, '$1-$2-$3');
       return {
         food_code: String(code), food_name: String(name), food_group: String(pick(row, 'typeNm', 'foodLv3Nm', 'foodLv4Nm', 'foodCat1Nm', 'foodCat2Nm', 'foodCat3Nm', 'foodCat4Nm') || ''),
         serving_g: serving, kcal: num(pick(row, 'enerc')), carbs: num(pick(row, 'chocdf')), protein: num(pick(row, 'prot')), fat: num(pick(row, 'fatce')),
+        food_kind: dataset, food_origin: pick(row, 'foodOriginNm'), manufacturer: pick(row, 'mkrNm', 'companyNm'),
+        source_url: dataset === 'raw' ? 'https://www.data.go.kr/data/15100065/standard.do' : 'https://www.data.go.kr/data/15100066/standard.do',
+        source_method: pick(row, 'crtMthNm'), updated_at: new Date().toISOString(),
         source_name: dataset === 'raw'
           ? '공공데이터포털·전국통합식품영양성분정보(원재료성식품)'
           : '공공데이터포털·식품의약품안전처 식품영양성분DB(가공식품)',
-        source_updated_at: /^\d{4}-\d{2}-\d{2}$/.test(sourceDate) ? sourceDate : new Date().toISOString().slice(0, 10)
+        source_updated_at: /^\d{4}-\d{2}-\d{2}$/.test(sourceDate) && !Number.isNaN(Date.parse(sourceDate)) ? sourceDate : null
       };
     }).filter((row): row is NonNullable<typeof row> => !!row);
     // A public-data page may repeat a food code. PostgreSQL rejects an upsert
@@ -113,8 +116,9 @@ Deno.serve(async req => {
       }
       imported += uniqueRows.length;
     }
-    if (!result.rows.length || (total && page * 100 >= total)) return Response.json({ dataset, imported, nextPage: null, nextStart: null, total }, { headers: cors });
+    if (!result.rows.length || (total && page * 100 >= total)) return Response.json({ dataset, imported, skipped, nextPage: null, nextStart: null, total }, { headers: cors });
     page++;
   }
-  return Response.json({ dataset, imported, nextPage: page, nextStart: (page - 1) * 100 + 1, total }, { headers: cors });
+  return Response.json({ dataset, imported, skipped, nextPage: page, nextStart: (page - 1) * 100 + 1, total }, { headers: cors });
 });
+
