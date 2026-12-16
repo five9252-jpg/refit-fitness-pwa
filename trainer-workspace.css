@@ -48,8 +48,6 @@
 #trainerContent .class-lesson-editor .class-editor-section{background:#faf9f3;color:#173c39}
 #trainerContent .class-lesson-editor .class-editor-section h4{color:#173c39}
 #trainerContent .class-lesson-editor .class-editor-section p,#trainerContent .class-lesson-editor .class-favorite-exercises small{color:#48635b}
-
-
 /* Inline private announcement attachments */
 .notice-attachment{margin:14px 0;min-width:0;padding:10px;border:1px solid #adc5bf;border-radius:16px;background:#e2ece8}
 .notice-attachment [data-notice-preview]{display:block;width:100%;max-height:65dvh;object-fit:contain;border-radius:10px;background:#102f30}
@@ -58,3 +56,27 @@
 .notice-attachment-name{flex:1 1 160px;overflow-wrap:anywhere;font-size:12px}
 .notice-attachment [data-notice-status]{flex-basis:100%;font-size:12px;line-height:1.6}
 .notice-attachment [hidden]{display:none}
+/* Lesson focus: supporting notes and media live in a returnable sheet. */
+.trainer-panel:has(.class-journal-form)>.trainer-head,
+.trainer-panel:has(.class-journal-form)>.trainer-bottom-nav{display:none!important}
+body:has(.class-journal-form) .ps-launch,
+body:has(.class-journal-form) .pf-bottom-nav,
+body:has(.class-journal-form) .pace-quick-add{display:none!important}
+.class-journal-form>.class-editor-section .class-exercise-note,
+.class-journal-form>.class-editor-section .voice-journal{display:none!important}
+.class-journal-form{padding-bottom:85px}
+.class-extras-launch{position:fixed;right:max(16px,calc((100vw - 940px)/2));bottom:max(24px,env(safe-area-inset-bottom));display:block;z-index:200;border:1px solid #73978d;border-radius:18px;padding:14px 18px;background:#174f47;color:white;box-shadow:0 5px 20px #082e2930;font-weight:700}
+.class-extras-dialog{box-sizing:border-box;width:min(600px,calc(100vw - 24px));max-height:calc(100dvh - 32px);overflow:auto;border:1px solid #a4bdb4;border-radius:24px;padding:20px;background:#e5eeea;color:#153e38;overscroll-behavior:contain}
+.class-extras-dialog::backdrop{background:#072c28a8}
+.class-extras-dialog header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.class-extras-dialog h3{margin:0;font-size:20px;color:#153e38}
+.class-extras-dialog p{font-size:13px;color:#48685f}
+.class-extras-dialog .trainer-field{display:grid;gap:8px;margin:16px 0;color:#153e38}
+.class-extras-dialog textarea{width:100%;box-sizing:border-box;min-height:90px;padding:12px;border:1px solid #9ebbb1;border-radius:12px;background:#fff;color:#153e38;font-size:16px}
+.class-extras-dialog [hidden]{display:none!important}
+.class-extras-dialog button{min-height:44px;border:1px solid #8caca1;border-radius:12px;padding:10px 14px;background:#f3f8f5;color:#153e38}
+.class-extras-dialog footer{position:sticky;bottom:-20px;padding:12px 0 max(12px,env(safe-area-inset-bottom));background:#e5eeea}
+.class-extras-dialog footer button{width:100%;background:#174f47;color:white}
+.class-media-item video,.class-media-item img{width:100%;max-height:260px;object-fit:contain;border-radius:12px}
+.class-extras-dialog [data-extra-error]{color:#9c2828}
+

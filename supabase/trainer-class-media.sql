@@ -4,9 +4,9 @@ create table if not exists public.trainer_lesson_media (
   session_id uuid not null,
   trainer_id uuid not null,
   member_id uuid not null,
-  kind text not null check (kind in ('photo','handwriting')),
+  kind text not null check (kind in ('photo','handwriting','video')),
   object_path text not null unique,
-  mime_type text not null check (mime_type in ('image/jpeg','image/png','image/webp')),
+  mime_type text not null check (mime_type in ('image/jpeg','image/png','image/webp','video/mp4','video/webm','video/quicktime')),
   file_name text not null default '' check (char_length(file_name) <= 255),
   status text not null default 'pending' check (status in ('pending','ready')),
   created_at timestamptz not null default now(),
@@ -14,7 +14,7 @@ create table if not exists public.trainer_lesson_media (
     references public.trainer_class_sessions(id,trainer_id,member_id) on delete cascade,
   check (
     object_path = trainer_id::text || '/' || session_id::text || '/' || id::text ||
-    case mime_type when 'image/jpeg' then '.jpg' when 'image/png' then '.png' when 'image/webp' then '.webp' end
+    case mime_type when 'image/jpeg' then '.jpg' when 'image/png' then '.png' when 'image/webp' then '.webp' when 'video/mp4' then '.mp4' when 'video/webm' then '.webm' when 'video/quicktime' then '.mov' end
   )
 );
 create index if not exists trainer_lesson_media_session_idx
@@ -44,7 +44,7 @@ create policy "linked trainer manages class lesson media" on public.trainer_less
     )
   );
 insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
-values('trainer-class-media','trainer-class-media',false,12582912,array['image/jpeg','image/png','image/webp'])
+values('trainer-class-media','trainer-class-media',false,12582912,array['image/jpeg','image/png','image/webp','video/mp4','video/webm','video/quicktime'])
 on conflict(id) do update set public=false,file_size_limit=excluded.file_size_limit,allowed_mime_types=excluded.allowed_mime_types;
 drop policy if exists "linked trainer uploads class lesson media" on storage.objects;
 create policy "linked trainer uploads class lesson media" on storage.objects
