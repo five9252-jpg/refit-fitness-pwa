@@ -68,7 +68,7 @@
         row.classList.toggle('pf-focus-current', activeRow);
         row.classList.toggle('is-active-exercise', activeRow);
         const toggle = row.querySelector('.exercise-focus-toggle');
-        if (toggle) { toggle.textContent = activeRow ? '닫기' : '열기'; toggle.setAttribute('aria-expanded', String(activeRow)); }
+        if (toggle) { toggle.textContent = activeRow ? '닫기' : '열기'; toggle.setAttribute('aria-label', (row.dataset.name || '') + ' 기록 입력 ' + (activeRow ? '닫기' : '열기')); toggle.setAttribute('aria-expanded', String(activeRow)); }
         row.querySelectorAll('.set-entry').forEach((entry, position) => entry.classList.toggle('pf-focus-current-set', activeRow && position === setIndex));
       });
       roster.innerHTML = all.map((row, index) => `<button type="button" data-focus-exercise="${index}" ${index === exerciseIndex ? 'aria-current="step"' : ''}><span>${index + 1}. ${escape(row.dataset.name || '')}</span><small>${[...row.querySelectorAll('.set-entry')].filter(entry => entry.querySelector('[data-set-reps]')?.value.trim()).length}세트 입력</small></button>`).join('');
@@ -172,6 +172,7 @@
   dialog.addEventListener('click', event => { if (event.target === dialog) closePicker(); });
   document.addEventListener('keydown', event => { if (event.key === 'Escape' && !dialog.hidden) closePicker(); });
   list.addEventListener('input', event => { if (started && event.target.closest('.set-entry')) requestAnimationFrame(update); });
+  list.addEventListener('click', event => { if (started && event.target.closest('.exercise-focus-toggle')) { started = false; update(); } });
   list.addEventListener('change', event => { if (started && event.target.closest('.set-entry')) requestAnimationFrame(update); });
 
   const previousRenderPlan = window.renderPlan;
