@@ -83,9 +83,8 @@ Deno.serve(async req => {
       const ref = String(pick(row, 'nutConSrtrQua', 'nutrientStandardAmount') || '');
       const unitMatch = ref.match(/^\s*([\d,.]+)\s*(g|ml)\s*$/i);
       const unit = unitMatch?.[2]?.toLowerCase();
-      // The current meal logger records grams. Keep millilitre-based entries out
-      // until the product supports volume units rather than silently treating ml as g.
-      if (unit !== 'g') { skipped++; return null; }
+      // Preserve the source unit; never infer a density.
+      if (unit !== 'g' && unit !== 'ml') { skipped++; return null; }
       const serving = num(unitMatch?.[1]);
       const sourceCode = pick(row, 'foodCd', 'foodCode'), name = pick(row, 'foodNm', 'foodName');
       // Raw and processed datasets can have overlapping source codes. Keep raw
@@ -95,10 +94,10 @@ Deno.serve(async req => {
       const sourceDate = String(pick(row, 'crtrYmd', 'crtYmd') || '').replace(/^(\d{4})(\d{2})(\d{2})$/, '$1-$2-$3');
       return {
         food_code: String(code), food_name: String(name), food_group: String(pick(row, 'typeNm', 'foodLv3Nm', 'foodLv4Nm', 'foodCat1Nm', 'foodCat2Nm', 'foodCat3Nm', 'foodCat4Nm') || ''),
-        serving_g: serving, kcal: num(pick(row, 'enerc')), carbs: num(pick(row, 'chocdf')), protein: num(pick(row, 'prot')), fat: num(pick(row, 'fatce')),
+        serving_g: unit === 'g' ? serving : null, reference_amount: serving, reference_unit: unit, kcal: num(pick(row, 'enerc')), carbs: num(pick(row, 'chocdf')), protein: num(pick(row, 'prot')), fat: num(pick(row, 'fatce')),
         food_kind: dataset, food_origin: pick(row, 'foodOriginNm'), manufacturer: pick(row, 'mkrNm', 'companyNm'),
         source_url: dataset === 'raw' ? 'https://www.data.go.kr/data/15100065/standard.do' : 'https://www.data.go.kr/data/15100066/standard.do',
-        source_method: pick(row, 'crtMthNm'), updated_at: new Date().toISOString(),
+        source_version: null, source_method: pick(row, 'crtMthNm'), updated_at: new Date().toISOString(),
         source_name: dataset === 'raw'
           ? '공공데이터포털·전국통합식품영양성분정보(원재료성식품)'
           : '공공데이터포털·식품의약품안전처 식품영양성분DB(가공식품)',

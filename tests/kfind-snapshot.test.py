@@ -14,7 +14,11 @@ class KfindImportTest(unittest.TestCase):
         self.assertIsNone(r['fat'])
         self.assertEqual(r['source_updated_at'],'2026-11-24')
     def test_volume_is_not_silently_treated_as_mass(self):
-        self.assertIsNone(m.normalize(self.row('100ml'),'cooked','2026-11-30'))
+        row=m.normalize(self.row('250ml'),'cooked','2026-11-30')
+        self.assertIsNone(row['serving_g'])
+        self.assertEqual(row['reference_amount'],250)
+        self.assertEqual(row['reference_unit'],'ml')
+        self.assertEqual(row['kcal'],150)
     def test_ambiguous_numbers_abort_import(self):
         for value in ['2abc','1~3','NaN','Infinity','<1']:
             with self.assertRaises(ValueError): m.number(value)

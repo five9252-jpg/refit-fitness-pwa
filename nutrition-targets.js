@@ -17,7 +17,7 @@
     const trend=older&&unique.length>=3?{from:older.date,to:latest.date,measurements:unique.filter(r=>r.date>=older.date).length,changeKg:Math.round((Number(latest.weight)-Number(older.weight))*10)/10,message:`${older.date}~${latest.date} 입력 체중 ${Math.round((Number(latest.weight)-Number(older.weight))*10)/10}kg 변화. 측정 조건·식사 기록을 함께 확인하고 목표를 재검토하세요. 추세로 칼로리를 자동 변경하지 않습니다.`}:null;
     return {kcal,protein,fat,carbs,mode,goal:mode,label:{loss:'감량',maintain:'유지',gain:'증량'}[mode],weight,bmr,trend,sourceDates:{weight:selected.weight.date,bmr:selected.bmr.date},reason:`체중 ${weight}kg (${selected.weight.date||'프로필'}) · 기초대사량 ${bmr}kcal (${selected.bmr.date||'프로필'}) 반영. 활동량은 주간 운동 목표로 추정하며 체중 추세에 따른 자동 증감은 하지 않습니다.`,estimated:true};
   }
-  function sumFoods(items=[]){const result={};for(const key of ['kcal','protein','carbs','fat']){const values=items.map(i=>{const grams=number(i.grams,1,5000),value=number(i.food?.[key],0,10000);return grams===null||value===null?null:grams*value/100;});result[key]=values.length&&values.every(v=>v!==null)?values.reduce((a,b)=>a+b,0):null;}return result;}
+  function sumFoods(items=[]){const result={};for(const key of ['kcal','protein','carbs','fat']){const values=items.map(i=>{const grams=number(i.amount??i.grams,1,5000),value=number(i.food?.[key],0,10000);return grams===null||value===null?null:grams*value/100;});result[key]=values.length&&values.every(v=>v!==null)?values.reduce((a,b)=>a+b,0):null;}return result;}
   function allocateDay(day,target){
     const kcal=number(target,1,20000),next=JSON.parse(JSON.stringify(day));if(kcal===null)return {day:next,changed:false,message:'목표 열량을 먼저 설정해 주세요.'};
     const sums=[0,1,2].map(j=>sumFoods(next.foods?.[j]||[]));
@@ -26,9 +26,10 @@
     let assumed=0,reserved=0;
     for(let j=0;j<3;j++)if(!adjustable.includes(j)){if(sums[j].kcal!==null)reserved+=sums[j].kcal;else{reserved+=kcal/3;assumed++;}}
     const remaining=kcal-reserved;if(remaining<=0)return {day:next,changed:false,message:'고정·미확인 끼니 참고량이 목표 이상입니다. 고정 식사를 유지했으며 다른 끼니를 자동 축소하지 않았습니다.'};
-    let limited=false;for(const j of adjustable){const factor=remaining/adjustable.length/sums[j].kcal,bounded=Math.max(.5,Math.min(2,factor));if(factor!==bounded)limited=true;next.foods[j]=next.foods[j].map(item=>({...item,grams:Math.max(1,Math.min(5000,Math.round(item.grams*bounded)))}));}
+    let limited=false;for(const j of adjustable){const factor=remaining/adjustable.length/sums[j].kcal,bounded=Math.max(.5,Math.min(2,factor));if(factor!==bounded)limited=true;next.foods[j]=next.foods[j].map(item=>{const value=Math.max(1,Math.min(5000,Math.round((item.amount??item.grams)*bounded))),updated={...item};if(item.food?.unit==='ml'){updated.amount=value;delete updated.grams;}else{updated.grams=value;delete updated.amount;}return updated;});}
     const actual=reserved+adjustable.reduce((n,j)=>n+sumFoods(next.foods[j]).kcal,0),difference=Math.round(kcal-actual);
     return {day:next,changed:true,message:`고정 식사는 유지하고 DB 분량을 조정했습니다. ${assumed?`미확인 ${assumed}끼는 일반식 1/3 가정. `:''}${limited?'변경 배율을 0.5~2배로 제한했습니다. ':''}목표와 ${Math.abs(difference)} kcal ${difference>=0?'부족':'초과'}(가정 포함). 영양소 누락·제외 음식과 분량을 확인한 뒤 완성·저장해 주세요.`,difference,assumed,limited};
   }
   const api={targets,sumFoods,allocateDay};root.PacefitNutrition=api;if(typeof module!=='undefined')module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);
+
