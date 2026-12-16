@@ -122,7 +122,7 @@
   function update() {
     const all = rows();
     const nextRoutineKey = `${window.getPlan?.().split || ''}:${all.map(row => row.dataset.name).join('|')}`;
-    if (routineKey && routineKey !== nextRoutineKey) { exerciseIndex = 0; setIndex = 0; if (phase !== 'saved') { phase = 'set'; begun = false; } completedSets = new WeakSet(); stopRest(); }
+    if (!begun && routineKey && routineKey !== nextRoutineKey) { exerciseIndex = 0; setIndex = 0; if (phase !== 'saved') { phase = 'set'; begun = false; } completedSets = new WeakSet(); stopRest(); }
     routineKey = nextRoutineKey;
     if (!all.length && phase !== 'saved') started = false;
     exerciseIndex = Math.max(0, Math.min(exerciseIndex, all.length - 1));
@@ -154,6 +154,8 @@
       if (useWeight && !useWeight.checked) useWeight.setAttribute('aria-label', '추천 무게 선택');
     }
     document.body.classList.toggle('pf-workout-focus', started);
+    document.body.classList.toggle('pf-workout-session', begun && phase !== 'saved');
+    startButton.textContent = begun ? '목록 확정 · 운동 이어하기' : '목록 확정 · 운동 시작';
     document.body.classList.toggle('pf-workout-review', !started && all.length > 0);
     startButton.hidden = started || !all.length;
     toolbar.hidden = !started;
@@ -247,8 +249,8 @@
     if (detail) { rows()[Number(detail.dataset.reviewDetail)]?.querySelector('[data-exercise-detail], .exercise-detail-link')?.click(); return; }
     if (remove) { rows()[Number(remove.dataset.reviewRemove)]?.querySelector('.remove-routine-exercise')?.click(); requestAnimationFrame(update); return; }
     if (moveUp || moveDown) { const button = moveUp || moveDown; window.PacefitMoveExercise?.(rows()[Number(button.dataset.reviewUp ?? button.dataset.reviewDown)]?.dataset.name, moveUp ? -1 : 1); return; }
-    if (event.target.closest('.pf-focus-start')) { started = true; phase = 'set'; if (!begun) { exerciseIndex = 0; setIndex = 0; completedSets = new WeakSet(); } begun = true; update(); card.scrollIntoView({block: 'start', behavior: 'smooth'}); }
-    else if (event.target.closest('.pf-focus-end')) { started = false; phase = 'set'; stopRest(); update(); card.scrollIntoView({block: 'start', behavior: 'smooth'}); }
+    if (event.target.closest('.pf-focus-start')) { started = true; if (!begun) { phase = 'set'; exerciseIndex = 0; setIndex = 0; completedSets = new WeakSet(); } begun = true; update(); card.scrollIntoView({block: 'start', behavior: 'smooth'}); }
+    else if (event.target.closest('.pf-focus-end')) { started = false; closePicker(); update(); card.scrollIntoView({block: 'start', behavior: 'smooth'}); }
   });
   flow.addEventListener('click', event => {
     const preset = event.target.closest('[data-rest-seconds]');
@@ -336,6 +338,19 @@
   list.addEventListener('change', event => { if (started && event.target.closest('.set-entry')) requestAnimationFrame(update); });
 
   const previousRenderPlan = window.renderPlan;
-  window.renderPlan = function (...args) { const result = previousRenderPlan.apply(this, args); requestAnimationFrame(update); return result; };
+  window.renderPlan = function (...args) {
+    const activeName = currentRow()?.dataset.name;
+    const progress = new Map(rows().map(row => [row.dataset.name, [...row.querySelectorAll('.set-entry')].map(set => completedSets.has(set))]));
+    const result = previousRenderPlan.apply(this, args);
+    if (begun) {
+      const all = rows(), index = all.findIndex(row => row.dataset.name === activeName);
+      if (index >= 0) exerciseIndex = index;
+      else { exerciseIndex = Math.min(exerciseIndex, Math.max(0, all.length - 1)); setIndex = 0; phase = 'set'; stopRest(); }
+      completedSets = new WeakSet();
+      all.forEach(row => row.querySelectorAll('.set-entry').forEach((set, i) => { if (progress.get(row.dataset.name)?.[i]) completedSets.add(set); }));
+      if (phase === 'next' && !all[exerciseIndex + 1]) phase = 'finish';
+    }
+    requestAnimationFrame(update); return result;
+  };
   update();
 })();
