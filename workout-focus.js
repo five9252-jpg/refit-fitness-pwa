@@ -93,14 +93,14 @@
     }
     if (phase === 'decision') {
       const more = sets().length < 30;
-      flow.innerHTML = `<p class="pf-flow-kicker">${escape(currentRow()?.dataset.name || '')} · ${completedSetsCount()}세트 완료</p><h3>이 운동을 더 할까요?</h3><div class="pf-flow-actions">${more ? '<button type="button" class="pf-flow-quiet" data-flow-extra>세트 추가</button>' : ''}<button type="button" class="pf-flow-primary" data-flow-done>${exerciseIndex + 1 < rows().length ? '다음 운동' : '운동 마치기'}</button></div>`;
+      flow.innerHTML = `<p class="pf-flow-kicker">${escape(currentRow()?.dataset.name || '')} · ${completedSetsCount()}세트 완료</p><h3>이 운동을 더 할까요?</h3><div class="pf-flow-actions">${more ? '<button type="button" class="pf-flow-quiet" data-flow-extra>세트 추가</button>' : ''}<button type="button" class="pf-flow-primary" data-flow-done>${exerciseIndex + 1 < rows().length ? '다음 운동' : '운동 강도 선택'}</button></div>`;
       return;
     }
     if (phase === 'saved') {
       flow.innerHTML = '<p class="pf-flow-kicker">저장 완료</p><h3>오늘 운동 기록을 저장했어요.</h3><button type="button" class="pf-flow-primary" data-flow-record>운동 기록 보기</button>';
       return;
     }
-    flow.innerHTML = `<p class="pf-flow-kicker">오늘 운동 완료</p><h3>운동 강도는 어땠나요?</h3><div class="pf-effort-choices">${[['쉬웠어요','쉬움'],['적당했어요','적당함'],['힘들었어요','어려움'],['통증이 있었어요','통증']].map(([value,label]) => `<button type="button" data-focus-effort="${value}" aria-pressed="${value === selectedEffort}">${label}</button>`).join('')}</div><p>선택한 강도는 다음 운동 추천에 참고해요.</p><button type="button" class="pf-flow-primary" data-flow-save ${saving ? 'disabled' : ''}>${saving ? '저장 중…' : '오늘 운동 기록 저장'}</button>`;
+    flow.innerHTML = `<p class="pf-flow-kicker">오늘 운동 마무리</p><h3>운동 강도는 어땠나요?</h3><div class="pf-effort-choices">${[['쉬웠어요','쉬움'],['적당했어요','적당함'],['힘들었어요','어려움'],['통증이 있었어요','통증']].map(([value,label]) => `<button type="button" data-focus-effort="${value}" aria-pressed="${value === selectedEffort}">${label}</button>`).join('')}</div><p>선택한 강도는 다음 운동 추천에 참고해요.</p><button type="button" class="pf-flow-primary" data-flow-save ${saving ? 'disabled' : ''}>${saving ? '저장 중…' : '운동 완료 · 오늘 기록 보기'}</button>`;
   }
 
   const panel = document.createElement('div');
@@ -138,7 +138,7 @@
       controls.querySelector('.pf-focus-progress').textContent = `${exerciseIndex + 1}/${all.length}종목`;
       controls.querySelector('.pf-focus-title').textContent = active.dataset.name || '';
       panel.querySelector('.pf-focus-set-title').textContent = `${setIndex + 1}세트`;
-      panel.querySelector('.pf-focus-skip').textContent = exerciseIndex + 1 < all.length ? '다음 운동으로' : '운동 마치기';
+      panel.querySelector('.pf-focus-skip').textContent = exerciseIndex + 1 < all.length ? '다음 운동으로' : '운동 강도 선택';
       panel.querySelector('[data-focus-pick="weight"] strong').textContent = weight?.value !== '' ? `${weight?.value || '0'}kg` : '무게 선택';
       panel.querySelector('[data-focus-pick="reps"] strong').textContent = reps?.value ? `${reps.value}회` : '횟수 선택';
       panel.querySelector('[data-focus-pick="weight"]').disabled = !!weight?.disabled;
@@ -287,7 +287,19 @@
     if (event.target.closest('[data-flow-save]') && !saving) { saving = true; renderPhase(); const radio = [...document.querySelectorAll('input[name="sessionEffort"]')].find(input => input.value === selectedEffort); if (radio) radio.checked = true; awaitSave(); }
   });
   async function awaitSave() { try { await document.getElementById('saveWorkout')?.onclick?.(); } catch { window.toast?.('저장하지 못했어요. 다시 시도해주세요.'); } finally { saving = false; if (phase !== 'saved') renderPhase(); } }
-  window.addEventListener('pacefit:workout-saved', () => { phase = 'saved'; begun = false; saving = false; update(); card.scrollIntoView({block:'start',behavior:'smooth'}); });
+  window.addEventListener('pacefit:workout-saved', event => {
+    begun = false;
+    saving = false;
+    if (window.PacefitOpenWorkoutLog?.(event.detail?.logId)) {
+      started = false;
+      phase = 'set';
+      update();
+      return;
+    }
+    phase = 'saved';
+    update();
+    card.scrollIntoView({block:'start',behavior:'smooth'});
+  });
   flow.addEventListener('change', event => {
     if (!event.target.matches('.pf-rest-custom input')) return;
     const value = Number(event.target.value);
