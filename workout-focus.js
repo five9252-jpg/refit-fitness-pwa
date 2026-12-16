@@ -27,15 +27,16 @@
 
   const panel = document.createElement('div');
   panel.className = 'pf-focus-set-panel';
-  panel.innerHTML = '<p class="pf-focus-set-title"></p><div class="pf-focus-pickers"><button type="button" data-focus-pick="weight"><small>무게</small><strong>선택</strong></button><button type="button" data-focus-pick="reps"><small>횟수</small><strong>선택</strong></button></div><button type="button" class="pf-focus-complete">세트 완료</button><p class="pf-focus-set-help">숫자를 눌러 위아래로 밀거나 직접 입력하세요.</p>';
+  panel.innerHTML = '<p class="pf-focus-set-title"></p><div class="pf-focus-pickers"><button type="button" data-focus-pick="weight"><small>무게</small><strong>선택</strong></button><button type="button" data-focus-pick="reps"><small>횟수</small><strong>선택</strong></button></div><button type="button" class="pf-focus-complete">세트 완료</button><p class="pf-focus-set-help">숫자를 직접 입력하거나 원하는 값을 눌러 선택하세요.</p>';
 
   const dialog = document.createElement('div');
   dialog.className = 'pf-number-backdrop';
   dialog.hidden = true;
-  dialog.innerHTML = '<div class="pf-number-sheet" role="dialog" aria-modal="true" aria-labelledby="pfNumberTitle"><div class="pf-number-head"><h3 id="pfNumberTitle"></h3><button type="button" class="pf-number-close" aria-label="닫기">×</button></div><p>숫자를 위아래로 밀어 선택하세요.</p><div class="pf-number-wheel" role="listbox" tabindex="0"></div><label class="pf-number-direct">직접 입력<input type="number" inputmode="decimal"></label><button type="button" class="pf-number-apply">적용</button></div>';
+  dialog.innerHTML = '<div class="pf-number-sheet" role="dialog" aria-modal="true" aria-labelledby="pfNumberTitle"><div class="pf-number-head"><h3 id="pfNumberTitle"></h3><button type="button" class="pf-number-close" aria-label="닫기">×</button></div><p>숫자를 입력하거나 아래 값을 눌러 선택하세요.</p><label class="pf-number-direct">직접 입력<input type="number" inputmode="decimal"></label><div class="pf-number-quick" aria-label="빠른 숫자 선택"></div><div class="pf-number-wheel" role="listbox" tabindex="0"></div><button type="button" class="pf-number-apply">적용</button></div>';
   document.body.append(dialog);
   const wheel = dialog.querySelector('.pf-number-wheel');
   const direct = dialog.querySelector('.pf-number-direct input');
+  const quick = dialog.querySelector('.pf-number-quick');
   const pickerLabel = dialog.querySelector('#pfNumberTitle');
 
   function closePicker() { dialog.hidden = true; pickerInput = null; clearTimeout(scrollTimer); }
@@ -61,11 +62,13 @@
       panel.querySelector('[data-focus-pick="weight"] strong').textContent = weight?.value !== '' ? `${weight?.value || '0'}kg` : '무게 선택';
       panel.querySelector('[data-focus-pick="reps"] strong').textContent = reps?.value ? `${reps.value}회` : '횟수 선택';
       panel.querySelector('[data-focus-pick="weight"]').disabled = !!weight?.disabled;
-      panel.querySelector('.pf-focus-set-help').textContent = weight?.disabled ? '이전 세트와 같은 무게가 선택됐어요. 바꾸려면 아래 체크를 해제하세요.' : '숫자를 눌러 위아래로 밀거나 직접 입력하세요.';
+      panel.querySelector('.pf-focus-set-help').textContent = weight?.disabled ? '이전 세트와 같은 무게가 선택됐어요. 바꾸려면 아래 체크를 해제하세요.' : '숫자를 직접 입력하거나 원하는 값을 눌러 선택하세요.';
       all.forEach((row, index) => {
         const activeRow = index === exerciseIndex;
         row.classList.toggle('pf-focus-current', activeRow);
         row.classList.toggle('is-active-exercise', activeRow);
+        const toggle = row.querySelector('.exercise-focus-toggle');
+        if (toggle) { toggle.textContent = activeRow ? '닫기' : '열기'; toggle.setAttribute('aria-expanded', String(activeRow)); }
         row.querySelectorAll('.set-entry').forEach((entry, position) => entry.classList.toggle('pf-focus-current-set', activeRow && position === setIndex));
       });
       roster.innerHTML = all.map((row, index) => `<button type="button" data-focus-exercise="${index}" ${index === exerciseIndex ? 'aria-current="step"' : ''}><span>${index + 1}. ${escape(row.dataset.name || '')}</span><small>${[...row.querySelectorAll('.set-entry')].filter(entry => entry.querySelector('[data-set-reps]')?.value.trim()).length}세트 입력</small></button>`).join('');
@@ -88,9 +91,12 @@
     direct.min = isWeight ? '0' : '1';
     direct.max = isWeight ? '1000' : '100';
     direct.step = String(step);
+    direct.inputMode = isWeight ? 'decimal' : 'numeric';
     const suggested = isWeight ? Number(currentRow()?.querySelector('[data-use-recommendation]')?.dataset.useRecommendation) : Number(window.getCurrentRoutine?.(window.getPlan().split)?.find(item => item.name === currentRow()?.dataset.name)?.reps);
     pickerValue = Number(pickerInput.value || (Number.isFinite(suggested) && suggested > 0 ? suggested : (isWeight ? 0 : 10)));
     direct.value = pickerInput.value;
+    const nearby = isWeight ? [pickerValue - 5, pickerValue - 2.5, pickerValue, pickerValue + 2.5, pickerValue + 5] : [pickerValue - 2, pickerValue - 1, pickerValue, pickerValue + 1, pickerValue + 2];
+    quick.innerHTML = [...new Set(nearby.filter(value => value >= (isWeight ? 0 : 1) && value <= max))].map(value => `<button type="button" data-quick-value="${value}">${value}${isWeight ? 'kg' : '회'}</button>`).join('');
     wheel.innerHTML = Array.from({length: Math.round(max / step) + (isWeight ? 1 : 0)}, (_, index) => {
       const value = isWeight ? index * step : index + 1;
       return `<button type="button" class="pf-number-option" role="option" data-value="${value}" aria-selected="${value === pickerValue}">${value}</button>`;
@@ -98,7 +104,7 @@
     dialog.hidden = false;
     const selected = [...wheel.children].find(node => Number(node.dataset.value) === pickerValue) || wheel.firstElementChild;
     if (selected) wheel.scrollTop = selected.offsetTop - wheel.offsetTop - wheel.clientHeight / 2 + selected.clientHeight / 2;
-    wheel.focus();
+    if (!window.matchMedia('(pointer: coarse)').matches) wheel.focus();
   }
 
   function pickFromScroll() {
@@ -160,6 +166,7 @@
   });
   wheel.addEventListener('scroll', () => { clearTimeout(scrollTimer); scrollTimer = setTimeout(pickFromScroll, 80); }, {passive: true});
   wheel.addEventListener('click', event => { const option = event.target.closest('[data-value]'); if (!option) return; option.scrollIntoView({block: 'center', behavior: 'smooth'}); pickerValue = Number(option.dataset.value); direct.value = option.dataset.value; });
+  quick.addEventListener('click', event => { const option = event.target.closest('[data-quick-value]'); if (!option) return; pickerValue = Number(option.dataset.quickValue); direct.value = option.dataset.quickValue; quick.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', String(button === option))); });
   dialog.querySelector('.pf-number-apply').addEventListener('click', applyPicker);
   dialog.querySelector('.pf-number-close').addEventListener('click', closePicker);
   dialog.addEventListener('click', event => { if (event.target === dialog) closePicker(); });
