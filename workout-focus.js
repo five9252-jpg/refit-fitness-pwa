@@ -17,6 +17,7 @@
   let restEndsAt = 0;
   let restTicker = 0;
   let completedSets = new WeakSet();
+  let finishedExercises = new Set();
   const restChoices = [30, 45, 60, 90, 120, 180, 240];
   const restStorageKey = name => `pacefit-rest-seconds:${name}`;
   const restSeconds = name => {
@@ -34,6 +35,22 @@
   const currentRow = () => rows()[exerciseIndex];
   const sets = () => [...(currentRow()?.querySelectorAll('.set-entry') || [])];
   const currentSet = () => sets()[setIndex];
+
+
+  // Find unfinished exercises across the entire list, including items moved before the current one.
+  function nextExerciseIndex() {
+    const all = rows();
+    for (let offset = 1; offset < all.length; offset++) {
+      const index = (exerciseIndex + offset) % all.length;
+      if (!finishedExercises.has(all[index].dataset.name)) return index;
+    }
+    return -1;
+  }
+  function finishCurrentExercise() {
+    if (currentRow()) finishedExercises.add(currentRow().dataset.name);
+    stopRest();
+    phase = nextExerciseIndex() >= 0 ? 'next' : 'finish';
+  }
 
   const controls = document.createElement('div');
   controls.className = 'pf-focus-controls';
@@ -75,11 +92,11 @@
     if (flow.hidden) return;
     if (phase === 'rest') {
       const selected = restSeconds(currentRow()?.dataset.name || '');
-      flow.innerHTML = `<h3>세트 사이 휴식</h3><p class="pf-rest-status" role="status">다음 세트를 준비하세요.</p><output class="pf-rest-clock" aria-label="남은 휴식 시간">${restTimeText()}</output><div class="pf-rest-choices" aria-label="휴식 시간 선택">${restChoices.map(value => `<button type="button" data-rest-seconds="${value}" aria-pressed="${value === selected}">${value}초</button>`).join('')}</div><label class="pf-rest-custom">직접 입력 · 초<input type="number" inputmode="numeric" min="5" max="600" step="1" value="${selected}"></label><div class="pf-rest-adjust"><button type="button" data-rest-adjust="-15">−15초</button><button type="button" data-rest-adjust="15">+15초</button></div><button type="button" class="pf-flow-primary" data-flow-next>다음 세트 시작</button><button type="button" class="pf-flow-quiet" data-flow-next>휴식 건너뛰기</button><button type="button" class="pf-flow-quiet" data-flow-skip-exercise>${exerciseIndex + 1 < rows().length ? '다음 운동으로' : '운동 마치기'}</button>`;
+      flow.innerHTML = `<h3>세트 사이 휴식</h3><p class="pf-rest-status" role="status">다음 세트를 준비하세요.</p><output class="pf-rest-clock" aria-label="남은 휴식 시간">${restTimeText()}</output><div class="pf-rest-choices" aria-label="휴식 시간 선택">${restChoices.map(value => `<button type="button" data-rest-seconds="${value}" aria-pressed="${value === selected}">${value}초</button>`).join('')}</div><label class="pf-rest-custom">직접 입력 · 초<input type="number" inputmode="numeric" min="5" max="600" step="1" value="${selected}"></label><div class="pf-rest-adjust"><button type="button" data-rest-adjust="-15">−15초</button><button type="button" data-rest-adjust="15">+15초</button></div><button type="button" class="pf-flow-primary" data-flow-next>다음 세트 시작</button><button type="button" class="pf-flow-quiet" data-flow-next>휴식 건너뛰기</button><button type="button" class="pf-flow-quiet" data-flow-skip-exercise>${nextExerciseIndex() >= 0 ? '다음 운동으로' : '운동 마치기'}</button>`;
       return;
     }
     if (phase === 'next') {
-      const next = rows()[exerciseIndex + 1];
+      const next = rows()[nextExerciseIndex()];
       if (!next) return;
       const name = escape(next.dataset.name || '다음 운동');
       const media = next.querySelector('.exercise-sketch');
@@ -88,12 +105,12 @@
       const poster = media?.tagName === 'VIDEO' ? media.getAttribute('poster') : '';
       const meta = escape(next.querySelector('.exercise-meta')?.textContent || '');
       const preview = video ? `<video class="pf-next-image" src="${escape(video)}" poster="${escape(poster)}" aria-label="${name} 동작 미리보기" muted loop playsinline ${window.matchMedia('(prefers-reduced-motion: reduce)').matches ? '' : 'autoplay'}></video>` : image ? `<img class="pf-next-image" src="${escape(image)}" alt="${name} 자세 미리보기">` : '';
-      flow.innerHTML = `<p class="pf-flow-kicker">다음 운동 · ${exerciseIndex + 2}/${rows().length}</p><h3>${name}</h3>${preview}<p>${meta}</p><div class="pf-flow-actions"><button type="button" class="pf-flow-quiet" data-flow-detail>자세 보기</button><button type="button" class="pf-flow-primary" data-flow-next>이 운동 시작</button></div>`;
+      flow.innerHTML = `<p class="pf-flow-kicker">다음 운동 · ${nextExerciseIndex() + 1}/${rows().length}</p><h3>${name}</h3>${preview}<p>${meta}</p><div class="pf-flow-actions"><button type="button" class="pf-flow-quiet" data-flow-detail>자세 보기</button><button type="button" class="pf-flow-primary" data-flow-next>이 운동 시작</button></div>`;
       return;
     }
     if (phase === 'decision') {
       const more = sets().length < 30;
-      flow.innerHTML = `<p class="pf-flow-kicker">${escape(currentRow()?.dataset.name || '')} · ${completedSetsCount()}세트 완료</p><h3>이 운동을 더 할까요?</h3><div class="pf-flow-actions">${more ? '<button type="button" class="pf-flow-quiet" data-flow-extra>세트 추가</button>' : ''}<button type="button" class="pf-flow-primary" data-flow-done>${exerciseIndex + 1 < rows().length ? '다음 운동' : '운동 강도 선택'}</button></div>`;
+      flow.innerHTML = `<p class="pf-flow-kicker">${escape(currentRow()?.dataset.name || '')} · ${completedSetsCount()}세트 완료</p><h3>이 운동을 더 할까요?</h3><div class="pf-flow-actions">${more ? '<button type="button" class="pf-flow-quiet" data-flow-extra>세트 추가</button>' : ''}<button type="button" class="pf-flow-primary" data-flow-done>${nextExerciseIndex() >= 0 ? '다음 운동' : '운동 강도 선택'}</button></div>`;
       return;
     }
     if (phase === 'saved') {
@@ -121,6 +138,7 @@
   function completedSetsCount() { return sets().filter(set => completedSets.has(set)).length; }
   function update() {
     const all = rows();
+    if (begun && phase === 'finish' && nextExerciseIndex() >= 0) phase = 'next';
     const nextRoutineKey = `${window.getPlan?.().split || ''}:${all.map(row => row.dataset.name).join('|')}`;
     if (!begun && routineKey && routineKey !== nextRoutineKey) { exerciseIndex = 0; setIndex = 0; if (phase !== 'saved') { phase = 'set'; begun = false; } completedSets = new WeakSet(); stopRest(); }
     routineKey = nextRoutineKey;
@@ -139,7 +157,7 @@
       controls.querySelector('.pf-focus-title').textContent = active.dataset.name || '';
       panel.querySelector('.pf-focus-set-title').textContent = `${setIndex + 1}세트`;
       panel.querySelector('.pf-focus-skip').style.display = completedSetsCount() < 1 ? 'none' : 'block';
-      panel.querySelector('.pf-focus-skip').textContent = exerciseIndex + 1 < all.length ? '다음 운동으로' : '운동 마치기';
+      panel.querySelector('.pf-focus-skip').textContent = nextExerciseIndex() >= 0 ? '다음 운동으로' : '운동 마치기';
       panel.querySelector('[data-focus-pick="weight"] strong').textContent = weight?.value !== '' ? `${weight?.value || '0'}kg` : '무게 선택';
       panel.querySelector('[data-focus-pick="reps"] strong').textContent = reps?.value ? `${reps.value}회` : '횟수 선택';
       panel.querySelector('[data-focus-pick="weight"]').disabled = !!weight?.disabled;
@@ -250,7 +268,7 @@
     if (detail) { rows()[Number(detail.dataset.reviewDetail)]?.querySelector('[data-exercise-detail], .exercise-detail-link')?.click(); return; }
     if (remove) { rows()[Number(remove.dataset.reviewRemove)]?.querySelector('.remove-routine-exercise')?.click(); requestAnimationFrame(update); return; }
     if (moveUp || moveDown) { const button = moveUp || moveDown; window.PacefitMoveExercise?.(rows()[Number(button.dataset.reviewUp ?? button.dataset.reviewDown)]?.dataset.name, moveUp ? -1 : 1); return; }
-    if (event.target.closest('.pf-focus-start')) { started = true; if (!begun) { phase = 'set'; exerciseIndex = 0; setIndex = 0; completedSets = new WeakSet(); } begun = true; update(); card.scrollIntoView({block: 'start', behavior: 'smooth'}); }
+    if (event.target.closest('.pf-focus-start')) { started = true; if (!begun) { phase = 'set'; exerciseIndex = 0; setIndex = 0; completedSets = new WeakSet(); finishedExercises.clear(); } begun = true; update(); card.scrollIntoView({block: 'start', behavior: 'smooth'}); }
     else if (event.target.closest('.pf-focus-end')) { started = false; closePicker(); update(); card.scrollIntoView({block: 'start', behavior: 'smooth'}); }
   });
   flow.addEventListener('click', event => {
@@ -264,11 +282,11 @@
     }
     const adjust = event.target.closest('[data-rest-adjust]');
     if (adjust) { restEndsAt = Math.max(Date.now(), restEndsAt + Number(adjust.dataset.restAdjust) * 1000); tickRest(); return; }
-    if (event.target.closest('[data-flow-detail]')) { rows()[exerciseIndex + 1]?.querySelector('[data-exercise-detail]')?.click(); return; }
-    if (event.target.closest('[data-flow-skip-exercise]')) { if (completedSetsCount() < 1) return; stopRest(); phase = exerciseIndex + 1 < rows().length ? 'next' : 'finish'; update(); return; }
+    if (event.target.closest('[data-flow-detail]')) { rows()[nextExerciseIndex()]?.querySelector('[data-exercise-detail]')?.click(); return; }
+    if (event.target.closest('[data-flow-skip-exercise]')) { if (completedSetsCount() < 1) return; stopRest(); finishCurrentExercise(); update(); return; }
     if (event.target.closest('[data-flow-next]')) {
       stopRest();
-      if (phase === 'next') { exerciseIndex++; setIndex = 0; }
+      if (phase === 'next') { const nextIndex = nextExerciseIndex(); if (nextIndex < 0) { phase = 'finish'; update(); return; } exerciseIndex = nextIndex; setIndex = [...sets()].findIndex(set => !completedSets.has(set)); if (setIndex < 0) setIndex = Math.max(0, sets().length - 1); }
       phase = 'set'; update(); card.scrollIntoView({block: 'start', behavior: 'smooth'});
       return;
     }
@@ -279,7 +297,7 @@
       startRest();
       return;
     }
-    if (event.target.closest('[data-flow-done]')) { phase = exerciseIndex + 1 < rows().length ? 'next' : 'finish'; update(); return; }
+    if (event.target.closest('[data-flow-done]')) { finishCurrentExercise(); update(); return; }
     if (event.target.closest('[data-flow-record]')) { document.querySelector('.pf-bottom-nav [data-view-target="journal"], .pace-nav [data-view-target="journal"]')?.click(); return; }
     const effort = event.target.closest('[data-focus-effort]');
     if (effort) {
@@ -316,7 +334,7 @@
     const pick = event.target.closest('[data-focus-pick]');
     if (pick) openPicker(pick.dataset.focusPick);
     else if (event.target.closest('.pf-focus-complete')) completeSet();
-    else if (event.target.closest('.pf-focus-skip')) { if (completedSetsCount() < 1) return; stopRest(); phase = exerciseIndex + 1 < rows().length ? 'next' : 'finish'; update(); card.scrollIntoView({block:'start',behavior:'smooth'}); }
+    else if (event.target.closest('.pf-focus-skip')) { if (completedSetsCount() < 1) return; stopRest(); finishCurrentExercise(); update(); card.scrollIntoView({block:'start',behavior:'smooth'}); }
   });
   wheel.addEventListener('scroll', () => { clearTimeout(scrollTimer); scrollTimer = setTimeout(pickFromScroll, 80); }, {passive: true});
   wheel.addEventListener('click', event => { const option = event.target.closest('[data-value]'); if (!option) return; option.scrollIntoView({block: 'center', behavior: 'smooth'}); pickerValue = Number(option.dataset.value); direct.value = option.dataset.value; });
@@ -356,7 +374,8 @@
         if (phase === 'finish') { exerciseIndex = addedIndex; setIndex = 0; phase = 'set'; stopRest(); }
         started = true;
       }
-      if (phase === 'next' && !all[exerciseIndex + 1]) phase = 'finish';
+      if ((phase === 'next' || phase === 'finish') && nextExerciseIndex() >= 0) phase = 'next';
+      else if (phase === 'next') phase = 'finish';
     }
     requestAnimationFrame(update); return result;
   };
