@@ -1,4 +1,4 @@
-const CACHE_NAME = 'refit-shell-v173-weight-add-20261216';
+const CACHE_NAME = 'refit-shell-v174-reps-rest-20261216';
 const SHELL_ASSETS = [
   './ot-intake.css?v=20261216-ot-1',
   './ot-intake.js?v=20261216-ot-1',
@@ -70,7 +70,7 @@ const SHELL_ASSETS = [
   './routine-by-part.js?v=20261216-journal-after-save-1',
   './workout-enhancements.js?v=20261208-summary-tabs-1',
   './workout-focus.css?v=20261216-journal-after-save-1',
-  './workout-focus.js?v=20261216-weight-add-1',
+  './workout-focus.js?v=20261216-reps-rest-1',
   './exercise-loop-videos.js?v=20261207-five-loops-1',
   './assets/exercises/videos/pacefit-squat-loop.mp4',
   './assets/exercises/videos/pacefit-squat-poster.jpg',

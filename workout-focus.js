@@ -17,7 +17,7 @@
   let restEndsAt = 0;
   let restTicker = 0;
   let completedSets = new WeakSet();
-  const restChoices = [30, 45, 60, 90, 120];
+  const restChoices = [30, 45, 60, 90, 120, 180, 240];
   const restStorageKey = name => `pacefit-rest-seconds:${name}`;
   const restSeconds = name => {
     try { const value = Number(localStorage.getItem(restStorageKey(name))); return value >= 5 && value <= 600 ? value : 60; }
@@ -167,7 +167,7 @@
     pickerInput = set?.querySelector(kind === 'weight' ? '[data-set-weight]' : '[data-set-reps]');
     if (!pickerInput || pickerInput.disabled) return;
     const isWeight = kind === 'weight';
-    dialog.querySelector('.pf-number-sheet > p').textContent = isWeight ? '버튼을 누를 때마다 무게가 더해져요. 초기화를 누르면 0kg이 됩니다.' : '숫자를 입력하거나 아래 값을 눌러 선택하세요.';
+    dialog.querySelector('.pf-number-sheet > p').textContent = isWeight ? '버튼을 누를 때마다 무게가 더해져요. 초기화를 누르면 0kg이 됩니다.' : '버튼을 누를 때마다 횟수가 더해져요. 초기화 후 다시 선택할 수 있어요.';
     const max = isWeight ? 300 : 100;
     const step = isWeight ? 0.5 : 1;
     pickerLabel.textContent = isWeight ? '무게 선택 · kg' : '횟수 선택 · 회';
@@ -178,8 +178,8 @@
     const suggested = isWeight ? Number(currentRow()?.querySelector('[data-use-recommendation]')?.dataset.useRecommendation) : Number(window.getCurrentRoutine?.(window.getPlan().split)?.find(item => item.name === currentRow()?.dataset.name)?.reps);
     pickerValue = Number(pickerInput.value || (Number.isFinite(suggested) && suggested > 0 ? suggested : (isWeight ? 0 : 10)));
     direct.value = pickerInput.value;
-    const nearby = isWeight ? [0, 2.5, 5, 10, 20] : [pickerValue - 2, pickerValue - 1, pickerValue, pickerValue + 1, pickerValue + 2];
-    quick.innerHTML = [...new Set(nearby.filter(value => value >= (isWeight ? 0 : 1) && value <= max))].map(value => `<button type="button" data-quick-value="${value}">${isWeight ? (value === 0 ? '초기화' : '+' + value + 'kg') : value + '회'}</button>`).join('');
+    const nearby = isWeight ? [0, 2.5, 5, 10, 20] : [0, 1, 2, 5, 10];
+    quick.innerHTML = [...new Set(nearby.filter(value => value >= 0 && value <= max))].map(value => `<button type="button" data-quick-value="${value}">${value === 0 ? '초기화' : '+' + value + (isWeight ? 'kg' : '회')}</button>`).join('');
     wheel.innerHTML = Array.from({length: Math.round(max / step) + (isWeight ? 1 : 0)}, (_, index) => {
       const value = isWeight ? index * step : index + 1;
       return `<button type="button" class="pf-number-option" role="option" data-value="${value}" aria-selected="${value === pickerValue}">${value}</button>`;
@@ -323,9 +323,9 @@
     const amount = Number(option.dataset.quickValue);
     const isWeight = pickerInput?.hasAttribute('data-set-weight');
     const current = Number(direct.value || 0);
-    pickerValue = isWeight ? (amount === 0 ? 0 : Math.min(Number(direct.max), Math.round(((Number.isFinite(current) ? current : 0) + amount) * 10) / 10)) : amount;
+    pickerValue = amount === 0 ? 0 : Math.min(Number(direct.max), Math.round(((Number.isFinite(current) ? current : 0) + amount) * 10) / 10);
     direct.value = String(pickerValue);
-    quick.querySelectorAll('button').forEach(button => { if (isWeight) button.removeAttribute('aria-pressed'); else button.setAttribute('aria-pressed', String(button === option)); });
+    quick.querySelectorAll('button').forEach(button => { button.removeAttribute('aria-pressed'); });
   });
   dialog.querySelector('.pf-number-apply').addEventListener('click', applyPicker);
   dialog.querySelector('.pf-number-close').addEventListener('click', closePicker);
