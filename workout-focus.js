@@ -129,12 +129,26 @@
   dialog.hidden = true;
   dialog.innerHTML = '<div class="pf-number-sheet" role="dialog" aria-modal="true" aria-labelledby="pfNumberTitle"><div class="pf-number-head"><h3 id="pfNumberTitle"></h3><button type="button" class="pf-number-close" aria-label="닫기">×</button></div><p>숫자를 입력하거나 아래 값을 눌러 선택하세요.</p><label class="pf-number-direct">직접 입력<input type="number" inputmode="decimal"></label><div class="pf-number-quick" aria-label="빠른 숫자 선택"></div><div class="pf-number-wheel" role="listbox" tabindex="0"></div><button type="button" class="pf-number-apply">적용</button></div>';
   document.body.append(dialog);
+  const pickerBody = document.createElement('div');
+  pickerBody.className = 'pf-number-body';
+  const pickerSheet = dialog.querySelector('.pf-number-sheet');
+  [...pickerSheet.children].filter(node => !node.matches('.pf-number-head, .pf-number-apply')).forEach(node => pickerBody.append(node));
+  pickerSheet.insertBefore(pickerBody, pickerSheet.querySelector('.pf-number-apply'));
+  function fitPickerViewport() {
+    if (dialog.hidden) return;
+    const viewport = window.visualViewport;
+    dialog.style.top = `${viewport?.offsetTop || 0}px`;
+    dialog.style.height = `${viewport?.height || window.innerHeight}px`;
+  }
+  window.visualViewport?.addEventListener('resize', fitPickerViewport);
+  window.visualViewport?.addEventListener('scroll', fitPickerViewport);
+  window.addEventListener('resize', fitPickerViewport);
   const wheel = dialog.querySelector('.pf-number-wheel');
   const direct = dialog.querySelector('.pf-number-direct input');
   const quick = dialog.querySelector('.pf-number-quick');
   const pickerLabel = dialog.querySelector('#pfNumberTitle');
 
-  function closePicker() { dialog.hidden = true; pickerInput = null; clearTimeout(scrollTimer); }
+  function closePicker() { direct.blur(); dialog.hidden = true; pickerInput = null; clearTimeout(scrollTimer); }
   function completedSetsCount() { return sets().filter(set => completedSets.has(set)).length; }
   function update() {
     const all = rows();
@@ -188,7 +202,7 @@
     pickerInput = set?.querySelector(kind === 'weight' ? '[data-set-weight]' : '[data-set-reps]');
     if (!pickerInput || pickerInput.disabled) return;
     const isWeight = kind === 'weight';
-    dialog.querySelector('.pf-number-sheet > p').textContent = isWeight ? '버튼을 누를 때마다 무게가 더해져요. 초기화를 누르면 0kg이 됩니다.' : '버튼을 누를 때마다 횟수가 더해져요. 초기화 후 다시 선택할 수 있어요.';
+    pickerBody.querySelector('p').textContent = isWeight ? '누를 때마다 무게가 더해져요.' : '누를 때마다 횟수가 더해져요.';
     const max = isWeight ? 300 : 100;
     const step = isWeight ? 0.5 : 1;
     pickerLabel.textContent = isWeight ? '무게 선택 · kg' : '횟수 선택 · 회';
@@ -206,6 +220,7 @@
       return `<button type="button" class="pf-number-option" role="option" data-value="${value}" aria-selected="${value === pickerValue}">${value}</button>`;
     }).join('');
     dialog.hidden = false;
+    fitPickerViewport();
     const selected = [...wheel.children].find(node => Number(node.dataset.value) === pickerValue) || wheel.firstElementChild;
     if (selected) wheel.scrollTop = selected.offsetTop - wheel.offsetTop - wheel.clientHeight / 2 + selected.clientHeight / 2;
     if (!window.matchMedia('(pointer: coarse)').matches) wheel.focus();
@@ -381,3 +396,4 @@
   };
   update();
 })();
+
