@@ -85,14 +85,14 @@
       if (Array.isArray(edits)) return edits.map(row => {
         const original = catalog.get(row?.name);
         return original ? {...original,
-          sets:Number.isInteger(row.sets) && row.sets >= 1 && row.sets <= 30 ? row.sets : original.sets,
+          sets:3,
           reps:Number.isInteger(row.reps) && row.reps >= 1 && row.reps <= 100 ? row.reps : original.reps} : null;
       }).filter(Boolean).slice(0,12);
       return [...new Map(chosen.flatMap(value => window.getCurrentRoutine(value)).map(item => [item.name,item])).values()].slice(0,12);
     }
     if (part === '자유') {
       const edits = state().routineEdits?.자유;
-      return Array.isArray(edits) ? edits.map(row => catalog.get(row?.name)).filter(Boolean).slice(0, 12) : [];
+      return Array.isArray(edits) ? edits.map(row => catalog.get(row?.name)).filter(Boolean).map(item => ({...item,sets:3})).slice(0, 12) : [];
     }
     const applied = state().trainerPlanApplied;
     const baseEdits = JSON.stringify(state().routineEdits?.[part] ?? null);
@@ -106,14 +106,14 @@
       const original = catalog.get(row?.name);
       if (!original) return null;
       return {...original,
-        sets:Number.isInteger(row.sets) && row.sets >= 1 && row.sets <= 30 ? row.sets : original.sets,
+        sets:3,
         reps:Number.isInteger(row.reps) && row.reps >= 1 && row.reps <= 100 ? row.reps : original.reps};
     }).filter(Boolean).slice(0, 12);
     const recentNames = (state().logs || []).filter(log => logHasPart(log, part)).sort(byDate)
       .flatMap(log => (log.items || []).map(item => item.name))
       .filter(name => catalog.has(name) && exercisePart(catalog.get(name)) === part);
     const names = [...new Set([...recentNames, ...defaults[part]])].slice(0, part === '하체' ? 4 : 3);
-    return names.map(name => catalog.get(name)).filter(Boolean);
+    return names.map(name => catalog.get(name)).filter(Boolean).map(item => ({...item,sets:3}));
   };
 
   const style = document.createElement('style');

@@ -75,7 +75,7 @@
     if (flow.hidden) return;
     if (phase === 'rest') {
       const selected = restSeconds(currentRow()?.dataset.name || '');
-      flow.innerHTML = `<h3>세트 사이 휴식</h3><p class="pf-rest-status" role="status">다음 세트를 준비하세요.</p><output class="pf-rest-clock" aria-label="남은 휴식 시간">${restTimeText()}</output><div class="pf-rest-choices" aria-label="휴식 시간 선택">${restChoices.map(value => `<button type="button" data-rest-seconds="${value}" aria-pressed="${value === selected}">${value}초</button>`).join('')}</div><label class="pf-rest-custom">직접 입력 · 초<input type="number" inputmode="numeric" min="5" max="600" step="1" value="${selected}"></label><div class="pf-rest-adjust"><button type="button" data-rest-adjust="-15">−15초</button><button type="button" data-rest-adjust="15">+15초</button></div><button type="button" class="pf-flow-primary" data-flow-next>다음 세트 시작</button><button type="button" class="pf-flow-quiet" data-flow-next>휴식 건너뛰기</button>`;
+      flow.innerHTML = `<h3>세트 사이 휴식</h3><p class="pf-rest-status" role="status">다음 세트를 준비하세요.</p><output class="pf-rest-clock" aria-label="남은 휴식 시간">${restTimeText()}</output><div class="pf-rest-choices" aria-label="휴식 시간 선택">${restChoices.map(value => `<button type="button" data-rest-seconds="${value}" aria-pressed="${value === selected}">${value}초</button>`).join('')}</div><label class="pf-rest-custom">직접 입력 · 초<input type="number" inputmode="numeric" min="5" max="600" step="1" value="${selected}"></label><div class="pf-rest-adjust"><button type="button" data-rest-adjust="-15">−15초</button><button type="button" data-rest-adjust="15">+15초</button></div><button type="button" class="pf-flow-primary" data-flow-next>다음 세트 시작</button><button type="button" class="pf-flow-quiet" data-flow-next>휴식 건너뛰기</button><button type="button" class="pf-flow-quiet" data-flow-skip-exercise>${exerciseIndex + 1 < rows().length ? '다음 운동으로' : '운동 마치기'}</button>`;
       return;
     }
     if (phase === 'next') {
@@ -138,7 +138,8 @@
       controls.querySelector('.pf-focus-progress').textContent = `${exerciseIndex + 1}/${all.length}종목`;
       controls.querySelector('.pf-focus-title').textContent = active.dataset.name || '';
       panel.querySelector('.pf-focus-set-title').textContent = `${setIndex + 1}세트`;
-      panel.querySelector('.pf-focus-skip').textContent = exerciseIndex + 1 < all.length ? '다음 운동으로' : '운동 강도 선택';
+      panel.querySelector('.pf-focus-skip').style.display = completedSetsCount() < 1 ? 'none' : 'block';
+      panel.querySelector('.pf-focus-skip').textContent = exerciseIndex + 1 < all.length ? '다음 운동으로' : '운동 마치기';
       panel.querySelector('[data-focus-pick="weight"] strong').textContent = weight?.value !== '' ? `${weight?.value || '0'}kg` : '무게 선택';
       panel.querySelector('[data-focus-pick="reps"] strong').textContent = reps?.value ? `${reps.value}회` : '횟수 선택';
       panel.querySelector('[data-focus-pick="weight"]').disabled = !!weight?.disabled;
@@ -264,6 +265,7 @@
     const adjust = event.target.closest('[data-rest-adjust]');
     if (adjust) { restEndsAt = Math.max(Date.now(), restEndsAt + Number(adjust.dataset.restAdjust) * 1000); tickRest(); return; }
     if (event.target.closest('[data-flow-detail]')) { rows()[exerciseIndex + 1]?.querySelector('[data-exercise-detail]')?.click(); return; }
+    if (event.target.closest('[data-flow-skip-exercise]')) { if (completedSetsCount() < 1) return; stopRest(); phase = exerciseIndex + 1 < rows().length ? 'next' : 'finish'; update(); return; }
     if (event.target.closest('[data-flow-next]')) {
       stopRest();
       if (phase === 'next') { exerciseIndex++; setIndex = 0; }
@@ -314,7 +316,7 @@
     const pick = event.target.closest('[data-focus-pick]');
     if (pick) openPicker(pick.dataset.focusPick);
     else if (event.target.closest('.pf-focus-complete')) completeSet();
-    else if (event.target.closest('.pf-focus-skip')) { phase = exerciseIndex + 1 < rows().length ? 'next' : 'finish'; update(); card.scrollIntoView({block:'start',behavior:'smooth'}); }
+    else if (event.target.closest('.pf-focus-skip')) { if (completedSetsCount() < 1) return; stopRest(); phase = exerciseIndex + 1 < rows().length ? 'next' : 'finish'; update(); card.scrollIntoView({block:'start',behavior:'smooth'}); }
   });
   wheel.addEventListener('scroll', () => { clearTimeout(scrollTimer); scrollTimer = setTimeout(pickFromScroll, 80); }, {passive: true});
   wheel.addEventListener('click', event => { const option = event.target.closest('[data-value]'); if (!option) return; option.scrollIntoView({block: 'center', behavior: 'smooth'}); pickerValue = Number(option.dataset.value); direct.value = option.dataset.value; });

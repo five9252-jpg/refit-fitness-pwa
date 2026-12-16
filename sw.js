@@ -1,4 +1,4 @@
-const CACHE_NAME = 'refit-shell-v176-continue-added-20261216';
+const CACHE_NAME = 'refit-shell-v177-three-sets-20261216';
 const SHELL_ASSETS = [
   './ot-intake.css?v=20261216-ot-1',
   './ot-intake.js?v=20261216-ot-1',
@@ -67,10 +67,10 @@ const SHELL_ASSETS = [
   './assets/diet/fruit-clay.png',
   './assets/diet/seafood-clay.png',
   './assets/diet/dairy-clay.png',
-  './routine-by-part.js?v=20261216-journal-after-save-1',
+  './routine-by-part.js?v=20261216-three-sets-1',
   './workout-enhancements.js?v=20261208-summary-tabs-1',
   './workout-focus.css?v=20261216-session-keep-1',
-  './workout-focus.js?v=20261216-continue-added-1',
+  './workout-focus.js?v=20261216-three-sets-1',
   './exercise-loop-videos.js?v=20261207-five-loops-1',
   './assets/exercises/videos/pacefit-squat-loop.mp4',
   './assets/exercises/videos/pacefit-squat-poster.jpg',
