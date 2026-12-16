@@ -49,3 +49,12 @@
 #trainerContent .class-lesson-editor .class-editor-section h4{color:#173c39}
 #trainerContent .class-lesson-editor .class-editor-section p,#trainerContent .class-lesson-editor .class-favorite-exercises small{color:#48635b}
 
+
+/* Inline private announcement attachments */
+.notice-attachment{margin:14px 0;min-width:0;padding:10px;border:1px solid #adc5bf;border-radius:16px;background:#e2ece8}
+.notice-attachment [data-notice-preview]{display:block;width:100%;max-height:65dvh;object-fit:contain;border-radius:10px;background:#102f30}
+.notice-attachment [data-notice-preview][hidden]{display:none}
+.notice-attachment figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px;color:#234a45}
+.notice-attachment-name{flex:1 1 160px;overflow-wrap:anywhere;font-size:12px}
+.notice-attachment [data-notice-status]{flex-basis:100%;font-size:12px;line-height:1.6}
+.notice-attachment [hidden]{display:none}

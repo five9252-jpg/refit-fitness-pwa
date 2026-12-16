@@ -1,4 +1,4 @@
-const CACHE_NAME = 'refit-shell-v171-ot-intake-20261216';
+const CACHE_NAME = 'refit-shell-v172-notice-media-20261216';
 const SHELL_ASSETS = [
   './ot-intake.css?v=20261216-ot-1',
   './ot-intake.js?v=20261216-ot-1',
@@ -85,9 +85,10 @@ const SHELL_ASSETS = [
   './member-notifications.js?v=20261125-1',
   './calorie-estimate.js',
   './docs/운동-칼로리-추정-근거.md',
-  './trainer-workspace.css?v=20261207-trainer-entry-1',
+  './trainer-workspace.css?v=20261216-notice-media-1',
   './trainer-workspace.js?v=20261119-trainer-workspace-2',
-  './trainer.js?v=20261207-schedule-report-2',
+  './notice-media.js?v=20261216-notice-media-1',
+  './trainer.js?v=20261216-notice-media-1',
   './trainer-plans.js?v=20261105-plans-2',
   './pose-check.js?v=18',
   './data/burnfit-library.js',
