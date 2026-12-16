@@ -1,7 +1,9 @@
-const CACHE_NAME = 'refit-shell-v163-mobile-number-20261216';
+const CACHE_NAME = 'refit-shell-v164-select-guide-20261216';
 const SHELL_ASSETS = [
   './pacefit-services-core.js?v=20261117-services-1',
-  './pacefit-services.js?v=20261205-encouragement-1',
+  './pacefit-services.js?v=20261216-guide-1',
+  './pacefit-select-ui.css?v=20261216-select-1',
+  './pacefit-select-ui.js?v=20261216-select-1',
   './pacefit-push.js?v=20261205-1',
   './home-entry.css?v=20261207-search-1',
   './home-entry.js?v=20261207-context-search-1',
