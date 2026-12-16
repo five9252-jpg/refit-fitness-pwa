@@ -4,6 +4,7 @@
   if (!card || !list || typeof window.renderPlan !== 'function') return;
 
   let started = false;
+  let begun = false;
   let exerciseIndex = 0;
   let setIndex = 0;
   let pickerInput = null;
@@ -34,7 +35,7 @@
 
   const controls = document.createElement('div');
   controls.className = 'pf-focus-controls';
-  controls.innerHTML = '<button type="button" class="pf-focus-start">운동 시작</button><div class="pf-focus-toolbar" hidden><div><small class="pf-focus-progress"></small><strong class="pf-focus-title"></strong></div><button type="button" class="pf-focus-list-toggle" aria-expanded="false">운동 목록</button><button type="button" class="pf-focus-end">전체 보기</button></div><div class="pf-focus-roster" hidden></div>';
+  controls.innerHTML = '<div class="pf-focus-roster" hidden></div><button type="button" class="pf-focus-start">목록 확정 · 운동 시작</button><div class="pf-focus-toolbar" hidden><div><small class="pf-focus-progress"></small><strong class="pf-focus-title"></strong></div><button type="button" class="pf-focus-end">목록 수정</button></div>';
   list.before(controls);
   const startButton = controls.querySelector('.pf-focus-start');
   const toolbar = controls.querySelector('.pf-focus-toolbar');
@@ -110,7 +111,7 @@
   function update() {
     const all = rows();
     const nextRoutineKey = `${window.getPlan?.().split || ''}:${all.map(row => row.dataset.name).join('|')}`;
-    if (routineKey && routineKey !== nextRoutineKey) { exerciseIndex = 0; setIndex = 0; phase = 'set'; completedSets = new WeakSet(); stopRest(); }
+    if (routineKey && routineKey !== nextRoutineKey) { exerciseIndex = 0; setIndex = 0; phase = 'set'; begun = false; completedSets = new WeakSet(); stopRest(); }
     routineKey = nextRoutineKey;
     if (!all.length) started = false;
     exerciseIndex = Math.max(0, Math.min(exerciseIndex, all.length - 1));
@@ -138,13 +139,14 @@
         if (toggle) { toggle.textContent = activeRow ? '닫기' : '열기'; toggle.setAttribute('aria-label', (row.dataset.name || '') + ' 기록 입력 ' + (activeRow ? '닫기' : '열기')); toggle.setAttribute('aria-expanded', String(activeRow)); }
         row.querySelectorAll('.set-entry').forEach((entry, position) => entry.classList.toggle('pf-focus-current-set', activeRow && position === setIndex));
       });
-      roster.innerHTML = all.map((row, index) => `<button type="button" data-focus-exercise="${index}" ${index === exerciseIndex ? 'aria-current="step"' : ''}><span>${index + 1}. ${escape(row.dataset.name || '')}</span><small>${[...row.querySelectorAll('.set-entry')].filter(entry => entry.querySelector('[data-set-reps]')?.value.trim()).length}세트 입력</small></button>`).join('');
       if (useWeight && !useWeight.checked) useWeight.setAttribute('aria-label', '추천 무게 선택');
     }
     document.body.classList.toggle('pf-workout-focus', started);
+    document.body.classList.toggle('pf-workout-review', !started && all.length > 0);
     startButton.hidden = started || !all.length;
     toolbar.hidden = !started;
-    if (!started) { roster.hidden = true; controls.querySelector('.pf-focus-list-toggle').setAttribute('aria-expanded', 'false'); }
+    roster.hidden = started || !all.length;
+    if (!started && all.length) roster.innerHTML = `<p class="pf-review-title">오늘 운동 목록 <small>${all.length}개</small></p>${all.map((row, index) => `<article class="pf-review-item"><strong>${index + 1}. ${escape(row.dataset.name || '')}</strong><small>${escape(row.querySelector('.exercise-meta')?.textContent || '')}</small><div><button type="button" data-review-detail="${index}">자세 보기</button><button type="button" data-review-remove="${index}">빼기</button></div></article>`).join('')}`;
     renderPhase();
   }
 
@@ -163,7 +165,7 @@
     const suggested = isWeight ? Number(currentRow()?.querySelector('[data-use-recommendation]')?.dataset.useRecommendation) : Number(window.getCurrentRoutine?.(window.getPlan().split)?.find(item => item.name === currentRow()?.dataset.name)?.reps);
     pickerValue = Number(pickerInput.value || (Number.isFinite(suggested) && suggested > 0 ? suggested : (isWeight ? 0 : 10)));
     direct.value = pickerInput.value;
-    const nearby = isWeight ? [pickerValue - 5, pickerValue - 2.5, pickerValue, pickerValue + 2.5, pickerValue + 5] : [pickerValue - 2, pickerValue - 1, pickerValue, pickerValue + 1, pickerValue + 2];
+    const nearby = isWeight ? [0, 2.5, 5, 10, 20] : [pickerValue - 2, pickerValue - 1, pickerValue, pickerValue + 1, pickerValue + 2];
     quick.innerHTML = [...new Set(nearby.filter(value => value >= (isWeight ? 0 : 1) && value <= max))].map(value => `<button type="button" data-quick-value="${value}">${value}${isWeight ? 'kg' : '회'}</button>`).join('');
     wheel.innerHTML = Array.from({length: Math.round(max / step) + (isWeight ? 1 : 0)}, (_, index) => {
       const value = isWeight ? index * step : index + 1;
@@ -225,10 +227,12 @@
   }
 
   controls.addEventListener('click', event => {
-    if (event.target.closest('.pf-focus-start')) { started = true; phase = 'set'; exerciseIndex = 0; setIndex = 0; completedSets = new WeakSet(); update(); card.scrollIntoView({block: 'start', behavior: 'smooth'}); }
-    else if (event.target.closest('.pf-focus-end')) { started = false; phase = 'set'; stopRest(); update(); }
-    else if (event.target.closest('.pf-focus-list-toggle')) { roster.hidden = !roster.hidden; event.target.setAttribute('aria-expanded', String(!roster.hidden)); }
-    else if (event.target.closest('[data-focus-exercise]')) { stopRest(); phase = 'set'; exerciseIndex = Number(event.target.closest('[data-focus-exercise]').dataset.focusExercise); setIndex = 0; roster.hidden = true; controls.querySelector('.pf-focus-list-toggle').setAttribute('aria-expanded', 'false'); update(); card.scrollIntoView({block: 'start', behavior: 'smooth'}); }
+    const detail = event.target.closest('[data-review-detail]');
+    const remove = event.target.closest('[data-review-remove]');
+    if (detail) { rows()[Number(detail.dataset.reviewDetail)]?.querySelector('[data-exercise-detail], .exercise-detail-link')?.click(); return; }
+    if (remove) { rows()[Number(remove.dataset.reviewRemove)]?.querySelector('.remove-routine-exercise')?.click(); requestAnimationFrame(update); return; }
+    if (event.target.closest('.pf-focus-start')) { started = true; phase = 'set'; if (!begun) { exerciseIndex = 0; setIndex = 0; completedSets = new WeakSet(); } begun = true; update(); card.scrollIntoView({block: 'start', behavior: 'smooth'}); }
+    else if (event.target.closest('.pf-focus-end')) { started = false; phase = 'set'; stopRest(); update(); card.scrollIntoView({block: 'start', behavior: 'smooth'}); }
   });
   flow.addEventListener('click', event => {
     const preset = event.target.closest('[data-rest-seconds]');
@@ -254,7 +258,7 @@
       if (radio) { radio.checked = true; radio.dispatchEvent(new Event('change', {bubbles: true})); renderPhase(); }
       return;
     }
-    if (event.target.closest('[data-flow-save]')) { started = false; phase = 'set'; update(); document.getElementById('saveWorkout')?.click(); }
+    if (event.target.closest('[data-flow-save]')) { started = false; begun = false; phase = 'set'; update(); document.getElementById('saveWorkout')?.click(); }
   });
   flow.addEventListener('change', event => {
     if (!event.target.matches('.pf-rest-custom input')) return;
@@ -276,7 +280,7 @@
   dialog.addEventListener('click', event => { if (event.target === dialog) closePicker(); });
   document.addEventListener('keydown', event => { if (event.key === 'Escape' && !dialog.hidden) closePicker(); });
   list.addEventListener('input', event => { if (started && event.target.closest('.set-entry')) requestAnimationFrame(update); });
-  list.addEventListener('click', event => { if (started && event.target.closest('.exercise-focus-toggle')) { started = false; update(); } });
+  list.addEventListener('click', event => { if (started && event.target.closest('.exercise-focus-toggle')) { event.preventDefault(); event.stopPropagation(); } }, true);
   list.addEventListener('change', event => { if (started && event.target.closest('.set-entry')) requestAnimationFrame(update); });
 
   const previousRenderPlan = window.renderPlan;
