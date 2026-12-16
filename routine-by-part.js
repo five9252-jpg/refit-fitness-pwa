@@ -358,7 +358,8 @@
     const cardio = cardioResult.data;
     const durationResult = window.PacefitCalories?.readDuration() || {minutes:null,error:null};
     if (durationResult.error) { window.toast(durationResult.error); return; }
-    const strengthMinutes = items.length ? durationResult.minutes : null;
+    const sessionTiming = window.PacefitSessionTiming?.() || null;
+    const strengthMinutes = items.length ? (sessionTiming ? Math.max(1, Math.round(sessionTiming.elapsedSeconds / 60)) : durationResult.minutes) : null;
     const note = document.getElementById('workoutNote').value.trim();
     const hasPhoto = !!document.querySelector('#workoutPhotoPreviews img');
     if (!items.length && !cardio && !note && !hasPhoto) { window.toast('세트, 유산소, 메모 또는 사진을 입력해주세요.'); return; }
@@ -366,7 +367,7 @@
     const effort = document.querySelector('input[name="sessionEffort"]:checked')?.value || '적당했어요';
     const current = state(), profile = current.sampleProfile ? null : current.profile;
     const calorieEstimate = window.PacefitCalories?.estimate({weightKg:profile?.weight,strengthMinutes,cardio,effort}) || null;
-    const log = {id:`log-${Date.now()}-${Math.random().toString(36).slice(2,8)}`,loggedAt:new Date().toISOString(),date:today(),bodyPart:part,title:`${part} · 헬스장 운동`,effort,note,photoIds:photos.ids,items,cardio,strengthMinutes,calorieEstimate};
+    const log = {id:`log-${Date.now()}-${Math.random().toString(36).slice(2,8)}`,loggedAt:new Date().toISOString(),date:today(),bodyPart:part,title:`${part} · 헬스장 운동`,effort,note,photoIds:photos.ids,items,cardio,strengthMinutes,calorieEstimate,sessionTiming};
     const saved = window.commitState({...current,demo:false,sampleProfile:false,profile,onboardingSkipped:current.sampleProfile?false:current.onboardingSkipped,logs:[...(current.demo?[]:current.logs),log]},'오늘 운동 기록을 저장했어요.');
     if (!saved) { await window.deleteMedia(photos.ids); return; }
     draft.clear();
@@ -391,3 +392,4 @@
 
   window.persist();
 })();
+

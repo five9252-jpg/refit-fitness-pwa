@@ -5,6 +5,17 @@
 
   let started = false;
   let begun = false;
+  let sessionStartedAt = 0;
+  let sessionEndedAt = 0;
+  let restStartedAt = 0;
+  let accumulatedRestMs = 0;
+  window.PacefitSessionTiming = () => {
+    if (!sessionStartedAt) return null;
+    const end = sessionEndedAt || Date.now();
+    const elapsedSeconds = Math.max(0, Math.round((end - sessionStartedAt) / 1000));
+    const restSeconds = Math.min(elapsedSeconds, Math.max(0, Math.round((accumulatedRestMs + (restStartedAt ? end - restStartedAt : 0)) / 1000)));
+    return {elapsedSeconds,restSeconds,activeSeconds:elapsedSeconds-restSeconds,method:'session-clock-v1'};
+  };
   let saving = false;
   let selectedEffort = '적당했어요';
   let exerciseIndex = 0;
@@ -65,7 +76,7 @@
   flow.setAttribute('aria-live', 'off');
   controls.append(flow);
 
-  function stopRest() { clearInterval(restTicker); restTicker = 0; restEndsAt = 0; }
+  function stopRest() { if (restStartedAt) { accumulatedRestMs += Math.max(0, Date.now() - restStartedAt); restStartedAt = 0; } clearInterval(restTicker); restTicker = 0; restEndsAt = 0; }
   function restTimeText() {
     const remaining = Math.max(0, Math.ceil((restEndsAt - Date.now()) / 1000));
     return `${String(Math.floor(remaining / 60)).padStart(2, '0')}:${String(remaining % 60).padStart(2, '0')}`;
@@ -83,6 +94,7 @@
     phase = 'rest';
     stopRest();
     restEndsAt = Date.now() + restSeconds(currentRow()?.dataset.name || '') * 1000;
+    restStartedAt = Date.now();
     update();
     restTicker = setInterval(tickRest, 250);
   }
@@ -283,7 +295,7 @@
     if (detail) { rows()[Number(detail.dataset.reviewDetail)]?.querySelector('[data-exercise-detail], .exercise-detail-link')?.click(); return; }
     if (remove) { rows()[Number(remove.dataset.reviewRemove)]?.querySelector('.remove-routine-exercise')?.click(); requestAnimationFrame(update); return; }
     if (moveUp || moveDown) { const button = moveUp || moveDown; window.PacefitMoveExercise?.(rows()[Number(button.dataset.reviewUp ?? button.dataset.reviewDown)]?.dataset.name, moveUp ? -1 : 1); return; }
-    if (event.target.closest('.pf-focus-start')) { started = true; if (!begun) { phase = 'set'; exerciseIndex = 0; setIndex = 0; completedSets = new WeakSet(); finishedExercises.clear(); } begun = true; update(); card.scrollIntoView({block: 'start', behavior: 'smooth'}); }
+    if (event.target.closest('.pf-focus-start')) { started = true; if (!begun) { sessionStartedAt = Date.now(); sessionEndedAt = 0; accumulatedRestMs = 0; restStartedAt = 0; phase = 'set'; exerciseIndex = 0; setIndex = 0; completedSets = new WeakSet(); finishedExercises.clear(); } begun = true; update(); card.scrollIntoView({block: 'start', behavior: 'smooth'}); }
     else if (event.target.closest('.pf-focus-end')) { started = false; closePicker(); update(); card.scrollIntoView({block: 'start', behavior: 'smooth'}); }
   });
   flow.addEventListener('click', event => {
@@ -322,13 +334,13 @@
       renderPhase();
       return;
     }
-    if (event.target.closest('[data-flow-save]') && !saving) { saving = true; renderPhase(); const radio = [...document.querySelectorAll('input[name="sessionEffort"]')].find(input => input.value === selectedEffort); if (radio) radio.checked = true; awaitSave(); }
+    if (event.target.closest('[data-flow-save]') && !saving) { sessionEndedAt = Date.now(); stopRest(); saving = true; renderPhase(); const radio = [...document.querySelectorAll('input[name="sessionEffort"]')].find(input => input.value === selectedEffort); if (radio) radio.checked = true; awaitSave(); }
   });
   async function awaitSave() { try { await document.getElementById('saveWorkout')?.onclick?.(); } catch { window.toast?.('저장하지 못했어요. 다시 시도해주세요.'); } finally { saving = false; if (phase !== 'saved') renderPhase(); } }
   window.addEventListener('pacefit:workout-saved', event => {
     begun = false;
     saving = false;
-    if (window.PacefitOpenWorkoutLog?.(event.detail?.logId)) {
+    if (window.PacefitShowWorkoutSummary?.(event.detail?.logId) || window.PacefitOpenWorkoutLog?.(event.detail?.logId)) {
       started = false;
       phase = 'set';
       update();
@@ -385,6 +397,7 @@
       all.forEach(row => row.querySelectorAll('.set-entry').forEach((set, i) => { if (progress.get(row.dataset.name)?.[i]) completedSets.add(set); }));
       const addedIndex = all.findIndex(row => !progress.has(row.dataset.name));
       if (addedIndex >= 0 && phase !== 'saved') {
+        sessionEndedAt = 0;
         // Adding to a session reopens its recording flow, including from the finish screen.
         if (phase === 'finish') { exerciseIndex = addedIndex; setIndex = 0; phase = 'set'; stopRest(); }
         started = true;

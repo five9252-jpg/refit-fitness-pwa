@@ -1,4 +1,4 @@
-const CACHE_NAME = 'refit-shell-v179-picker-viewport-20261216';
+const CACHE_NAME = 'refit-shell-v180-workout-result-20261216';
 const SHELL_ASSETS = [
   './ot-intake.css?v=20261216-ot-1',
   './ot-intake.js?v=20261216-ot-1',
