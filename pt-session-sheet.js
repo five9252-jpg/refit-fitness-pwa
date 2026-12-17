@@ -29,7 +29,7 @@
   const rows=checked(await client.from('trainer_lesson_media').select('id').eq('session_id',row.id).eq('trainer_id',trainerId));active();if((rows||[]).length>=5)throw Error('이 수업의 첨부가 5개예요. 불필요한 첨부를 정리한 뒤 다시 시도해주세요.');
   const path=`${trainerId}/${row.id}/${id}.png`;
   checked(await client.from('trainer_lesson_media').insert({id,session_id:row.id,trainer_id:trainerId,member_id:memberId,kind:'handwriting',object_path:path,mime_type:'image/png',file_name:`${PREFIX}${signedAt.replace(/[:.]/g,'-')}.png`,status:'pending'}));active();
-  try{checked(await client.storage.from('trainer-class-media').upload(path,blob,{contentType:'image/png',upsert:false,cacheControl:'0'}));active();checked(await client.from('trainer_lesson_media').update({status:'ready'}).eq('id',id).eq('trainer_id',trainerId));active();}
+  try{checked(await client.storage.from('trainer-class-media').upload(path,blob,{contentType:'image/png',upsert:false,cacheControl:'0'}));active();checked(await client.from('trainer_lesson_media').update({status:'ready'}).eq('id',id).eq('trainer_id',trainerId).select('id').single());active();}
   catch(error){if(guard()){const probe=await client.from('trainer_lesson_media').select('status').eq('id',id).maybeSingle();if(!probe.error&&probe.data?.status==='ready')return id;if(!probe.error&&probe.data?.status==='pending'){try{const removed=await client.storage.from('trainer-class-media').remove([path]);if(!removed.error&&guard())await client.from('trainer_lesson_media').delete().eq('id',id).eq('trainer_id',trainerId);}catch(cleanupError){/* Do not hide the upload error or claim completion. */}}}throw error;}
   return id;
  }
