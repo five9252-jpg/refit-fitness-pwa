@@ -1,5 +1,9 @@
-const CACHE_NAME = 'refit-shell-v200-member-badges-20261217';
+const CACHE_NAME = 'refit-shell-v201-direct-clients-20261217';
 const SHELL_ASSETS = [
+  './direct-clients.css?v=20261217-direct-1',
+  './direct-client-store.js?v=20261217-direct-1',
+  './direct-client-report.js?v=20261217-direct-1',
+  './direct-clients.js?v=20261217-direct-1',
   './trainer-schedule-hours.js?v=20261217-hours-1',
   './pt-session-sheet.js?v=20261217-pt-sheet-1',
   './ot-intake.css?v=20261216-ot-1',
@@ -183,7 +187,6 @@ self.addEventListener('notificationclick', (event) => {
     return self.clients.openWindow(url);
   })());
 });
-
 
 
 

@@ -20,7 +20,7 @@
       return {id:link.member_id,accountState:'linked',name:available ? String(payload.profile?.name || `이름 미입력 ${index + 1}`) : `연결 회원 ${index + 1}`,canWrite:link.can_write === true,available,recent,status,count:logs.length};
     });
   }
-  const labels = {all:'전체',attention:'최근 7일 기록 공백',recent:'최근 7일 기록',empty:'공유 운동 기록 없음',unavailable:'공유 데이터 없음'};
+  const labels = {direct:'트레이너가 기록하는 회원',all:'전체',attention:'최근 7일 기록 공백',recent:'최근 7일 기록',empty:'공유 운동 기록 없음',unavailable:'공유 데이터 없음'};
   const groupLabels={all:'전체',pt:'PT 회원',ot:'OT 회원',management:'관리 회원'};
   const normalizeGroup=group=>group==='focus'?'pt':group==='regular'||!group?'management':group;
   function loadGroups(ownerId) {
@@ -65,11 +65,11 @@
     return `<div class="tw-group-tabs" role="group" aria-label="트레이너가 지정한 회원 분류">${Object.entries(groupLabels).map(([key,label])=>`<button type="button" data-group="${key}" aria-pressed="${(state.group||'all')===key}">${label} ${key==='all'?rows.length:rows.filter(row=>normalizeGroup(row.group)===key).length}명</button>`).join('')}</div><details class="tw-extra-filters"><summary>기록 상태별로 보기</summary><p class="trainer-note">회원 분류와 상태로 목록을 좁힐 수 있어요.</p><div class="tw-stats">${cards.map(([key,count])=>`<button type="button" data-filter="${key}" aria-pressed="${state.filter===key}"><span>${labels[key]}</span><strong>${count}<small>명</small></strong></button>`).join('')}</div>
       <div class="tw-filters" role="group" aria-label="회원 기록 상태">${Object.entries(labels).map(([key,label])=>`<button type="button" data-filter="${key}" aria-pressed="${state.filter===key}">${label}</button>`).join('')}</div></details>
       <p class="tw-count" role="status">검색 결과 ${filtered.length}명 · ${state.page} / ${pages}페이지</p>
-      <div class="tw-list">${filtered.slice((state.page-1)*pageSize,state.page*pageSize).map(row=>`<article class="tw-member"><div><div class="tw-member-name"><strong>${esc(row.name)}</strong>${memberBadges(row)}</div><p>최근 공유 운동 ${esc(row.recent || '—')} · ${row.available ? `${row.count}회` : '확인할 수 없음'}</p><label class="tw-group-select">회원 분류<select data-member-group="${esc(row.id)}" aria-label="${esc(row.name)} 회원 분류"><option value="pt" ${normalizeGroup(row.group)==='pt'?'selected':''}>PT 회원</option><option value="ot" ${normalizeGroup(row.group)==='ot'?'selected':''}>OT 회원</option><option value="management" ${normalizeGroup(row.group)==='management'?'selected':''}>관리 회원</option></select></label></div><details class="tw-member-more"><summary>회원 기록 보기</summary><span class="tw-badge ${row.status==='attention'?'tw-attention':''}">${labels[row.status]}</span><small class="tw-permission">${row.canWrite?'대리 작성 허용':'열람·코멘트 허용'}</small><div class="tw-actions">${[['profile','프로필'],['workout','운동'],['diet','식단'],['pose','자세']].map(([section,label])=>`<button type="button" data-member="${esc(row.id)}" data-section="${section}" aria-label="${esc(row.name)} ${label} 보기">${label}</button>`).join('')}</div></details></article>`).join('') || '<p class="trainer-empty">조건에 맞는 회원이 없어요. 검색어나 상태 필터를 바꿔보세요.</p>'}</div>
+      <div class="tw-list">${filtered.slice((state.page-1)*pageSize,state.page*pageSize).map(row=>`<article class="tw-member"><div><div class="tw-member-name"><strong>${esc(row.name)}</strong>${memberBadges(row)}</div><p>${row.accountState==='direct'?'가입 없이 트레이너가 수업을 기록해요.':`최근 공유 운동 ${esc(row.recent || '—')} · ${row.available ? `${row.count}회` : '확인할 수 없음'}`}</p><label class="tw-group-select">회원 분류<select data-member-group="${esc(row.id)}" aria-label="${esc(row.name)} 회원 분류"><option value="pt" ${normalizeGroup(row.group)==='pt'?'selected':''}>PT 회원</option><option value="ot" ${normalizeGroup(row.group)==='ot'?'selected':''}>OT 회원</option>${row.accountState==='direct'?'':`<option value="management" ${normalizeGroup(row.group)==='management'?'selected':''}>관리 회원</option>`}</select></label></div><details class="tw-member-more"><summary>회원 기록 보기</summary><span class="tw-badge ${row.status==='attention'?'tw-attention':''}">${labels[row.status]}</span><small class="tw-permission">${row.accountState==='direct'?'트레이너가 직접 작성':row.canWrite?'대리 작성 허용':'열람·코멘트 허용'}</small><div class="tw-actions">${(row.accountState==='direct'?[['profile','회원 정보·일지']]:[['profile','프로필'],['workout','운동'],['diet','식단'],['pose','자세']]).map(([section,label])=>`<button type="button" data-member="${esc(row.id)}" data-section="${section}" aria-label="${esc(row.name)} ${label} 보기">${label}</button>`).join('')}</div></details></article>`).join('') || '<p class="trainer-empty">조건에 맞는 회원이 없어요. 검색어나 상태 필터를 바꿔보세요.</p>'}</div>
       <div class="tw-pages"><button type="button" data-page="${state.page-1}" ${state.page===1?'disabled':''}>이전</button><span>${state.page} / ${pages}</span><button type="button" data-page="${state.page+1}" ${state.page===pages?'disabled':''}>다음 20명</button></div>`;
   }
   function mount(host, rows, state, openMember, options={}) {
-    if(options.groups)rows.forEach(row=>{row.group=normalizeGroup(options.groups[row.id]||row.group);});
+    if(options.groups)rows.forEach(row=>{if(row.accountState==='direct')return;row.group=normalizeGroup(options.groups[row.id]||row.group);});
     host.innerHTML = '<label class="trainer-field tw-search">회원 이름·별명 검색<input type="search" maxlength="80" autocomplete="off" placeholder="이름 또는 내 별명을 입력하세요"></label><div class="tw-results"></div>';
     const input = host.querySelector('input'), results = host.querySelector('.tw-results');
     input.value = state.query;
@@ -83,11 +83,11 @@
       else if (control.dataset.page) { state.page=Number(control.dataset.page); render(); results.querySelector('.tw-count')?.scrollIntoView({block:'nearest'}); results.querySelector('.tw-pages button:not(:disabled)')?.focus(); }
       else if (control.dataset.member) openMember(control.dataset.member,control.dataset.section);
     };
-    results.onchange=event=>{
+    results.onchange=async event=>{
       const select=event.target.closest('[data-member-group]');if(!select)return;
       const row=rows.find(row=>row.id===select.dataset.memberGroup);if(!row)return;
       const group=select.value;if(!['pt','ot','management'].includes(group))return;
-      if(options.onGroupChange&&options.onGroupChange(row.id,group)===false){select.value=normalizeGroup(row.group);return;}
+      try{select.disabled=true;if(options.onGroupChange&&await options.onGroupChange(row.id,group)===false){select.value=normalizeGroup(row.group);select.disabled=false;return;}}catch(error){select.value=normalizeGroup(row.group);select.disabled=false;root.alert?.('회원 분류를 저장하지 못했어요. '+(error.message||''));return;}
       row.group=group;render();results.querySelector(`[data-group="${state.group||'all'}"]`)?.focus();
     };
     render();
@@ -143,4 +143,3 @@
   root.visualViewport?.addEventListener('resize',fit);root.visualViewport?.addEventListener('scroll',fit);root.addEventListener('resize',fit);root.addEventListener('refit:session-ended',close);
   new MutationObserver(prepare).observe(document.body,{childList:true,subtree:true});prepare();
 })(typeof window==='undefined'?globalThis:window);
-
