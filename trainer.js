@@ -395,7 +395,7 @@
     const options=result.members.map(row=>`<option value="${esc(row.id)}">${esc(row.name)}</option>`).join('');
     const exerciseOptions=`<datalist id="trainerExerciseOptions">${(window.PACEFIT_LIBRARY||[]).map(item=>`<option value="${esc(item.name)}"></option>`).join('')}</datalist>`;
     const defaultSet=()=>setRowMarkup({},0);
-    const setRowMarkup=(set,index,defaultWeight='')=>`<div class="class-set-row"><small>${index+1}세트</small><input name="set_weight" type="number" min="0" max="1000" step="0.1" placeholder="무게 kg" aria-label="${index+1}세트 무게 kg" value="${esc(set?.weight??defaultWeight)}"><input name="set_reps" type="number" min="1" max="100" step="1" placeholder="횟수" aria-label="${index+1}세트 횟수" value="${esc(set?.reps??'')}"><label class="class-set-confirm"><input type="checkbox" data-set-completed aria-label="${index+1}세트 완료" ${set?.weight!=null&&set?.weight!==''&&set?.reps!=null&&set?.reps!==''?'checked':''}><span>완료</span></label><button type="button" data-remove-set aria-label="세트 삭제">×</button></div>`;
+    const setRowMarkup=(set,index,defaultWeight='')=>`<div class="class-set-row"><small>${index+1}세트</small><input name="set_weight" type="number" min="0" max="1000" step="0.1" placeholder="무게 kg" aria-label="${index+1}세트 무게 kg" value="${esc(set?.weight??defaultWeight)}"><input name="set_reps" type="number" min="1" max="100" step="1" placeholder="횟수" aria-label="${index+1}세트 횟수" value="${esc(set?.reps??'')}"><button type="button" data-remove-set aria-label="세트 삭제">×</button></div>`;
     const exerciseEntry=item=>`<div class="class-exercise-entry" data-exercise-entry><div class="class-exercise-entry-head"><input name="exercise_name" maxlength="80" list="trainerExerciseOptions" placeholder="운동 이름 검색 또는 입력" aria-label="운동 이름" value="${esc(item?.name||'')}"><button type="button" data-remove-exercise>삭제</button></div><label class="class-same-weight"><input type="checkbox" data-same-weight ${item?.sameWeight?'checked':''}>모든 세트 같은 무게</label><div class="class-set-list">${(Array.isArray(item?.sets)&&item.sets.length?item.sets:[{}]).map((set,index)=>setRowMarkup(set,index)).join('')}</div><button type="button" class="class-set-history" data-toggle-sets hidden></button><button type="button" class="class-add-exercise" data-add-set>+ 세트 추가</button><label class="trainer-field class-exercise-note">운동별 코멘트<input name="exercise_note" maxlength="300" placeholder="자세 피드백이나 다음에 확인할 점" value="${esc(item?.note||'')}"></label></div>`;
     const syncSetHistory=entry=>{const list=entry.querySelector('.class-set-list'),button=entry.querySelector('[data-toggle-sets]'),count=list.querySelectorAll('.class-set-row').length;button.hidden=count<2;button.textContent=list.classList.contains('show-all')?`이전 ${count-1}세트 접기`:`이전 ${count-1}세트 보기`;};
     const appendSet=entry=>{const list=entry.querySelector('.class-set-list'),index=list.querySelectorAll('.class-set-row').length,firstWeight=list.querySelector('[name=set_weight]')?.value||'';list.insertAdjacentHTML('beforeend',setRowMarkup({},index,entry.querySelector('[data-same-weight]')?.checked?firstWeight:''));syncSetHistory(entry);};
@@ -474,7 +474,7 @@
         const deleteSaved=event.target.closest('[data-delete-media]');if(deleteSaved)deleteMedia(deleteSaved.dataset.deleteMedia);
       };
       const deleteMedia=async id=>{const item=existingMedia.find(row=>row.id===id);if(!item)return;const button=mediaList.querySelector(`[data-delete-media="${CSS.escape(id)}"]`);if(button)button.disabled=true;const removed=await s.client.storage.from('trainer-class-media').remove([item.object_path]);if(removed.error){showError('첨부 사진을 삭제하지 못했어요.');if(button)button.disabled=false;return;}const {error}=await s.client.from('trainer_lesson_media').delete().eq('id',id).eq('trainer_id',s.user.id);if(error){showError('파일은 삭제됐지만 첨부 목록 정리가 필요해요. 화면을 새로고침해 확인해주세요.');return;}const index=existingMedia.findIndex(row=>row.id===id);if(index>=0)existingMedia.splice(index,1);renderMedia();};
-      form.oninput=event=>{const target=event.target,entry=target.closest('[data-exercise-entry]');if(!entry)return;const setList=entry.querySelector('.class-set-list'),rows=Array.from(setList.querySelectorAll('.class-set-row')),same=entry.querySelector('[data-same-weight]');if(target===same&&same.checked){const first=setList.querySelector('[name=set_weight]')?.value||'';setList.querySelectorAll('[name=set_weight]').forEach(input=>{if(input.value!==first)input.closest('.class-set-row').querySelector('[data-set-completed]').checked=false;input.value=first;});}if(target.name==='set_weight'&&same?.checked)setList.querySelectorAll('[name=set_weight]').forEach(input=>{if(input!==target){if(input.value!==target.value)input.closest('.class-set-row').querySelector('[data-set-completed]').checked=false;input.value=target.value;}});if(['set_weight','set_reps'].includes(target.name)){const last=rows.at(-1);if(last&&target.closest('.class-set-row')===last){const weight=last.querySelector('[name=set_weight]').value,reps=Number(last.querySelector('[name=set_reps]').value);if(weight!==''&&Number.isFinite(Number(weight))&&Number.isInteger(reps)&&reps>0)appendSet(entry);}}};
+      form.oninput=event=>{const target=event.target,entry=target.closest('[data-exercise-entry]');if(!entry)return;const setList=entry.querySelector('.class-set-list'),rows=Array.from(setList.querySelectorAll('.class-set-row')),same=entry.querySelector('[data-same-weight]');if(target===same&&same.checked){const first=setList.querySelector('[name=set_weight]')?.value||'';setList.querySelectorAll('[name=set_weight]').forEach(input=>{input.value=first;});}if(target.name==='set_weight'&&same?.checked)setList.querySelectorAll('[name=set_weight]').forEach(input=>{if(input!==target){input.value=target.value;}});if(['set_weight','set_reps'].includes(target.name)){const last=rows.at(-1);if(last&&target.closest('.class-set-row')===last){const weight=last.querySelector('[name=set_weight]').value,reps=Number(last.querySelector('[name=set_reps]').value);if(weight!==''&&Number.isFinite(Number(weight))&&Number.isInteger(reps)&&reps>0)appendSet(entry);}}};
       form.onsubmit=async event=>{
         event.preventDefault();showError('');
         if(!form.querySelector('[data-summary-pen]').hidden&&inkDirty){
@@ -483,16 +483,8 @@
           if(!blob){showError('펜 입력을 이미지로 만들지 못했어요.');return;}
           pendingMedia.push({blob,file_name:'수업 요약 필기.png',kind:'handwriting',previewUrl:URL.createObjectURL(blob)});renderMedia();blankCanvas();inkDirty=false;
         }
-        const fields=new FormData(form),workoutItems=Array.from(form.querySelectorAll('[data-exercise-entry]')).map(entry=>({
-          name:String(entry.querySelector('[name=exercise_name]').value||'').trim(),
-          note:String(entry.querySelector('[name=exercise_note]').value||'').trim(),
-          sameWeight:entry.querySelector('[data-same-weight]').checked,
-          sets:Array.from(entry.querySelectorAll('.class-set-row')).map(set=>({weight:set.querySelector('[name=set_weight]').value,reps:set.querySelector('[name=set_reps]').value})).filter(set=>set.weight!==''||set.reps!=='').map(set=>({weight:Number(set.weight),reps:Number(set.reps)}))
-        })).filter(item=>item.name);
-        const invalid=workoutItems.length>30||workoutItems.some(item=>item.sets.length>30||item.note.length>300||item.sets.some(set=>!Number.isFinite(set.weight)||set.weight<0||set.weight>1000||!Number.isInteger(set.reps)||set.reps<1||set.reps>100));
-        if(invalid){showError('운동명과 세트의 무게·횟수를 확인해주세요.');return;}
-        const pendingSets=[...form.querySelectorAll('.class-set-row')].some(set=>(set.querySelector('[name=set_weight]').value!==''||set.querySelector('[name=set_reps]').value!=='')&&!set.querySelector('[data-set-completed]')?.checked);
-        if(pendingSets){showError('입력한 세트의 완료를 체크해주세요. 지난 기록을 복사한 값도 실제 수행을 확인한 뒤 체크해요.');return;}
+        const fields=new FormData(form);let workoutItems;
+        try{workoutItems=window.PacefitCollectLessonWorkout(form);}catch(error){showError(error.message);return;}
         const save=form.querySelector('[type=submit]');save.disabled=true;
         try{
           const savedVersion=await saveTrainerVersion(s.client,'trainer_lesson_journals',{session_id:row.id},{trainer_id:s.user.id,member_id:row.member_id,lesson_summary:String(fields.get('lesson_summary')||'').trim(),private_notes:String(fields.get('private_notes')||'').trim(),workout_items:workoutItems,lesson_completed:true},journal.updated_at||null);
@@ -901,6 +893,20 @@ window.PacefitFindPreviousExercise=(lessons,name)=>{
     if(sets.length)return {date:new Date(lesson.session_at).toLocaleDateString('sv-SE',{timeZone:'Asia/Seoul'}),sets};
   }return null;
 };
+window.PacefitCollectLessonWorkout=form=>{
+  const entries=[...form.querySelectorAll('[data-exercise-entry]')];
+  if(entries.length>30)throw Error('운동은 최대 30개까지 저장할 수 있어요.');
+  return entries.map(entry=>{
+    const name=String(entry.querySelector('[name=exercise_name]').value||'').trim(),note=String(entry.querySelector('[name=exercise_note]').value||'').trim(),sameWeight=entry.querySelector('[data-same-weight]').checked;
+    const rows=[...entry.querySelectorAll('.class-set-row')].map(row=>({weight:row.querySelector('[name=set_weight]').value,reps:row.querySelector('[name=set_reps]').value}));
+    const sets=rows.filter((set,index)=>!(set.weight===''&&set.reps==='')&&!(sameWeight&&index===rows.length-1&&set.reps===''&&set.weight===rows[0]?.weight));
+    if(!name&&(sets.length||note))throw Error('입력한 세트의 운동 이름을 선택해주세요.');
+    if(!name)return null;
+    if(name.length>80||note.length>300||sets.length>30)throw Error('운동명·코멘트 길이와 세트 수를 확인해주세요.');
+    if(sets.some(set=>set.weight===''||set.reps===''||!Number.isFinite(Number(set.weight))||Number(set.weight)<0||Number(set.weight)>1000||!Number.isInteger(Number(set.reps))||Number(set.reps)<1||Number(set.reps)>100))throw Error('입력 중인 세트의 무게와 횟수를 모두 채워주세요. 맨몸 운동은 무게를 0kg으로 입력해주세요.');
+    return{name,note,sameWeight,sets:sets.map(set=>({weight:Number(set.weight),reps:Number(set.reps)}))};
+  }).filter(Boolean);
+};
 window.PacefitKeepLessonCardVisible=(entry,change)=>{
   const panel=entry.closest('.trainer-panel');
   if(!panel){change();return;}
@@ -936,23 +942,23 @@ window.PacefitMountLessonCards=(form,{loadHistory,appendSet})=>{
           try{
             const prior=await loadHistory(name);if(!entry.isConnected||entry.querySelector('[name=exercise_name]').value.trim()!==name)return;
             history.set(entry,{name,prior});
-            target.innerHTML=prior?.sets.length?`<p>${esc(prior.date)} · 같은 운동 기록</p>${prior.sets.map((set,i)=>`<div class="class-previous-row"><span>${i+1}세트 · ${esc(set.weight)}kg × ${esc(set.reps)}회</span><button type="button" data-copy-prior="${i}">${i+1}세트 복사</button></div>`).join('')}<button type="button" data-copy-all-prior>전체 복사</button><small>복사한 값은 실제 수행 후 완료를 체크해주세요.</small>`:'이전 20개 수업에서 같은 운동 기록을 찾지 못했어요.';
+            target.innerHTML=prior?.sets.length?`<p>${esc(prior.date)} · 같은 운동 기록</p>${prior.sets.map((set,i)=>`<div class="class-previous-row"><span>${i+1}세트 · ${esc(set.weight)}kg × ${esc(set.reps)}회</span><button type="button" data-copy-prior="${i}">${i+1}세트 복사</button></div>`).join('')}<button type="button" data-copy-all-prior>전체 복사</button><small>복사한 무게·횟수를 확인하고 수업일지를 저장해주세요.</small>`:'이전 20개 수업에서 같은 운동 기록을 찾지 못했어요.';
           }catch{target.textContent='지난 기록을 불러오지 못했어요. 닫았다 다시 열어주세요.';}
         });
-        const header=document.createElement('div');header.className='class-set-columns';header.innerHTML='<span>세트</span><span>무게 kg</span><span>횟수</span><span>완료</span><span></span>';body.querySelector('.class-set-list').before(header);
+        const header=document.createElement('div');header.className='class-set-columns';header.innerHTML='<span>세트</span><span>무게 kg</span><span>횟수</span><span></span>';body.querySelector('.class-set-list').before(header);
         const copy=document.createElement('button');copy.type='button';copy.dataset.copyLastSet='';copy.className='class-copy-last';copy.textContent='지난 세트 복사';body.querySelector('[data-add-set]').before(copy);
         if(initial){body.hidden=true;toggle.setAttribute('aria-expanded','false');}else open(entry);
       }
       const name=entry.querySelector('[name=exercise_name]').value.trim()||'운동 이름 입력';
       const title=entry.querySelector('[data-card-toggle] strong');if(title.textContent!==name)title.textContent=name;
-      const count=[...entry.querySelectorAll('[data-set-completed]')].filter(input=>input.checked).length;
-      const status=entry.querySelector('[data-card-toggle] span'),label=count?`${count}세트 완료`:'기록 대기';if(status.textContent!==label)status.textContent=label;
+      const count=[...entry.querySelectorAll('.class-set-row')].filter(row=>{const w=row.querySelector('[name=set_weight]').value,r=row.querySelector('[name=set_reps]').value;return w!==''&&r!==''&&Number.isFinite(Number(w))&&Number(w)>=0&&Number(w)<=1000&&Number.isInteger(Number(r))&&Number(r)>=1&&Number(r)<=100;}).length;
+      const status=entry.querySelector('[data-card-toggle] span'),label=count?`${count}세트 입력`:'기록 대기';if(status.textContent!==label)status.textContent=label;
       entry.querySelectorAll('.class-set-row').forEach((row,i)=>{const label=row.querySelector('small');if(label.textContent!==`${i+1}`)label.textContent=`${i+1}`;});
     });
     if(initial){initial=false;if(entries()[0])open(entries()[0],false);}
   };
   const rows=entry=>[...entry.querySelectorAll('.class-set-row')];
-  const apply=(entry,index,set)=>{while(rows(entry).length<=index)appendSet(entry);const row=rows(entry)[index];row.querySelector('[name=set_weight]').value=set.weight;row.querySelector('[name=set_reps]').value=set.reps;row.querySelector('[data-set-completed]').checked=false;};
+  const apply=(entry,index,set)=>{while(rows(entry).length<=index)appendSet(entry);const row=rows(entry)[index];row.querySelector('[name=set_weight]').value=set.weight;row.querySelector('[name=set_reps]').value=set.reps;};
   const hasValues=row=>row.querySelector('[name=set_weight]').value!==''||row.querySelector('[name=set_reps]').value!=='';
   form.addEventListener('click',event=>{
     const entry=event.target.closest('[data-exercise-entry]');if(!entry)return;
@@ -963,12 +969,11 @@ window.PacefitMountLessonCards=(form,{loadHistory,appendSet})=>{
   });
   form.addEventListener('input',event=>{const entry=event.target.closest('[data-exercise-entry]');if(!entry)return;
     if(event.target.name==='exercise_name'){history.delete(entry);entry.querySelector('.class-previous-compare').open=false;}
-    if(['set_weight','set_reps'].includes(event.target.name))event.target.closest('.class-set-row').querySelector('[data-set-completed]').checked=false;
+
     sync();
   });
-  form.addEventListener('change',event=>{if(event.target.matches('[data-set-completed]')){const row=event.target.closest('.class-set-row'),w=row.querySelector('[name=set_weight]'),r=row.querySelector('[name=set_reps]');if(event.target.checked&&(w.value===''||r.value===''||Number(w.value)<0||!Number.isInteger(Number(r.value))||Number(r.value)<1)){event.target.checked=false;w.focus();}sync();}});
   form.addEventListener('focusin',sync);
-  form.addEventListener('keydown',event=>{if(event.key==='Enter'&&event.target.matches('[name=set_weight],[name=set_reps]')){event.preventDefault();const row=event.target.closest('.class-set-row');row.querySelector(event.target.name==='set_weight'?'[name=set_reps]':'[data-set-completed]').focus();}});
+  form.addEventListener('keydown',event=>{if(event.key==='Enter'&&event.target.matches('[name=set_weight],[name=set_reps]')){event.preventDefault();const row=event.target.closest('.class-set-row');(event.target.name==='set_weight'?row.querySelector('[name=set_reps]'):row.closest('[data-exercise-entry]').querySelector('[data-add-set]')).focus();}});
   new MutationObserver(sync).observe(list,{childList:true,subtree:true});sync();
 };
 

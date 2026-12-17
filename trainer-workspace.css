@@ -102,7 +102,7 @@ body:has(.class-journal-form) .pace-quick-add{display:none!important}
 .class-journal-form .class-card-toggle{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto 20px;align-items:center;gap:10px;text-align:left;border:0;border-radius:0;background:#e2ece7;color:#153f38;padding:17px 14px;min-height:64px}
 .class-card-toggle strong{font-size:16px;line-height:1.4}.class-card-toggle span{font-size:12px;color:#4b6b60}.class-card-toggle i{font-style:normal}.class-card-open .class-card-toggle i{transform:rotate(180deg)}
 .class-journal-form .class-card-body{padding:14px}.class-journal-form .class-card-body[hidden]{display:none!important}
-#trainerContent .class-lesson-editor .class-journal-form .class-card-body .class-set-row,.class-journal-form .class-set-columns{display:grid!important;grid-template-columns:32px minmax(0,1fr) minmax(0,1fr) 42px 32px;gap:6px;align-items:center}
+#trainerContent .class-lesson-editor .class-journal-form .class-card-body .class-set-row,.class-journal-form .class-set-columns{display:grid!important;grid-template-columns:32px minmax(0,1fr) minmax(0,1fr) 32px;gap:6px;align-items:center}
 .class-journal-form .class-set-columns{margin:18px 0 6px;color:#526f65;font-size:11px;text-align:center}
 .class-journal-form .class-set-row{margin:0;padding:7px 0;border-bottom:1px solid #cfddd6}
 .class-journal-form .class-set-row input[type=number]{width:100%;min-width:0;font-size:16px;padding:10px 8px;min-height:44px;background:#fff;color:#163f38;border:1px solid #9dbbb0;border-radius:10px;box-sizing:border-box}
