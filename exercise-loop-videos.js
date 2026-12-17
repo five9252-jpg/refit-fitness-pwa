@@ -27,8 +27,8 @@
     if (!id) return null;
     const video = document.createElement('video');
     video.className = className;
-    video.src = `./assets/exercises/videos/pacefit-${id}-loop.mp4`;
-    video.poster = `./assets/exercises/videos/pacefit-${id}-poster.jpg`;
+    video.src = `./assets/exercises/videos/pacefit-${id}-loop.mp4?v=20261217-1`;
+    video.poster = `./assets/exercises/videos/pacefit-${id}-poster.jpg?v=20261217-1`;
     video.muted = true;
     video.defaultMuted = true;
     video.loop = true;
@@ -84,7 +84,7 @@
     const node = document.getElementById(id);
     if (node) new MutationObserver(schedule).observe(node, { childList: true, subtree: true, attributes: id === 'exerciseBackdrop', attributeFilter: id === 'exerciseBackdrop' ? ['class'] : undefined });
   }
-  reduced.addEventListener('change', () => document.querySelectorAll('video[src*="pacefit-"][src$="-loop.mp4"]').forEach(video => reduced.matches ? video.pause() : video.play().catch(() => {})));
+  reduced.addEventListener('change', () => document.querySelectorAll('video[src*="pacefit-"][src*="-loop.mp4"]').forEach(video => reduced.matches ? video.pause() : video.play().catch(() => {})));
   // Entry screens can mount the workout card after this script has initialized.
   new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true });
   schedule();
