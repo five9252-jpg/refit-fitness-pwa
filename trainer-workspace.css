@@ -105,3 +105,10 @@ body:has(.class-journal-form) .pace-quick-add{display:none!important}
 .class-journal-form .class-card-body .class-exercise-entry-head button{flex:none;white-space:nowrap;font-size:12px}
 .class-journal-form .class-card-body .class-set-row button{border:0;background:transparent;padding:0}
 .class-journal-form .class-exercise-note{display:none!important}
+
+/* Avoid native time/select intrinsic widths overlapping the adjacent field. */
+#trainerContent #classScheduleForm{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+#trainerContent #classScheduleForm .trainer-field{min-width:0;width:100%;margin:0;box-sizing:border-box}
+#trainerContent #classScheduleForm .wide,#trainerContent #classScheduleForm .full{grid-column:1/-1}
+#trainerContent #classScheduleForm input,#trainerContent #classScheduleForm select,#trainerContent #classScheduleForm .pf-select-wrap{min-width:0;max-width:100%;width:100%;box-sizing:border-box}
+#trainerContent #classScheduleForm input[type=time]{font-size:16px;padding:10px 8px;min-height:46px}

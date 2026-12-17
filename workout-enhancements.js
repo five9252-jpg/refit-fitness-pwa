@@ -183,7 +183,7 @@
     const diet=root.querySelector(':scope > .overall-diet');
     if(charts.length!==2||!diet)return;
     const tabs=document.createElement('div');tabs.className='overall-chart-tabs';tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','기록 그래프 선택');
-    tabs.innerHTML='<button type="button" role="tab" data-overall-chart="sessions">운동 횟수</button><button type="button" role="tab" data-overall-chart="kcal">운동 열량</button><button type="button" role="tab" data-overall-chart="diet">식단 열량</button>';
+    tabs.innerHTML='<button type="button" role="tab" data-overall-chart="sessions">운동 횟수</button><button type="button" role="tab" data-overall-chart="kcal">운동 소모 열량</button><button type="button" role="tab" data-overall-chart="diet">식단 열량</button>';
     charts[0].before(tabs);
     [charts[0],charts[1],diet].forEach((chart,i)=>{const panel=document.createElement('div');panel.className='overall-chart-panel';panel.dataset.overallPanel=['sessions','kcal','diet'][i];chart.before(panel);panel.append(chart);});
     showOverallChart();
@@ -232,6 +232,8 @@
     }
     document.querySelectorAll('#logList .log-item[data-log-id]').forEach(root=>{
       const log=logs().find(item=>item.id===root.dataset.logId);if(!log)return;
+      const summaryDetail=root.querySelector('.log-details');
+      if(summaryDetail&&window.PacefitWorkoutSummaryHTML)summaryDetail.innerHTML=window.PacefitWorkoutSummaryHTML(log);
       const detail=root.querySelector('.log-details');if(log.cardio&&detail)detail.insertAdjacentHTML('beforeend',`<div class="log-detail-row"><span>유산소 · ${esc(log.cardio.type)}</span><span>${esc(log.cardio.minutes)}분${log.cardio.distance!=null?` · ${esc(log.cardio.distance)}km`:''}</span></div>`);
       if(log.cardio){
         const sub=root.querySelector('.log-sub');
@@ -277,4 +279,3 @@
     return true;
   };
 })();
-

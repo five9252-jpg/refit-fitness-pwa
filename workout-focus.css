@@ -50,3 +50,22 @@ body.pf-workout-session #workoutCard .workout-overview{display:none!important}
 #calendarDayLogs .pf-result-exercises details{margin:0;border:0;border-bottom:1px solid #b8cec4;border-radius:0;background:transparent;padding:0;box-shadow:none}
 #calendarDayLogs .pf-result-set{gap:12px;font-size:13px;color:#173f39}
 
+/* Shared result cards across completion and saved journals. */
+#logList .pf-result-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#logList .pf-result-metrics>div{min-width:0;padding:12px;background:#f5f9f7;border-radius:14px}
+#logList .pf-result-metrics span{display:block;font-size:11px;color:#587368}
+#logList .pf-result-metrics strong{display:block;margin-top:6px;font-size:18px;color:#173f39}
+#logList .pf-result-note{font-size:11px;line-height:1.6;color:#506e62}
+#logList .pf-result-exercises>details{background:transparent;border:0;border-bottom:1px solid #bed0c6;padding:0;margin:0;box-shadow:none}
+#logList .pf-result-exercises>details>summary{display:grid!important;grid-template-columns:minmax(0,1fr) max-content 16px!important;gap:12px;align-items:center;padding:12px 0;list-style:none;color:#173f39}
+#logList .pf-result-exercises>details>summary::before{display:none!important}#logList .pf-result-exercises>details>summary::after{position:static!important;content:'⌄'}
+#logList .pf-result-exercises>details>summary>span{white-space:nowrap;margin:0;width:auto}#logList .pf-result-set{display:flex;justify-content:space-between;gap:10px;padding:9px 0;color:#214e40;font-size:13px}
+#performanceCharts .overall-chart-tabs{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:4px;background:#d4e3db;border:0;border-radius:15px;padding:5px;margin:16px 0 12px}
+#performanceCharts .overall-chart-tabs button{border:0!important;box-shadow:none;min-height:44px;padding:8px 4px;border-radius:11px;line-height:1.4;color:#345e50;background:transparent;font-size:12px}
+#performanceCharts .overall-chart-tabs button[aria-selected=true]{background:#1a5547;color:white;box-shadow:0 3px 8px #123f3020}
+#performanceCharts .overall-chart{background:#f2f7f4;border:1px solid #c0d3c7;border-radius:18px;padding:16px;box-sizing:border-box}
+#performanceCharts .overall-chart>strong{display:block;font-size:14px;color:#204f40;margin-bottom:8px}
+#performanceCharts .overall-bars{height:150px;align-items:end;gap:8px;padding:16px 4px 8px;border-bottom:1px solid #b9cec0;background:repeating-linear-gradient(to top,transparent 0,transparent 39px,#dce8e040 39px,#dce8e040 40px)}
+#performanceCharts .overall-bar{min-width:0;gap:6px;color:#355c4b}#performanceCharts .overall-bar i{width:72%;max-width:32px;border-radius:7px 7px 3px 3px;box-shadow:inset 0 1px 0 #ffffff40}
+#performanceCharts .overall-bar-value{color:#315b49;font-size:11px;font-weight:700}#performanceCharts .overall-bar small{white-space:nowrap;font-size:10px;color:#567565}
+#performanceCharts .overall-chart>small{display:block;margin-top:10px;color:#577263;font-size:11px}

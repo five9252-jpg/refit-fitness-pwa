@@ -63,7 +63,7 @@
       if (!log?.calorieEstimate?.kcal) return;
       const content=`<div class="calorie-log-row">예상 운동 소모량 약 ${escape(log.calorieEstimate.kcal)} kcal<small>기록 당시 체중·시간과 활동 유형으로 추정</small></div>`;
       const detail=root.querySelector('.log-details');
-      if(detail)detail.insertAdjacentHTML('beforeend',content);
+      if(detail&&!detail.querySelector('.pf-result-metrics'))detail.insertAdjacentHTML('beforeend',content);
       if(root.closest('#logList')){const sub=root.querySelector('.log-sub');if(sub)sub.textContent+=` · 약 ${log.calorieEstimate.kcal}kcal`;}
     });
   };
