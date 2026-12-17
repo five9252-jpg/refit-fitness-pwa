@@ -48,6 +48,10 @@
     return video;
   };
   const update = () => {
+    document.querySelectorAll('.pf-review-item img.pf-review-image').forEach(img => {
+      const name = (img.alt || '').replace(/ 자세 이미지$/, '');
+      if (clips[name]) img.replaceWith(makeVideo(name, 'pf-review-image'));
+    });
     document.querySelectorAll('#exerciseList .exercise').forEach(row => {
       const tile = row.querySelector('.exercise-sketch-tile');
       if (tile && clips[row.dataset.name] && !tile.querySelector('video') && tile.dataset.loopVideoFailed !== clips[row.dataset.name]) {
@@ -76,10 +80,11 @@
     scheduled = true;
     requestAnimationFrame(() => { scheduled = false; update(); });
   };
-  for (const id of ['exerciseList', 'libraryGrid', 'exerciseDialogBody', 'exerciseBackdrop']) {
+  for (const id of ['workoutCard', 'exerciseList', 'libraryGrid', 'exerciseDialogBody', 'exerciseBackdrop']) {
     const node = document.getElementById(id);
     if (node) new MutationObserver(schedule).observe(node, { childList: true, subtree: true, attributes: id === 'exerciseBackdrop', attributeFilter: id === 'exerciseBackdrop' ? ['class'] : undefined });
   }
   reduced.addEventListener('change', () => document.querySelectorAll('video[src*="pacefit-"][src$="-loop.mp4"]').forEach(video => reduced.matches ? video.pause() : video.play().catch(() => {})));
   schedule();
 })();
+
