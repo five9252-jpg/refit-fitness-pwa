@@ -901,11 +901,26 @@ window.PacefitFindPreviousExercise=(lessons,name)=>{
     if(sets.length)return {date:new Date(lesson.session_at).toLocaleDateString('sv-SE',{timeZone:'Asia/Seoul'}),sets};
   }return null;
 };
+window.PacefitKeepLessonCardVisible=(entry,change)=>{
+  const panel=entry.closest('.trainer-panel');
+  if(!panel){change();return;}
+  const bounds=panel.getBoundingClientRect(),before=entry.getBoundingClientRect().top;
+  const target=before<bounds.top+12||before>bounds.bottom-72?bounds.top+20:before;
+  change();
+  const restore=()=>{
+    if(!entry.isConnected||!panel.isConnected)return;
+    const delta=entry.getBoundingClientRect().top-target;
+    if(Math.abs(delta)>1)panel.scrollTop=Math.max(0,Math.min(panel.scrollHeight-panel.clientHeight,panel.scrollTop+delta));
+  };
+  restore();
+  // A second layout pass settles native scroll anchoring after height changes.
+  if(window.requestAnimationFrame)window.requestAnimationFrame(restore);
+};
 window.PacefitMountLessonCards=(form,{loadHistory,appendSet})=>{
   const list=form.querySelector('.class-exercises'),history=new WeakMap();let initial=true;
   const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const entries=()=>[...list.querySelectorAll('[data-exercise-entry]')];
-  const open=entry=>entries().forEach(card=>{const active=card===entry;card.classList.toggle('class-card-open',active);card.querySelector('[data-card-toggle]')?.setAttribute('aria-expanded',String(active));card.querySelector('.class-card-body').hidden=!active;});
+  const open=(entry,preserve=true)=>{const change=()=>entries().forEach(card=>{const active=card===entry;card.classList.toggle('class-card-open',active);card.querySelector('[data-card-toggle]')?.setAttribute('aria-expanded',String(active));card.querySelector('.class-card-body').hidden=!active;});if(preserve)window.PacefitKeepLessonCardVisible(entry,change);else change();};
   const sync=()=>{
     entries().forEach(entry=>{
       if(!entry.querySelector('[data-card-toggle]')){
@@ -934,14 +949,14 @@ window.PacefitMountLessonCards=(form,{loadHistory,appendSet})=>{
       const status=entry.querySelector('[data-card-toggle] span'),label=count?`${count}세트 완료`:'기록 대기';if(status.textContent!==label)status.textContent=label;
       entry.querySelectorAll('.class-set-row').forEach((row,i)=>{const label=row.querySelector('small');if(label.textContent!==`${i+1}`)label.textContent=`${i+1}`;});
     });
-    if(initial){initial=false;if(entries()[0])open(entries()[0]);}
+    if(initial){initial=false;if(entries()[0])open(entries()[0],false);}
   };
   const rows=entry=>[...entry.querySelectorAll('.class-set-row')];
   const apply=(entry,index,set)=>{while(rows(entry).length<=index)appendSet(entry);const row=rows(entry)[index];row.querySelector('[name=set_weight]').value=set.weight;row.querySelector('[name=set_reps]').value=set.reps;row.querySelector('[data-set-completed]').checked=false;};
   const hasValues=row=>row.querySelector('[name=set_weight]').value!==''||row.querySelector('[name=set_reps]').value!=='';
   form.addEventListener('click',event=>{
     const entry=event.target.closest('[data-exercise-entry]');if(!entry)return;
-    if(event.target.closest('[data-card-toggle]')){const body=entry.querySelector('.class-card-body');if(body.hidden)open(entry);else{body.hidden=true;entry.classList.remove('class-card-open');entry.querySelector('[data-card-toggle]').setAttribute('aria-expanded','false');}return;}
+    if(event.target.closest('[data-card-toggle]')){const body=entry.querySelector('.class-card-body');if(body.hidden)open(entry);else window.PacefitKeepLessonCardVisible(entry,()=>{body.hidden=true;entry.classList.remove('class-card-open');entry.querySelector('[data-card-toggle]').setAttribute('aria-expanded','false');});return;}
     const one=event.target.closest('[data-copy-prior]'),all=event.target.closest('[data-copy-all-prior]');
     if(one||all){const prior=history.get(entry)?.prior;if(!prior)return;const indices=one?[Number(one.dataset.copyPrior)]:prior.sets.map((_,i)=>i);if(indices.some(i=>rows(entry)[i]&&hasValues(rows(entry)[i]))&&!window.confirm('이미 입력한 세트 값을 지난 기록으로 바꿀까요?'))return;indices.forEach(i=>apply(entry,i,prior.sets[i]));sync();}
     if(event.target.closest('[data-copy-last-set]')){const sets=rows(entry),filled=sets.filter(row=>row.querySelector('[name=set_weight]').value!==''&&row.querySelector('[name=set_reps]').value!=='');const source=filled.at(-1);if(!source)return;let index=sets.findIndex((row,i)=>i>sets.indexOf(source)&&!hasValues(row));if(index<0)index=sets.length;if(index>=30)return;apply(entry,index,{weight:source.querySelector('[name=set_weight]').value,reps:source.querySelector('[name=set_reps]').value});sync();}
@@ -956,3 +971,4 @@ window.PacefitMountLessonCards=(form,{loadHistory,appendSet})=>{
   form.addEventListener('keydown',event=>{if(event.key==='Enter'&&event.target.matches('[name=set_weight],[name=set_reps]')){event.preventDefault();const row=event.target.closest('.class-set-row');row.querySelector(event.target.name==='set_weight'?'[name=set_reps]':'[data-set-completed]').focus();}});
   new MutationObserver(sync).observe(list,{childList:true,subtree:true});sync();
 };
+

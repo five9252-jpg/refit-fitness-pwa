@@ -65,6 +65,9 @@ body:has(.class-journal-form) .pace-quick-add{display:none!important}
 .class-journal-form>.class-editor-section .class-exercise-note,
 .class-journal-form>.class-editor-section .voice-journal{display:none!important}
 .class-journal-form{padding-bottom:85px}
+.trainer-panel:has(.class-journal-form){overflow-anchor:none;overscroll-behavior:contain;scroll-behavior:auto!important}
+.class-journal-form .class-exercises,.class-journal-form .class-exercise-entry{overflow-anchor:none}
+.class-journal-form input[name="exercise_name"]{font-size:16px!important}
 .class-extras-launch{position:fixed;right:max(16px,calc((100vw - 940px)/2));bottom:max(24px,env(safe-area-inset-bottom));display:block;z-index:200;border:1px solid #73978d;border-radius:18px;padding:14px 18px;background:#174f47;color:white;box-shadow:0 5px 20px #082e2930;font-weight:700}
 .class-extras-dialog{box-sizing:border-box;width:min(600px,calc(100vw - 24px));max-height:calc(100dvh - 32px);overflow:auto;border:1px solid #a4bdb4;border-radius:24px;padding:20px;background:#e5eeea;color:#153e38;overscroll-behavior:contain}
 .class-extras-dialog::backdrop{background:#072c28a8}
@@ -112,3 +115,4 @@ body:has(.class-journal-form) .pace-quick-add{display:none!important}
 #trainerContent #classScheduleForm .wide,#trainerContent #classScheduleForm .full{grid-column:1/-1}
 #trainerContent #classScheduleForm input,#trainerContent #classScheduleForm select,#trainerContent #classScheduleForm .pf-select-wrap{min-width:0;max-width:100%;width:100%;box-sizing:border-box}
 #trainerContent #classScheduleForm input[type=time]{font-size:16px;padding:10px 8px;min-height:46px}
+

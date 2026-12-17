@@ -1,4 +1,4 @@
-const CACHE_NAME = 'refit-shell-v193-no-sentence-entry-20261217';
+const CACHE_NAME = 'refit-shell-v194-lesson-card-scroll-20261217';
 const SHELL_ASSETS = [
   './ot-intake.css?v=20261216-ot-1',
   './ot-intake.js?v=20261216-ot-1',

@@ -1,0 +1,7 @@
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const source=fs.readFileSync('trainer.js','utf8');const code=source.slice(source.indexOf('window.PacefitKeepLessonCardVisible='),source.indexOf('window.PacefitMountLessonCards='));
+function fixture(top){const frames=[],panel={isConnected:true,scrollTop:300,scrollHeight:1800,clientHeight:700,getBoundingClientRect:()=>({top:0,bottom:700})};let layoutTop=top+panel.scrollTop;const entry={isConnected:true,closest:()=>panel,getBoundingClientRect:()=>({top:layoutTop-panel.scrollTop})};const window={requestAnimationFrame:fn=>frames.push(fn)};vm.runInNewContext(code,{window});return{panel,entry,frames,run:fn=>window.PacefitKeepLessonCardVisible(entry,fn),shift:n=>layoutTop+=n};}
+test('opening a card preserves its visible header when preceding cards collapse',()=>{const f=fixture(260);f.run(()=>f.shift(-180));assert.equal(f.entry.getBoundingClientRect().top,260);f.frames.forEach(fn=>fn());assert.equal(f.entry.getBoundingClientRect().top,260);});
+test('new offscreen exercise moves into the panel without focusing an input',()=>{const f=fixture(900);f.run(()=>f.shift(-200));assert.equal(f.entry.getBoundingClientRect().top,20);});
+test('scroll is clamped and a detached form is never restored',()=>{const f=fixture(15);f.run(()=>f.shift(-800));assert.equal(f.panel.scrollTop,0);f.entry.isConnected=false;f.panel.scrollTop=50;f.frames.forEach(fn=>fn());assert.equal(f.panel.scrollTop,50);});
+
