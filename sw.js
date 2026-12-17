@@ -1,5 +1,6 @@
-const CACHE_NAME = 'refit-shell-v196-lesson-no-confirm-20261217';
+const CACHE_NAME = 'refit-shell-v197-pt-session-sheet-20261217';
 const SHELL_ASSETS = [
+  './pt-session-sheet.js?v=20261217-pt-sheet-1',
   './ot-intake.css?v=20261216-ot-1',
   './ot-intake.js?v=20261216-ot-1',
   './ot-guide.html',
