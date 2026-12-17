@@ -6,6 +6,9 @@
     '벤치프레스': 'bench-press',
     '오버헤드 프레스': 'overhead-press',
     '바벨 로우': 'barbell-row',
+    '해머 컬': 'hammer-curl',
+    '덤벨 해머 컬': 'hammer-curl',
+    '덤벨 레터럴 레이즈': 'lateral-raise',
   };
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const css = document.createElement('style');
@@ -80,4 +83,3 @@
   reduced.addEventListener('change', () => document.querySelectorAll('video[src*="pacefit-"][src$="-loop.mp4"]').forEach(video => reduced.matches ? video.pause() : video.play().catch(() => {})));
   schedule();
 })();
-

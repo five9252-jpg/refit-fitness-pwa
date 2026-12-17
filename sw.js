@@ -1,4 +1,4 @@
-const CACHE_NAME = 'refit-shell-v181-lesson-focus-20261216';
+const CACHE_NAME = 'refit-shell-v182-two-loops-20261217';
 const SHELL_ASSETS = [
   './ot-intake.css?v=20261216-ot-1',
   './ot-intake.js?v=20261216-ot-1',
@@ -177,13 +177,3 @@ self.addEventListener('notificationclick', (event) => {
     return self.clients.openWindow(url);
   })());
 });
-
-
-
-
-
-
-
-
-
-
