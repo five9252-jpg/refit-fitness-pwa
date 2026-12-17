@@ -105,6 +105,7 @@
     return '🙂';
   }
   function detailRows(log) {
+    if(window.PacefitWorkoutSummaryHTML)return window.PacefitWorkoutSummaryHTML(log);
     const items=(log.items||[]).map(item => {
       const sets=Array.isArray(item.setDetails)&&item.setDetails.length ? item.setDetails : Array.from({length:Number(item.sets)||1},()=>({weight:item.weight,reps:item.reps}));
       const highest=Math.max(0,...sets.map(set=>Number(set.weight)||0));
@@ -256,9 +257,11 @@
     const volume = all.reduce((sum,s)=>sum+(Number(s.weight)||0)*(Number(s.reps)||0),0);
     const timing = log.sessionTiming;
     const metrics = [ ['총 운동시간',time(timing?.elapsedSeconds ?? (log.strengthMinutes ? log.strengthMinutes*60 : undefined))], ['총 휴식시간',time(timing?.restSeconds)], ['예상 칼로리',log.calorieEstimate ? `약 ${log.calorieEstimate.kcal} kcal` : '정보 부족'], ['총 든 무게',`${Number(volume.toFixed(1)).toLocaleString()} kg`], ['총 움직인 횟수',`${reps}회`], ['운동 종목 · 세트',`${items.length}종목 · ${all.length}세트`] ];
-    return `<div class="pf-result-metrics">${metrics.map(([label,value])=>`<div><span>${label}</span><strong>${esc(value)}</strong></div>`).join('')}</div><p class="pf-result-note">운동시간은 시작부터 완료까지 휴식 포함 경과시간이에요. 휴식은 휴식 화면에서 보낸 시간이며, 총 중량은 입력 중량 × 반복 횟수의 합계예요. 칼로리는 체중·시간 기준 추정치입니다.</p><div class="pf-result-exercises">${items.map(item=>`<details><summary><strong>${esc(item.name)}</strong><span>${setsOf(item).length}세트</span></summary>${setsOf(item).map((set,i)=>`<div class="pf-result-set"><span>${i+1}세트</span><span>${esc(set.weight)}kg × ${esc(set.reps)}회</span></div>`).join('')}</details>`).join('')}</div>`;
+    return `<div class="pf-result-metrics">${metrics.map(([label,value])=>`<div><span>${label}</span><strong>${esc(value)}</strong></div>`).join('')}</div><p class="pf-result-note">운동시간은 시작부터 완료까지 휴식 포함 경과시간이에요. 휴식은 휴식 화면에서 보낸 시간이며, 총 중량은 입력 중량 × 반복 횟수의 합계예요. 칼로리는 체중·시간 기준 추정치입니다.</p><div class="pf-result-exercises">${items.map(item=>`<details><summary><strong>${esc(item.name)}</strong><span>${setsOf(item).length}세트</span></summary>${setsOf(item).map((set,i)=>`<div class="pf-result-set"><span>${i+1}세트</span><span>${esc(set.weight)}kg × ${esc(set.reps)}회${set.rpe!=null?` · RPE ${esc(set.rpe)}`:''}</span></div>`).join('')}</details>`).join('')}</div>`;
   }
   window.PacefitWorkoutSummaryHTML = summary;
+  // The calendar's initial render runs before this shared formatter is defined.
+  window.renderLogs?.();
   window.PacefitShowWorkoutSummary = logId => {
     const log = window.RefitAccountBridge?.getState()?.logs?.find(row=>row.id===logId);
     if (!log) return false;
