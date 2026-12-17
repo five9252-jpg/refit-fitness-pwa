@@ -18,4 +18,12 @@ test('summary escapes content and separates strength from pain',()=>{
 test('shared anatomy helper is identical in trainer entry point',()=>{
  assert.ok(fs.readFileSync('ot-intake.js','utf8').startsWith(fs.readFileSync('ot-anatomy.js','utf8')));
 });
+test('diagram has no marker circles or labels and paints selected areas only',()=>{
+ const empty=a.figure([],'pain',true),selected=a.figure(['가슴','무릎'],'pain',true);
+ assert.ok(empty.includes('<svg'));assert.ok(!empty.includes('ot-body-dot'));
+ assert.equal((empty.match(/is-selected/g)||[]).length,0);
+ assert.equal((selected.match(/is-selected/g)||[]).length,2);
+ assert.equal((selected.match(/data-region=/g)||[]).length,14);
+ assert.ok(!selected.includes('<circle'));assert.ok(!selected.includes('<text'));
+});
 
