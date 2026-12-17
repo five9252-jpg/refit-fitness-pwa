@@ -68,6 +68,20 @@ body:has(.class-journal-form) .pace-quick-add{display:none!important}
 .trainer-panel:has(.class-journal-form){overflow-anchor:none;overscroll-behavior:contain;scroll-behavior:auto!important}
 .class-journal-form .class-exercises,.class-journal-form .class-exercise-entry{overflow-anchor:none}
 .class-journal-form input[name="exercise_name"]{font-size:16px!important}
+.class-journal-form input[data-number-sheet]{cursor:pointer;background:#fff!important;color:#173f37}
+.class-journal-form input[data-number-sheet]:focus-visible{outline:3px solid #82ad91;outline-offset:2px}
+.class-number-dialog{box-sizing:border-box;position:fixed;inset:auto 0 var(--lesson-picker-bottom,0px);margin:0 auto;width:min(480px,100%);max-width:100%;max-height:calc(var(--lesson-picker-height,100dvh) - 12px);padding:16px 18px max(14px,env(safe-area-inset-bottom));border:1px solid #b1c8bc;border-radius:24px 24px 0 0;background:#edf4ef;color:#173f37;font:16px/1.5 SUIT,system-ui,sans-serif;overflow:hidden;box-shadow:0 -12px 45px #00241e40}
+.class-number-dialog[open]{display:flex;flex-direction:column;gap:10px}
+.class-number-dialog::backdrop{background:#062f29b3}
+.class-number-dialog header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-shrink:0}.class-number-dialog h3{font-size:20px;margin:0}
+.class-number-dialog button{font:inherit;min-height:46px;border:1px solid #a2bfb0;border-radius:12px;background:#f7faf7;color:#1a493b;padding:8px 10px;cursor:pointer}.class-number-dialog [data-number-close]{font-size:26px;min-width:44px;padding:0}
+.class-number-body{overflow:auto;min-height:0;overscroll-behavior:contain}.class-number-body p{margin:3px 0 12px;font-size:13px;color:#4b6859}.class-number-body [data-number-context]{font-weight:750;color:#284e3e}
+.class-number-body label{display:block;font-size:13px;font-weight:750}.class-number-body input{box-sizing:border-box;width:100%;min-height:54px;padding:10px 12px;margin-top:6px;font:22px SUIT,system-ui,sans-serif;color:#173f37;background:#fff;border:1px solid #a8c2b3;border-radius:12px}
+.class-number-quick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:14px 0 0}.class-number-quick button{padding:7px 2px;font-size:14px;white-space:nowrap}
+.class-number-dialog .class-number-error{color:#923f34;margin:8px 0 0;min-height:0}.class-number-error:empty{display:none}
+.class-number-dialog footer{flex-shrink:0;padding-top:3px}.class-number-dialog [data-number-apply]{width:100%;min-height:50px;background:#d6f658;border-color:#224b38;font-weight:800}
+.class-number-dialog :focus-visible{outline:3px solid #659b77;outline-offset:2px}
+@media(max-height:440px){.class-number-dialog{padding:10px 14px;gap:6px}.class-number-body p{margin-bottom:5px}.class-number-body input{min-height:44px}.class-number-quick{margin-top:7px}.class-number-quick button,.class-number-dialog [data-number-apply]{min-height:42px}}
 .class-extras-launch{position:fixed;right:max(16px,calc((100vw - 940px)/2));bottom:max(24px,env(safe-area-inset-bottom));display:block;z-index:200;border:1px solid #73978d;border-radius:18px;padding:14px 18px;background:#174f47;color:white;box-shadow:0 5px 20px #082e2930;font-weight:700}
 .class-extras-dialog{box-sizing:border-box;width:min(600px,calc(100vw - 24px));max-height:calc(100dvh - 32px);overflow:auto;border:1px solid #a4bdb4;border-radius:24px;padding:20px;background:#e5eeea;color:#153e38;overscroll-behavior:contain}
 .class-extras-dialog::backdrop{background:#072c28a8}

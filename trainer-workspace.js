@@ -91,3 +91,51 @@
   root.PacefitTrainerWorkspace = api;
   if (typeof module !== 'undefined') module.exports = api;
 })(typeof window === 'undefined' ? globalThis : window);
+
+/* Trainer numeric sheet: edit one existing set field without replacing the form. */
+((root)=>{
+  'use strict';
+  const valid=(raw,weight)=>raw!==''&&Number.isFinite(Number(raw))&&Number(raw)>= (weight?0:1)&&Number(raw)<=(weight?1000:100)&&(weight?Number.isInteger(Number(raw)*10):Number.isInteger(Number(raw)));
+  const add=(raw,amount,weight)=>amount===0?0:Math.min(weight?1000:100,Math.round(((Number.isFinite(Number(raw))?Number(raw):0)+amount)*10)/10);
+  root.PacefitLessonNumbers={valid,add};
+  if(typeof document==='undefined')return;
+  let dialog=null,target=null,panel=null,scrollTop=0;
+  const selector='.class-journal-form input[name="set_weight"],.class-journal-form input[name="set_reps"]';
+  function fit(){if(dialog?.open){const v=root.visualViewport;dialog.style.setProperty('--lesson-picker-height',(v?.height||root.innerHeight)+'px');dialog.style.setProperty('--lesson-picker-bottom',Math.max(0,root.innerHeight-((v?.offsetTop||0)+(v?.height||root.innerHeight)))+'px');}}
+  function close(){if(!dialog?.open)return;const prior=target,priorPanel=panel,savedScroll=scrollTop;dialog.close();target=null;panel=null;if(prior?.isConnected){prior.focus({preventScroll:true});if(priorPanel?.isConnected)priorPanel.scrollTop=savedScroll;}}
+  function mount(){
+    if(dialog)return;
+    dialog=document.createElement('dialog');dialog.className='class-number-dialog';dialog.setAttribute('aria-labelledby','classNumberTitle');
+    dialog.innerHTML='<header><h3 id="classNumberTitle"></h3><button type="button" data-number-close aria-label="숫자 선택 닫기">×</button></header><div class="class-number-body"><p data-number-context></p><p>버튼을 누를 때마다 더해져요. 직접 입력해도 좋아요.</p><label>직접 입력<input type="number" data-number-direct aria-label="선택 숫자 직접 입력"></label><div class="class-number-quick" aria-label="숫자 더하기"></div><p class="class-number-error" role="status" aria-live="polite"></p></div><footer><button type="button" data-number-apply>적용</button></footer>';
+    document.body.append(dialog);
+    dialog.querySelector('[data-number-close]').onclick=close;
+    dialog.addEventListener('cancel',e=>{e.preventDefault();close();});
+    dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close();}});
+    dialog.querySelector('.class-number-quick').onclick=e=>{const b=e.target.closest('[data-number-add]');if(!b||!target)return;const direct=dialog.querySelector('[data-number-direct]');direct.value=String(add(direct.value,Number(b.dataset.numberAdd),target.name==='set_weight'));dialog.querySelector('.class-number-error').textContent='';};
+    dialog.querySelector('[data-number-apply]').onclick=()=>{
+      if(!target?.isConnected||target.disabled){close();return;}
+      const input=dialog.querySelector('[data-number-direct]'),weight=target.name==='set_weight';
+      if(!valid(input.value,weight)){dialog.querySelector('.class-number-error').textContent=weight?'무게는 0~1,000kg, 소수 첫째 자리까지 입력해주세요.':'횟수는 1~100회 사이 정수로 입력해주세요.';return;}
+      target.value=String(Number(input.value));target.dispatchEvent(new Event('input',{bubbles:true}));target.dispatchEvent(new Event('change',{bubbles:true}));close();
+    };
+    dialog.querySelector('[data-number-direct]').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();dialog.querySelector('[data-number-apply]').click();}});
+  }
+  function open(input){
+    if(input.disabled||input.closest('[inert]')||input.closest('fieldset:disabled'))return;
+    mount();target=input;panel=input.closest('.trainer-panel');scrollTop=panel?.scrollTop||0;
+    const weight=input.name==='set_weight',direct=dialog.querySelector('[data-number-direct]');
+    const row=input.closest('.class-set-row'),rows=[...input.closest('[data-exercise-entry]').querySelectorAll('.class-set-row')];
+    const name=input.closest('[data-exercise-entry]').querySelector('[name="exercise_name"]')?.value||'운동';
+    dialog.querySelector('h3').textContent=weight?'무게 선택 · kg':'횟수 선택 · 회';dialog.querySelector('[data-number-context]').textContent=name+' · '+(rows.indexOf(row)+1)+'세트';
+    direct.value=input.value;direct.min=weight?'0':'1';direct.max=weight?'1000':'100';direct.step=weight?'0.1':'1';direct.inputMode=weight?'decimal':'numeric';
+    dialog.querySelector('.class-number-quick').innerHTML=(weight?[0,2.5,5,10,20]:[0,1,2,5,10]).map(n=>'<button type="button" data-number-add="'+n+'">'+(n===0?'초기화':'+'+n+(weight?'kg':'회'))+'</button>').join('');dialog.querySelector('.class-number-error').textContent='';
+    if(!dialog.open)dialog.showModal();fit();dialog.querySelector('[data-number-close]').focus({preventScroll:true});
+  }
+  // Readonly on the original table avoids opening the phone keyboard before the sheet.
+  function prepare(){document.querySelectorAll(selector).forEach(input=>{if(input.dataset.numberSheet)return;input.dataset.numberSheet='true';input.readOnly=true;input.setAttribute('aria-haspopup','dialog');input.setAttribute('title','눌러서 숫자 선택');});if(target&&!target.isConnected)close();}
+  document.addEventListener('click',e=>{if(e.target.matches(selector)){e.preventDefault();open(e.target);}});
+  document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches(selector)){e.preventDefault();open(e.target);}});
+  root.visualViewport?.addEventListener('resize',fit);root.visualViewport?.addEventListener('scroll',fit);root.addEventListener('resize',fit);root.addEventListener('refit:session-ended',close);
+  new MutationObserver(prepare).observe(document.body,{childList:true,subtree:true});prepare();
+})(typeof window==='undefined'?globalThis:window);
+
