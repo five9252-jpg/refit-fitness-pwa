@@ -9,6 +9,12 @@
     '해머 컬': 'hammer-curl',
     '덤벨 해머 컬': 'hammer-curl',
     '덤벨 레터럴 레이즈': 'lateral-raise',
+    '덤벨 컬': 'dumbbell-curl',
+    '덤벨 바이셉스 컬': 'dumbbell-curl',
+    '덤벨 고블릿 스쿼트': 'goblet-squat',
+    '덤벨 런지': 'dumbbell-lunge',
+    '덤벨 루마니안 데드리프트': 'dumbbell-rdl',
+    '맨몸 카프 레이즈': 'bodyweight-calf-raise',
   };
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const css = document.createElement('style');
@@ -27,8 +33,8 @@
     if (!id) return null;
     const video = document.createElement('video');
     video.className = className;
-    video.src = `./assets/exercises/videos/pacefit-${id}-loop.mp4?v=20261217-1`;
-    video.poster = `./assets/exercises/videos/pacefit-${id}-poster.jpg?v=20261217-1`;
+    video.src = `./assets/exercises/videos/pacefit-${id}-loop.mp4?v=20261217-2`;
+    video.poster = `./assets/exercises/videos/pacefit-${id}-poster.jpg?v=20261217-2`;
     video.muted = true;
     video.defaultMuted = true;
     video.loop = true;
@@ -95,4 +101,3 @@
   new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true });
   schedule();
 })();
-
