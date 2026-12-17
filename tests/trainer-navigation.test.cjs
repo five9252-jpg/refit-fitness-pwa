@@ -10,7 +10,7 @@ function harness(profileRead, queryReply) {
     get innerHTML(){return this._html;}
     querySelector(key){if(!this.children.has(key))this.children.set(key,new Element());return this.children.get(key);}
     querySelectorAll(key){if(key==='[data-trainer-entry]')return ['members','schedule','notices'].map(name=>{const el=this.querySelector(`[data-trainer-entry="${name}"]`);el.dataset={trainerEntry:name};return el;});return [];}
-    appendChild(){} insertBefore(){} focus(){} scrollIntoView(){} setAttribute(){}
+    appendChild(){} insertBefore(){} before(){} after(){} focus(){} scrollIntoView(){} setAttribute(){}
     insertAdjacentHTML(position,html){this._html+=html;}
     addEventListener(type,fn){this.events[type]=fn;}
   }

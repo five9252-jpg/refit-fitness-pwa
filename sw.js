@@ -1,4 +1,4 @@
-const CACHE_NAME = 'refit-shell-v199-trainer-hours-20261217';
+const CACHE_NAME = 'refit-shell-v200-member-badges-20261217';
 const SHELL_ASSETS = [
   './trainer-schedule-hours.js?v=20261217-hours-1',
   './pt-session-sheet.js?v=20261217-pt-sheet-1',
