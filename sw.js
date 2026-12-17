@@ -1,4 +1,4 @@
-const CACHE_NAME = 'refit-shell-v191-clean-body-20261217';
+const CACHE_NAME = 'refit-shell-v192-ot-visual-summary-20261217';
 const SHELL_ASSETS = [
   './ot-intake.css?v=20261216-ot-1',
   './ot-intake.js?v=20261216-ot-1',

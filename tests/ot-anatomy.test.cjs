@@ -26,4 +26,13 @@ test('diagram has no marker circles or labels and paints selected areas only',()
  assert.equal((selected.match(/data-region=/g)||[]).length,14);
  assert.ok(!selected.includes('<circle'));assert.ok(!selected.includes('<text'));
 });
+test('trainer summary uses images with values and a separate learning section',()=>{
+ const html=a.summary({goal:'체력 기르기',experience:'처음',frequency:'주 1회',health_consent:false,preparation:{session_minutes:'40분',learn_exercises:['크런치','<script>']}});
+ assert.ok(html.includes('experience-sprouts.png'));assert.ok(html.includes('schedule-icons.png'));
+ assert.ok(html.includes('ot-goal-hero'));assert.ok(html.includes('ot-learning-card'));assert.ok(html.includes('40분'));
+ assert.ok(html.includes('크런치'));assert.ok(!html.includes('<script>'));
+ const entry=fs.readFileSync('ot-intake.js','utf8');
+ assert.ok(entry.includes('<details class="ot-contact-fold">'));assert.ok(entry.includes('<details class="ot-management-fold">'));
+ assert.ok(entry.includes('card.querySelector(\'[data-ot-edit]\').before(section)'));
+});
 
