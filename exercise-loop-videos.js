@@ -1,6 +1,16 @@
 (() => {
   'use strict';
   const clips = {
+    '덤벨 숄더 프레스': 'dumbbell-shoulder-press',
+    '덤벨 프론트 레이즈': 'dumbbell-front-raise',
+    '덤벨 슈러그': 'dumbbell-shrug',
+    '덤벨 플라이': 'dumbbell-fly',
+    '인클라인 덤벨 플라이': 'incline-dumbbell-fly',
+    '푸시업': 'push-up',
+    '무릎 푸시업': 'knee-push-up',
+    '덤벨 킥백': 'dumbbell-kickback',
+    '크런치': 'crunch',
+    '리버스 크런치': 'reverse-crunch',
     '바벨 백스쿼트': 'squat',
     '컨벤셔널(바벨) 데드리프트': 'deadlift',
     '벤치프레스': 'bench-press',
@@ -33,8 +43,8 @@
     if (!id) return null;
     const video = document.createElement('video');
     video.className = className;
-    video.src = `./assets/exercises/videos/pacefit-${id}-loop.mp4?v=20261217-2`;
-    video.poster = `./assets/exercises/videos/pacefit-${id}-poster.jpg?v=20261217-2`;
+    video.src = `./assets/exercises/videos/pacefit-${id}-loop.mp4?v=20261218-1`;
+    video.poster = `./assets/exercises/videos/pacefit-${id}-poster.jpg?v=20261218-1`;
     video.muted = true;
     video.defaultMuted = true;
     video.loop = true;

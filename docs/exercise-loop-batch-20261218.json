@@ -1,0 +1,107 @@
+{
+  "date": "2026-12-18",
+  "method": "two-pose-crossfade",
+  "status": "assets-reviewed",
+  "items": [
+    {
+      "id": "bf-124",
+      "name": "덤벨 숄더 프레스",
+      "clip": "dumbbell-shoulder-press",
+      "bytes": 181369,
+      "sha256": "afa9ab64a9036848fb875aee8a4e35521110f248f851d6caa1a7fab9d0930e58",
+      "width": 480,
+      "height": 480,
+      "duration": 3.791667
+    },
+    {
+      "id": "bf-130",
+      "name": "덤벨 프론트 레이즈",
+      "clip": "dumbbell-front-raise",
+      "bytes": 178155,
+      "sha256": "c5a89b91cf1bd9e0ce394525073cdff1508d98c3027e03409a440d19b0c0ebc3",
+      "width": 480,
+      "height": 480,
+      "duration": 3.791667
+    },
+    {
+      "id": "bf-131",
+      "name": "덤벨 슈러그",
+      "clip": "dumbbell-shrug",
+      "bytes": 172035,
+      "sha256": "8c5a8da7da2f271d951b95c47c8955f3bd1f02845f824a67afbd77f99c5bdf15",
+      "width": 480,
+      "height": 480,
+      "duration": 3.791667
+    },
+    {
+      "id": "bf-165",
+      "name": "덤벨 플라이",
+      "clip": "dumbbell-fly",
+      "bytes": 170368,
+      "sha256": "eda98cf8f7861754ec6902d2f71d06b4929c8551d124e0c6dc59ebc8435b1dc3",
+      "width": 480,
+      "height": 480,
+      "duration": 3.791667
+    },
+    {
+      "id": "bf-170",
+      "name": "인클라인 덤벨 플라이",
+      "clip": "incline-dumbbell-fly",
+      "bytes": 189887,
+      "sha256": "ea94d7aa2a5708f02652667a2d6d9dbf2ab8613ada8a2879b2eb66fdc8912ae2",
+      "width": 480,
+      "height": 480,
+      "duration": 3.791667
+    },
+    {
+      "id": "bf-171",
+      "name": "푸시업",
+      "clip": "push-up",
+      "bytes": 250489,
+      "sha256": "efccd858dfdb64385638316c2e5205bfef6f4d3cf8bd6a6ca121080a5d922193",
+      "width": 480,
+      "height": 480,
+      "duration": 3.791667
+    },
+    {
+      "id": "bf-191",
+      "name": "무릎 푸시업",
+      "clip": "knee-push-up",
+      "bytes": 233399,
+      "sha256": "45aa1a0150a04be9d19792b837047ac6290ddaf83e3deaabc6fb08f9e8728676",
+      "width": 480,
+      "height": 480,
+      "duration": 3.791667
+    },
+    {
+      "id": "bf-205",
+      "name": "덤벨 킥백",
+      "clip": "dumbbell-kickback",
+      "bytes": 145980,
+      "sha256": "3ab8a49c7bd38eb3bdba39d94eefd4d1932b5275cfe957117b95d62c8406fec4",
+      "width": 480,
+      "height": 480,
+      "duration": 3.791667
+    },
+    {
+      "id": "bf-264",
+      "name": "크런치",
+      "clip": "crunch",
+      "bytes": 171602,
+      "sha256": "2e0ccf74beaa36637648de6e7e46aa170324a1e308e65e7ab576ed8a49f609c9",
+      "width": 480,
+      "height": 480,
+      "duration": 3.791667
+    },
+    {
+      "id": "bf-280",
+      "name": "리버스 크런치",
+      "clip": "reverse-crunch",
+      "bytes": 192986,
+      "sha256": "ac38fc7ca06ab7f5a3e2e2ccf5e04709ae935de36db43652ed54474d140ed099",
+      "width": 480,
+      "height": 480,
+      "duration": 3.791667
+    }
+  ]
+}
