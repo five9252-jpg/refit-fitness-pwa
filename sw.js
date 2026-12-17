@@ -1,4 +1,4 @@
-const CACHE_NAME = 'refit-shell-v185-calendar-summary-20261217';
+const CACHE_NAME = 'refit-shell-v186-trainer-cards-20261217';
 const SHELL_ASSETS = [
   './ot-intake.css?v=20261216-ot-1',
   './ot-intake.js?v=20261216-ot-1',
@@ -181,13 +181,3 @@ self.addEventListener('notificationclick', (event) => {
     return self.clients.openWindow(url);
   })());
 });
-
-
-
-
-
-
-
-
-
-

@@ -29,7 +29,7 @@
     const box = document.createElement('section');
     box.className = 'voice-workout';
     box.innerHTML = '<h5>운동 내용 말하기</h5><p>예: “바벨 스쿼트 4세트 50kg 10개” · 문장이 완성되면 운동 칸에 자동 입력돼요.</p><textarea aria-label="인식한 운동 내용" placeholder="운동명·세트·무게·횟수를 말하거나 입력하세요"></textarea><label><input type="checkbox" data-voice-consent> 녹음 음성을 OpenAI에 전송 동의</label><div class="voice-workout-actions"><button type="button" data-voice-start>🎙 말하기</button><button type="button" data-voice-apply disabled>운동 칸에 다시 넣기</button></div><span role="status">운동명·세트·무게·횟수가 완성되면 운동 칸에 자동 입력돼요.</span><small>입력 내용을 확인한 뒤 수업일지를 저장하세요.</small>';
-    list.before(box);
+    const fold=document.createElement('details');fold.className='class-voice-fold';const summary=document.createElement('summary');summary.textContent='문장으로 운동 입력';fold.append(summary,box);list.before(fold);
     const transcript = box.querySelector('textarea');
     const start = box.querySelector('[data-voice-start]');
     const apply = box.querySelector('[data-voice-apply]');
@@ -50,6 +50,9 @@
         row.querySelector('[name=set_weight]').value = index < parsed.sets ? String(parsed.weight) : '';
         row.querySelector('[name=set_reps]').value = index < parsed.sets ? String(parsed.reps) : '';
       });
+      entry.querySelectorAll('[data-set-completed]').forEach(input=>input.checked=false);
+      entry.querySelector('[name=exercise_name]').dispatchEvent(new Event('input',{bubbles:true}));
+      entry.querySelector('[data-card-toggle]')?.getAttribute('aria-expanded')==='false'&&entry.querySelector('[data-card-toggle]').click();
       autoEntry = entry;
       lastApplied = transcript.value.trim();
       status.textContent = `${parsed.name} ${parsed.sets}세트를 운동 칸에 넣었어요. 확인 후 수업일지를 저장해주세요.`;
