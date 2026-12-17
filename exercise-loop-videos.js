@@ -85,6 +85,8 @@
     if (node) new MutationObserver(schedule).observe(node, { childList: true, subtree: true, attributes: id === 'exerciseBackdrop', attributeFilter: id === 'exerciseBackdrop' ? ['class'] : undefined });
   }
   reduced.addEventListener('change', () => document.querySelectorAll('video[src*="pacefit-"][src$="-loop.mp4"]').forEach(video => reduced.matches ? video.pause() : video.play().catch(() => {})));
+  // Entry screens can mount the workout card after this script has initialized.
+  new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true });
   schedule();
 })();
 
