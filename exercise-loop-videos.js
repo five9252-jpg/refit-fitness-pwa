@@ -36,14 +36,20 @@
     video.playsInline = true;
     video.preload = 'metadata';
     video.setAttribute('aria-label', `${name} 동작 반복 영상`);
+    let retries = 0;
     video.addEventListener('error', () => {
-      video.parentElement.dataset.loopVideoFailed = id;
-      const img = document.createElement('img');
-      img.src = video.poster;
-      img.alt = `${name} 자세 그림`;
-      img.className = className;
-      video.replaceWith(img);
-    }, { once: true });
+      if (!video.isConnected) return;
+      if (retries++ < 2) setTimeout(() => {
+        if (!video.isConnected) return;
+        video.load();
+        if (!reduced.matches) video.play().catch(() => {});
+      }, 800 * retries);
+      else { video.controls = true; video.title = '영상을 눌러 다시 재생하세요'; }
+    });
+    video.addEventListener('click', () => {
+      if (video.error) video.load();
+      video.play().catch(() => { video.controls = true; });
+    });
     visible.observe(video);
     return video;
   };

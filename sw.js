@@ -1,4 +1,4 @@
-const CACHE_NAME = 'refit-shell-v182-two-loops-20261217';
+const CACHE_NAME = 'refit-shell-v183-video-range-20261217';
 const SHELL_ASSETS = [
   './ot-intake.css?v=20261216-ot-1',
   './ot-intake.js?v=20261216-ot-1',
@@ -134,13 +134,17 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const request = event.request;
   if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
+  // Cache.put rejects 206 responses. Let the browser handle media byte ranges directly.
+  if (request.headers.has('range') || /\.(mp4|webm|mov)$/i.test(new URL(request.url).pathname)) return;
 
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
     try {
       const freshUI = request.mode === 'navigate' || /\.(css|js|html)$/.test(new URL(request.url).pathname);
       const response = await fetch(request, freshUI ? { cache: 'no-cache' } : undefined);
-      if (response.ok) await cache.put(request, response.clone());
+      if (response.ok && response.status !== 206) {
+        try { await cache.put(request, response.clone()); } catch { /* Cache storage must not fail a valid network response. */ }
+      }
       return response;
     } catch {
       const cached = await cache.match(request);
@@ -177,3 +181,13 @@ self.addEventListener('notificationclick', (event) => {
     return self.clients.openWindow(url);
   })());
 });
+
+
+
+
+
+
+
+
+
+
