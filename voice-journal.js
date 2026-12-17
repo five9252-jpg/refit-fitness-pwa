@@ -54,6 +54,8 @@
   }
   function mount(field, fieldName) {
     if (!field || field.dataset.voiceMounted) return;
+    // Exercise set cards use explicit keyboard fields; do not add voice controls or help.
+    if (field.matches('[name="exercise_note"]') && field.closest('.class-journal-form')) return;
     field.dataset.voiceMounted = 'true';
     const entry = document.createElement('div');
     entry.className = 'voice-journal';
@@ -187,3 +189,4 @@
   document.addEventListener('visibilitychange', () => { if (document.hidden && active) active.recognition.abort(); });
   window.addEventListener('refit:session-ended', () => { if (active) active.recognition.abort(); });
 })();
+
