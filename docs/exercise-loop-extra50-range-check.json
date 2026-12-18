@@ -1,0 +1,303 @@
+[
+  {
+    "clip": "db-bulgarian-split-squat",
+    "status": 206,
+    "range": "bytes 0-127/236874",
+    "bytes": 236874
+  },
+  {
+    "clip": "bodyweight-split-squat",
+    "status": 206,
+    "range": "bytes 0-127/233897",
+    "bytes": 233897
+  },
+  {
+    "clip": "air-squat",
+    "status": 206,
+    "range": "bytes 0-127/204568",
+    "bytes": 204568
+  },
+  {
+    "clip": "db-split-squat",
+    "status": 206,
+    "range": "bytes 0-127/253923",
+    "bytes": 253923
+  },
+  {
+    "clip": "kb-goblet-squat",
+    "status": 206,
+    "range": "bytes 0-127/233185",
+    "bytes": 233185
+  },
+  {
+    "clip": "barbell-rdl",
+    "status": 206,
+    "range": "bytes 0-127/192479",
+    "bytes": 192479
+  },
+  {
+    "clip": "sumo-deadlift",
+    "status": 206,
+    "range": "bytes 0-127/326443",
+    "bytes": 326443
+  },
+  {
+    "clip": "bodyweight-step-up",
+    "status": 206,
+    "range": "bytes 0-127/210167",
+    "bytes": 210167
+  },
+  {
+    "clip": "glute-bridge",
+    "status": 206,
+    "range": "bytes 0-127/163127",
+    "bytes": 163127
+  },
+  {
+    "clip": "single-leg-glute-bridge",
+    "status": 206,
+    "range": "bytes 0-127/190791",
+    "bytes": 190791
+  },
+  {
+    "clip": "side-lying-clam",
+    "status": 206,
+    "range": "bytes 0-127/158489",
+    "bytes": 158489
+  },
+  {
+    "clip": "bodyweight-single-leg-rdl",
+    "status": 206,
+    "range": "bytes 0-127/221390",
+    "bytes": 221390
+  },
+  {
+    "clip": "db-single-leg-rdl",
+    "status": 206,
+    "range": "bytes 0-127/259886",
+    "bytes": 259886
+  },
+  {
+    "clip": "kb-deadlift",
+    "status": 206,
+    "range": "bytes 0-127/253687",
+    "bytes": 253687
+  },
+  {
+    "clip": "db-sumo-deadlift",
+    "status": 206,
+    "range": "bytes 0-127/274543",
+    "bytes": 274543
+  },
+  {
+    "clip": "db-lateral-lunge",
+    "status": 206,
+    "range": "bytes 0-127/288449",
+    "bytes": 288449
+  },
+  {
+    "clip": "bodyweight-lateral-lunge",
+    "status": 206,
+    "range": "bytes 0-127/261511",
+    "bytes": 261511
+  },
+  {
+    "clip": "donkey-kick",
+    "status": 206,
+    "range": "bytes 0-127/143251",
+    "bytes": 143251
+  },
+  {
+    "clip": "bodyweight-reverse-lunge",
+    "status": 206,
+    "range": "bytes 0-127/264915",
+    "bytes": 264915
+  },
+  {
+    "clip": "fire-hydrant",
+    "status": 206,
+    "range": "bytes 0-127/179774",
+    "bytes": 179774
+  },
+  {
+    "clip": "bent-over-db-rear-fly",
+    "status": 206,
+    "range": "bytes 0-127/187668",
+    "bytes": 187668
+  },
+  {
+    "clip": "barbell-shrug",
+    "status": 206,
+    "range": "bytes 0-127/140628",
+    "bytes": 140628
+  },
+  {
+    "clip": "seated-db-shoulder-press",
+    "status": 206,
+    "range": "bytes 0-127/221208",
+    "bytes": 221208
+  },
+  {
+    "clip": "db-bench-press",
+    "status": 206,
+    "range": "bytes 0-127/220661",
+    "bytes": 220661
+  },
+  {
+    "clip": "incline-db-bench-press",
+    "status": 206,
+    "range": "bytes 0-127/246583",
+    "bytes": 246583
+  },
+  {
+    "clip": "db-pullover",
+    "status": 206,
+    "range": "bytes 0-127/188875",
+    "bytes": 188875
+  },
+  {
+    "clip": "barbell-floor-press",
+    "status": 206,
+    "range": "bytes 0-127/221280",
+    "bytes": 221280
+  },
+  {
+    "clip": "decline-push-up",
+    "status": 206,
+    "range": "bytes 0-127/254513",
+    "bytes": 254513
+  },
+  {
+    "clip": "incline-push-up",
+    "status": 206,
+    "range": "bytes 0-127/241917",
+    "bytes": 241917
+  },
+  {
+    "clip": "db-squeeze-press",
+    "status": 206,
+    "range": "bytes 0-127/178503",
+    "bytes": 178503
+  },
+  {
+    "clip": "barbell-curl",
+    "status": 206,
+    "range": "bytes 0-127/185797",
+    "bytes": 185797
+  },
+  {
+    "clip": "ez-bar-curl",
+    "status": 206,
+    "range": "bytes 0-127/180832",
+    "bytes": 180832
+  },
+  {
+    "clip": "standing-db-triceps-extension",
+    "status": 206,
+    "range": "bytes 0-127/162843",
+    "bytes": 162843
+  },
+  {
+    "clip": "db-wrist-curl",
+    "status": 206,
+    "range": "bytes 0-127/182650",
+    "bytes": 182650
+  },
+  {
+    "clip": "db-preacher-curl",
+    "status": 206,
+    "range": "bytes 0-127/169421",
+    "bytes": 169421
+  },
+  {
+    "clip": "incline-db-curl",
+    "status": 206,
+    "range": "bytes 0-127/188676",
+    "bytes": 188676
+  },
+  {
+    "clip": "reverse-barbell-curl",
+    "status": 206,
+    "range": "bytes 0-127/186060",
+    "bytes": 186060
+  },
+  {
+    "clip": "concentration-curl",
+    "status": 206,
+    "range": "bytes 0-127/176691",
+    "bytes": 176691
+  },
+  {
+    "clip": "single-arm-db-curl",
+    "status": 206,
+    "range": "bytes 0-127/161740",
+    "bytes": 161740
+  },
+  {
+    "clip": "reverse-db-curl",
+    "status": 206,
+    "range": "bytes 0-127/177014",
+    "bytes": 177014
+  },
+  {
+    "clip": "sit-up",
+    "status": 206,
+    "range": "bytes 0-127/224398",
+    "bytes": 224398
+  },
+  {
+    "clip": "heel-touch",
+    "status": 206,
+    "range": "bytes 0-127/370068",
+    "bytes": 370068
+  },
+  {
+    "clip": "lying-leg-raise",
+    "status": 206,
+    "range": "bytes 0-127/155554",
+    "bytes": 155554
+  },
+  {
+    "clip": "russian-twist",
+    "status": 206,
+    "range": "bytes 0-127/168448",
+    "bytes": 168448
+  },
+  {
+    "clip": "db-side-bend",
+    "status": 206,
+    "range": "bytes 0-127/173361",
+    "bytes": 173361
+  },
+  {
+    "clip": "bicycle-crunch",
+    "status": 206,
+    "range": "bytes 0-127/314493",
+    "bytes": 314493
+  },
+  {
+    "clip": "seated-knee-tuck",
+    "status": 206,
+    "range": "bytes 0-127/237846",
+    "bytes": 237846
+  },
+  {
+    "clip": "dead-bug",
+    "status": 206,
+    "range": "bytes 0-127/198198",
+    "bytes": 198198
+  },
+  {
+    "clip": "bird-dog",
+    "status": 206,
+    "range": "bytes 0-127/176955",
+    "bytes": 176955
+  },
+  {
+    "clip": "single-arm-db-row",
+    "status": 206,
+    "range": "bytes 0-127/209884",
+    "bytes": 209884
+  }
+]
+

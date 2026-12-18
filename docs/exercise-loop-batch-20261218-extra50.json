@@ -1,7 +1,7 @@
 {
   "date": "2026-12-18",
   "authorization": "User explicitly requested 50 additional exercises; one-off exception to scheduled daily 10, recurring schedule unchanged",
-  "status": "reviewed-deployment-pending",
+  "status": "published-verified",
   "method": "two-pose-crossfade",
   "items": [
     {
@@ -454,5 +454,10 @@
       "bytes": 209884,
       "sha256": "006677ff2e0b665f6a8d2c54ec245c1b9b7daa0c19c789b22e1c116ebd79bfbd"
     }
-  ]
+  ],
+  "deploymentCommit": "6c707456fc9f037d3a7c89cb7aa59e49e4dc17ae",
+  "completed": 50,
+  "cumulativeUnique": 72,
+  "remaining": 337
 }
+
