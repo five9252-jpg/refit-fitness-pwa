@@ -921,7 +921,7 @@ window.PacefitCollectLessonWorkout=form=>{
   }).filter(Boolean);
 };
 window.PacefitKeepLessonCardVisible=(entry,change)=>{
-  const panel=entry.closest('.trainer-panel');
+  const panel=entry.closest('.dc-body,.trainer-panel');
   if(!panel){change();return;}
   const bounds=panel.getBoundingClientRect(),before=entry.getBoundingClientRect().top;
   const target=before<bounds.top+12||before>bounds.bottom-72?bounds.top+20:before;
@@ -989,3 +989,4 @@ window.PacefitMountLessonCards=(form,{loadHistory,appendSet})=>{
   form.addEventListener('keydown',event=>{if(event.key==='Enter'&&event.target.matches('[name=set_weight],[name=set_reps]')){event.preventDefault();const row=event.target.closest('.class-set-row');(event.target.name==='set_weight'?row.querySelector('[name=set_reps]'):row.closest('[data-exercise-entry]').querySelector('[data-add-set]')).focus();}});
   new MutationObserver(sync).observe(list,{childList:true,subtree:true});sync();
 };
+

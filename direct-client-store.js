@@ -12,6 +12,7 @@
  async list(){return await this.read(this.s.client.from('trainer_clients').select('id,name,kind,updated_at').eq('trainer_id',this.owner).order('name').limit(500))||[];}
  async client(id){return this.read(this.s.client.from('trainer_clients').select('*').eq('trainer_id',this.owner).eq('id',id).single());}
  async lessons(id,offset=0){return await this.read(this.s.client.from('trainer_client_lessons').select('id,lesson_date,session_type,title,updated_at').eq('trainer_id',this.owner).eq('client_id',id).order('lesson_date',{ascending:false}).order('created_at',{ascending:false}).range(offset,offset+19))||[];}
+ async previousExercises(id,date){return await this.read(this.s.client.from('trainer_client_lessons').select('id,lesson_date,workout_items').eq('trainer_id',this.owner).eq('client_id',id).lt('lesson_date',date).order('lesson_date',{ascending:false}).order('created_at',{ascending:false}).limit(20))||[];}
  async lesson(clientId,id){return this.read(this.s.client.from('trainer_client_lessons').select('*').eq('trainer_id',this.owner).eq('client_id',clientId).eq('id',id).single());}
  async write(table,id,values,version){this.active();const updated_at=new Date(Math.max(Date.now(),(Date.parse(version)||0)+1)).toISOString();let q=version?this.s.client.from(table).update({...values,updated_at}).eq('id',id).eq('trainer_id',this.owner).eq('updated_at',version):this.s.client.from(table).insert({...values,id,trainer_id:this.owner,updated_at});const r=await q.select('*').maybeSingle();this.active();if(r.error?.code==='23505'||(!r.error&&!r.data))throw Error('다른 화면에서 기록이 바뀌었거나 이미 저장됐어요. 현재 입력은 유지됩니다. 목록에서 최신 기록을 확인해주세요.');return checked(r);}
  async saveClient(id,v,version){const values=clientData(v);if(!version&&v.recording_acknowledged!==true)throw Error('회원에게 기록 보관·파일 전달을 안내하고 허락을 받은 뒤 체크해주세요.');return this.write('trainer_clients',id,{...values,...(!version?{recording_acknowledged:true}:{})},version);}
@@ -19,3 +20,4 @@
  }
  root.PacefitDirectStore={Store,clientData,lessonData,inkData,colors};
 })(typeof window==='undefined'?globalThis:window);
+

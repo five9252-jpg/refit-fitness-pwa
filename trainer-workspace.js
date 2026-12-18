@@ -127,7 +127,7 @@
   }
   function open(input){
     if(input.disabled||input.closest('[inert]')||input.closest('fieldset:disabled'))return;
-    mount();target=input;panel=input.closest('.trainer-panel');scrollTop=panel?.scrollTop||0;
+    mount();target=input;panel=input.closest('.dc-body,.trainer-panel');scrollTop=panel?.scrollTop||0;
     const weight=input.name==='set_weight',direct=dialog.querySelector('[data-number-direct]');
     const row=input.closest('.class-set-row'),rows=[...input.closest('[data-exercise-entry]').querySelectorAll('.class-set-row')];
     const name=input.closest('[data-exercise-entry]').querySelector('[name="exercise_name"]')?.value||'운동';
@@ -143,3 +143,4 @@
   root.visualViewport?.addEventListener('resize',fit);root.visualViewport?.addEventListener('scroll',fit);root.addEventListener('resize',fit);root.addEventListener('refit:session-ended',close);
   new MutationObserver(prepare).observe(document.body,{childList:true,subtree:true});prepare();
 })(typeof window==='undefined'?globalThis:window);
+
