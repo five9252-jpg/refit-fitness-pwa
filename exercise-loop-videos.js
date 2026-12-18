@@ -1,6 +1,26 @@
 (() => {
   'use strict';
   const clips = {
+    '프론트 스쿼트': 'front-squat',
+    '바벨 불가리안 스플릿 스쿼트': 'barbell-bulgarian-split-squat',
+    '스탠딩 카프 레이즈': 'standing-calf-raise',
+    '시티드 카프 레이즈': 'seated-calf-raise',
+    '트랩바 데드리프트': 'trap-bar-deadlift',
+    '바벨 박스 스쿼트': 'barbell-box-squat',
+    '덤벨 스모 스쿼트': 'db-sumo-squat',
+    '덤벨 스쿼트': 'db-squat',
+    '라잉 힙 어브덕션': 'lying-hip-abduction',
+    '케틀벨 레터럴 런지': 'kb-lateral-lunge',
+    '와이드 에어 스쿼트': 'wide-air-squat',
+    '스탠딩 힙 어브덕션': 'standing-hip-abduction',
+    '아놀드 덤벨 프레스': 'arnold-db-press',
+    '덤벨 업라이트 로우': 'db-upright-row',
+    '시티드 덤벨 리어 레터럴 레이즈': 'seated-db-rear-fly',
+    '클로즈그립 푸시업': 'close-grip-push-up',
+    '파이크 푸시업': 'pike-push-up',
+    '벤치 딥스': 'bench-dips',
+    '인클라인 덤벨 해머 컬': 'incline-db-hammer-curl',
+    '덤벨 인클라인 로우': 'chest-supported-db-row',
     '사이드 라잉 클램': 'side-lying-clam',
     '맨몸 원레그 데드리프트': 'bodyweight-single-leg-rdl',
     '덤벨 원레그 데드리프트': 'db-single-leg-rdl',
@@ -93,8 +113,8 @@
     if (!id) return null;
     const video = document.createElement('video');
     video.className = className;
-    video.src = `./assets/exercises/videos/pacefit-${id}-loop.mp4?v=20261218-extra50`;
-    video.poster = `./assets/exercises/videos/pacefit-${id}-poster.jpg?v=20261218-extra50`;
+    video.src = `./assets/exercises/videos/pacefit-${id}-loop.mp4?v=20261218-more20`;
+    video.poster = `./assets/exercises/videos/pacefit-${id}-poster.jpg?v=20261218-more20`;
     video.muted = true;
     video.defaultMuted = true;
     video.loop = true;

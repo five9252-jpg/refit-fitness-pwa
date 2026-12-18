@@ -1,0 +1,188 @@
+{
+  "date": "2026-12-18",
+  "authorization": "User requested twenty additional now; one-off exception, recurring unchanged",
+  "status": "reviewed-deployment-pending",
+  "method": "two-pose-crossfade",
+  "items": [
+    {
+      "id": "bf-004",
+      "clip": "front-squat",
+      "prompt": "Barbell front squat. Side three-quarter view. Front rack bar rests on FRONT deltoids near collarbone, elbows high forward. Left standing; right squat to thighs near horizontal, heels planted, torso upright. Coral quads and glutes over intact shorts, ochre adductors.",
+      "name": "프론트 스쿼트",
+      "visualReview": "passed",
+      "bytes": 275705,
+      "sha256": "e1ab11541cdd0b5a1a08b842d2b4b1096e6a52b8dc44e8b5335db40a51137bd5"
+    },
+    {
+      "id": "bf-006",
+      "clip": "barbell-bulgarian-split-squat",
+      "prompt": "Barbell Bulgarian split squat. Bar across upper back, rear foot instep on low bench, front foot planted. Left upright; right bend front knee and lower rear knee, stationary feet. Coral front quad/glutes over shorts, ochre hamstrings.",
+      "name": "바벨 불가리안 스플릿 스쿼트",
+      "visualReview": "passed",
+      "bytes": 284981,
+      "sha256": "f9be0de3afd2ad129cf54de813fe2819df69328d233b1349d59cba443fa311ca"
+    },
+    {
+      "id": "bf-020",
+      "clip": "standing-calf-raise",
+      "prompt": "Bodyweight standing calf raise, side view. Hands on hips. Both forefeet planted on small step, left heels lowered below edge, right heels raised high. Straight soft knees, unchanged stance. Coral calf gastrocnemius, ochre soleus. No weights.",
+      "name": "스탠딩 카프 레이즈",
+      "visualReview": "passed",
+      "bytes": 162116,
+      "sha256": "6af71ab8310cd55326ea1789f0391a90cea3f11db131cafaa4edab8094111df3"
+    },
+    {
+      "id": "bf-032",
+      "clip": "seated-calf-raise",
+      "prompt": "Seated calf raise machine, side three-quarter view. Sit upright on padded seat, both knees at90 degrees under padded thigh lever, forefeet on raised foot platform. Left heels down, right heels raised, identical machine. Coral soleus lower calves, ochre gastrocnemius.",
+      "name": "시티드 카프 레이즈",
+      "visualReview": "passed",
+      "bytes": 231130,
+      "sha256": "93e7241b5425fd1da6dfac8e9fda15314fa4c09f87ae871d877d868d0a759cd9"
+    },
+    {
+      "id": "bf-034",
+      "clip": "trap-bar-deadlift",
+      "prompt": "Trap bar deadlift. Full hexagonal trap bar surrounds feet, grip side handles at hip width. Left floor start bent knees/hips neutral back; right upright holding bar at sides. Hex frame and black plates on lateral sleeves clearly visible, not a straight bar. Coral glutes/quads, ochre hamstrings over shorts.",
+      "name": "트랩바 데드리프트",
+      "visualReview": "passed",
+      "bytes": 347761,
+      "sha256": "0011930a8ed28ff2f0f46c446de60505afa6d9c44cc50767fbf3f1a3a1e6acfe"
+    },
+    {
+      "id": "bf-042",
+      "clip": "barbell-box-squat",
+      "prompt": "Barbell box squat. Side view, bar on upper back. Low stable black box behind hips. Left standing immediately in front of box; right hips lightly touch box top with shins near vertical and heels flat, torso neutral. Coral quads/glutes over shorts, ochre hamstrings.",
+      "name": "바벨 박스 스쿼트",
+      "visualReview": "passed",
+      "bytes": 231146,
+      "sha256": "dbaf52fb0d7691ec30f6c2caf2dcee3e2f67d5fe1dd99c4a4c4644361c30fe96"
+    },
+    {
+      "id": "bf-051",
+      "clip": "db-sumo-squat",
+      "prompt": "Dumbbell sumo squat. Wide stance toes outward, BOTH hands hold one conventional dumbbell VERTICALLY at central handle, its two round heads upper and lower, arms straight between thighs. Left upright; right squat with knees tracking toes, heels flat. Coral quads/glutes, ochre inner thighs, no barbell.",
+      "name": "덤벨 스모 스쿼트",
+      "visualReview": "passed",
+      "bytes": 284774,
+      "sha256": "90199ea5d0ed537ebc18ffe1437d9350e211972bf343e63c8f272b4daa884ba9"
+    },
+    {
+      "id": "bf-053",
+      "clip": "db-squat",
+      "prompt": "Dumbbell squat. Normal shoulder width stance, one dumbbell in each hand hanging beside hips, side three-quarter camera. Left stand; right squat to thighs near horizontal, dumbbells outside knees, heels planted. Coral quads/glutes over shorts, ochre hamstrings.",
+      "name": "덤벨 스쿼트",
+      "visualReview": "passed",
+      "bytes": 237294,
+      "sha256": "3c0904146a72e110e20443393d4c8e799e11f0f479ead626c712faebb8e49881"
+    },
+    {
+      "id": "bf-060",
+      "clip": "lying-hip-abduction",
+      "prompt": "Side lying straight-leg hip abduction. Lie on right side on teal mat, head supported by lower arm, bottom leg slightly bent for balance, upper leg straight. Left upper leg low aligned with torso; right upper straight leg raised about35 degrees, pelvis stacked. Coral gluteus medius over side of intact black shorts, ochre lateral hip, no weights.",
+      "name": "라잉 힙 어브덕션",
+      "visualReview": "passed",
+      "bytes": 154044,
+      "sha256": "28bce8f7aa02002f00c225d070f2ec27db8fbdcc9b5f5573b7c1a1ea3bb5157a"
+    },
+    {
+      "id": "bf-072",
+      "clip": "kb-lateral-lunge",
+      "prompt": "Kettlebell lateral lunge. Front three-quarter view, hold one kettlebell by horns at chest. Wide feet unchanged: left centered standing, right shift hips toward subject right side bend that knee while other leg straight, both heels flat. Coral bent-leg quads/glutes, ochre adductors. No forward lunge.",
+      "name": "케틀벨 레터럴 런지",
+      "visualReview": "passed",
+      "bytes": 299631,
+      "sha256": "12d9f0bf10ef3893ee9a77b694b92594682f590941e90e4cc89bd62f03d07d80"
+    },
+    {
+      "id": "bf-112",
+      "clip": "wide-air-squat",
+      "prompt": "Wide stance bodyweight squat, no equipment. Front three-quarter view, feet wider than shoulders toes turned out, arms forward. Left stand; right squat knees outward heels flat. Coral quads/glutes over shorts, ochre adductors. Both feet fixed.",
+      "name": "와이드 에어 스쿼트",
+      "visualReview": "passed",
+      "bytes": 274402,
+      "sha256": "831a8d5f6b79a7aa6a6d5859fadc1369f166349f254c0b41cd0cf89f00ce8ef1"
+    },
+    {
+      "id": "bf-113",
+      "clip": "standing-hip-abduction",
+      "prompt": "Standing bodyweight hip abduction. Front view, fingertips on black stable rail at side, support leg upright, pelvis level. Left feet together; right raise one straight leg sideways about30 degrees, toes facing forward. Same leg moved. Coral glute medius over intact shorts at lateral hip, subtle ochre minimus.",
+      "name": "스탠딩 힙 어브덕션",
+      "visualReview": "passed",
+      "bytes": 179963,
+      "sha256": "c78f0f52565c86a792d462fcf075f8ce4dcc8e98fc3bda95b41546332eadd606"
+    },
+    {
+      "id": "bf-127",
+      "clip": "arnold-db-press",
+      "prompt": "Seated Arnold dumbbell press on near-vertical bench. Front three-quarter view. Left dumbbells at upper chest, palms facing subject, elbows in front. Right press overhead while rotating so palms face away, elbows extend. Coral anterior/middle deltoids, ochre triceps. No hip/leg highlights, plain black shorts.",
+      "name": "아놀드 덤벨 프레스",
+      "visualReview": "passed",
+      "bytes": 199958,
+      "sha256": "3c6be9171cb5f42dce4a28a6efb042e19d063544cf3e985ac9fe427b6f6c0fcf"
+    },
+    {
+      "id": "bf-138",
+      "clip": "db-upright-row",
+      "prompt": "Dumbbell upright row. Front view, one dumbbell each hand with pronated grip in front of thighs. Left arms extended down; right elbows lead outward to just below shoulder height, dumbbells rise to lower chest, wrists below elbows. Coral lateral deltoids, ochre upper traps/biceps. Neutral legs, plain black shorts.",
+      "name": "덤벨 업라이트 로우",
+      "visualReview": "passed",
+      "bytes": 195009,
+      "sha256": "150783024191edeb8c66ebee4a380392d18a623436d601e2d903943594e9c96e"
+    },
+    {
+      "id": "bf-146",
+      "clip": "seated-db-rear-fly",
+      "prompt": "Seated bent-over dumbbell rear lateral raise. Rear three-quarter view, sit edge of flat bench, torso hinged forward neutral back. Left dumbbells hang beneath shoulders; right arms open to sides with soft elbows, no torso lifting. Coral POSTERIOR deltoids, ochre rhomboids/middle traps. No hip colors.",
+      "name": "시티드 덤벨 리어 레터럴 레이즈",
+      "visualReview": "passed",
+      "bytes": 272006,
+      "sha256": "dc492ba0b6a8f54604387b80c90192cb16083f1cc5cd7e4157d1d4bf9e4f30ec"
+    },
+    {
+      "id": "bf-175",
+      "clip": "close-grip-push-up",
+      "prompt": "Close-grip push-up on floor mat. Side three-quarter view, hands narrower than shoulder width under sternum, elbows stay close to ribs. Left straight plank top; right lower chest near hands with body in one line, elbows tucked. Coral triceps, subtle ochre chest/anterior deltoids. Neutral legs and plain shorts.",
+      "name": "클로즈그립 푸시업",
+      "visualReview": "passed",
+      "bytes": 242745,
+      "sha256": "f69070a7c265e38c240797d5fbe59f34df666ec91323ed0b45a6e27a1522b6e5"
+    },
+    {
+      "id": "bf-192",
+      "clip": "pike-push-up",
+      "prompt": "Pike push-up on mat, pure side view. Hips remain high inverted V, feet and hands fixed, legs near straight, heels elevated naturally. Left elbows extended; right bend elbows to lower head toward floor between hands, hips stay high. Coral shoulders, ochre triceps, no hip/leg highlights.",
+      "name": "파이크 푸시업",
+      "visualReview": "passed",
+      "bytes": 238349,
+      "sha256": "f7ecadb7dc8272628215f22e0cdd152fdcd7a0524d8903ee09e8d75f9de75327"
+    },
+    {
+      "id": "bf-223",
+      "clip": "bench-dips",
+      "prompt": "Bodyweight bench dip side view. Palms on front edge of stable black bench behind hips, fingers forward, knees bent feet flat. Left elbows extended hips just in front of bench; right elbows bend near90 degrees lowering hips, feet fixed and shoulders neutral. Coral triceps, ochre anterior deltoids/chest, no lower highlights.",
+      "name": "벤치 딥스",
+      "visualReview": "passed",
+      "bytes": 213555,
+      "sha256": "f3454203a3af4864b3af79bcb2ccede7cb081139d0e8a5fdb1a13aaff360f04f"
+    },
+    {
+      "id": "bf-240",
+      "clip": "incline-db-hammer-curl",
+      "prompt": "Incline seated dumbbell hammer curl. Bench back at60 degrees. Left arms hang beside torso with neutral palms facing each other; right curl dumbbells with same neutral hammer grip, upper arms stay near torso. Coral brachialis/brachioradialis, subtle ochre biceps. Plain black shorts, neutral legs.",
+      "name": "인클라인 덤벨 해머 컬",
+      "visualReview": "passed",
+      "bytes": 182561,
+      "sha256": "7e6fbd93a8982708ab08d9335fa71bd696506e38edbd2d2eee7e4750aba70334"
+    },
+    {
+      "id": "bf-310",
+      "clip": "chest-supported-db-row",
+      "prompt": "Chest supported dumbbell incline row. Side rear three-quarter view. Lie chest-down on bench angled30 degrees, chest stays against pad, feet on floor. Left arms/dumbbells hang straight down; right pull dumbbells toward lower ribs, elbows behind torso. Coral lats/rhomboids, ochre biceps/rear deltoids. No hip or leg tint.",
+      "name": "덤벨 인클라인 로우",
+      "visualReview": "passed",
+      "bytes": 200129,
+      "sha256": "d0adf614582c1dc537fefd757dae5be9f6a31ae16608fdc77cf5b2c4d5f92ed7"
+    }
+  ]
+}
