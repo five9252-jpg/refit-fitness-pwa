@@ -1,0 +1,123 @@
+[
+  {
+    "clip": "front-squat",
+    "status": 206,
+    "range": "bytes 0-127/275705",
+    "bytes": 275705
+  },
+  {
+    "clip": "barbell-bulgarian-split-squat",
+    "status": 206,
+    "range": "bytes 0-127/284981",
+    "bytes": 284981
+  },
+  {
+    "clip": "standing-calf-raise",
+    "status": 206,
+    "range": "bytes 0-127/162116",
+    "bytes": 162116
+  },
+  {
+    "clip": "seated-calf-raise",
+    "status": 206,
+    "range": "bytes 0-127/231130",
+    "bytes": 231130
+  },
+  {
+    "clip": "trap-bar-deadlift",
+    "status": 206,
+    "range": "bytes 0-127/347761",
+    "bytes": 347761
+  },
+  {
+    "clip": "barbell-box-squat",
+    "status": 206,
+    "range": "bytes 0-127/231146",
+    "bytes": 231146
+  },
+  {
+    "clip": "db-sumo-squat",
+    "status": 206,
+    "range": "bytes 0-127/284774",
+    "bytes": 284774
+  },
+  {
+    "clip": "db-squat",
+    "status": 206,
+    "range": "bytes 0-127/237294",
+    "bytes": 237294
+  },
+  {
+    "clip": "lying-hip-abduction",
+    "status": 206,
+    "range": "bytes 0-127/154044",
+    "bytes": 154044
+  },
+  {
+    "clip": "kb-lateral-lunge",
+    "status": 206,
+    "range": "bytes 0-127/299631",
+    "bytes": 299631
+  },
+  {
+    "clip": "wide-air-squat",
+    "status": 206,
+    "range": "bytes 0-127/274402",
+    "bytes": 274402
+  },
+  {
+    "clip": "standing-hip-abduction",
+    "status": 206,
+    "range": "bytes 0-127/179963",
+    "bytes": 179963
+  },
+  {
+    "clip": "arnold-db-press",
+    "status": 206,
+    "range": "bytes 0-127/199958",
+    "bytes": 199958
+  },
+  {
+    "clip": "db-upright-row",
+    "status": 206,
+    "range": "bytes 0-127/195009",
+    "bytes": 195009
+  },
+  {
+    "clip": "seated-db-rear-fly",
+    "status": 206,
+    "range": "bytes 0-127/272006",
+    "bytes": 272006
+  },
+  {
+    "clip": "close-grip-push-up",
+    "status": 206,
+    "range": "bytes 0-127/242745",
+    "bytes": 242745
+  },
+  {
+    "clip": "pike-push-up",
+    "status": 206,
+    "range": "bytes 0-127/238349",
+    "bytes": 238349
+  },
+  {
+    "clip": "bench-dips",
+    "status": 206,
+    "range": "bytes 0-127/213555",
+    "bytes": 213555
+  },
+  {
+    "clip": "incline-db-hammer-curl",
+    "status": 206,
+    "range": "bytes 0-127/182561",
+    "bytes": 182561
+  },
+  {
+    "clip": "chest-supported-db-row",
+    "status": 206,
+    "range": "bytes 0-127/200129",
+    "bytes": 200129
+  }
+]
+

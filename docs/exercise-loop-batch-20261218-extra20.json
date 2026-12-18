@@ -1,7 +1,7 @@
 {
   "date": "2026-12-18",
   "authorization": "User requested twenty additional now; one-off exception, recurring unchanged",
-  "status": "reviewed-deployment-pending",
+  "status": "published-verified",
   "method": "two-pose-crossfade",
   "items": [
     {
@@ -184,5 +184,10 @@
       "bytes": 200129,
       "sha256": "d0adf614582c1dc537fefd757dae5be9f6a31ae16608fdc77cf5b2c4d5f92ed7"
     }
-  ]
+  ],
+  "deploymentCommit": "4ab5134c15e196f3dd18f2286f171cb38c762969",
+  "completed": 20,
+  "cumulativeUnique": 92,
+  "remaining": 317
 }
+
