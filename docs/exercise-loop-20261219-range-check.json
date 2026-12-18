@@ -1,0 +1,113 @@
+[
+  {
+    "clip": "zercher-squat",
+    "status": 206,
+    "type": [
+      "video/mp4"
+    ],
+    "range": [
+      "bytes 0-127/273340"
+    ],
+    "length": 128
+  },
+  {
+    "clip": "jump-squat",
+    "status": 206,
+    "type": [
+      "video/mp4"
+    ],
+    "range": [
+      "bytes 0-127/264444"
+    ],
+    "length": 128
+  },
+  {
+    "clip": "bodyweight-forward-lunge",
+    "status": 206,
+    "type": [
+      "video/mp4"
+    ],
+    "range": [
+      "bytes 0-127/237507"
+    ],
+    "length": 128
+  },
+  {
+    "clip": "weighted-step-up",
+    "status": 206,
+    "type": [
+      "video/mp4"
+    ],
+    "range": [
+      "bytes 0-127/243463"
+    ],
+    "length": 128
+  },
+  {
+    "clip": "smith-split-squat",
+    "status": 206,
+    "type": [
+      "video/mp4"
+    ],
+    "range": [
+      "bytes 0-127/370104"
+    ],
+    "length": 128
+  },
+  {
+    "clip": "cable-standing-hip-abduction",
+    "status": 206,
+    "type": [
+      "video/mp4"
+    ],
+    "range": [
+      "bytes 0-127/184990"
+    ],
+    "length": 128
+  },
+  {
+    "clip": "barbell-front-rack-lunge",
+    "status": 206,
+    "type": [
+      "video/mp4"
+    ],
+    "range": [
+      "bytes 0-127/302999"
+    ],
+    "length": 128
+  },
+  {
+    "clip": "barbell-split-squat",
+    "status": 206,
+    "type": [
+      "video/mp4"
+    ],
+    "range": [
+      "bytes 0-127/311520"
+    ],
+    "length": 128
+  },
+  {
+    "clip": "bodyweight-overhead-squat",
+    "status": 206,
+    "type": [
+      "video/mp4"
+    ],
+    "range": [
+      "bytes 0-127/246702"
+    ],
+    "length": 128
+  },
+  {
+    "clip": "nordic-hamstring-curl",
+    "status": 206,
+    "type": [
+      "video/mp4"
+    ],
+    "range": [
+      "bytes 0-127/256256"
+    ],
+    "length": 128
+  }
+]
+

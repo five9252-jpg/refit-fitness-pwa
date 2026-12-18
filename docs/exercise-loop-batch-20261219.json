@@ -1,10 +1,10 @@
 {
   "date": "2026-12-19",
-  "status": "reviewed-local-pending-live",
+  "status": "published-verified",
   "method": "two-pose-crossfade",
-  "completed": 0,
-  "cumulativeUnique": 92,
-  "remaining": 317,
+  "completed": 10,
+  "cumulativeUnique": 102,
+  "remaining": 307,
   "items": [
     {
       "id": "bf-005",
@@ -96,6 +96,15 @@
       "bytes": 256256,
       "sha256": "0a8170b10666d369858bf03e902d270eaa556bc028c8a4b20f5755c2f04737f0"
     }
-  ]
+  ],
+  "deploymentCommit": "a9e55c8ef77ee6891eed732d9e2a8079c958b2bf",
+  "deploymentRun": 50324664642,
+  "verification": {
+    "testsPassed": 12,
+    "browserDecoded": 10,
+    "mobileContentWidth": 390,
+    "range206": 10,
+    "physicalIPhoneTested": false
+  }
 }
 
