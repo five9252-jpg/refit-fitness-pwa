@@ -1,0 +1,338 @@
+{
+  "date": "2026-12-18",
+  "authorization": "User explicitly requested 50 additional exercises; one-off exception to scheduled daily 10, recurring schedule unchanged",
+  "status": "in-production-not-counted",
+  "method": "two-pose-crossfade",
+  "items": [
+    {
+      "id": "bf-007",
+      "name": "덤벨 불가리안 스플릿 스쿼트",
+      "clip": "db-bulgarian-split-squat",
+      "prompt": "Dumbbell Bulgarian split squat, pure side 3/4 view. Rear foot instep on low black bench, front foot planted far enough forward. Hold one dumbbell each side. Left upright split stance; right bend front knee/hip and lower rear knee, front heel planted. Same feet/bench. Coral front quadriceps and glute over intact shorts, subtle ochre hamstrings.",
+      "visualReview": "passed",
+      "bytes": 236874,
+      "sha256": "2b6638a63edfa05c3e7d4ea7d77e8b289582885a3632346acdc157a8bec1e70f"
+    },
+    {
+      "id": "bf-009",
+      "name": "맨몸 스플릿 스쿼트",
+      "clip": "bodyweight-split-squat",
+      "prompt": "Bodyweight stationary split squat. Side view, both feet stay on floor, staggered stance, hands on hips. Left tall stance; right lower rear knee toward floor, front heel planted and trunk upright. Coral quadriceps/glutes as shorts surface overlay, subtle ochre hamstrings. No bench or weights.",
+      "visualReview": "passed",
+      "bytes": 233897,
+      "sha256": "901c42ad9180af1f9c6c09a424829412bee8ec9acad0f9a44f1629b26200300e"
+    },
+    {
+      "id": "bf-010",
+      "name": "에어 스쿼트",
+      "clip": "air-squat",
+      "prompt": "Bodyweight air squat, front3/4 view. Left standing feet shoulder width arms extended in front. Right hips back/down with knees flexed, heels on floor, neutral back, thighs around parallel. Coral quads and glutes over intact shorts, subtle ochre adductors. No weights.",
+      "visualReview": "passed",
+      "bytes": 204568,
+      "sha256": "7bd8fb1c2bc2eebd28affe7bde130cd7198173a070e8b7bb4312001ba4b59c0c"
+    },
+    {
+      "id": "bf-012",
+      "name": "덤벨 스플릿 스쿼트",
+      "clip": "db-split-squat",
+      "prompt": "Stationary dumbbell split squat side3/4. Both feet stay floor in staggered stance, dumbbells at sides. Left tall; right bend knees lower rear knee near floor, front heel planted. Same feet and straight trunk. Coral quads/glutes over shorts, subtle ochre hamstrings. No bench.",
+      "visualReview": "passed",
+      "bytes": 253923,
+      "sha256": "c85eb8a2518a65524a47cf06a2f47f173d97cc7e00adf0de73df424d8944c921"
+    },
+    {
+      "id": "bf-013",
+      "name": "케틀벨 고블릿 스쿼트",
+      "clip": "kb-goblet-squat",
+      "prompt": "Kettlebell goblet squat front3/4. One kettlebell held by both horns close to chest, handle up bell down. Left standing; right squat with heels planted, elbows between knees, neutral torso. Coral quadriceps/glutes over shorts, subtle ochre adductors. Same one kettlebell, no dumbbells.",
+      "visualReview": "passed",
+      "bytes": 233185,
+      "sha256": "0eef2bafd8a34c3e543fcfade1e471ddcf30b50b8582096b91b74477124ab464"
+    },
+    {
+      "id": "bf-015",
+      "name": "루마니안 데드리프트",
+      "clip": "barbell-rdl",
+      "prompt": "Barbell Romanian deadlift SIDE view. Left standing barbell touching upper thighs, arms straight. Right hip hinge hips far back, knees only softly flexed, bar close to legs just below knees, neutral spine, NOT floor deadlift. Coral hamstrings and glutes over intact shorts, muted ochre spinal erectors. Fixed feet/barbell.",
+      "visualReview": "passed",
+      "bytes": 192479,
+      "sha256": "01faaaa0b2be0d7d93e82772003a759ebca11c59db7f7bf4659c8fb50500122b"
+    },
+    {
+      "id": "bf-016",
+      "name": "스모 데드리프트",
+      "clip": "sumo-deadlift",
+      "prompt": "Barbell sumo deadlift front3/4. Very wide stance toes outward, hands grip bar INSIDE knees. Left bar on floor, hips/knees flexed, back neutral; right stand tall bar near thighs, same feet and grip. Coral glutes over shorts and adductors, muted ochre quadriceps/hamstrings. Barbell plates fully visible.",
+      "visualReview": "passed",
+      "bytes": 326443,
+      "sha256": "7fdf9f35bf5c88c384a644123f1801fe7ae5933fec1f6415aff41c489e12795a"
+    },
+    {
+      "id": "bf-025",
+      "name": "스텝업",
+      "clip": "bodyweight-step-up",
+      "prompt": "Bodyweight step-up SIDE view on stable black box about knee height. Left one whole foot on box, other foot on floor, torso upright. Right stand on box through lead leg, trailing foot floats near box, no pushing with hands. Same box/lead foot. Coral lead quadriceps/glutes over shorts, muted ochre hamstrings. No weights.",
+      "visualReview": "passed",
+      "bytes": 210167,
+      "sha256": "dead8dbfab82d00fb850d118dbb9eb84ad9f900aa909965dac44e293dcb6911d"
+    },
+    {
+      "id": "bf-058",
+      "name": "글루트 브릿지",
+      "clip": "glute-bridge",
+      "prompt": "Floor glute bridge SIDE view. Supine knees bent feet flat hip width, arms beside body. Left pelvis on mat; right lift hips to straight shoulders-hips-knees line, upper back stays mat, no lumbar hyperextension. Coral glutes painted OVER intact shorts, muted ochre hamstrings. No bench or barbell.",
+      "visualReview": "passed",
+      "bytes": 163127,
+      "sha256": "967f1c3ee9eb9bcc748a07c116651838f0e6f68ca911c6cf484f6ce36e31c2d8"
+    },
+    {
+      "id": "bf-061",
+      "name": "싱글 레그 글루트 브릿지",
+      "clip": "single-leg-glute-bridge",
+      "prompt": "Single leg floor glute bridge SIDE view. Supine one knee bent foot flat, other leg extended diagonally upward, arms floor. Left pelvis down; right raise pelvis through planted foot to shoulder-hip-knee line, same elevated leg position. Coral working glute OVER shorts, muted ochre hamstring. No weights.",
+      "visualReview": "passed",
+      "bytes": 190791,
+      "sha256": "c4e180dbb80db60643de19e61da2490a82d15e14a2f8c95fa8b24ae2b21740e1"
+    },
+    {
+      "id": "bf-063",
+      "name": "사이드 라잉 클램",
+      "clip": "side-lying-clam",
+      "prompt": "Side lying clamshell, side3/4 camera, knees bent60degrees, hips/shoulders stacked, feet together. Head supported by lower forearm. Left knees together; right upper knee opens upward while feet stay touching and pelvis does not roll backward. Coral lateral glute OVER intact black shorts, subtle ochre deep hip external rotators surface tint. No band."
+    },
+    {
+      "id": "bf-064",
+      "name": "맨몸 원레그 데드리프트",
+      "clip": "bodyweight-single-leg-rdl",
+      "prompt": "Bodyweight single leg deadlift SIDE view. Left standing on one foot, other toe lightly lifted, arms in front. Right hinge at standing hip, torso reaches forward and free leg extends straight backward, pelvis level, standing knee softly bent. Coral stance hamstrings/glute over shorts, muted ochre spinal erectors. No weights."
+    },
+    {
+      "id": "bf-066",
+      "name": "덤벨 원레그 데드리프트",
+      "clip": "db-single-leg-rdl",
+      "prompt": "Single leg dumbbell Romanian deadlift SIDE3/4. Two dumbbells held with straight arms. Left tall on one foot; right hip hinge torso near horizontal, free leg extended behind as counterbalance, weights close to stance shin, neutral back/pelvis. Coral stance hamstring/glute OVER shorts, muted ochre erectors."
+    },
+    {
+      "id": "bf-067",
+      "name": "케틀벨 데드리프트",
+      "clip": "kb-deadlift",
+      "prompt": "Kettlebell deadlift side3/4. One kettlebell between feet on floor, both hands grasp single handle. Left hips back knees flexed neutral back, arms straight; right stand tall holding bell between thighs. Same feet and kettlebell. Coral glutes over shorts and hamstrings, muted ochre quadriceps/erectors."
+    },
+    {
+      "id": "bf-069",
+      "name": "덤벨 스모 데드리프트",
+      "clip": "db-sumo-deadlift",
+      "prompt": "Dumbbell sumo deadlift front3/4. Wide stance toes out, one heavy dumbbell held VERTICALLY by both hands around upper head between legs. Left hips/knees bent dumbbell close to floor; right tall standing weight hanging between thighs. Same foot placement. Coral adductors/glutes over shorts, muted ochre quads/hamstrings."
+    },
+    {
+      "id": "bf-071",
+      "name": "덤벨 레터럴 런지",
+      "clip": "db-lateral-lunge",
+      "prompt": "Dumbbell lateral lunge front view. Two dumbbells held down in front/sides with straight arms. Left wide standing stance; right sit hips back over one deeply bent knee while other leg stays straight to side, both feet planted. Same stance, neutral spine. Coral working quadriceps/glutes over shorts, muted ochre adductors."
+    },
+    {
+      "id": "bf-073",
+      "name": "맨몸 레터럴 런지",
+      "clip": "bodyweight-lateral-lunge",
+      "prompt": "Bodyweight lateral lunge front3/4. Wide stance feet on floor hands clasped at chest. Left legs straight; right shift hips back to one bent knee while opposite leg extends sideways, heels stay floor. Same foot positions. Coral quads/glutes over shorts, muted ochre adductors. No weights."
+    },
+    {
+      "id": "bf-085",
+      "name": "덩키 킥",
+      "clip": "donkey-kick",
+      "prompt": "Quadruped donkey kick SIDE view on mat. Hands below shoulders knees below hips. Left both knees under hips; right one thigh extends back/up to torso line, working knee remains90degrees sole faces ceiling, neutral back/pelvis, opposite knee and both hands fixed. Coral working glute OVER shorts, muted ochre hamstring. No weights."
+    },
+    {
+      "id": "bf-098",
+      "name": "맨몸 백워드 런지",
+      "clip": "bodyweight-reverse-lunge",
+      "prompt": "Bodyweight reverse lunge side3/4. Left standing feet hip width hands on hips. Right one foot stepped backward onto toes, both knees flexed, rear knee near floor, front heel planted, upright trunk. Coral front quadriceps/glutes over shorts, muted ochre hamstrings. No weights."
+    },
+    {
+      "id": "bf-111",
+      "name": "파이어 하이드런트",
+      "clip": "fire-hydrant",
+      "prompt": "Quadruped fire hydrant rear3/4 view on mat. Hands under shoulders. Left knees on mat below hips. Right lift one knee sideways with knee kept bent90degrees, pelvis stays near level, no trunk twist, other knee and hands fixed. Coral lateral glute OVER intact shorts, muted ochre deep hip rotators. No band."
+    },
+    {
+      "id": "bf-126",
+      "name": "벤트오버 덤벨 레터럴 레이즈",
+      "clip": "bent-over-db-rear-fly",
+      "prompt": "Bent over dumbbell rear delt fly front3/4 slightly elevated view. Stable hip hinge torso near horizontal and knees soft. Left dumbbells hang under chest palms facing each other; right arms spread laterally to torso height with same soft elbow bend, no shrug or stand up. Coral posterior deltoids, muted ochre rhomboids/middle trapezius. No bench."
+    },
+    {
+      "id": "bf-132",
+      "name": "바벨 슈러그",
+      "clip": "barbell-shrug",
+      "prompt": "Standing BARBELL shrug front3/4. Barbell held in front of thighs, arms straight. Left shoulders relaxed; right shoulders raised toward ears, head neutral and elbows straight, no shoulder roll. Coral upper trapezius near neck, subtle ochre levator scapulae. Same feet and barbell."
+    },
+    {
+      "id": "bf-149",
+      "name": "시티드 덤벨 숄더 프레스",
+      "clip": "seated-db-shoulder-press",
+      "prompt": "SEATED dumbbell shoulder press on black upright backed bench nearly85degrees, feet planted. Left dumbbells at shoulders elbows beneath wrists; right press above shoulders with neutral trunk and no lumbar arch. Fixed seated hips/feet. Coral deltoids, muted ochre triceps. Bench clearly visible, no barbell."
+    },
+    {
+      "id": "bf-163",
+      "name": "덤벨 벤치프레스",
+      "clip": "db-bench-press",
+      "prompt": "Dumbbell FLAT bench press SIDE3/4. Backrest truly horizontal, supine head/hips supported, feet floor. Left two dumbbells beside chest with elbows bent; right press above mid chest extending elbows. Palms forward, neutral wrists. Coral pectorals, muted ochre triceps/anterior deltoids. Not fly, elbow angle changes clearly."
+    },
+    {
+      "id": "bf-164",
+      "name": "인클라인 덤벨 벤치프레스",
+      "clip": "incline-db-bench-press",
+      "prompt": "Dumbbell incline bench PRESS SIDE3/4. Low30degree bench, head/hips supported feet floor. Left dumbbells beside upper chest with elbows bent90degrees; right press above upper chest extending elbows. Palms forward. Coral upper pectorals, muted ochre triceps/anterior deltoids. Not fly, no steep upright bench."
+    },
+    {
+      "id": "bf-179",
+      "name": "덤벨 풀오버",
+      "clip": "db-pullover",
+      "prompt": "Dumbbell pullover SIDE view. Supine lengthwise on horizontal black bench, head/back/hips supported, feet floor. One dumbbell held by both hands around upper head vertically. Left weight above chest with elbows gently bent; right lower arms overhead behind head only to comfortable shoulder range, elbow bend unchanged, no rib flare. Coral pectorals/lats, muted ochre long head triceps."
+    },
+    {
+      "id": "bf-186",
+      "name": "바벨 플로어 프레스",
+      "clip": "barbell-floor-press",
+      "prompt": "Barbell FLOOR PRESS side3/4 on teal mat, no bench. Supine knees bent feet floor. Left elbows resting lightly on floor bent90degrees bar over lower chest; right press bar above chest extending elbows, shoulders/hips/head floor. Coral pectorals, muted ochre triceps/anterior deltoids. Plates visible, wrists over elbows."
+    },
+    {
+      "id": "bf-189",
+      "name": "디클라인 푸시업",
+      "clip": "decline-push-up",
+      "prompt": "Feet elevated decline push-up SIDE3/4. Toes on stable low black bench, hands on floor, body straight. Left elbows extended; right lower chest toward floor with elbows45degrees from torso. Fixed hands/toes and bench. Coral upper pectorals, muted ochre triceps/anterior deltoids. No weights."
+    },
+    {
+      "id": "bf-190",
+      "name": "인클라인 푸시업",
+      "clip": "incline-push-up",
+      "prompt": "Hands elevated incline push-up SIDE3/4. Both hands on stable black bench edge, toes floor, straight body. Left elbows extended; right lower chest toward bench edge, elbows bend45degrees from torso, body line maintained. Same bench/feet/hands. Coral pectorals, muted ochre triceps/anterior deltoids. No weights."
+    },
+    {
+      "id": "bf-196",
+      "name": "덤벨 스퀴즈 프레스",
+      "clip": "db-squeeze-press",
+      "prompt": "Dumbbell SQUEEZE PRESS on FLAT horizontal bench side3/4. Supine feet planted. Two dumbbells held TOUCHING TOGETHER throughout with neutral palms facing each other. Left connected dumbbells above sternum near chest elbows bent; right press vertically above chest extending elbows, dumbbells still touching. Coral pectorals, muted ochre triceps. No fly."
+    },
+    {
+      "id": "bf-197",
+      "name": "바벨 컬",
+      "clip": "barbell-curl",
+      "prompt": "Standing straight BARBELL biceps curl front3/4. Supinated shoulder-width grip palms forward. Left arms almost extended bar near thighs; right flex elbows bar near lower chest while upper arms remain beside torso. No trunk swing. Coral biceps, muted ochre brachialis/forearm flexors. Same feet/barbell."
+    },
+    {
+      "id": "bf-198",
+      "name": "이지바 컬",
+      "clip": "ez-bar-curl",
+      "prompt": "Standing EZ-BAR biceps curl front3/4. Clearly bent zigzag EZ-bar with angled semi-supinated grips. Left arms near extension bar at thighs; right curl toward lower chest with upper arms fixed beside body. Coral biceps, muted ochre brachialis/forearm. No straight bar or dumbbells."
+    },
+    {
+      "id": "bf-202",
+      "name": "덤벨 트라이셉 익스텐션",
+      "clip": "standing-db-triceps-extension",
+      "prompt": "STANDING two-hand overhead dumbbell triceps extension SIDE3/4. One vertical dumbbell held by both palms under top plate. Upper arms remain near head. Left elbows bent dumbbell behind head; right elbows extended weight overhead. Stable ribs/pelvis, no arch. Coral triceps, muted ochre posterior shoulder subtle. No barbell."
+    },
+    {
+      "id": "bf-208",
+      "name": "덤벨 리스트 컬",
+      "clip": "db-wrist-curl",
+      "prompt": "Seated dumbbell WRIST CURL side3/4. On black bench feet planted, forearms fully supported on thighs palms UP wrists beyond knees. Left wrists extended slightly down holding two light dumbbells; right flex ONLY wrists curling weights upward, elbows/forearms stationary. Coral anterior forearm flexors, muted ochre small hand flexors. No biceps highlight. Full body framing."
+    },
+    {
+      "id": "bf-212",
+      "name": "덤벨 프리쳐 컬",
+      "clip": "db-preacher-curl",
+      "prompt": "Single-arm dumbbell preacher curl side3/4. Seated at black preacher bench, upper arm rests fully on inclined pad, palm up holding one dumbbell. Left elbow nearly extended safely; right curl forearm up with upper arm staying on pad. Other hand rests bench. Coral biceps, muted ochre brachialis/forearm. Same bench/body."
+    },
+    {
+      "id": "bf-222",
+      "name": "인클라인 덤벨 컬",
+      "clip": "incline-db-curl",
+      "prompt": "Incline dumbbell curl SIDE3/4. Seated on black bench backrest60degrees, head/back supported feet floor. Upper arms hang vertically beside torso, palms supinated. Left elbows nearly straight weights down; right flex elbows without moving upper arms forward. Coral biceps, muted ochre brachialis/forearm. Not shoulder press."
+    },
+    {
+      "id": "bf-225",
+      "name": "리버스 바벨 컬",
+      "clip": "reverse-barbell-curl",
+      "prompt": "Standing REVERSE barbell curl front3/4. Overhand PRONATED grip palms DOWN on straight bar. Left elbows nearly extended bar thighs; right elbows flex bar lower chest with upper arms fixed beside torso. Coral brachioradialis on outer forearms, muted ochre brachialis/biceps. No wrist curl/trunk swing."
+    },
+    {
+      "id": "bf-229",
+      "name": "컨센트레이션 컬",
+      "clip": "concentration-curl",
+      "prompt": "Seated concentration dumbbell curl front3/4. Sit bench legs apart, working upper arm braced against inner thigh, palm up. Left elbow near extension weight between legs; right curl dumbbell toward shoulder keeping upper arm on thigh. Other hand rests other knee. Coral biceps, muted ochre brachialis. Full body."
+    },
+    {
+      "id": "bf-246",
+      "name": "원암 덤벨 컬",
+      "clip": "single-arm-db-curl",
+      "prompt": "STANDING single arm dumbbell curl front3/4. Only ONE dumbbell in working hand supinated palm forward, other arm relaxed empty. Left working elbow nearly extended; right curl toward shoulder with upper arm beside torso. Coral working biceps, muted ochre brachialis/forearm only that arm. Fixed body, no swing."
+    },
+    {
+      "id": "bf-256",
+      "name": "리버스 덤벨 컬",
+      "clip": "reverse-db-curl",
+      "prompt": "Standing bilateral REVERSE dumbbell curls front3/4. Both hands pronated palms face down throughout curl. Left weights before thighs elbows nearly extended; right curl forearms toward chest with upper arms fixed. Coral outer forearm brachioradialis, muted ochre brachialis/biceps. No supinated grip or wrist curl."
+    },
+    {
+      "id": "bf-262",
+      "name": "싯업",
+      "clip": "sit-up",
+      "prompt": "Floor SIT-UP side3/4 on teal mat. Knees bent feet flat stationary arms crossed on chest. Left torso/head resting mat; right sit torso up toward thighs with hips flexing and spine gently curled, no hands pulling neck. Coral rectus abdominis, muted ochre hip flexors surface tint over shorts. Show full body."
+    },
+    {
+      "id": "bf-265",
+      "name": "힐 터치",
+      "clip": "heel-touch",
+      "prompt": "Supine abdominal alternating heel touch front3/4 slightly overhead. Knees bent feet flat, shoulder blades slightly lifted, arms alongside torso. Left bend torso sideways reaching one hand toward same-side heel; right bend to opposite side reaching other heel, pelvis/feet remain floor. Coral obliques on reaching side, muted ochre rectus abdominis. No situp."
+    },
+    {
+      "id": "bf-266",
+      "name": "레그 레이즈",
+      "clip": "lying-leg-raise",
+      "prompt": "Supine lying leg raise pure SIDE view on mat, arms alongside. Left legs together straight hovering low above floor, lower back controlled; right legs together raised to near vertical90degrees at hips, shoulders/head stay floor. No bent-knee reverse crunch, no pelvis high shoulder stand. Coral rectus abdominis, muted ochre hip flexors over shorts."
+    },
+    {
+      "id": "bf-268",
+      "name": "러시안 트위스트",
+      "clip": "russian-twist",
+      "prompt": "Bodyweight Russian twist front3/4. Sit mat knees bent feet planted, torso reclined slightly with neutral long spine, hands clasped near chest. Left rotate trunk/hands to one side; right rotate to opposite side, pelvis/feet fixed. Coral obliques, muted ochre rectus abdominis. No dumbbell/neck twisting alone."
+    },
+    {
+      "id": "bf-272",
+      "name": "덤벨 사이드 벤드",
+      "clip": "db-side-bend",
+      "prompt": "Standing dumbbell side bend FRONT view. One dumbbell in right hand hanging beside thigh, left hand on hip. Left torso upright; right laterally bend gently toward weight without forward bend/rotation, hips and feet fixed. Coral obliques on opposite lengthened/working trunk side, muted ochre quadratus lumborum. One dumbbell only."
+    },
+    {
+      "id": "bf-274",
+      "name": "복근 에어 바이크",
+      "clip": "bicycle-crunch",
+      "prompt": "Bicycle crunch side3/4 slightly elevated view on mat. Hands lightly at temples, no pulling neck, shoulders lifted. Left right knee toward left elbow while other leg extends low; right opposite knee toward opposite elbow, show trunk rotation, pelvis stable. Coral obliques and rectus abdominis, muted ochre hip flexors over shorts. Full body."
+    },
+    {
+      "id": "bf-295",
+      "name": "시티드 니업",
+      "clip": "seated-knee-tuck",
+      "prompt": "Seated knee tuck SIDE3/4 on flat black bench edge. Hands grip bench next to hips, trunk reclined slightly. Left legs extended forward feet hovering; right flex hips/knees drawing knees toward chest while torso inclines slightly forward. Hands/hips fixed, no falling backward. Coral rectus abdominis, muted ochre hip flexors over shorts."
+    },
+    {
+      "id": "bf-298",
+      "name": "데드버그",
+      "clip": "dead-bug",
+      "prompt": "Dead bug pure SIDE view supine on mat, low back gently stays down. Left arms straight up and hips/knees90degrees tabletop. Right extend ONE arm overhead toward floor and opposite leg long low above floor while other arm/thigh remain vertical. Coral rectus abdominis, muted ochre obliques. No arch or pelvis lift, distinguish opposite arm/leg."
+    },
+    {
+      "id": "bf-299",
+      "name": "버드독",
+      "clip": "bird-dog",
+      "prompt": "Bird dog SIDE3/4 quadruped on mat. Left hands under shoulders knees under hips. Right extend ONE arm straight forward and OPPOSITE leg straight back to torso level, neutral spine and pelvis, other hand/knee fixed. Coral spinal erectors and working glute OVER shorts, muted ochre obliques. No same-side arm-leg lift."
+    },
+    {
+      "id": "bf-313",
+      "name": "원암 덤벨 로우",
+      "clip": "single-arm-db-row",
+      "prompt": "Bench-supported single arm dumbbell row SIDE3/4. One hand and same-side knee on horizontal black bench, opposite foot floor, torso near horizontal neutral spine. Working hand on floor-side holds one dumbbell. Left working arm hangs straight; right pull elbow toward hip raising dumbbell near ribs, torso fixed no twist. Coral working latissimus and middle back, muted ochre biceps/rear deltoid."
+    }
+  ]
+}

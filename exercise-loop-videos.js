@@ -1,6 +1,16 @@
 (() => {
   'use strict';
   const clips = {
+    '덤벨 불가리안 스플릿 스쿼트': 'db-bulgarian-split-squat',
+    '맨몸 스플릿 스쿼트': 'bodyweight-split-squat',
+    '에어 스쿼트': 'air-squat',
+    '덤벨 스플릿 스쿼트': 'db-split-squat',
+    '케틀벨 고블릿 스쿼트': 'kb-goblet-squat',
+    '루마니안 데드리프트': 'barbell-rdl',
+    '스모 데드리프트': 'sumo-deadlift',
+    '스텝업': 'bodyweight-step-up',
+    '글루트 브릿지': 'glute-bridge',
+    '싱글 레그 글루트 브릿지': 'single-leg-glute-bridge',
     '덤벨 숄더 프레스': 'dumbbell-shoulder-press',
     '덤벨 프론트 레이즈': 'dumbbell-front-raise',
     '덤벨 슈러그': 'dumbbell-shrug',
@@ -43,8 +53,8 @@
     if (!id) return null;
     const video = document.createElement('video');
     video.className = className;
-    video.src = `./assets/exercises/videos/pacefit-${id}-loop.mp4?v=20261218-1`;
-    video.poster = `./assets/exercises/videos/pacefit-${id}-poster.jpg?v=20261218-1`;
+    video.src = `./assets/exercises/videos/pacefit-${id}-loop.mp4?v=20261218-extra10`;
+    video.poster = `./assets/exercises/videos/pacefit-${id}-poster.jpg?v=20261218-extra10`;
     video.muted = true;
     video.defaultMuted = true;
     video.loop = true;
