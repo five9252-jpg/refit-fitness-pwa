@@ -1,6 +1,16 @@
 (() => {
   'use strict';
   const clips = {
+    '저처 스쿼트': 'zercher-squat',
+    '점프 스쿼트': 'jump-squat',
+    '런지': 'bodyweight-forward-lunge',
+    '중량 스텝업': 'weighted-step-up',
+    '스미스머신 스플릿 스쿼트': 'smith-split-squat',
+    '케이블 힙 어브덕션': 'cable-standing-hip-abduction',
+    '바벨 프론트 랙 런지': 'barbell-front-rack-lunge',
+    '바벨 스플릿 스쿼트': 'barbell-split-squat',
+    '맨몸 오버헤드 스쿼트': 'bodyweight-overhead-squat',
+    '노르딕 햄스트링 컬': 'nordic-hamstring-curl',
     '프론트 스쿼트': 'front-squat',
     '바벨 불가리안 스플릿 스쿼트': 'barbell-bulgarian-split-squat',
     '스탠딩 카프 레이즈': 'standing-calf-raise',
@@ -113,8 +123,8 @@
     if (!id) return null;
     const video = document.createElement('video');
     video.className = className;
-    video.src = `./assets/exercises/videos/pacefit-${id}-loop.mp4?v=20261218-more20`;
-    video.poster = `./assets/exercises/videos/pacefit-${id}-poster.jpg?v=20261218-more20`;
+    video.src = `./assets/exercises/videos/pacefit-${id}-loop.mp4?v=20261219-loops-1`;
+    video.poster = `./assets/exercises/videos/pacefit-${id}-poster.jpg?v=20261219-loops-1`;
     video.muted = true;
     video.defaultMuted = true;
     video.loop = true;
@@ -181,3 +191,4 @@
   new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true });
   schedule();
 })();
+

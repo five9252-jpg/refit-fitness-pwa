@@ -1,4 +1,4 @@
-const CACHE_NAME = 'refit-shell-v208-direct-schedule-20261218';
+const CACHE_NAME = 'refit-shell-v209-loops-20261219';
 const SHELL_ASSETS = [
   './direct-clients.css?v=20261218-journal-parity-1',
   './direct-client-store.js?v=20261218-direct-schedule-1',
@@ -78,7 +78,7 @@ const SHELL_ASSETS = [
   './workout-enhancements.js?v=20261208-summary-tabs-1',
   './workout-focus.css?v=20261216-session-keep-1',
   './workout-focus.js?v=20261216-three-sets-1',
-  './exercise-loop-videos.js?v=20261218-more20',
+  './exercise-loop-videos.js?v=20261219-loops-1',
   './assets/exercises/videos/pacefit-squat-loop.mp4',
   './assets/exercises/videos/pacefit-squat-poster.jpg',
   './assets/exercises/videos/pacefit-deadlift-loop.mp4',

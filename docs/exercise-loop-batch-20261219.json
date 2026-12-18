@@ -1,0 +1,101 @@
+{
+  "date": "2026-12-19",
+  "status": "reviewed-local-pending-live",
+  "method": "two-pose-crossfade",
+  "completed": 0,
+  "cumulativeUnique": 92,
+  "remaining": 317,
+  "items": [
+    {
+      "id": "bf-005",
+      "clip": "zercher-squat",
+      "prompt": "Barbell Zercher squat, side three-quarter view. Bar supported in BOTH elbow creases against lower chest, forearms angled up, hands clasped. Left standing tall; right squat thighs near horizontal heels flat. Identical bar and stance. Coral quadriceps and glutes over shorts, subtle ochre adductors.",
+      "name": "저처 스쿼트",
+      "visualReview": "passed",
+      "bytes": 273340,
+      "sha256": "cdd3ff901c3c027222127e521478988d78c3da9d8399bbfc63088301ec606f67"
+    },
+    {
+      "id": "bf-011",
+      "clip": "jump-squat",
+      "prompt": "Bodyweight squat jump, side three-quarter view, no equipment. Left squat with heels on floor and arms back; right at top of a SMALL vertical jump, both feet visibly a few centimeters above same floor, hips/knees extended softly and arms forward. Coral quads and glutes over shorts, subtle ochre calves.",
+      "name": "점프 스쿼트",
+      "visualReview": "passed",
+      "bytes": 264444,
+      "sha256": "a3d43248edabe2cd8c448a7199a36adb33499efcc2336f6b7cc7d3ebb1b7f797"
+    },
+    {
+      "id": "bf-023",
+      "clip": "bodyweight-forward-lunge",
+      "prompt": "Bodyweight forward lunge, side view no equipment. Left upright standing feet together, hands on hips. Right one foot stepped forward into lunge, front knee about right angle, rear knee near floor, rear heel raised; torso upright. Coral front thigh quads and glutes, subtle ochre hamstrings. Same character size.",
+      "name": "런지",
+      "visualReview": "passed",
+      "bytes": 237507,
+      "sha256": "b38d28975582fb5e6142c735d3e047687a69f58bbdf16bb4c2916dbca6a29871"
+    },
+    {
+      "id": "bf-026",
+      "clip": "weighted-step-up",
+      "prompt": "Dumbbell weighted step-up, side view. Two dumbbells held still at sides, stable knee-height box. Left one entire front foot on box, other foot on floor. Right stand tall on SAME front foot on box, trailing knee lifted, dumbbells at sides. Box unchanged. Coral working front quads/glutes over shorts, subtle ochre hamstrings. Show full box and feet.",
+      "name": "중량 스텝업",
+      "visualReview": "passed",
+      "bytes": 243463,
+      "sha256": "eab8abd6f26d09376bafb994abdfec66136a438b7059531b71d06398043e7c5e"
+    },
+    {
+      "id": "bf-035",
+      "clip": "smith-split-squat",
+      "prompt": "Smith machine stationary split squat, side three-quarter view. Guided bar across upper back on fixed vertical steel guide rails, clearly connected collars to rails; feet in split stance BOTH on floor, no bench. Left upright with split stance, right lower rear knee near floor and bend front knee; feet unchanged, bar lowers down rails. Coral front quads/glutes over shorts, subtle ochre adductors. Entire rails fit.",
+      "name": "스미스머신 스플릿 스쿼트",
+      "visualReview": "passed",
+      "bytes": 370104,
+      "sha256": "fdbc8577f1d86041a897cf4fb5f96d2504e5b7a397d1b9a97bdffeb984ec6947"
+    },
+    {
+      "id": "bf-038",
+      "clip": "cable-standing-hip-abduction",
+      "prompt": "Standing cable hip abduction, FRONT view slightly angled. Low cable pulley on viewer LEFT attached via ankle cuff to viewer RIGHT leg across body, LEFT leg planted while right leg moves outward to viewer RIGHT. Left frame working right ankle close to planted leg; right frame right leg abducted sideways 30 degrees, knees straight softly, torso still, hand supports upright pulley column. Taut cable from low left pulley to right ankle in both. Coral right lateral glute medius overlay on shorts; ochre right tensor fascia lata. Full cable machine minimal upright and pulley visible.",
+      "name": "케이블 힙 어브덕션",
+      "visualReview": "passed",
+      "bytes": 184990,
+      "sha256": "b3240f800b8ed15ba362c3500682a3a21b1a86ea4f2f5a703febda100b1e4983"
+    },
+    {
+      "id": "bf-043",
+      "clip": "barbell-front-rack-lunge",
+      "prompt": "Barbell front rack forward lunge, side three-quarter view. Bar rests on FRONT deltoids with elbows high forward, both hands grasp bar. Left standing feet together; right one leg stepped forward lunge front thigh nearly horizontal rear knee near floor, torso upright; maintain front rack. Coral front quads/glutes over shorts, ochre adductors.",
+      "name": "바벨 프론트 랙 런지",
+      "visualReview": "passed",
+      "bytes": 302999,
+      "sha256": "6e198a73ea84e18f2f408a34c2475830aa4d9a8481aaf3eda5ed825ae91f5b7a"
+    },
+    {
+      "id": "bf-047",
+      "clip": "barbell-split-squat",
+      "prompt": "Barbell stationary split squat, side three-quarter view. Bar on upper back, feet in fixed long split stance BOTH on floor, NO bench. Left tall split stance; right front knee bends to about90 degrees, rear knee lowers near floor, rear heel lifted, feet stay exactly same places. Coral working front quads/glutes over intact shorts, ochre hamstrings.",
+      "name": "바벨 스플릿 스쿼트",
+      "visualReview": "passed",
+      "bytes": 311520,
+      "sha256": "b5d47bb89c1583aefb5a3f4aa44e049e9e0891c198ab8ba9efbfd4924cb5fa57"
+    },
+    {
+      "id": "bf-050",
+      "clip": "bodyweight-overhead-squat",
+      "prompt": "Bodyweight overhead squat, side three-quarter view. EMPTY hands raised overhead straight arms with no bar or weights. Left standing tall, arms overhead; right squat thighs near parallel heels planted, arms remain overhead aligned with trunk. Coral quads/glutes over shorts, very subtle ochre spinal erectors.",
+      "name": "맨몸 오버헤드 스쿼트",
+      "visualReview": "passed",
+      "bytes": 246702,
+      "sha256": "bc41068433bbc9564ecfebb4df2babc2fa3b0fa60d9e9b859e6505f420a7d1c5"
+    },
+    {
+      "id": "bf-080",
+      "clip": "nordic-hamstring-curl",
+      "prompt": "Nordic hamstring curl, true SIDE view. Kneeling on thick pad, BOTH ankles firmly held under low horizontal padded fixed roller behind, no partner. Left upright tall kneeling hips extended, hands crossed at chest. Right entire straight thigh-hip-trunk unit leans forward 40degrees FROM KNEES, hips stay extended, ankles remain under roller. No hip fold or squat. Coral BOTH hamstrings back of thighs; subtle ochre calves. Entire anchored roller and knees visible.",
+      "name": "노르딕 햄스트링 컬",
+      "visualReview": "passed",
+      "bytes": 256256,
+      "sha256": "0a8170b10666d369858bf03e902d270eaa556bc028c8a4b20f5755c2f04737f0"
+    }
+  ]
+}
+
