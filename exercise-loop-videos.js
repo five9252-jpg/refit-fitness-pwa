@@ -1,6 +1,46 @@
 (() => {
   'use strict';
   const clips = {
+    '사이드 라잉 클램': 'side-lying-clam',
+    '맨몸 원레그 데드리프트': 'bodyweight-single-leg-rdl',
+    '덤벨 원레그 데드리프트': 'db-single-leg-rdl',
+    '케틀벨 데드리프트': 'kb-deadlift',
+    '덤벨 스모 데드리프트': 'db-sumo-deadlift',
+    '덤벨 레터럴 런지': 'db-lateral-lunge',
+    '맨몸 레터럴 런지': 'bodyweight-lateral-lunge',
+    '덩키 킥': 'donkey-kick',
+    '맨몸 백워드 런지': 'bodyweight-reverse-lunge',
+    '파이어 하이드런트': 'fire-hydrant',
+    '벤트오버 덤벨 레터럴 레이즈': 'bent-over-db-rear-fly',
+    '바벨 슈러그': 'barbell-shrug',
+    '시티드 덤벨 숄더 프레스': 'seated-db-shoulder-press',
+    '덤벨 벤치프레스': 'db-bench-press',
+    '인클라인 덤벨 벤치프레스': 'incline-db-bench-press',
+    '덤벨 풀오버': 'db-pullover',
+    '바벨 플로어 프레스': 'barbell-floor-press',
+    '디클라인 푸시업': 'decline-push-up',
+    '인클라인 푸시업': 'incline-push-up',
+    '덤벨 스퀴즈 프레스': 'db-squeeze-press',
+    '바벨 컬': 'barbell-curl',
+    '이지바 컬': 'ez-bar-curl',
+    '덤벨 트라이셉 익스텐션': 'standing-db-triceps-extension',
+    '덤벨 리스트 컬': 'db-wrist-curl',
+    '덤벨 프리쳐 컬': 'db-preacher-curl',
+    '인클라인 덤벨 컬': 'incline-db-curl',
+    '리버스 바벨 컬': 'reverse-barbell-curl',
+    '컨센트레이션 컬': 'concentration-curl',
+    '원암 덤벨 컬': 'single-arm-db-curl',
+    '리버스 덤벨 컬': 'reverse-db-curl',
+    '싯업': 'sit-up',
+    '힐 터치': 'heel-touch',
+    '레그 레이즈': 'lying-leg-raise',
+    '러시안 트위스트': 'russian-twist',
+    '덤벨 사이드 벤드': 'db-side-bend',
+    '복근 에어 바이크': 'bicycle-crunch',
+    '시티드 니업': 'seated-knee-tuck',
+    '데드버그': 'dead-bug',
+    '버드독': 'bird-dog',
+    '원암 덤벨 로우': 'single-arm-db-row',
     '덤벨 불가리안 스플릿 스쿼트': 'db-bulgarian-split-squat',
     '맨몸 스플릿 스쿼트': 'bodyweight-split-squat',
     '에어 스쿼트': 'air-squat',
@@ -53,8 +93,8 @@
     if (!id) return null;
     const video = document.createElement('video');
     video.className = className;
-    video.src = `./assets/exercises/videos/pacefit-${id}-loop.mp4?v=20261218-extra10`;
-    video.poster = `./assets/exercises/videos/pacefit-${id}-poster.jpg?v=20261218-extra10`;
+    video.src = `./assets/exercises/videos/pacefit-${id}-loop.mp4?v=20261218-extra50`;
+    video.poster = `./assets/exercises/videos/pacefit-${id}-poster.jpg?v=20261218-extra50`;
     video.muted = true;
     video.defaultMuted = true;
     video.loop = true;
