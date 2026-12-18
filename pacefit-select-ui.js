@@ -1,9 +1,11 @@
 (() => {
   'use strict';
-  const sheet = document.createElement('div');
+  // Native dialogs live in the top layer; a body div cannot cover a modal owner.
+  const sheet = document.createElement('dialog');
   sheet.className = 'pf-select-backdrop';
+  sheet.setAttribute('aria-labelledby', 'pfSelectTitle');
   sheet.hidden = true;
-  sheet.innerHTML = '<section class="pf-select-sheet" role="dialog" aria-modal="true" aria-labelledby="pfSelectTitle"><header><h2 id="pfSelectTitle">항목 선택</h2><button type="button" class="pf-select-close" aria-label="선택창 닫기">×</button></header><label class="pf-select-search" hidden>항목 검색<input type="search" autocomplete="off" placeholder="검색어를 입력하세요"></label><div class="pf-select-options" role="listbox"></div></section>';
+  sheet.innerHTML = '<section class="pf-select-sheet"><header><h2 id="pfSelectTitle">항목 선택</h2><button type="button" class="pf-select-close" aria-label="선택창 닫기">×</button></header><label class="pf-select-search" hidden>항목 검색<input type="search" autocomplete="off" placeholder="검색어를 입력하세요"></label><div class="pf-select-options" role="listbox"></div></section>';
   document.body.append(sheet);
   const title = sheet.querySelector('#pfSelectTitle');
   const search = sheet.querySelector('.pf-select-search');
@@ -95,11 +97,13 @@
     searchInput.value = '';
     renderOptions();
     sheet.hidden = false;
+    if (!sheet.open) sheet.showModal();
     button.setAttribute('aria-expanded', 'true');
     if (!search.hidden) searchInput.focus();
     else options.querySelector('[aria-selected="true"]:not(:disabled),.pf-select-option:not(:disabled)')?.focus();
   }
   function close() {
+    if (sheet.open) sheet.close();
     sheet.hidden = true;
     trigger?.setAttribute('aria-expanded', 'false');
     if (trigger?.isConnected) trigger.focus();
@@ -107,6 +111,7 @@
     trigger = null;
   }
   sheet.querySelector('.pf-select-close').addEventListener('click', close);
+  sheet.addEventListener('cancel', event => { event.preventDefault(); close(); });
   sheet.addEventListener('click', event => { if (event.target === sheet) close(); });
   searchInput.addEventListener('input', () => renderOptions(searchInput.value));
   document.addEventListener('keydown', event => {
@@ -122,3 +127,4 @@
   observer.observe(document.body, {childList: true, subtree: true});
   enhance();
 })();
+

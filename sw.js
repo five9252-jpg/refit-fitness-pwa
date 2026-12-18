@@ -1,4 +1,4 @@
-const CACHE_NAME = 'refit-shell-v205-extra20-loops-20261218';
+const CACHE_NAME = 'refit-shell-v206-modal-select-20261218';
 const SHELL_ASSETS = [
   './direct-clients.css?v=20261217-direct-1',
   './direct-client-store.js?v=20261217-direct-1',
@@ -11,8 +11,8 @@ const SHELL_ASSETS = [
   './ot-guide.html',
   './pacefit-services-core.js?v=20261117-services-1',
   './pacefit-services.js?v=20261216-guide-1',
-  './pacefit-select-ui.css?v=20261216-select-1',
-  './pacefit-select-ui.js?v=20261216-select-1',
+  './pacefit-select-ui.css?v=20261218-modal-select-1',
+  './pacefit-select-ui.js?v=20261218-modal-select-1',
   './pacefit-push.js?v=20261205-1',
   './home-entry.css?v=20261207-search-1',
   './home-entry.js?v=20261207-context-search-1',
@@ -187,6 +187,7 @@ self.addEventListener('notificationclick', (event) => {
     return self.clients.openWindow(url);
   })());
 });
+
 
 
 
