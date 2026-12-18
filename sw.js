@@ -1,9 +1,10 @@
-const CACHE_NAME = 'refit-shell-v207-journal-parity-20261218';
+const CACHE_NAME = 'refit-shell-v208-direct-schedule-20261218';
 const SHELL_ASSETS = [
   './direct-clients.css?v=20261218-journal-parity-1',
-  './direct-client-store.js?v=20261218-journal-parity-1',
+  './direct-client-store.js?v=20261218-direct-schedule-1',
   './direct-client-report.js?v=20261217-direct-1',
-  './direct-clients.js?v=20261218-journal-parity-1',
+  './direct-client-schedule.js?v=20261218-direct-schedule-1',
+  './direct-clients.js?v=20261218-direct-schedule-1',
   './trainer-schedule-hours.js?v=20261217-hours-1',
   './pt-session-sheet.js?v=20261217-pt-sheet-1',
   './ot-intake.css?v=20261216-ot-1',
@@ -94,7 +95,7 @@ const SHELL_ASSETS = [
   './trainer-workspace.css?v=20261216-notice-media-1',
   './trainer-workspace.js?v=20261218-journal-parity-1',
   './notice-media.js?v=20261216-notice-media-1',
-  './trainer.js?v=20261218-journal-parity-1',
+  './trainer.js?v=20261218-direct-schedule-1',
   './trainer-plans.js?v=20261105-plans-2',
   './pose-check.js?v=18',
   './data/burnfit-library.js',
