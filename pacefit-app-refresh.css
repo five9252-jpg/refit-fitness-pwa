@@ -1,0 +1,118 @@
+/* PACEFIT shared surfaces: same calm, tactile language on main and detail pages. */
+:root{--pf-ui-ink:#173e36;--pf-ui-muted:#46665b;--pf-ui-line:#b0c9bc;--pf-ui-surface:#e5ede8;--pf-ui-inset:#d8e5dd;--pf-ui-radius:20px}
+body :is(button,[role=button],summary){touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+body button:not(.class-grid-add):not(.class-day-add):not(.library-favorite){background-image:linear-gradient(165deg,#ffffff24 0%,#ffffff06 46%,#092d2510 100%)!important;box-shadow:inset 0 1px 0 #ffffff70,inset 0 -2px 0 #0a38251a,0 3px 7px #062b2217!important;transition:box-shadow .15s,transform .15s,filter .15s}
+body button:not(:disabled):active{transform:translateY(1px);box-shadow:inset 0 2px 4px #0b38252b!important}
+body button:disabled{box-shadow:none!important;opacity:.48;cursor:not-allowed}
+body :is(button,summary,a,input,textarea):focus-visible{outline:3px solid #7eaa92;outline-offset:3px}
+body :is(.dialog,.diet-dialog,.ps-panel,.trainer-panel,.account-panel,.lj-panel,.body-records-panel,dialog.dc-dialog){color:var(--pf-ui-ink);border-radius:24px!important;box-shadow:0 24px 70px #052a2540!important}
+body :is(.dialog,.diet-dialog,.ps-panel,.account-panel,.lj-panel,dialog.dc-dialog){background:var(--pf-ui-surface)!important;border:1px solid var(--pf-ui-line)!important}
+body :is(.dialog,.diet-dialog,.ps-panel,.trainer-panel,.account-panel,.lj-panel,dialog.dc-dialog) :is(h2,h3,h4){line-height:1.4;letter-spacing:-.035em;overflow-wrap:anywhere}
+body :is(.dialog,.diet-dialog,.ps-panel,.account-panel,.lj-panel,.dc-dialog) :is(p,small,label){color:var(--pf-ui-muted);line-height:1.65}
+body :is(.ps-card,.trainer-card,.class-editor-section,.tw-member,.diet-card,.diet-meal,.lj-card,.account-card,.library-detail-grid>section){border:1px solid var(--pf-ui-line)!important;border-radius:var(--pf-ui-radius)!important;background:var(--pf-ui-surface)!important;color:var(--pf-ui-ink)!important;box-shadow:0 5px 16px #072c2410!important;min-width:0}
+body :is(.ps-card,.trainer-card,.class-editor-section,.tw-member,.diet-card,.diet-meal,.lj-card,.library-detail-grid>section) :is(h2,h3,h4,strong){color:var(--pf-ui-ink)}
+body :is(.ps-card,.trainer-card,.class-editor-section,.tw-member,.diet-card,.diet-meal,.lj-card,.library-detail-grid>section) :is(p,small,label){color:var(--pf-ui-muted)}
+body :is(.ps-panel,.trainer-panel,.dialog,.diet-dialog,.account-panel,.lj-panel,.dc-dialog) :is(input:not([type=checkbox]):not([type=radio]),textarea){box-sizing:border-box;min-width:0;max-width:100%;min-height:44px;border:1px solid var(--pf-ui-line);border-radius:12px;background:#f4f8f5;color:var(--pf-ui-ink);font-size:16px;box-shadow:inset 0 2px 4px #143e3410}
+body :is(input[type=date],input[type=time],input[type=datetime-local]){width:100%;min-width:0;max-width:100%;box-sizing:border-box;appearance:none;-webkit-appearance:none}
+body :is(.trainer-fields,.class-form,.field-grid,.class-journal-layout,.dc-meta,.ps-grid)>*{min-width:0}
+body .class-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+body .class-form :is(.full,.wide){grid-column:1/-1}
+body .class-form .trainer-field{margin:0}
+body .class-form label:has([name=title]){grid-column:1/-1}
+body .class-grid-controls{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:9px;align-items:center}
+body .class-grid-controls>strong,body .class-grid-controls>small{grid-column:1/-1}
+body .class-grid-controls label{min-width:0;display:flex;align-items:center;gap:6px}
+body .class-grid-controls .pf-select-trigger{min-width:0;width:100%;padding:10px}
+body .class-day strong{white-space:nowrap;word-break:keep-all}
+body .class-week{min-width:0;display:grid;grid-template-columns:auto repeat(7,minmax(0,1fr)) auto;gap:4px}
+body .class-week .class-day{width:100%;min-width:0;padding:8px 2px}
+body .class-week>.trainer-subtle{padding:7px;min-width:0}
+body .trainer-head{align-items:center;gap:12px;padding-bottom:16px;margin-bottom:16px}
+body .trainer-head h2{margin:6px 0;font-size:25px}
+body .trainer-head .trainer-close{flex:none}
+body .trainer-bottom-nav{gap:7px;padding:8px;border-radius:24px;box-shadow:0 9px 24px #001d1b42!important}
+body .trainer-bottom-nav button{min-width:0;border-radius:17px;padding:9px 4px}
+body .trainer-bottom-nav img{width:32px;height:32px;object-fit:contain}
+body .trainer-bottom-nav small{white-space:nowrap}
+body .trainer-today-list{margin:0 0 18px;padding:18px;border:1px solid var(--pf-ui-line);border-radius:22px;background:var(--pf-ui-surface);color:var(--pf-ui-ink)}
+body .trainer-today-list h3{font-size:18px;margin:0;color:var(--pf-ui-ink)}
+body .trainer-today-lesson{width:100%;display:grid;grid-template-columns:60px minmax(0,1fr) 18px;gap:12px;align-items:center;text-align:left;border:1px solid #b6cec1;border-radius:16px;padding:15px;margin-top:11px;background:#f1f7f2;color:var(--pf-ui-ink)}
+body .trainer-today-lesson time{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums}
+body .trainer-today-lesson strong,body .trainer-today-lesson small{display:block;line-height:1.4}
+body .trainer-today-lesson strong{font-size:16px}
+body .trainer-today-lesson small{font-size:12px;color:var(--pf-ui-muted);margin-top:4px}
+body .trainer-context-actions{display:flex;justify-content:flex-end;margin:0 0 12px}
+body .trainer-nav,body .trainer-menu-order,body .ps-launch,body .pace-nav,body .pace-quick-add{display:none!important}
+body .topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:72px;height:auto!important}
+body .topbar .top-right{width:auto!important;display:flex;align-items:center;gap:8px;flex-wrap:nowrap}
+body .pf-header-menu-items{width:min(310px,calc(100vw - 40px));max-height:75dvh;overflow:auto;padding:12px;border:1px solid var(--pf-ui-line);border-radius:20px;background:var(--pf-ui-surface);box-shadow:0 18px 45px #03292344;z-index:200}
+body .pf-header-menu-items> :is(button,a){display:flex;width:100%;align-items:center;justify-content:flex-start;min-height:44px;margin:5px 0;padding:11px 13px;border:1px solid #b4cbbb;border-radius:12px;background:#eff5f0;color:var(--pf-ui-ink);font-size:13px;text-decoration:none}
+body:not([data-view=home]) .hello{display:none!important}
+body[data-view=home] .hello{display:block!important;min-height:0!important;max-width:540px;margin:20px auto 8px!important;padding:0 4px!important}
+body[data-view=home] .hello .welcome-copy{max-width:none}
+body[data-view=home] .hello h1{font-size:23px!important;line-height:1.4!important;margin:6px 0!important;letter-spacing:-.04em}
+body[data-view=home] .hello p{display:none}
+body[data-view=home] .hello .date{font-size:12px}
+body[data-view=home] .pace-home{justify-content:flex-start;min-height:0!important;padding:18px 4px 40px!important}
+body[data-view=home] .home-intro h2{font-size:28px}
+body[data-view=home] .home-intro .eyebrow{display:none}
+body .home-entry-card{border:1px solid #a9c6b6!important;border-radius:22px;min-height:100px}
+body .home-entry-card img{width:58px;height:58px}
+body .pf-product-tip{margin:8px 0;border:1px solid #9fbeb032;border-radius:12px;font-size:12px}
+body .pf-product-tip>summary{padding:9px 11px;min-height:36px;color:inherit;cursor:pointer;font-weight:650}
+body .pf-product-tip> :not(summary){margin:8px 12px 12px!important;font-size:12px;line-height:1.6}
+body .pf-tip-dismiss{padding:7px 10px;border:1px solid #adc5b8;border-radius:9px;background:#eff5ef;color:#17493f}
+body .pf-detail-tools{margin-top:18px;border:1px solid var(--pf-ui-line);border-radius:16px;background:var(--pf-ui-inset);overflow:hidden}
+body .pf-detail-tools>summary{padding:14px 16px;font-weight:750;cursor:pointer}
+body .pf-detail-tools .pose-launch{border:0;margin:0;padding:14px;background:transparent;flex-wrap:wrap}
+body .pf-help-intro{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+body .pf-help-intro img{width:70px;height:70px;object-fit:contain}
+body .pf-help-intro h3{margin:0;font-size:18px}
+body .pf-help-intro p{font-size:13px;margin:5px 0 0}
+body .ps-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+body .ps-tabs button{padding:10px 5px;min-width:0;font-size:12px;white-space:normal}
+body .ps-guide-list button{gap:14px;min-height:76px;border-radius:16px;padding:14px;text-align:left}
+body .ps-panel{max-width:760px!important;padding:22px!important}
+body .ps-panel>header{gap:12px}
+body .ps-panel>header h2{font-size:23px}
+body .ps-panel>header button{flex:none}
+body :is(.trainer-member-select,.tw-member-overview-grid,.trainer-profile-grid,.trainer-summary-grid,.mi-report-grid){gap:12px}
+body :is(.trainer-row,.class-journal-actions,.class-session-actions){gap:10px}
+body .class-session{display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;padding:16px 0}
+body .class-session-actions{display:flex;flex-wrap:wrap}
+body .class-session-actions button{flex:1 1 115px}
+body .class-session-details>summary{padding:12px 0}
+body .pf-select-trigger{box-shadow:inset 0 1px 0 #fff9,inset 0 -2px 0 #174d4410,0 3px 7px #123e3412!important;border-radius:13px;min-width:0}
+@media(max-width:560px){body .ps-panel{border-radius:22px 22px 0 0!important;padding:18px 15px!important;min-height:0!important;max-height:96dvh!important}body .ps-overlay{align-items:flex-end}body .trainer-panel{padding:18px 15px 110px!important}body .trainer-head h2{font-size:23px}body .class-week{gap:3px}body .class-week .class-day strong{font-size:12px}body .class-week .class-day small{font-size:10px}body .class-week>.trainer-subtle{font-size:11px;padding:6px 5px}body .class-grid-controls{grid-template-columns:auto minmax(0,1fr) minmax(0,1fr)}body .trainer-today-list{padding:15px}body .ps-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}body .dialog{padding:18px}body .class-set-row{gap:7px}body .trainer-profile-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){body button{transition:none!important}}
+
+body .trainer-bottom-nav{position:fixed;z-index:1490;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));width:min(420px,calc(100vw - 34px));box-sizing:border-box;background:#123d37;border:1px solid #82a99a!important}
+body .trainer-bottom-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#e4eee6;background-color:#19473e;border:1px solid #709789;min-height:62px}
+body .trainer-bottom-nav button[aria-current=true]{background-color:#315d48;border-color:#c7e564;color:#e6f5a3}
+body .trainer-bottom-nav small{font-size:11px;font-weight:750}
+body .class-view-tabs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:8px}
+body .class-view-tabs button{width:100%!important;white-space:nowrap!important;padding:11px 8px!important}
+body .trainer-head p{font-size:12px;color:#b7d0c5;line-height:1.5}
+
+body[data-view=home] .pf-bottom-nav{display:grid!important}
+body[data-view=home] .demo-note{display:none!important}
+body .topbar .top-right{margin-left:auto!important}
+body .app{padding-bottom:calc(110px + env(safe-area-inset-bottom))!important}
+body .trainer-panel{padding-bottom:calc(110px + env(safe-area-inset-bottom))!important}
+body .ot-card{border:1px solid var(--pf-ui-line)!important;border-radius:22px!important;background:var(--pf-ui-surface)!important;color:var(--pf-ui-ink)}
+body.ot-page :is(input:not([type=checkbox]):not([type=radio]),textarea){min-width:0;max-width:100%;box-sizing:border-box;font-size:16px;border-radius:12px}
+body .ot-card :is(h1,h2,h3){color:var(--pf-ui-ink);line-height:1.35}
+body .ot-card :is(p,li,label){line-height:1.65;color:var(--pf-ui-muted)}
+
+body .class-settings-open{display:none!important}
+body .trainer-settings-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
+
+body .class-week{grid-template-columns:36px minmax(0,1fr) 36px;gap:5px;align-items:center}
+body .class-week-days{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;width:100%;min-width:0}
+body .class-week #scheduleNext{grid-column:3}
+body .class-week .class-month-grid{grid-column:1/-1;grid-row:2;min-width:0}
+body .class-week:has(.class-month-grid)>button{grid-row:1}
+
+body .class-form label:has([name=session_type]){grid-column:1/-1}
+body :is(.pf-fold,.tw-recent,.tw-tasks,.class-exercise-fold,.pf-detail-tools) > summary{box-shadow:inset 0 1px 0 #ffffff4d,inset 0 -1px 0 #174d4414;border-radius:inherit}
+

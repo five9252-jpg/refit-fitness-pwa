@@ -1,0 +1,52 @@
+/* Shared navigation, contextual tools and dismissible product guidance. */
+(() => {
+  'use strict';
+  const imageMap={'journal.png':'schedule.png','profile.png':'member.png','workout-start.png':'settings.png','workout-log.png':'workout.png','nutrition.png':'nutrition.png','body-area.png':'body-area.png'};
+  function prepare(root=document){
+    root.querySelectorAll('img[src*="assets/ui-3d-web/"]').forEach(img=>{
+      if(img.closest('[data-bottom-trainer=notices]')){img.src='./assets/ui-refresh/notice.png';return;}
+      const name=img.getAttribute('src').split('/').pop().split('?')[0];
+      if(imageMap[name])img.src='./assets/ui-refresh/'+imageMap[name];
+    });
+    // Product tips only: permission, privacy, validation and camera notices stay visible.
+    root.querySelectorAll('.pf-workout-guide,.class-editor-section>p:not([role])').forEach((tip)=>{
+      if(tip.closest('.pf-product-tip')||!tip.textContent.trim())return;
+      const context=tip.closest('[id]')?.id||tip.parentElement.className;
+      const key='pacefit-tip-v1:'+context+':'+tip.className+':'+tip.textContent.trim().slice(0,36);
+      let seen=false;try{seen=localStorage.getItem(key)==='seen';}catch{}
+      const fold=document.createElement('details');fold.className='pf-product-tip';fold.open=!seen;
+      const summary=document.createElement('summary');summary.textContent='사용 안내';
+      tip.before(fold);fold.append(summary,tip);
+      if(!seen){const done=document.createElement('button');done.type='button';done.textContent='확인했어요';done.className='pf-tip-dismiss';fold.append(done);done.onclick=()=>{try{localStorage.setItem(key,'seen');}catch{}fold.open=false;done.remove();};}
+    });
+  }
+  function init(){
+    const actions=document.querySelector('.topbar .top-right'),menu=document.querySelector('.pf-header-menu-items');
+    if(actions&&menu){
+      const notice=document.getElementById('journalNoticeButton');if(notice)menu.append(notice);
+      for(const [id,label,tab] of [['pfMyClasses','내 수업','schedule'],['pfInboxButton','알림함','inbox'],['pfPreferences','알림·공유 설정','settings'],['pfHelpButton','도움말·문의','help']]){
+        const b=document.createElement('button');b.type='button';b.id=id;b.textContent=label;b.onclick=()=>window.PacefitServices?.open(tab);menu.append(b);
+      }
+      menu.querySelectorAll('a').forEach(a=>{if(a.textContent.includes('이용 가이드'))a.remove();});
+    }
+    const tool=document.querySelector('.pose-launch'),parking=document.createElement('div');parking.hidden=true;parking.id='pfPoseToolParking';document.body.append(parking);if(tool)parking.append(tool);
+    const body=document.getElementById('exerciseDialogBody'),title=document.getElementById('exerciseDialogTitle');
+    function detailTool(){
+      if(!tool||!body||body.contains(tool))return;
+      const name=title?.textContent||'';
+      const type=/스쿼트/.test(name)?'squat':/데드리프트/.test(name)?'deadlift':/런지/.test(name)?'lunge':/벤치프레스|벤치 프레스/.test(name)?'bench':/오버헤드 프레스/.test(name)?'overhead':null;
+      body.querySelector('.pf-detail-tools')?.remove();parking.append(tool);
+      if(!type)return;
+      const fold=document.createElement('details');fold.className='pf-detail-tools';fold.innerHTML='<summary>선택 도구 · 카메라 자세 분석</summary>';body.append(fold);fold.append(tool);
+      const b=document.getElementById('openPoseCheck');b.dataset.poseExercise=type;
+    }
+    document.addEventListener('click',event=>{const b=event.target.closest('#openPoseCheck');if(!b)return;const select=document.getElementById('poseExercise');if(select&&b.dataset.poseExercise){select.value=b.dataset.poseExercise;select.dispatchEvent(new Event('change',{bubbles:true}));}},true);
+    if(body)new MutationObserver(detailTool).observe(body,{childList:true});
+    const overview=document.querySelector('.workout-overview');if(overview){const tip=document.createElement('p');tip.className='pf-workout-guide';tip.textContent='운동 목록을 확인하고 시작하세요. 무게와 횟수는 숫자를 눌러 입력하며, 운동 중에도 목록을 수정할 수 있어요.';overview.after(tip);}
+    prepare();
+    const observer=new MutationObserver(records=>{for(const r of records)for(const node of r.addedNodes)if(node.nodeType===1){if(node.matches('img[src*="assets/ui-3d-web/"]'))prepare(node.parentElement);else prepare(node);}});
+    observer.observe(document.body,{childList:true,subtree:true});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+

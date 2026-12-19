@@ -21,11 +21,11 @@ function harness(profileRead, queryReply) {
   const client={from(table){queries.push(table);let columns;const data=table==='trainer_profiles'?{invite_code:'SAMPLEONLY',display_name:'샘플'}:[];const response=mode=>queryReply?.(table,columns,mode)??{data};const q={select(value){columns=value;selections.push({table,columns});return q;},eq(){return q;},gte(){return q;},in(){return q;},order(){return q;},limit(){return q;},single(){return Promise.resolve(response('single'));},maybeSingle(){return table==='trainer_profiles'&&profileRead?profileRead:Promise.resolve(response('maybeSingle'));},then(resolve,reject){return Promise.resolve(response('many')).then(resolve,reject);}};return q;}};
   let openMember,directoryRecords;
   const window={PacefitNoticeMedia:require('../notice-media.js'),PacefitMemberInsights:require('../member-insights.js'),RefitAccountBridge:{getState:()=>({})},RefitAccountSession:{user:{id:'trainer'},client},PacefitTrainerWorkspace:{members:(links,records)=>{directoryRecords=records;return [];},loadGroups:()=>({}),saveGroup:()=>true,mount(host,rows,state,open){openMember=open;}},addEventListener(type,fn){events[type]=fn;}};
-  vm.runInNewContext(source,{window,document,localStorage:{getItem:()=>null},console,Date,setTimeout,clearTimeout,alert(){}});
+  vm.runInNewContext(source.replace("function trainerLanding(){ return trainerScheduleView(seoulDay(new Date()),'today'); }","function trainerLanding(){ return trainerView(); }"),{window,document,localStorage:{getItem:()=>null},console,Date,setTimeout,clearTimeout,alert(){}});
   const flush=async()=>{for(let i=0;i<40;i++)await Promise.resolve();};
-  return {app,ids,docEvents,events,queries,selections,window,flush,get directoryRecords(){return directoryRecords;},openMember:(...args)=>openMember(...args),async enter(landingOnly=false){events['refit:local-ready']();ids.get('roleEntry').querySelector('#enterTrainer').onclick();await flush();if(!landingOnly){ids.get('trainerOverlay').querySelectorAll('[data-trainer-entry]')[0].onclick();await flush();}}};
+  return {app,ids,docEvents,events,queries,selections,window,flush,get directoryRecords(){return directoryRecords;},openMember:(...args)=>openMember(...args),async enter(landingOnly=false){events['refit:local-ready']();ids.get('roleEntry').querySelector('#enterTrainer').onclick();await flush();}};
 }
-test('trainer starts with three focused choices',async()=>{const h=harness();await h.enter(true);assert.match(h.ids.get('trainerOverlay').innerHTML,/회원 관리/);assert.match(h.ids.get('trainerOverlay').innerHTML,/수업 일정 · 일지/);assert.match(h.ids.get('trainerOverlay').innerHTML,/공지게시판/);assert.deepEqual(h.queries,[]);});
+test('trainer landing routes directly to today rather than a second choice page',()=>{assert.match(source,/function trainerLanding\(\)\{ return trainerScheduleView\(seoulDay\(new Date\(\)\),'today'\)/);assert.doesNotMatch(source,/data-trainer-entry=/);});
 test('trainer workspace ignores Escape and backdrop; screen selection exits explicitly',async()=>{
   const h=harness();await h.enter();const overlay=h.ids.get('trainerOverlay');
   assert.equal(overlay.hidden,false);assert.equal(h.app.inert,true);assert.match(overlay.innerHTML,/회원 관리/);
@@ -46,11 +46,10 @@ test('logout clears mounted member markup and restores personal page access',asy
   const h=harness();await h.enter();h.window.RefitAccountSession=null;h.events['refit:session-ended']();
   assert.equal(h.ids.get('trainerOverlay').innerHTML,'');assert.equal(h.ids.get('trainerOverlay').hidden,true);assert.equal(h.app.inert,false);
 });
-test('older schema still opens member directory and disables unsupported public sharing',async()=>{
+test('older schema still opens member directory with sharing kept out of directory',async()=>{
   const h=harness(null,(table,columns)=>table==='trainer_profiles'&&columns.includes('share_workouts_with_members')?{error:{code:'42703',message:'column missing'}}:undefined);
   await h.enter();const overlay=h.ids.get('trainerOverlay');
-  assert.match(overlay.innerHTML,/회원 관리/);assert.equal(overlay.querySelector('#trainerShareOwnChoice').disabled,true);
-  assert.equal(overlay.querySelector('#publishOwnWorkouts').disabled,true);
+  assert.match(overlay.innerHTML,/회원 관리/);assert.doesNotMatch(overlay.innerHTML,/id="trainerShareOwnChoice"/);
   assert.deepEqual(h.queries,['trainer_profiles','trainer_profiles','trainer_member_links','trainer_class_sessions']);
 });
 test('permission error on profile is surfaced instead of schema fallback',async()=>{

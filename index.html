@@ -7,19 +7,7 @@
   <script src="./record-period.js?v=20261121-detail-overview-1"></script>
   <meta name="theme-color" content="#023F46" />
   <meta name="description" content="한 세트부터, 내 페이스로. 운동 기록을 바탕으로 다음 운동을 준비하는 페이스핏." />
-  <script>
-    (() => {
-      const guideKey = 'pacefit-guide-seen-v1';
-      const isAuthReturn = new URLSearchParams(location.search).has('auth') || /access_token=|refresh_token=|error_code=|type=signup/i.test(location.hash);
-      if (isAuthReturn) { try { localStorage.setItem(guideKey, '1'); } catch {} return; }
-      try {
-        if (!localStorage.getItem(guideKey)) {
-          localStorage.setItem(guideKey, '1');
-          location.replace('./가이드-미리보기.html');
-        }
-      } catch {}
-    })();
-  </script>
+  <!-- Help is available from the menu; first visits stay on home. -->
   <script src="./backend-config.js?v=20261105-login-id-3"></script>
   <script>if(window.REFIT_CONFIG&&(window.REFIT_CONFIG.supabaseUrl||window.REFIT_CONFIG.supabasePublishableKey))document.documentElement.classList.add('refit-backend-on')</script>
   <link rel="manifest" href="./manifest.webmanifest" />
@@ -163,7 +151,7 @@ body[data-view=journal] .progress-more summary{font-size:12px}
 <body>
   <div class="app">
     <header class="topbar"><div class="brand" aria-label="페이스핏 운동 메이트"><img class="brand-logo-web" src="./assets/brand/facefit-logo-web.png" alt="페이스핏" /><span class="brand-copy"><span class="brand-tagline">운동 메이트</span></span></div><div class="top-right"><button type="button" class="profile-edit" id="appBackButton" aria-label="이전 화면으로 돌아가기" hidden>← 뒤로</button><button type="button" class="profile-edit" id="journalNoticeButton" aria-label="새 일지 알림" aria-expanded="false">일지 <span id="journalNoticeCount" hidden>0</span></button><a class="profile-edit guide-open" href="./가이드-미리보기.html" aria-label="페이스핏 이용 가이드 열기">이용 가이드</a><div class="avatar">나</div></div><div class="account-status" aria-label="계정 및 저장 상태"><span class="local-pill" id="localPill">이 기기에 저장 중</span></div></header><div id="journalNoticeList" class="journal-notice-list" hidden></div>
-    <section class="hello" aria-labelledby="welcomeTitle"><div class="welcome-copy"><div class="date" id="todayLabel"></div><h1 id="welcomeTitle">안녕하세요,<br><span id="profileGreeting">운동 메이트</span>님</h1><p>오늘도 내 페이스로 시작해볼까요?</p></div><button type="button" id="welcomeContinue" class="welcome-continue">시작하기 <span aria-hidden="true">→</span></button><div class="week" id="weekStrip"></div></section>
+    <section class="hello" aria-labelledby="welcomeTitle"><div class="welcome-copy"><div class="date" id="todayLabel"></div><h1 id="welcomeTitle">안녕하세요, <span id="profileGreeting">운동 메이트</span>님</h1><p>오늘도 내 페이스로 시작해볼까요?</p></div><div class="week" id="weekStrip"></div></section>
     <nav class="pace-nav" aria-label="주요 화면"><button type="button" data-view-target="home" aria-current="page">홈</button><button type="button" data-view-target="workout">운동</button><button type="button" data-view-target="diet">식단</button><button type="button" data-view-target="journal">기록</button><button type="button" data-view-target="library">운동 찾기</button></nav>
     <section class="diet-page" id="dietPage" aria-labelledby="dietTitle">
       <div class="diet-header"><div><span class="eyebrow">TODAY · FOOD LOG</span><h2 id="dietTitle">식단 기록</h2><p>검색하거나 사진을 올려 한 끼를 간편하게 기록해요.</p></div><button class="diet-primary" type="button" data-diet-open="간식">＋ 기록하기</button></div>
@@ -415,7 +403,7 @@ body[data-view=journal] .progress-more summary{font-size:12px}
 <script src="./direct-client-report.js?v=20261217-direct-1" defer></script>
 <script src="./direct-clients.js?v=20261218-direct-schedule-1" defer></script>
 <script src="./direct-client-schedule.js?v=20261218-direct-schedule-1" defer></script>
-<script src="./trainer.js?v=20261218-direct-schedule-1" defer></script>
+<script src="./trainer.js?v=20261219-navigation-1" defer></script>
 <script src="./trainer-plans.js?v=20261105-plans-2" defer></script>
 <script src="./voice-transcribe.js?v=20261207-server-voice-1" defer></script>
 <script src="./voice-journal.js?v=20261207-keyboard-1" defer></script>
@@ -425,7 +413,7 @@ body[data-view=journal] .progress-more summary{font-size:12px}
   <div class="pose-backdrop" id="poseBackdrop" role="dialog" aria-modal="true" aria-labelledby="poseTitle" aria-hidden="true"><section class="pose-dialog"><div class="pose-dialog-head"><div><div class="eyebrow">카메라 실험 기능</div><h2 id="poseTitle">스쿼트 자세 체크</h2></div><button class="pose-close" id="closePoseCheck" type="button">닫기</button></div><p class="pose-dialog-intro" id="poseGuideText">옆면에서 머리부터 발끝까지 보이게 촬영하세요.</p><label class="pose-exercise-field" for="poseExercise">분석할 운동<select id="poseExercise"><option value="squat">스쿼트</option><option value="overhead">오버헤드 프레스</option><option value="bench">벤치프레스</option><option value="deadlift">데드리프트</option><option value="lunge">런지</option></select></label><label class="pose-exercise-field" id="poseViewField" for="poseView">촬영 방향<select id="poseView"><option value="side">측면 · 관절 각도와 반복</option><option value="front">정면 · 좌우 관절 위치</option></select></label><p class="pose-privacy"><strong>개인정보 안내</strong> · 카메라 사용은 시작 버튼을 눌렀을 때만 시작됩니다. 영상은 이 기기 안에서 분석하고, 촬영 중에는 이 화면의 메모리에만 임시 보관해 다시 볼 수 있습니다. 창을 닫으면 삭제하며 서버로 보내지 않습니다. 분석에 필요한 라이브러리와 모델 파일은 외부 CDN에서 내려받습니다.</p><div class="pose-guide"><span id="poseGuideAngle">① 옆면에서 촬영</span><span>② 전신이 화면 안에</span><span>③ 밝고 안정된 장소</span></div><div class="pose-stage" id="poseStage"><video id="poseVideo" playsinline muted aria-label="실시간 카메라 화면"></video><canvas id="poseCanvas" aria-hidden="true"></canvas><div class="pose-stage-message" id="poseStageMessage">카메라를 켜기 전에 촬영 안내와 개인정보 안내를 확인해주세요.</div><button class="pose-camera-switch" id="switchPoseCamera" type="button" data-facing="user" aria-label="후면 카메라로 전환">↻ 후면으로 전환</button></div><div class="pose-readout" aria-live="polite"><div class="pose-stat"><span>반복 횟수</span><strong id="poseRepCount">0회</strong></div><div class="pose-stat"><span id="poseMetricLabel">무릎 굽힘 추정</span><strong id="poseKneeAngle">—</strong></div><div class="pose-stat"><span>움직임</span><strong id="posePhase">대기 중</strong></div></div><p class="pose-feedback" id="poseFeedback" aria-live="polite">몸이 화면에 잘 잡히면 관절 선이 표시됩니다.</p><div class="pose-actions"><button class="pose-action" id="startPoseCamera" type="button">카메라 켜고 3초 뒤 시작</button><button class="pose-action" id="finishPoseCheck" type="button" disabled>분석 끝내고 결과 보기</button><button class="pose-action secondary" id="stopPoseCamera" type="button" disabled>카메라 끄기</button></div><section class="pose-result" id="poseResult" aria-live="polite" hidden><h3 id="poseResultTitle">스쿼트 분석 결과</h3><div class="pose-result-stats"><div><span>감지한 반복</span><strong id="poseResultCount">0회</strong></div><div><span>분석 시간</span><strong id="poseResultTime">0초</strong></div><div><span id="poseResultMetricLabel">최대 무릎 굽힘</span><strong id="poseResultBend">—</strong></div></div><p id="poseResultMessage"></p><div class="pose-replay" id="poseReplayPanel" hidden><strong>내 촬영본 다시 보기</strong><video id="poseReplay" controls playsinline aria-label="방금 촬영한 운동 영상"></video></div><p id="poseReplayNote" class="pose-replay-note">촬영 영상은 이 화면에서만 다시 볼 수 있고 닫으면 삭제됩니다.</p><button class="pose-action secondary" id="poseSpeakFeedback" type="button" hidden>결과 음성으로 듣기</button><div class="pose-compare"><div class="pose-compare-card"><h3>움직임 가이드</h3><p id="poseReference"></p><a id="poseDepthSource" href="https://pubmed.ncbi.nlm.nih.gov/37066975/" target="_blank" rel="noopener noreferrer" hidden>무릎 굽힘 참고 연구 보기</a></div><div class="pose-compare-card"><h3>내 움직임</h3><p id="poseObserved"></p></div></div></section><p class="pose-disclaimer">초기 실험용 동작 추정 기능입니다. 2D 카메라 각도와 가림에 따라 결과가 달라질 수 있어요. 운동 자세의 안전성이나 정확도를 판정하거나 의료 조언을 제공하지 않습니다. 불편하거나 아프면 즉시 멈춰주세요.</p></section></div>  <script src="./pose-squat-metrics.js?v=20261207-pose-detail-1" defer></script><script src="./pose-check.js?v=20261207-pose-detail-2" defer></script>
 <script>
   (() => {
-    const views = new Set(['welcome', 'home', 'part-select', 'workout', 'diet', 'journal', 'progress', 'library']);
+    const views = new Set(['home', 'part-select', 'workout', 'diet', 'journal', 'progress', 'library']);
     const backButton=document.getElementById('appBackButton');
     function showView(view,fromHistory=false) {
       if (!views.has(view)) view = 'home';
@@ -438,7 +426,7 @@ body[data-view=journal] .progress-more summary{font-size:12px}
         void document.body.offsetWidth;
         document.body.classList.add('pf-view-enter');
       }
-      backButton.hidden=view==='welcome';
+      backButton.hidden=view==='home';
       window.dispatchEvent(new CustomEvent('pacefit:view-changed', { detail: { view } }));
       document.querySelectorAll('[data-view-target]').forEach(button => {
         if (button.dataset.viewTarget === view) button.setAttribute('aria-current', 'page');
@@ -448,8 +436,8 @@ body[data-view=journal] .progress-more summary{font-size:12px}
     }
     document.querySelectorAll('[data-view-target]').forEach(button => button.addEventListener('click', () => showView(button.dataset.viewTarget)));
     backButton.addEventListener('click',()=>{if(document.getElementById('profileBackdrop')?.classList.contains('open')){document.getElementById('profileBackdrop').classList.remove('open');return;}if(document.body.dataset.view!=='home')history.back();});
-    window.addEventListener('popstate',event=>showView(event.state?.pacefitView||'welcome',true));
-    document.getElementById('welcomeContinue').addEventListener('click', () => showView('home'));
+    window.addEventListener('popstate',event=>showView(event.state?.pacefitView||'home',true));
+    // Greeting is part of home; no separate welcome step.
     document.getElementById('bottomProfile').addEventListener('click', () => document.getElementById('editProfile').click());
     document.getElementById('closeProfileDialog').addEventListener('click', () => document.getElementById('profileBackdrop').classList.remove('open'));
     document.getElementById('homeStart').addEventListener('click', () => showView('workout'));
@@ -479,13 +467,13 @@ body[data-view=journal] .progress-more summary{font-size:12px}
     new MutationObserver(syncHome).observe(planTitle, { childList: true, characterData: true, subtree: true });
     new MutationObserver(syncHome).observe(planDesc, { childList: true, characterData: true, subtree: true });
     syncHome();
-    showView(new URLSearchParams(location.search).get('open') === 'workout' ? 'part-select' : 'welcome');
+    showView(new URLSearchParams(location.search).get('open') === 'workout' ? 'part-select' : 'home');
   })();
 </script>
 <script src="./prototype-planners.js?v=20261117-services-1" defer></script>
 <script src="./pacefit-services-core.js?v=20261117-services-1" defer></script>
-<script src="./pacefit-services.js?v=20261216-guide-1" defer></script>
-<script src="./pacefit-ui-details.js?v=20261207-home-entry-1" defer></script>
+<script src="./pacefit-services.js?v=20261219-navigation-1" defer></script>
+<script src="./pacefit-ui-details.js?v=20261219-navigation-1" defer></script>
 <script src="./pacefit-fold.js?v=20261208-diet-tips-first-1" defer></script>
 <link rel="stylesheet" href="./pacefit-simplify.css?v=20261204-health-ui-1" />
 <link rel="stylesheet" href="./pacefit-health-controls.css?v=20261204-1" />
@@ -493,10 +481,11 @@ body[data-view=journal] .progress-more summary{font-size:12px}
 <link rel="stylesheet" href="./home-entry.css?v=20261207-search-1" />
 <link rel="stylesheet" href="./pacefit-file-ui.css?v=20261207-1" />
 <link rel="stylesheet" href="./pacefit-select-ui.css?v=20261218-modal-select-1" />
-<script src="./home-entry.js?v=20261207-context-search-1" defer></script>
+<script src="./home-entry.js?v=20261219-navigation-1" defer></script>
 <script src="./pacefit-file-ui.js?v=20261207-1" defer></script>
 <script src="./pacefit-simplify.js?v=20261204-1" defer></script>
 <script src="./pacefit-select-ui.js?v=20261218-modal-select-1" defer></script>
+<link rel="stylesheet" href="./pacefit-app-refresh.css?v=20261219-1"><script src="./pacefit-app-refresh.js?v=20261219-1" defer></script>
 </body>
 </html>
 
