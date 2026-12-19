@@ -1,4 +1,4 @@
-const CACHE_NAME = 'refit-shell-v212-readable-20261219';
+const CACHE_NAME = 'refit-shell-v213-exercise-search-20261219';
 const SHELL_ASSETS = [
   './pacefit-app-refresh.css?v=20261219-2',
   './pacefit-app-refresh.js?v=20261219-2',

@@ -146,3 +146,9 @@ body .pf-result-metrics strong{font-size:clamp(16px,4.2vw,23px)!important;word-b
 body .pf-result-metrics{gap:10px}
 
 body .dc-lesson-info .dc-lesson-meta{margin-top:12px}body .dc-lesson-info label:has([name=title]){margin-top:12px}body .dc-lesson-meta>label{align-content:start}body .dc-lesson-meta input,body .dc-lesson-meta .pf-select-trigger{height:48px}
+
+body .pf-exercise-suggestions{display:grid;gap:6px;max-height:240px;overflow:auto;padding:10px;margin:8px 0;border:1px solid #abc6b6;border-radius:14px;background:#edf5ef;color:#173e36;overscroll-behavior:contain}
+body .pf-exercise-suggestions[hidden]{display:none!important}
+body .pf-exercise-suggestions>small{font-size:12px;color:#385d50}
+body .pf-exercise-suggestions>button{width:100%;min-height:44px;padding:10px 12px;text-align:left;color:#173e36;background:#fff;border:1px solid #b8cfc2;border-radius:11px;font:inherit;white-space:normal;overflow-wrap:anywhere}
+body .pf-exercise-suggestions>.pf-exercise-custom{background:#d9e9df;font-weight:700}

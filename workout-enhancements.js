@@ -58,21 +58,25 @@
   const search = $('#addExerciseSearch');
   const chips = $('.add-part-chips');
   const results = $('#addExerciseResults');
+  let searchLimit=8,lastSearchKey='';
   function searchOptions() {
     const source = $('#addRoutineSelect');
     const query = search.value.trim().toLocaleLowerCase('ko-KR');
+    const searchKey=query+'|'+chosenCategory;if(searchKey!==lastSearchKey){lastSearchKey=searchKey;searchLimit=8;}
     if (!query && chosenCategory === '전체') { results.innerHTML=''; $('#addExerciseHint').textContent='이름을 모르겠다면 운동할 부위를 눌러보세요.'; return; }
     const options = [...source.querySelectorAll('optgroup')].flatMap(group => [...group.querySelectorAll('option')].map(option => ({name:option.value,category:group.label,disabled:option.disabled})));
-    const matches = options.filter(item => !item.disabled && (chosenCategory === '전체' || item.category === chosenCategory) && (!query || item.name.toLocaleLowerCase('ko-KR').includes(query)));
-    results.innerHTML = matches.slice(0,8).map(item => `<button type="button" data-add-name="${esc(item.name)}"><span>${esc(item.name)}</span><small>${esc(item.category)} · 추가</small></button>`).join('') || `<p class="add-search-empty">맞는 운동이 없어요. 다른 부위나 이름으로 찾아보세요.</p>`;
-    $('#addExerciseHint').textContent = matches.length > 8 ? `${matches.length}개 중 8개를 표시해요. 이름을 입력하면 더 빨리 찾을 수 있어요.` : `${matches.length}개 운동`;
+    const matches = options.filter(item => !item.disabled && (chosenCategory === '전체' || item.category === chosenCategory) && (!query || (window.PacefitExerciseSearch?window.PacefitExerciseSearch.matches(item.name,query):item.name.toLocaleLowerCase('ko-KR').includes(query))));
+    if(query&&window.PacefitExerciseSearch)matches.sort((a,b)=>window.PacefitExerciseSearch.score(b.name,query)-window.PacefitExerciseSearch.score(a.name,query));
+    results.innerHTML = matches.slice(0,searchLimit).map(item => `<button type="button" data-add-name="${esc(item.name)}"><span>${esc(item.name)}</span><small>${esc(item.category)} · 추가</small></button>`).join('') || `<p class="add-search-empty">맞는 운동이 없어요. 다른 부위나 이름으로 찾아보세요.</p>`;
+    if(matches.length>searchLimit)results.insertAdjacentHTML('beforeend','<button type="button" data-search-more>검색 결과 더 보기</button>');
+    $('#addExerciseHint').textContent = matches.length>searchLimit?`${matches.length}개 중 ${searchLimit}개 표시 · 정확한 이름 순으로 보여요.`:`${matches.length}개 운동`;
   }
   function renderChips() {
     chips.innerHTML = categories.map(category => `<button type="button" data-category="${category}" aria-pressed="${chosenCategory===category}">${category}</button>`).join('');
   }
   chips.onclick = event => { const button=event.target.closest('[data-category]'); if(!button)return; chosenCategory=button.dataset.category; renderChips(); searchOptions(); };
   search.oninput = searchOptions;
-  results.onclick = event => { const button=event.target.closest('[data-add-name]'); if(!button)return; const select=$('#addRoutineSelect'); select.value=button.dataset.addName; $('#addRoutineExercise').click(); search.value=''; searchOptions(); editor.querySelector('.add-search-fold').open=false; requestAnimationFrame(()=>exerciseList.scrollIntoView({block:'start',behavior:'smooth'})); };
+  results.onclick = event => { if(event.target.closest('[data-search-more]')){searchLimit+=16;searchOptions();return;}const button=event.target.closest('[data-add-name]'); if(!button)return; const select=$('#addRoutineSelect'); select.value=button.dataset.addName; $('#addRoutineExercise').click(); search.value=''; searchOptions(); editor.querySelector('.add-search-fold').open=false; requestAnimationFrame(()=>exerciseList.scrollIntoView({block:'start',behavior:'smooth'})); };
   const oldPlan = window.renderPlan;
   window.renderPlan = function () { oldPlan(); renderChips(); searchOptions(); };
 

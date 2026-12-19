@@ -55,7 +55,7 @@
     const query = filter.trim().toLocaleLowerCase();
     let group = null;
     [...current.options].forEach((option, index) => {
-      if (option.hidden || (query && !option.textContent.toLocaleLowerCase().includes(query))) return;
+      if (option.hidden || (query && !(window.PacefitExerciseSearch&&current.id==='addRoutineSelect'?window.PacefitExerciseSearch.matches(option.textContent,query):option.textContent.toLocaleLowerCase().includes(query)))) return;
       const parent = option.parentElement;
       const groupName = parent?.tagName === 'OPTGROUP' ? parent.label : '';
       if (groupName && groupName !== group) {
@@ -127,4 +127,3 @@
   observer.observe(document.body, {childList: true, subtree: true});
   enhance();
 })();
-

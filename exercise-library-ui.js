@@ -54,8 +54,8 @@
     return items.filter(item => {
       const muscles = muscleText(item);
       const searchable = `${item.name} ${item.equipment || ''} ${muscles?.main || ''} ${muscles?.assist || ''}`.toLocaleLowerCase('ko-KR');
-      return (category === '전체' || item.category === category) && (!favoritesOnly || favorites().has(item.name)) && (!query || searchable.includes(query));
-    });
+      return (category === '전체' || item.category === category) && (!favoritesOnly || favorites().has(item.name)) && (!query || (window.PacefitExerciseSearch?window.PacefitExerciseSearch.matches(searchable,query):searchable.includes(query)));
+    }).sort((a,b)=>query&&window.PacefitExerciseSearch?window.PacefitExerciseSearch.score(b.name,query)-window.PacefitExerciseSearch.score(a.name,query):0);
   };
   const render = () => {
     const list = matching();
@@ -109,4 +109,3 @@
   });
   render();
 })();
-
