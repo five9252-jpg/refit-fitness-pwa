@@ -115,3 +115,34 @@ body .class-week:has(.class-month-grid)>button{grid-row:1}
 
 body .class-form label:has([name=session_type]){grid-column:1/-1}
 body :is(.pf-fold,.tw-recent,.tw-tasks,.class-exercise-fold,.pf-detail-tools) > summary{box-shadow:inset 0 1px 0 #ffffff4d,inset 0 -1px 0 #174d4414;border-radius:inherit}
+
+/* Explicit surface contrast; do not inherit dark ink onto dark role cards. */
+body .role-entry .role-choice{background:#e5ede8!important;color:#173e36!important}
+body .role-entry .role-choice :is(strong,small,span){color:#173e36!important;opacity:1!important}
+body .role-entry .role-choice small{color:#385c50!important}
+body :is(.home-entry-card,.ps-card,.diet-card,.diet-meal,.trainer-card,.dc-body,.class-editor-section,.calendar-session,.pf-session-summary) :is(h2,h3,h4,strong){color:#173e36}
+body :is(.calendar-session,.pf-session-summary,.dc-body) :is(p,small,label){color:#385c50}
+body .dc-dialog.dc-journal-dialog[open]{height:calc(var(--dc-height,100dvh) - 20px)!important;max-height:calc(var(--dc-height,100dvh) - 20px)!important;display:flex!important;flex-direction:column;box-sizing:border-box}
+body .dc-journal-dialog>.dc-body{flex:1 1 0!important;min-height:0!important;max-height:none!important;overflow:auto!important}
+body .dc-journal-dialog>header,body .dc-journal-dialog>footer{flex-shrink:0}
+body:has(.dc-journal-dialog[open]) :is(.trainer-bottom-nav,.pf-bottom-nav,.ps-launch,.pace-quick-add){display:none!important}
+body .trainer-panel:has(.class-lesson-editor)>.trainer-head{display:none!important}
+body .trainer-panel:has(.class-lesson-editor) .trainer-bottom-nav{display:none!important}
+body .class-member-results{display:grid;gap:6px;max-height:180px;overflow:auto;margin:8px 0}
+body .class-member-results[hidden]{display:none}
+body .class-member-results button{width:100%;min-height:44px;padding:10px 12px;text-align:left;background:#f3f8f4;color:#173e36;border:1px solid #a8c4b5;border-radius:12px;font:inherit}
+body .class-journal-link{display:block;font-size:11px;font-weight:750;margin-top:5px;color:#174f43}
+body .pf-copy-fold{margin:10px 0;color:inherit;font-size:inherit}
+body .pf-copy-fold>summary{display:block;cursor:pointer;line-height:1.6;list-style:none}
+body .pf-copy-fold>summary::after{content:' 자세히 보기 ▾';display:block;font-size:12px;font-weight:700;color:#246150;margin-top:5px}
+body .pf-copy-fold[open]>summary::after{content:' 접기 ▴'}
+body .pf-copy-fold>p{margin:8px 0;line-height:1.65}
+body .pf-copy-fold[open] .pf-copy-preview{display:none}
+body .pf-copy-fold:not([open]) .pf-copy-preview{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+body .pf-copy-fold[open]>.pf-copy-original{display:block}
+body :is(.pf-session-metrics,.pf-completion-metrics) strong{font-size:clamp(16px,4.2vw,23px);word-break:keep-all;overflow-wrap:normal}
+
+body .pf-result-metrics strong{font-size:clamp(16px,4.2vw,23px)!important;word-break:keep-all;overflow-wrap:normal;line-height:1.45}
+body .pf-result-metrics{gap:10px}
+
+body .dc-lesson-info .dc-lesson-meta{margin-top:12px}body .dc-lesson-info label:has([name=title]){margin-top:12px}body .dc-lesson-meta>label{align-content:start}body .dc-lesson-meta input,body .dc-lesson-meta .pf-select-trigger{height:48px}

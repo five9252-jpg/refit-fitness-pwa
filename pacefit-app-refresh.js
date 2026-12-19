@@ -20,6 +20,18 @@
       if(!seen){const done=document.createElement('button');done.type='button';done.textContent='확인했어요';done.className='pf-tip-dismiss';fold.append(done);done.onclick=()=>{try{localStorage.setItem(key,'seen');}catch{}fold.open=false;done.remove();};}
     });
   }
+  function foldLongCopy(root=document){
+    const items=[...(root.matches?.('p')?[root]:[]),...root.querySelectorAll('p')];
+    for(const p of items){
+      if(p.closest('.pf-copy-fold,.pf-product-tip,summary,label,[role=alert],[role=status],.trainer-error,.ps-error,.account-error,.pose-disclaimer,.diet-consent,.trainer-permission-choice,.dc-check,.ot-consent')||p.querySelector('button,input,a,textarea')||p.hidden)continue;
+      const text=p.textContent.trim(),style=getComputedStyle(p),height=p.getBoundingClientRect().height,line=parseFloat(style.lineHeight)||parseFloat(style.fontSize)*1.6;
+      if(text.length<60||height<line*2.9||/동의|개인정보|전송|권한|통증|의료|주의|삭제|저장하지 못|오류/.test(text))continue;
+      const fold=document.createElement('details');fold.className='pf-copy-fold';
+      const summary=document.createElement('summary'),preview=document.createElement('span');preview.className='pf-copy-preview';
+      const first=text.match(/^.*?[.!?。](?:\s|$)/)?.[0];preview.textContent=first&&first.length<100?first:text.slice(0,85)+'…';summary.append(preview);
+      p.before(fold);fold.append(summary,p);p.classList.add('pf-copy-original');
+    }
+  }
   function init(){
     const actions=document.querySelector('.topbar .top-right'),menu=document.querySelector('.pf-header-menu-items');
     if(actions&&menu){
@@ -43,10 +55,11 @@
     document.addEventListener('click',event=>{const b=event.target.closest('#openPoseCheck');if(!b)return;const select=document.getElementById('poseExercise');if(select&&b.dataset.poseExercise){select.value=b.dataset.poseExercise;select.dispatchEvent(new Event('change',{bubbles:true}));}},true);
     if(body)new MutationObserver(detailTool).observe(body,{childList:true});
     const overview=document.querySelector('.workout-overview');if(overview){const tip=document.createElement('p');tip.className='pf-workout-guide';tip.textContent='운동 목록을 확인하고 시작하세요. 무게와 횟수는 숫자를 눌러 입력하며, 운동 중에도 목록을 수정할 수 있어요.';overview.after(tip);}
-    prepare();
-    const observer=new MutationObserver(records=>{for(const r of records)for(const node of r.addedNodes)if(node.nodeType===1){if(node.matches('img[src*="assets/ui-3d-web/"]'))prepare(node.parentElement);else prepare(node);}});
+    prepare();foldLongCopy();
+    const observer=new MutationObserver(records=>{for(const r of records)for(const node of r.addedNodes)if(node.nodeType===1){if(node.matches('img[src*="assets/ui-3d-web/"]'))prepare(node.parentElement);else prepare(node);foldLongCopy(node);}});
     observer.observe(document.body,{childList:true,subtree:true});
+    let copyTimer;window.addEventListener('resize',()=>{clearTimeout(copyTimer);copyTimer=setTimeout(()=>foldLongCopy(),150);});
+    document.addEventListener('click',()=>requestAnimationFrame(()=>foldLongCopy()));
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
-
