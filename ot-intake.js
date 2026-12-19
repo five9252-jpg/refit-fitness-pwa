@@ -158,5 +158,4 @@
  window.PacefitOTConnections={trainerRows,mountMember,memberDetail,openMember};
 })();
 
-if(!document.getElementById('otForm')){const guide=document.createElement('script');guide.src='./sprout-guide.js?v=20261217';document.head.append(guide);}
-
+if(!document.getElementById('otForm')){const guide=document.createElement('script');guide.src='./sprout-guide.js?v=20261219-2';document.head.append(guide);}

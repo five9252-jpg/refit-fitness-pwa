@@ -1,7 +1,7 @@
-const CACHE_NAME = 'refit-shell-v210-navigation-20261219';
+const CACHE_NAME = 'refit-shell-v211-navigation-20261219';
 const SHELL_ASSETS = [
-  './pacefit-app-refresh.css?v=20261219-1',
-  './pacefit-app-refresh.js?v=20261219-1',
+  './pacefit-app-refresh.css?v=20261219-2',
+  './pacefit-app-refresh.js?v=20261219-2',
   './assets/ui-refresh/schedule.png',
   './assets/ui-refresh/member.png',
   './assets/ui-refresh/workout.png',
@@ -198,7 +198,6 @@ self.addEventListener('notificationclick', (event) => {
     return self.clients.openWindow(url);
   })());
 });
-
 
 
 
