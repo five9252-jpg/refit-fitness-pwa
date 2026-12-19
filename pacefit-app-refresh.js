@@ -62,6 +62,32 @@
     });
   }
   document.addEventListener('pointerdown',e=>{document.querySelectorAll('.pf-exercise-suggestions:not([hidden])').forEach(panel=>{const input=document.querySelector('[aria-controls="'+panel.id+'"]');if(e.target!==input&&!panel.contains(e.target))panel.hidden=true;});});
+  function unifyDiet(){
+    const page=document.getElementById('dietPage');if(!page||page.dataset.unifiedDiet)return;page.dataset.unifiedDiet='true';
+    const header=page.querySelector('.diet-header'),nav=document.createElement('nav');nav.className='pf-section-tabs';nav.setAttribute('role','tablist');nav.setAttribute('aria-label','식단 화면');
+    const panels={};for(const [key,label] of [['today','오늘 기록'],['plan','식단 계획'],['nutrition','목표·영양']]){const panel=document.createElement('section');panel.id='pfDietPanel-'+key;panel.className='pf-diet-panel';panel.setAttribute('role','tabpanel');panel.setAttribute('aria-labelledby','pfDietTab-'+key);panels[key]=panel;const b=document.createElement('button');b.type='button';b.id='pfDietTab-'+key;b.dataset.dietPanel=key;b.setAttribute('role','tab');b.setAttribute('aria-controls',panel.id);b.textContent=label;nav.append(b);page.append(panel);}
+    header.after(nav);
+    const move=(selector,panel)=>{const el=page.querySelector(selector);if(el)panel.append(el);};
+    move('.diet-advice',panels.today);move('.diet-summary',panels.today);move('#dietMeals',panels.today);move('#dietStorageNote',panels.today);move('#weeklyDietPlan',panels.plan);move('.nutrition-targets',panels.nutrition);
+    const note=page.querySelector('#dietDbStatus');if(note){const info=document.createElement('details');info.className='pf-nutrition-source';info.innerHTML='<summary>영양정보 기준 확인</summary>';note.before(info);info.append(note);}
+    function select(key){for(const [id,panel] of Object.entries(panels)){panel.hidden=id!==key;const b=nav.querySelector('[data-diet-panel="'+id+'"]');b.setAttribute('aria-selected',String(id===key));b.tabIndex=id===key?0:-1;}if(key!=='today')panels[key].querySelector('details.pf-fold')?.setAttribute('open','');}
+    nav.addEventListener('click',e=>{const b=e.target.closest('[data-diet-panel]');if(b)select(b.dataset.dietPanel);});
+    nav.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const list=[...nav.querySelectorAll('button')],i=list.indexOf(document.activeElement),next=e.key==='Home'?0:e.key==='End'?list.length-1:(i+(e.key==='ArrowRight'?1:-1)+list.length)%list.length;select(list[next].dataset.dietPanel);list[next].focus();});select('today');
+    page.querySelector('.diet-header .eyebrow')?.remove();
+    const intro=page.querySelector('.diet-header p');if(intro)intro.textContent='먹은 식사를 골라 간편하게 기록하세요.';
+    const icon=document.createElement('img');icon.src='./assets/ui-refresh/nutrition.png';icon.alt='';icon.className='pf-page-mark';header.prepend(icon);
+  }
+  function unifyTrainer(){
+    const content=document.getElementById('trainerContent');if(!content)return;
+    const today=content.querySelector('.trainer-today-list');if(today&&!content.querySelector('.pf-workspace-timetable')){
+      const card=[...content.children].find(el=>el.classList.contains('trainer-card')&&el.querySelector('#scheduleJumpDate'));
+      if(card){const fold=document.createElement('details');fold.className='pf-workspace-timetable';fold.innerHTML='<summary><span>시간표 · 일정 관리</span><small>날짜별 조회와 수업 추가</small></summary>';card.before(fold);fold.append(card);const form=content.querySelector('#classScheduleForm')?.closest('details');if(form)fold.append(form);
+        const add=document.createElement('button');add.type='button';add.className='trainer-primary pf-today-add';add.textContent='+ 수업 추가';today.append(add);add.onclick=()=>{fold.open=true;if(form)form.open=true;form?.scrollIntoView({block:'start',behavior:'smooth'});};
+        const empty=today.querySelector('.trainer-empty');if(empty)empty.textContent='오늘 예정된 수업이 없어요. 새 수업을 추가해보세요.';
+      }
+    }
+    content.querySelectorAll('.tw-member').forEach(card=>{if(card.querySelector('.pf-member-avatar'))return;const name=card.querySelector('.tw-member-name');if(name){const icon=document.createElement('img');icon.className='pf-member-avatar';icon.src='./assets/ui-refresh/member.png';icon.alt='';name.prepend(icon);}});
+  }
   function init(){
     const actions=document.querySelector('.topbar .top-right'),menu=document.querySelector('.pf-header-menu-items');
     if(actions&&menu){
@@ -85,9 +111,10 @@
     document.addEventListener('click',event=>{const b=event.target.closest('#openPoseCheck');if(!b)return;const select=document.getElementById('poseExercise');if(select&&b.dataset.poseExercise){select.value=b.dataset.poseExercise;select.dispatchEvent(new Event('change',{bubbles:true}));}},true);
     if(body)new MutationObserver(detailTool).observe(body,{childList:true});
     const overview=document.querySelector('.workout-overview');if(overview){const tip=document.createElement('p');tip.className='pf-workout-guide';tip.textContent='운동 목록을 확인하고 시작하세요. 무게와 횟수는 숫자를 눌러 입력하며, 운동 중에도 목록을 수정할 수 있어요.';overview.after(tip);}
-    prepare();foldLongCopy();prepareExerciseInputs();
-    const observer=new MutationObserver(records=>{for(const r of records)for(const node of r.addedNodes)if(node.nodeType===1){if(node.matches('img[src*="assets/ui-3d-web/"]'))prepare(node.parentElement);else prepare(node);foldLongCopy(node);prepareExerciseInputs(node);}});
+    prepare();foldLongCopy();prepareExerciseInputs();unifyDiet();unifyTrainer();
+    const observer=new MutationObserver(records=>{for(const r of records)for(const node of r.addedNodes)if(node.nodeType===1){if(node.matches('img[src*="assets/ui-3d-web/"]'))prepare(node.parentElement);else prepare(node);foldLongCopy(node);prepareExerciseInputs(node);}unifyTrainer();});
     observer.observe(document.body,{childList:true,subtree:true});
+    const trainerContent=document.getElementById('trainerContent');if(trainerContent)new MutationObserver(unifyTrainer).observe(trainerContent,{childList:true});
     let copyTimer;window.addEventListener('resize',()=>{clearTimeout(copyTimer);copyTimer=setTimeout(()=>foldLongCopy(),150);});
     document.addEventListener('click',()=>requestAnimationFrame(()=>foldLongCopy()));
   }

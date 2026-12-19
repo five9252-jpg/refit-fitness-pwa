@@ -152,3 +152,141 @@ body .pf-exercise-suggestions[hidden]{display:none!important}
 body .pf-exercise-suggestions>small{font-size:12px;color:#385d50}
 body .pf-exercise-suggestions>button{width:100%;min-height:44px;padding:10px 12px;text-align:left;color:#173e36;background:#fff;border:1px solid #b8cfc2;border-radius:11px;font:inherit;white-space:normal;overflow-wrap:anywhere}
 body .pf-exercise-suggestions>.pf-exercise-custom{background:#d9e9df;font-weight:700}
+
+/* One visual language: personal workouts, trainer workspace, diet and detail forms. */
+body{--pf-card-pad:18px;--pf-field-radius:14px;--pf-title-size:23px}
+body :is(.diet-page,.trainer-panel,.class-lesson-editor,.dc-journal-dialog){font-size:15px;line-height:1.55;letter-spacing:-.025em}
+body :is(.diet-page,.trainer-panel,.dc-journal-dialog) :is(input,textarea,button){font-family:inherit}
+body :is(.diet-page,.trainer-panel,.dc-journal-dialog) input::placeholder,body :is(.diet-page,.trainer-panel,.dc-journal-dialog) textarea::placeholder{color:#61766c;opacity:1}
+body .pf-section-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:5px;margin:18px 0 20px;background:#d5e3da;border:1px solid #a9c3b4;border-radius:17px}
+body .pf-section-tabs button{min-width:0;min-height:44px;border:0;border-radius:12px;padding:9px 5px;background:transparent;color:#355d4d;font-size:14px;font-weight:750}
+body .pf-section-tabs button[aria-selected=true]{background:#1b5549;color:#fff;box-shadow:0 3px 7px #103f3522!important}
+body .pf-diet-panel[hidden]{display:none!important}
+body .pf-diet-panel{min-width:0;display:grid;gap:16px}
+body .diet-page .diet-header{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:12px;margin:8px 0 0}
+body .pf-page-mark{width:48px;height:48px;object-fit:contain}
+body .diet-header h2{font-size:25px!important;line-height:1.3;margin:0}
+body .diet-header p{font-size:12px;line-height:1.5;color:#c9ded2;margin:5px 0 0}
+body .diet-header>.diet-primary{padding:10px 13px;font-size:13px;min-height:44px;white-space:nowrap}
+body .pf-diet-panel>.diet-card{margin:0;padding:18px;border:0!important;border-radius:24px!important;box-shadow:0 5px 14px #032d2412!important}
+body .pf-diet-panel>.diet-advice{padding:0;background:transparent!important;box-shadow:none!important}
+body .pf-diet-panel>.diet-advice>.pf-fold{margin:0;border:1px solid #73998a;border-radius:16px}
+body .pf-diet-panel>.diet-advice>.pf-fold>summary{padding:11px 14px;min-height:44px;box-sizing:border-box}
+body .diet-card-heading{gap:12px;align-items:center;margin-bottom:13px}
+body .diet-card-heading h3{font-size:17px;margin:0;color:#173e36}
+body .diet-card-heading p{font-size:12px;margin:4px 0;color:#46665b}
+body .diet-summary-mark,body .diet-advice-mark{display:none}
+body .diet-nutrients{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+body .diet-nutrients>div{min-width:0;padding:11px 10px;border:0;border-radius:14px;background:#f4f8f5;box-shadow:none}
+body .diet-nutrients>div:first-child{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 10px}
+body .diet-nutrients>div:first-child .diet-nutrient-progress{grid-column:1/-1}
+body .diet-nutrient-value{display:flex;align-items:baseline;gap:4px;white-space:nowrap}
+body .diet-nutrient-value strong{font-size:21px;line-height:1.3;color:#173e36}
+body .diet-nutrients>div:first-child .diet-nutrient-value strong{font-size:29px}
+body .diet-nutrients>div>span:first-child{font-size:12px;color:#46665b}
+body .diet-nutrient-value small{font-size:11px;color:#46665b}
+body .diet-nutrient-progress{font-size:10px;line-height:1.5;margin-top:6px}
+body .pf-nutrition-source{font-size:12px;margin-top:12px;color:#46665b}
+body .pf-nutrition-source>summary{cursor:pointer;min-height:32px;display:flex;align-items:center}
+body .diet-meals{display:grid;gap:12px;margin:0}
+body .diet-meal{margin:0;padding:17px 18px;border:0!important;border-radius:22px!important;background:#e5ede8!important;box-shadow:0 5px 14px #032d2412!important}
+body .diet-meal h3{font-size:18px;line-height:1.4;color:#173e36}
+body .diet-meal>header,body .diet-meal-head{align-items:center;gap:10px}
+body .diet-meal button{min-height:42px;border-radius:12px;font-size:13px}
+body .diet-planned-meal{padding:12px;border:0;border-radius:14px;background:#d7e5dc}
+body .diet-planned-meal>small{font-size:11px;color:#46665b}
+body .diet-entry-list{margin-top:12px}
+body .diet-entry{border:0;border-top:1px solid #b9cec1;border-radius:0;padding:12px 0;margin:0;background:transparent;box-shadow:none}
+body .diet-entry-main{gap:11px;min-width:0}
+body .diet-entry-main strong{font-size:14px;overflow-wrap:anywhere}
+body .diet-entry-main p,body .diet-entry-main small{font-size:12px;line-height:1.5;color:#46665b}
+body .diet-food-icon{width:46px;height:46px;border-radius:13px;flex:none}
+body .diet-dialog{box-sizing:border-box;border-radius:24px 24px 0 0!important;padding:20px 18px!important}
+body .diet-dialog-head h3{font-size:23px!important;color:#173e36}
+body .diet-field{margin-bottom:14px;gap:7px}
+body .diet-field>span{font-size:13px;font-weight:700;color:#355d4d}
+body .diet-dialog :is(input:not([type=checkbox]),textarea,.pf-select-trigger){border-radius:14px;min-height:48px;background:#f7faf8!important;border:1px solid #a9c3b4;color:#173e36;font-size:16px!important}
+body .diet-draft-foods,.diet-disclosure{border-radius:14px;background:#f1f6f2;border:0;padding:13px}
+body .diet-plan-day{border:0;border-radius:18px;padding:14px;background:#f1f6f2;box-shadow:none}
+body .diet-plan-meal{border:0;border-top:1px solid #bdcfc4;border-radius:0;padding:12px 0;background:transparent}
+body .trainer-panel{background:#103d35!important}
+body .trainer-head{margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid #69928050}
+body .trainer-head h2{font-size:25px!important;color:#f3f8f2!important}
+body .trainer-head p{color:#c9ded2!important}
+body .trainer-today-list{border:0;border-radius:24px;padding:18px;background:#e5ede8;box-shadow:0 5px 16px #032d2412}
+body .trainer-today-list>.trainer-section-title{display:flex;justify-content:space-between;align-items:center;gap:12px}
+body .trainer-today-list .trainer-section-title h3{font-size:20px}
+body .trainer-today-lesson{border:0;border-radius:17px;grid-template-columns:58px minmax(0,1fr) 18px;background:#f5f9f5;padding:16px 13px}
+body .pf-today-add{width:100%;margin-top:16px;min-height:48px;border-radius:14px}
+body .pf-workspace-timetable{margin:14px 0;border:1px solid #6e9685;border-radius:20px;background:#184c40;color:#eff7ef;overflow:hidden}
+body .pf-workspace-timetable>summary{padding:17px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;font-weight:750}
+body .pf-workspace-timetable>summary small{font-size:11px;color:#c9ded2}
+body .pf-workspace-timetable[open]>summary{border-bottom:1px solid #6e968550}
+body .pf-workspace-timetable>.trainer-card{margin:12px;border:0!important;border-radius:18px!important}
+body .trainer-card{padding:18px;border:0!important;border-radius:24px!important;margin:14px 0}
+body .trainer-card h3{font-size:18px;line-height:1.4}
+body .trainer-field{margin:0 0 13px;font-size:13px;font-weight:650;gap:7px}
+body .trainer-panel .trainer-field :is(input:not([type=checkbox]),textarea,.pf-select-trigger){min-height:48px;border-radius:14px;background:#f7faf8;color:#173e36;font-size:16px}
+body .tw-member{border:0!important;border-radius:20px!important;padding:16px!important;background:#e5ede8!important;margin:0 0 12px;box-shadow:0 5px 14px #032d2412!important}
+body .tw-member-name{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+body .tw-member-name>strong{font-size:17px;line-height:1.4}
+body .pf-member-avatar{width:38px;height:38px;object-fit:contain;flex:none}
+body .tw-member p{font-size:12px;color:#46665b;line-height:1.5;margin:8px 0}
+body .tw-actions{gap:7px}
+body .tw-actions button{min-height:42px;border-radius:12px;padding:9px 12px}
+body .tw-help{border:0;border-radius:14px;background:#215145;color:#dcebe1;padding:12px 14px}
+body .tw-help>summary{color:#e6f3e9}
+body .trainer-panel .class-card-toggle{padding:15px;border:0;border-bottom:1px solid #b6cbbd;background:#e5ede8;border-radius:18px 18px 0 0}
+body .class-exercise-entry{border:0;border-radius:18px;background:#e5ede8;overflow:hidden}
+body .class-card-body{padding:14px;background:#edf4ee}
+body .class-editor-section{padding:18px;border:0!important;border-radius:24px!important}
+body .class-set-row{padding:9px 0;border-bottom:1px solid #c4d5ca}
+body .class-set-row:last-child{border-bottom:0}
+body .class-set-row input{min-height:46px;border-radius:12px;background:#fff}
+body .class-set-columns{font-size:11px;color:#46665b}
+body .class-exercise-entry-head{gap:9px}
+body .trainer-settings-links button{min-height:48px}
+@media(max-width:380px){body .diet-page .diet-header{grid-template-columns:40px minmax(0,1fr);gap:9px}body .diet-header>.diet-primary{grid-column:1/-1;width:100%}body .pf-page-mark{width:40px;height:40px}body .pf-section-tabs button{font-size:13px}body .pf-workspace-timetable>summary{flex-wrap:wrap;gap:4px}body .diet-nutrient-value strong{font-size:18px}}
+
+body .diet-page .diet-summary .diet-nutrients{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+body .diet-page .diet-summary .diet-nutrients>div{padding:10px!important;min-height:0!important;display:grid;align-content:start;gap:4px}
+body .diet-page .diet-summary .diet-nutrients>div:first-child{grid-template-columns:1fr auto;min-height:64px!important}
+body .diet-page .diet-summary .diet-nutrients>div>span{margin:0!important}
+body .diet-page .diet-summary .diet-nutrient-value{display:flex!important;align-items:baseline!important;gap:3px;margin:0!important}
+body .diet-page .diet-summary .diet-nutrient-value strong{font-size:20px!important;line-height:1.25!important}
+body .diet-page .diet-summary .diet-nutrients>div:first-child strong{font-size:28px!important}
+body .diet-page .diet-summary .diet-nutrient-progress{margin:0!important;font-size:9px!important}
+body .diet-page .diet-summary .diet-nutrient-progress>span{font-size:9px!important}
+body .diet-page #dietStorageNote{font-size:12px;color:#c9ded2;line-height:1.6;margin:4px 0 12px}
+
+body .diet-page .diet-summary .diet-nutrients{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+body .diet-page .diet-summary .diet-nutrients>div,body .diet-page .diet-summary .diet-nutrients>div:first-child{grid-column:auto!important;grid-template-columns:minmax(0,1fr)!important;min-height:0!important;padding:9px 7px!important;gap:5px!important}
+body .diet-page .diet-summary .diet-nutrients>div:first-child .diet-nutrient-progress{grid-column:auto!important}
+body .diet-page .diet-summary .diet-nutrients>div:first-child strong{font-size:22px!important}
+body .diet-page .diet-summary .diet-nutrient-value strong{font-size:18px!important}
+body .diet-page .diet-summary .diet-nutrients>div>span:first-child{font-size:11px!important}
+body .diet-page .diet-summary .diet-nutrient-value small{font-size:9px!important}
+body .diet-page .diet-summary .diet-card-heading{margin-bottom:12px!important}
+body .pf-diet-panel>.diet-advice>.pf-fold>summary{min-height:38px!important;padding:9px 13px!important;font-size:12px!important}
+body .pf-diet-panel>.diet-advice{margin:0!important}
+body .pf-diet-panel{gap:14px}
+@media(max-width:350px){body .diet-page .diet-summary .diet-nutrients{gap:5px!important}body .diet-page .diet-summary .diet-nutrient-value strong{font-size:16px!important}}
+
+body .trainer-panel .tw-search{display:grid;gap:7px;color:#d6e7dc!important;font-size:13px;margin-top:14px}
+body .trainer-panel .tw-count,body .trainer-panel .tw-extra-filters>summary{color:#c9ded2!important;font-size:12px;line-height:1.6}
+body .tw-group-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:13px 0}
+body .tw-group-tabs button{min-height:44px;padding:10px 9px;border:1px solid #abc6b5;border-radius:13px;background:#e5ede8;color:#173e36;font:inherit;font-size:13px;font-weight:700}
+body .tw-group-tabs button[aria-pressed=true]{background:#285e4e;color:#f3f8f2;border-color:#a5c675}
+body .tw-pages{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#c9ded2;font-size:12px;margin-top:12px}
+body .tw-pages button{min-height:42px;border:1px solid #abc6b5;border-radius:12px;padding:8px 12px;background:#e5ede8;color:#173e36}
+body .trainer-panel .tw-main>h3{font-size:20px;color:#eff7ef;line-height:1.4}
+body .trainer-today-list .trainer-empty{color:#46665b}
+body .trainer-invite-label,body .trainer-panel .tw-management-setting>summary{color:#173e36}
+
+body .brand-sub,body .topbar .brand-tagline,body .topbar .logo-sub{color:#385d50!important}
+body .topbar :is(#appBackButton,.pf-header-menu>summary){background-color:#1b5145!important;color:#f0f7ef!important;border:1px solid #7da38f!important;font-size:13px!important}
+body .pf-bottom-nav{background:#123d35!important}
+body .pf-bottom-nav button{background-color:#194a3e!important;color:#e4f1e7!important}
+body .pf-bottom-nav button :is(span,small){color:inherit!important}
+body .pf-bottom-nav button[aria-current=page],body .pf-bottom-nav button[aria-pressed=true],body .pf-bottom-nav button.active{background-color:#315e48!important;color:#e0f299!important}
+body[data-view=diet] .demo-note{display:none!important}
