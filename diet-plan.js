@@ -34,11 +34,12 @@
     let weekInput,daysRoot,generate,status;
     if(trainer){
       root.classList.add('weekly-diet-plan');
-      root.innerHTML='<h3>회원 주간 식단표</h3><p>직접 정한 식사는 유지하고 빈칸만 추천합니다.</p><div class="weekly-plan-controls"><input type="date" aria-label="식단표 시작 주"><button type="button">빈칸 추천</button></div><div class="diet-plan-days"></div><p class="diet-plan-help" role="status"></p>';
+      root.innerHTML='<h3>회원 주간 식단표</h3><p>직접 정한 식사는 유지하고 빈칸만 추천합니다.</p><div class="weekly-plan-controls"><input type="date" aria-label="식단표 시작 주"><button type="button">분량까지 추천</button></div><div class="diet-plan-days"></div><p class="diet-plan-help" role="status"></p>';
       weekInput=root.querySelector('input[type=date]');daysRoot=root.querySelector('.diet-plan-days');generate=root.querySelector('.weekly-plan-controls button');status=root.querySelector('[role=status]');
     }else{
-      weekInput=root.querySelector('#dietPlanWeek');daysRoot=root.querySelector('#dietPlanDays');generate=root.querySelector('#dietPlanGenerate');status=root.querySelector('#dietPlanStatus');generate.textContent='빈칸 추천';
+      weekInput=root.querySelector('#dietPlanWeek');daysRoot=root.querySelector('#dietPlanDays');generate=root.querySelector('#dietPlanGenerate');status=root.querySelector('#dietPlanStatus');generate.textContent='분량까지 추천';
     }
+    const planIntro=root.querySelector('.diet-card-heading p');if(planIntro)planIntro.textContent='고정한 식사는 유지하고, 나머지는 음식과 먹을 분량을 함께 추천해요.';
     const saveButton=document.createElement('button');saveButton.type='button';saveButton.className='diet-plan-server-save';saveButton.textContent=trainer?'식단표 완성·공유':'식단표 완성·저장';saveButton.hidden=!canWrite;generate.after(saveButton);
     let plan=null,loadToken=0,editRevision=0,foods=[],serverBaseline=null,serverReady=false;
     const getTarget=()=>{if(trainer)return memberState?window.PacefitNutrition?.targets(memberState.profile,null,memberState.bodyMetricsV1):null;const state=window.RefitAccountBridge?.getState?.()||{};return window.PacefitNutrition?.targets(state.profile,window.RefitDietJournal?.goalTargets?.()?.goal,state.bodyMetricsV1)||window.RefitDietJournal?.goalTargets?.();};
@@ -48,12 +49,14 @@
         const day=plan.days[i];day.foods=day.foods||[[],[],[]];
         article.querySelectorAll('.diet-plan-meal').forEach((cell,j)=>{
           const items=day.foods[j],sum=window.PacefitNutrition?.sumFoods(items),details=document.createElement('details');details.className='plan-food-details';
-          details.innerHTML=`<summary>음식·분량으로 열량 확인${items.length?` (${items.length}개)`:''}</summary><p>${sum?.kcal!=null?`DB 분량 합계 ${Math.round(sum.kcal)} kcal`:'메뉴명만으로 실제 열량을 계산하지 않습니다.'}</p><ul>${items.map((x,k)=>`<li>${esc(x.food.name)} · ${Number(x.amount??x.grams)}${x.food.unit==='ml'?'ml':'g'} <button type="button" data-plan-remove="${i}:${j}:${k}" ${canWrite?'':'disabled'}>삭제</button></li>`).join('')}</ul>${canWrite?`<input type="search" data-plan-search="${i}:${j}" placeholder="DB 음식 검색" aria-label="${labels[j]} DB 음식 검색"><button type="button" data-plan-search-button="${i}:${j}">검색</button><label>분량 (선택할 음식의 g/ml 기준)<input type="number" data-plan-grams min="1" max="5000" value="100" aria-label="${labels[j]} 음식 분량"></label><div data-plan-results role="status"></div>`:''}`;cell.append(details);
+          const portion=document.createElement('div');portion.className='plan-portion-summary';
+          portion.innerHTML=items.length?`<ul>${items.map(x=>`<li><span>${esc(x.food.displayName||x.food.name.replace(/_/g,' '))}</span><strong>${Number(x.amount??x.grams)} ${x.food.unit==='ml'?'ml':'g'}</strong></li>`).join('')}</ul><p>${sum?.kcal!=null?`약 ${Math.round(sum.kcal)} kcal`:'열량 정보 미확인'} · ${items.every(x=>x.food.kind==='cooked')?'조리 후 음식 무게 기준':'식품별 조리 상태 확인'}</p>`:'<p>분량 미설정 · 분량까지 추천하거나 DB 음식을 추가하세요.</p>';cell.append(portion);
+          details.innerHTML=`<summary>음식·분량 수정 및 출처${items.length?` (${items.length}개)`:''}</summary><p>${sum?.kcal!=null?`DB 분량 합계 ${Math.round(sum.kcal)} kcal`:'메뉴명만으로 실제 열량을 계산하지 않습니다.'}</p><p class="plan-food-source">${items.length?esc([...new Set(items.map(x=>[x.food.source,x.food.source_version?'자료판 '+x.food.source_version:'',x.food.source_date?'기준일 '+x.food.source_date:'기준일 미확인'].filter(Boolean).join(' · ')))].join(' / ')):''}</p><ul>${items.map((x,k)=>`<li>${esc(x.food.name)} · ${Number(x.amount??x.grams)}${x.food.unit==='ml'?'ml':'g'} <button type="button" data-plan-remove="${i}:${j}:${k}" ${canWrite?'':'disabled'}>삭제</button></li>`).join('')}</ul>${canWrite?`<input type="search" data-plan-search="${i}:${j}" placeholder="DB 음식 검색" aria-label="${labels[j]} DB 음식 검색"><button type="button" data-plan-search-button="${i}:${j}">검색</button><label>분량 (선택할 음식의 g/ml 기준)<input type="number" data-plan-grams min="1" max="5000" value="100" aria-label="${labels[j]} 음식 분량"></label><div data-plan-results role="status"></div>`:''}`;cell.append(details);
         });
         if(canWrite){const adjust=document.createElement('button');adjust.type='button';adjust.dataset.planAllocate=String(i);adjust.textContent='남은 목표에 분량 맞추기';article.append(adjust);}
         const sums=day.foods.map(items=>window.PacefitNutrition?.sumFoods(items));
         const known=sums.filter(s=>s?.kcal!=null),unknown=3-known.length,total=known.reduce((n,s)=>n+s.kcal,0);
-        // The weekly status above explains partial DB totals once; each meal keeps its own details.
+        const daily=document.createElement('p');daily.className='plan-day-total';daily.setAttribute('role','status');daily.textContent=unknown?`분량 확인 ${known.length}/3끼 · 하루 총열량 미확인`:`하루 약 ${Math.round(total).toLocaleString()} kcal`+(target?` / 참고 목표 ${target.kcal.toLocaleString()} kcal · ${Math.abs(Math.round(total-target.kcal))} kcal ${total>target.kcal?'초과':'부족'}`:' · 목표 미설정');article.querySelector('.diet-plan-meals').before(daily);
       });
     }
     const key=week=>`pacefitWeeklyDietPlanV1:${owner()}:${week}`;
@@ -70,7 +73,7 @@
       const target=getTarget();
       const openDay=daysRoot.querySelector?.('.diet-plan-day[open]')?.dataset.dayIndex;
       daysRoot.innerHTML=plan.days.map((day,i)=>`<details class="diet-plan-day" data-day-index="${i}" ${openDay===String(i)?'open':''}><summary class="diet-plan-day-head"><strong>${day.name}요일 <small>${day.date.slice(5)}</small></strong><span class="diet-plan-day-preview">${labels.map((label,j)=>`${label} ${day.meals[j]||'미정'}`).map(esc).join(' · ')}</span><span class="diet-plan-day-chevron" aria-hidden="true"></span></summary><div class="diet-plan-meals">${labels.map((label,j)=>`<div class="diet-plan-meal"><label>${label}<input data-plan-meal="${i}:${j}" value="${esc(day.meals[j]||'')}" maxlength="120" placeholder="추천 또는 직접 입력" ${canWrite?'':'readonly'}></label><label class="diet-plan-fixed"><input type="checkbox" data-plan-fixed="${i}:${j}" ${day.planned[j]?'checked':''} ${canWrite?'':'disabled'}> 직접 정한 식사</label></div>`).join('')}</div></details>`).join('');
-      if(!trainer)status.textContent=target?`하루 참고 목표 ${target.kcal.toLocaleString()} kcal를 세 끼에 나눈 계획입니다. 직접 정한 식사는 일반식 한 끼로 가정합니다. DB 음식과 분량을 추가한 끼니만 실제 합산하며, 나머지는 일반식 가정입니다. 실제 섭취 기록과 계획은 별개입니다.`:'식단표는 참고 아이디어입니다. 실제 섭취량은 식단 기록에 남겨 주세요.';
+      if(!trainer)status.textContent=target?`하루 참고 목표 ${target.kcal.toLocaleString()} kcal. 직접 정한 식사는 유지하고, 고정하지 않은 DB 분량은 목표에 맞춰 조절합니다. 분량을 모르는 고정 식사가 있으면 나머지는 목표의 1/3씩 참고 배분하며 하루 목표 충족으로 표시하지 않습니다. 실제 섭취 기록과 계획은 별개입니다.`:'식단표는 참고 아이디어입니다. 실제 섭취량은 식단 기록에 남겨 주세요.';
       addNutritionEditors();
       signalPlanUpdate();
     }
@@ -83,7 +86,14 @@
       serverReady=true;serverBaseline=data?.updated_at||null;
       if(data&&valid({days:data.days})){plan=normalize({days:data.days},week);draw();status.textContent=trainer?'공유 중인 식단표를 불러왔습니다.':`서버 식단표를 불러왔습니다. ${data.updated_by===s.user.id?'내가':'트레이너가'} 마지막으로 수정했어요.`;}
     }
-    function recommend(){let missing=0;plan.days.forEach((day,i)=>day.meals.forEach((value,j)=>{if(day.planned[j]||(value.trim()&&!excluded(value,foods)))return;const options=[ideas[i][j],...alternatives[j],...ideas.map(row=>row[j])];const choice=options.find(meal=>!excluded(meal,foods));if(choice)day.meals[j]=choice;else{day.meals[j]='';missing++;}}));saveLocal();draw();return missing;}
+    function recommend(){
+      if(!window.PacefitNutrition?.recommendDay){status.textContent='분량 추천 기능을 불러오지 못했습니다. 새로고침해 주세요.';return 21;}
+      let missing=0,limited=false,unknown=false;const target=getTarget();
+      plan.days=plan.days.map((day,i)=>{const result=window.PacefitNutrition.recommendDay(day,target?.kcal,i,name=>excluded(name,foods));missing+=result.missing.length;limited ||= result.limited;unknown ||= result.unknownFixed;return result.day;});
+      saveLocal();draw();
+      plan._recommendMessage=!target?'목표 칼로리 미설정: 기본 분량의 참고 메뉴입니다.':(limited?'분량 조정 범위를 제한해 목표와 차이가 날 수 있습니다. ':'')+(unknown?'분량을 모르는 고정 식사가 있어 하루 합계는 미확인입니다.':'음식별 분량·하루 합계와 목표 차이를 확인해 주세요. 탄단지 비율까지 맞춘 최적화 식단은 아닙니다.');
+      return missing;
+    }
     let foodPanel=null;
     function drawFoods(){if(!foodPanel)return;foodPanel.querySelector('.diet-avoid-options').innerHTML=foodOptions.map(food=>`<label><input type="checkbox" data-avoid-food="${esc(food)}" ${foods.includes(food)?'checked':''}> ${esc(food)}</label>`).join('');foodPanel.querySelector('.diet-avoid-selected').innerHTML=foods.map(food=>`<button type="button" data-remove-food="${esc(food)}" aria-label="${esc(food)} 제외 해제">${esc(food)} ×</button>`).join('');}
     async function loadFoods(){const who=owner(),s=session(),ctx=context();foods=readFoods();drawFoods();if(!s?.client||!s?.user||who==='local')return;try{const {data,error}=await s.client.from('diet_preferences').select('excluded_foods').eq('user_id',who).maybeSingle();if(error)throw error;if(active(ctx)&&data){foods=cleaned(data.excluded_foods);saveFoods();drawFoods();}}catch{/* 로컬 설정 유지 */}}
@@ -114,8 +124,8 @@
     weekInput.value=monday(localDate(new Date()));foods=readFoods();draw();loadFoods();loadServer();
     weekInput.addEventListener('change',()=>{weekInput.value=monday(weekInput.value)||monday(localDate(new Date()));loadServer();});
     daysRoot.addEventListener('change',event=>{const input=event.target.closest('[data-plan-fixed]');if(!input||!canWrite)return;editRevision++;const [day,meal]=input.dataset.planFixed.split(':').map(Number);plan.days[day].planned[meal]=input.checked;saveLocal();status.textContent='직접 정한 식사는 추천할 때 유지합니다.';});
-    daysRoot.addEventListener('input',event=>{const input=event.target.closest('[data-plan-meal]');if(!input||!canWrite)return;editRevision++;const [day,meal]=input.dataset.planMeal.split(':').map(Number);plan.days[day].meals[meal]=input.value;plan.days[day].foods=plan.days[day].foods||[[],[],[]];plan.days[day].foods[meal]=[];plan.days[day].planned[meal]=!!input.value.trim();input.closest('.diet-plan-meal').querySelector('[data-plan-fixed]').checked=plan.days[day].planned[meal];input.closest('.diet-plan-day').querySelector('.diet-plan-day-preview').textContent=labels.map((label,j)=>`${label} ${plan.days[day].meals[j]||'미정'}`).join(' · ');saveLocal();status.textContent='직접 적은 식사는 유지됩니다. 완성 버튼을 눌러 저장해 주세요.';});
-    generate.addEventListener('click',()=>{if(!canWrite)return;editRevision++;const missing=recommend();status.textContent=missing?`${missing}개 칸은 제외 조건에 맞는 추천이 없습니다. 직접 입력해 주세요.`:'직접 정한 식사를 유지하고 빈칸만 추천했습니다. 확인 후 완성·저장해 주세요.';});
+    daysRoot.addEventListener('input',event=>{const input=event.target.closest('[data-plan-meal]');if(!input||!canWrite)return;editRevision++;const [day,meal]=input.dataset.planMeal.split(':').map(Number);plan.days[day].meals[meal]=input.value;plan.days[day].foods=plan.days[day].foods||[[],[],[]];plan.days[day].foods[meal]=[];plan.days[day].planned[meal]=!!input.value.trim();const cell=input.closest('.diet-plan-meal');cell.querySelector('[data-plan-fixed]').checked=plan.days[day].planned[meal];const portion=cell.querySelector?.('.plan-portion-summary');if(portion)portion.textContent='직접 입력한 메뉴 · 분량 미설정';const list=cell.querySelector?.('.plan-food-details ul');if(list)list.innerHTML='';const detailNote=cell.querySelector?.('.plan-food-details>p');if(detailNote)detailNote.textContent='메뉴명만으로 실제 열량을 계산하지 않습니다.';const source=cell.querySelector?.('.plan-food-source');if(source)source.textContent='';const daily=input.closest('.diet-plan-day').querySelector('.plan-day-total');if(daily)daily.textContent='직접 입력한 식사 분량 미설정 · 하루 총열량 미확인';input.closest('.diet-plan-day').querySelector('.diet-plan-day-preview').textContent=labels.map((label,j)=>`${label} ${plan.days[day].meals[j]||'미정'}`).join(' · ');saveLocal();status.textContent='직접 적은 식사는 유지됩니다. 완성 버튼을 눌러 저장해 주세요.';});
+    generate.addEventListener('click',()=>{if(!canWrite)return;editRevision++;const missing=recommend();status.textContent=missing?`${missing}개 칸은 제외 조건에 맞는 추천이 없습니다. 직접 입력해 주세요.`:'직접 정한 식사를 유지하고 DB 음식·분량을 추천했습니다. '+plan._recommendMessage+' 확인 후 완성·저장해 주세요.';});
     saveButton.addEventListener('click',async()=>{
       if(saveButton.disabled)return;
       const ctx=context(),token=loadToken;const validSave=()=>active(ctx)&&token===loadToken;
@@ -141,4 +151,3 @@
   window.PacefitDietPlan={mountTrainer:(root,memberId,canWrite,memberState)=>mount(root,{memberId,canWrite,memberState})};
   mount(document.getElementById('weeklyDietPlan'));
 })();
-
