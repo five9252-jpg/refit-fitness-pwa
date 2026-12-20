@@ -1,4 +1,4 @@
-const CACHE_NAME = 'refit-shell-v214-unified-workspaces-20261219';
+const CACHE_NAME = 'refit-shell-v215-focused-tasks-20261220';
 const SHELL_ASSETS = [
   './pacefit-app-refresh.css?v=20261219-2',
   './pacefit-app-refresh.js?v=20261219-2',

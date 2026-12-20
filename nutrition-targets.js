@@ -4,6 +4,7 @@
   const number=(v,min,max)=>v!==null&&v!==undefined&&v!==''&&Number.isFinite(Number(v))&&Number(v)>=min&&Number(v)<=max?Number(v):null;
   const validDate=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||'')&&Number.isFinite(Date.parse(d+'T00:00:00Z'))&&new Date(d+'T00:00:00Z').toISOString().slice(0,10)===d;
   function targets(profile={},mode,history=[],options={}){
+    profile=profile&&typeof profile==='object'?profile:{};
     const today=options.today||new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
     const rows=(Array.isArray(history)?history:[]).filter(r=>r&&validDate(r.date)&&r.date<=today).slice().sort((a,b)=>b.date.localeCompare(a.date)||String(b.recordedAt||'').localeCompare(String(a.recordedAt||'')));
     const selected={};for(const [key,min,max] of [['weight',20,300],['bmr',500,4000]]){const row=rows.find(r=>number(r[key],min,max)!==null);selected[key]={value:row?number(row[key],min,max):number(profile[key],min,max),date:row?.date||null};}
@@ -32,4 +33,3 @@
   }
   const api={targets,sumFoods,allocateDay};root.PacefitNutrition=api;if(typeof module!=='undefined')module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);
-

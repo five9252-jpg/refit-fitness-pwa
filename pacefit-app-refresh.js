@@ -77,8 +77,41 @@
     const intro=page.querySelector('.diet-header p');if(intro)intro.textContent='먹은 식사를 골라 간편하게 기록하세요.';
     const icon=document.createElement('img');icon.src='./assets/ui-refresh/nutrition.png';icon.alt='';icon.className='pf-page-mark';header.prepend(icon);
   }
+  // Keep one task in view; move existing forms so their validation and handlers remain intact.
+  function taskSheet(form,title,label){
+    if(!form||form.closest('.pf-task-sheet'))return;
+    const host=form.closest('.trainer-card');if(!host)return;
+    const dialog=document.createElement('dialog');dialog.className='pf-task-sheet';dialog.setAttribute('aria-label',title);
+    const head=document.createElement('header'),back=document.createElement('button'),heading=document.createElement('h3');
+    back.type='button';back.textContent='‹ 돌아가기';heading.textContent=title;head.append(back,heading);
+    const body=document.createElement('div');body.className='pf-task-body';body.append(form);dialog.append(head,body);
+    const open=document.createElement('button');open.type='button';open.className='trainer-primary pf-task-open';open.textContent=label;open.setAttribute('aria-haspopup','dialog');
+    host.replaceChildren(open,dialog);open.onclick=()=>dialog.showModal();back.onclick=()=>dialog.close();
+    dialog.addEventListener('close',()=>{if(open.isConnected)open.focus();});
+  }
+  function focusDiet(){
+    const meals=document.getElementById('dietMeals');if(!meals)return;
+    let nav=document.getElementById('pfMealPicker');
+    if(!nav){nav=document.createElement('div');nav.id='pfMealPicker';nav.className='pf-meal-picker';nav.setAttribute('role','group');nav.setAttribute('aria-label','기록할 끼니');meals.before(nav);
+      const hour=Number(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Seoul',hour:'2-digit',hourCycle:'h23'}).format(new Date()));nav.dataset.selected=hour<10?'아침':hour<15?'점심':hour<21?'저녁':'간식';
+      for(const name of ['아침','점심','저녁','간식']){const b=document.createElement('button');b.type='button';b.textContent=name;b.dataset.meal=name;nav.append(b);}
+      nav.onclick=e=>{const b=e.target.closest('[data-meal]');if(b){nav.dataset.selected=b.dataset.meal;focusDiet();}};
+    }
+    const record=document.querySelector('.diet-header button');
+    if(record&&!record.dataset.mealLinked){record.dataset.mealLinked='true';record.addEventListener('click',e=>{const card=[...meals.children].find(el=>el.querySelector('h3')?.textContent.trim()===nav.dataset.selected),button=card?.querySelector('button');if(button){e.preventDefault();e.stopImmediatePropagation();button.click();}},true);}
+    for(const b of nav.children)b.setAttribute('aria-pressed',String(b.dataset.meal===nav.dataset.selected));
+    for(const card of meals.children){const name=card.querySelector('h3')?.textContent.trim();if(name)card.hidden=name!==nav.dataset.selected;}
+    const summary=document.querySelector('#pfDietPanel-today>.diet-summary');
+    if(summary){const fold=document.createElement('details');fold.className='pf-nutrition-fold';fold.innerHTML='<summary>오늘 영양 요약 보기</summary>';meals.after(fold);fold.append(summary);}
+    const form=document.getElementById('dietForm');
+    if(form&&!form.querySelector('.pf-meal-options')){const note=document.getElementById('dietNote')?.closest('label'),photo=form.querySelector('.diet-disclosure');
+      if(note&&photo){const fold=document.createElement('details');fold.className='pf-meal-options';fold.innerHTML='<summary>메모 · 사진 추가 (선택)</summary>';note.before(fold);let node=note;while(node&&!node.classList.contains('diet-dialog-actions')){const next=node.nextElementSibling;fold.append(node);node=next;}}
+    }
+  }
   function unifyTrainer(){
     const content=document.getElementById('trainerContent');if(!content)return;
+    taskSheet(content.querySelector('#trainerNoticeForm'),'공지 작성','＋ 새 공지 작성');
+    taskSheet(content.querySelector('#lessonSettingsForm'),'수업일지 설정','수업일지 구성 변경');
     const today=content.querySelector('.trainer-today-list');if(today&&!content.querySelector('.pf-workspace-timetable')){
       const card=[...content.children].find(el=>el.classList.contains('trainer-card')&&el.querySelector('#scheduleJumpDate'));
       if(card){const fold=document.createElement('details');fold.className='pf-workspace-timetable';fold.innerHTML='<summary><span>시간표 · 일정 관리</span><small>날짜별 조회와 수업 추가</small></summary>';card.before(fold);fold.append(card);const form=content.querySelector('#classScheduleForm')?.closest('details');if(form)fold.append(form);
@@ -111,8 +144,8 @@
     document.addEventListener('click',event=>{const b=event.target.closest('#openPoseCheck');if(!b)return;const select=document.getElementById('poseExercise');if(select&&b.dataset.poseExercise){select.value=b.dataset.poseExercise;select.dispatchEvent(new Event('change',{bubbles:true}));}},true);
     if(body)new MutationObserver(detailTool).observe(body,{childList:true});
     const overview=document.querySelector('.workout-overview');if(overview){const tip=document.createElement('p');tip.className='pf-workout-guide';tip.textContent='운동 목록을 확인하고 시작하세요. 무게와 횟수는 숫자를 눌러 입력하며, 운동 중에도 목록을 수정할 수 있어요.';overview.after(tip);}
-    prepare();foldLongCopy();prepareExerciseInputs();unifyDiet();unifyTrainer();
-    const observer=new MutationObserver(records=>{for(const r of records)for(const node of r.addedNodes)if(node.nodeType===1){if(node.matches('img[src*="assets/ui-3d-web/"]'))prepare(node.parentElement);else prepare(node);foldLongCopy(node);prepareExerciseInputs(node);}unifyTrainer();});
+    prepare();foldLongCopy();prepareExerciseInputs();unifyDiet();focusDiet();unifyTrainer();
+    const observer=new MutationObserver(records=>{for(const r of records)for(const node of r.addedNodes)if(node.nodeType===1){if(node.matches('img[src*="assets/ui-3d-web/"]'))prepare(node.parentElement);else prepare(node);foldLongCopy(node);prepareExerciseInputs(node);}focusDiet();unifyTrainer();});
     observer.observe(document.body,{childList:true,subtree:true});
     const trainerContent=document.getElementById('trainerContent');if(trainerContent)new MutationObserver(unifyTrainer).observe(trainerContent,{childList:true});
     let copyTimer;window.addEventListener('resize',()=>{clearTimeout(copyTimer);copyTimer=setTimeout(()=>foldLongCopy(),150);});
