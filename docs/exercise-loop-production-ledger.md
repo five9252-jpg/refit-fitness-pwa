@@ -102,3 +102,13 @@
 - 운동 목록·진행·자세 보기 공통 렌더러 연결. 로컬 진행/목록 영상 readyState4, 운영 10개 readyState4/오류0/loop·muted·playsinline, 390px 콘텐츠, 첫/마지막 자세 보기 재생 확인. 전체 10개 HTTP Range206/128bytes 확인. SW Range/영상 캐시 우회 유지. 관련 12테스트 통과. FFmpeg는 이 설치본에서 디코더 미지원이므로 실제 디코딩은 브라우저로 확인.
 - Pages a9e55c8ef77ee6891eed732d9e2a8079c958b2bf / 50324664642 성공. 공개 검수 docs/exercise-loop-review-20261219.html, batch/prompts/range-check 문서 및 exercise-loops-20261219-live.png 증거. 실물 iPhone 검수는 남음. 다음 예약은 미제작 종목만 계속 진행.
 
+## 2026-12-20 사용자 수동 추가50 · 제작 중
+기존102개와 중복되지 않는50종목 선정, docs/exercise-loop-batch-20261220-extra50.json. 두 자세 원본 생성 및 기구·시작/끝·근육 표시 보정 중. 제작·재생검수·게시 전이므로 완료0/50, 누적102 유지. 사용자 명시 요청분만 별도50, 정기 하루10 예약은 변경하지 않음.
+
+- 50종목 원본·기구·패드/페달접촉·근육표시/자세 보정 후 480px24fps 약3.79초 MP4와 포스터 생성. MP4 합계11,635,633bytes. 로컬50개ready>=2/오류0/loop·muted·playsinline, 첫/마지막 자세보기·개인 체스트프레스 목록/진행 확인. 관련총73테스트 통과. cc30272a0ee83f846202f49db7c06fcac2b05cdf 배포 제출, 운영 확인 전이므로 누적102 유지.
+
+### 2026-12-20 수동 추가50 · 최종 게시 완료
+- 50/50 제작·보정·재생검수·게시 완료. Pages cc30272a0ee83f846202f49db7c06fcac2b05cdf / 50607175567 success. 별칭 제외 누적152/409, 잔여257. 오늘 사용자 명시 추가50, 정기 예약 일10은 유지하며 같은 날 수동 완료량에 포함.
+- 운영50개 ready>=2·오류0·loop/muted/playsinline·3.79초, 390px 가로넘침없음, 첫/마지막 자세보기 ready4/재생 확인. 50개 모두 Range206/video/mp4/128bytes 정상. SW Range/영상 우회 유지. 관련73개 테스트 통과.
+- 원본PNG는 로컬 assets/exercises/videos/pacefit-<clip>-sprite.png, 웹 MP4/포스터는 같은 경로. 최종 프롬프트 docs/exercise-loop-prompts-20261220-extra50.md. manifest에 원본·MP4 SHA256와 용량, Range결과 docs/exercise-loop-extra50-range-check-20261220.json. 두 자세 교차 전환이며 연속 관절 애니메이션이 아님. 실물 iPhone 미검증.
+- 공개 검수 https://myfacefit.co.kr/docs/exercise-loop-review-20261220-extra50.html / 증거 exercise-loops-extra50-20261220-live.png. 초기에 유사 동작이던 케이블 익스텐션은 중복 집계하지 않고 별도 오버헤드 동작으로 교체했음.

@@ -1,0 +1,402 @@
+[
+  {
+    "clip": "leg-press",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/267499",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "lying-leg-curl",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/231133",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "leg-extension-machine",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/257446",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "hip-adduction-machine",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/264951",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "hip-abduction-machine",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/270303",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "bodyweight-hip-thrust",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/227171",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "barbell-hip-thrust",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/236789",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "v-squat-machine",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/409623",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "reverse-v-squat-machine",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/384912",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "glute-kickback-machine",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/225341",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "smith-deadlift",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/293811",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "smith-squat",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/338308",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "hack-squat-machine",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/321919",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "seated-leg-curl",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/266807",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "hip-thrust-machine",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/263092",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "single-leg-extension",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/190039",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "horizontal-leg-press",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/315836",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "smith-overhead-press",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/253134",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "smith-shrug",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/166349",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "shoulder-press-machine",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/215109",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "rope-face-pull",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/173260",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "cable-reverse-fly",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/154668",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "rear-delt-fly-machine",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/278309",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "lateral-raise-machine",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/202391",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "cable-lateral-raise",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/194565",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "smith-bench-press",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/265643",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "smith-incline-bench-press",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/247224",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "standing-cable-fly",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/200059",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "barbell-incline-bench-press",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/234447",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "chest-press-machine",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/234890",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "pec-deck-fly-machine",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/259588",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "incline-chest-press-machine",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/250758",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "seated-dip-machine",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/214699",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "close-grip-bench-press",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/218536",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "seated-db-overhead-triceps",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/167832",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "rope-overhead-triceps",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/192845",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "barbell-wrist-curl",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/182272",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "ez-bar-skull-crusher",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/141257",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "straight-bar-pushdown",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/170397",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "barbell-preacher-curl",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/218582",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "preacher-curl-machine",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/204911",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "rope-hammer-curl",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/182645",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "rope-triceps-pushdown",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/173906",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "v-up",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/197900",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "hanging-leg-raise",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/176984",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "ab-wheel-rollout",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/224923",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "hanging-knee-raise",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/183770",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "ab-crunch-machine",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/254317",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "kneeling-cable-crunch",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/256844",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "captains-chair-knee-raise",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/177639",
+    "bytes": 128,
+    "ok": true
+  }
+]
