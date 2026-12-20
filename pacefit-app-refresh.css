@@ -363,3 +363,55 @@ body #nutritionMetricHistory .mi-history-list>div{display:flex;flex-wrap:wrap;ga
 @media(max-width:360px){#profileBackdrop .pf-profile-choices{padding:14px}#profileBackdrop .pf-profile-choice{font-size:13px;padding:10px 8px}#profileBackdrop .pf-profile-choice[aria-pressed=true]{padding:9px 7px}}
 
 #profileBackdrop .pf-profile-choices > [hidden]{display:none!important}
+/* Detail consistency: component borders win over old global button defaults. */
+body .class-journal-form .class-exercise-entry{border:0!important;border-radius:20px!important;background:#edf4ee!important;box-shadow:none!important}
+body :is(.trainer-panel,.dc-dialog) .class-journal-form .class-card-toggle{border:0;border-radius:0;background:#e5ede8;padding:17px 16px;box-shadow:none!important;min-height:64px}
+body .class-journal-form .class-card-open .class-card-toggle{border-bottom:1px solid #bed1c5}
+body .class-journal-form .class-card-body{padding:16px;background:#f1f6f2}
+body .class-journal-form .class-previous-compare{border:0;background:#e2ece5;border-radius:14px}
+body :is(.class-set-row,.class-exercise-entry-head) button{box-shadow:none!important}
+body .pf-record-drawer{background:#e5ede8;color:#173e36;z-index:10010;padding:20px 16px calc(24px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0;box-shadow:0 -12px 50px #001e2866}
+body .pf-record-drawer-backdrop{z-index:10009;background:#052c2b99}
+body .pf-record-drawer .trainer-card{padding:0;background:transparent!important;box-shadow:none!important}
+body .pf-record-drawer .trainer-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px}
+body .pf-record-drawer .trainer-field{display:flex;flex-direction:column;gap:8px;margin:18px 0;color:#46665b}
+body .pf-record-drawer input,body .pf-record-drawer textarea{width:100%;min-height:52px;border:1px solid #b0c9bc;border-radius:14px;background:#f7faf8;color:#173e36;font:inherit;padding:12px;box-sizing:border-box}
+body .pf-record-drawer .trainer-fields input{font-size:21px;font-weight:750;text-align:center;padding:12px 4px}
+body .pf-number-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+body .pf-number-grid input{font-size:21px!important;font-weight:750;text-align:center;min-height:62px!important}
+body [data-pf-number]{cursor:pointer}
+body .pf-editor-options,body .pf-member-tools,body .pf-body-records-fold{padding:0;border:0;border-radius:16px;background:#dce8df;color:#173e36;margin:16px 0;min-width:0}
+body :is(.pf-editor-options,.pf-member-tools,.pf-body-records-fold)>summary{padding:16px;font-weight:750;cursor:pointer}
+body .pf-editor-options>label,body .pf-editor-options>.manual-quality{margin:16px;padding:0}
+body .pf-member-tools>button{display:block;width:calc(100% - 24px);margin:8px 12px!important;text-align:left}
+body .pf-member-tools>button:last-child{margin-bottom:14px!important}
+body .pf-member-focused{display:block}
+body .pf-member-focused>aside{display:none}
+body .tw-detail-main>#backToMembers{margin:0 0 16px}
+body .tw-detail-nav{display:flex;gap:7px;overflow:auto;position:static;padding:10px 0;background:transparent}
+body .tw-detail-nav button{flex:0 0 auto;border-radius:12px;min-height:44px;font-size:13px}
+body .pf-unified-editor .dialog{position:relative;padding:22px 18px 28px;max-height:calc(100dvh - 20px);overflow:auto}
+body .pf-unified-editor h2{padding-right:46px;margin:0 0 14px;font-size:23px}
+body .pf-editor-close{position:absolute;right:16px;top:14px;width:42px;height:42px;font-size:25px;padding:0;border-radius:13px}
+body:has(#dialogBackdrop.open) :is(.pf-bottom-nav,.pace-quick-add,.pf-header-menu,.top-right),body:has(.pf-record-drawer) :is(.trainer-bottom-nav,.pf-bottom-nav,.pace-quick-add){display:none!important}
+body .pf-body-records-fold .body-records-panel{border:0!important;box-shadow:none!important;background:transparent!important;margin:0;padding:0 16px 16px}
+body .pf-body-records-fold .body-records-panel>h3{display:none}
+body .pf-body-records-fold .mi-history{background:#edf4ee!important;border:0!important}
+body .diet-plan-day{border:0!important;background:transparent!important}
+body .diet-plan-day .diet-plan-meal{border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;padding:18px 0!important;border-top:1px solid #b8cebf!important}
+body .diet-plan-day .diet-plan-meal input[data-plan-meal]{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:4px 0!important;font-size:17px!important;font-weight:750}
+body .diet-plan-day .plan-portion-summary{border:0!important;padding:8px 0!important;background:transparent!important}
+body .diet-plan-day .plan-food-details{border:0!important;background:#e1ece3!important;border-radius:14px}
+body .plan-macros{margin:10px 0;gap:8px}
+body .trainer-panel:has(#trainerShareOwnChoice) label:has(#trainerShareOwnChoice){display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px}
+body #trainerShareOwnChoice{order:-1;flex:none;width:20px;height:20px;margin:0}
+body :is(.pf-fold,.pf-editor-options,.pf-member-tools,.pf-body-records-fold,.class-previous-compare,.nutrition-target-reason)>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px}
+body :is(.pf-editor-options,.pf-member-tools,.pf-body-records-fold,.class-previous-compare,.nutrition-target-reason)>summary::-webkit-details-marker{display:none}
+body :is(.pf-editor-options,.pf-member-tools,.pf-body-records-fold,.class-previous-compare,.nutrition-target-reason)>summary::after{content:'⌄';font-size:19px;flex:none;box-shadow:none}
+body :is(.pf-editor-options,.pf-member-tools,.pf-body-records-fold,.class-previous-compare,.nutrition-target-reason)[open]>summary::after{transform:rotate(180deg)}
+body :is(.class-previous-compare,.nutrition-target-reason)>summary button{display:none!important}
+body .class-form .trainer-field{margin:0!important}
+@media(max-width:380px){body .pf-record-drawer .trainer-fields{grid-template-columns:repeat(2,minmax(0,1fr))!important}body .pf-record-drawer .trainer-fields>label:first-child{grid-column:1/-1}}
+
+body .pf-exercise-tools{margin:8px 0;border:0;background:transparent}body .pf-exercise-tools>summary{font-size:12px;color:#46665b;cursor:pointer;padding:10px}body .pf-exercise-tools>button{display:inline-flex;margin:4px;min-height:40px}body #dialogBackdrop label[hidden]{display:none!important}
+body #saveManual{background-color:#d9ff54;color:#173e36;border-color:#92b246;font-weight:800}body .pf-review-actions>.pf-exercise-tools{flex-basis:100%;width:100%}

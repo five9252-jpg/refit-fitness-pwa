@@ -7,7 +7,7 @@
   const host=document.createElement('section');host.className='body-records-panel';host.id='bodyRecordsPanel';
   dialog.querySelector('.dialog-actions').before(host);
   const profileStrip=document.getElementById('profileStrip');
-  if(profileStrip){const open=document.createElement('button');open.type='button';open.className='profile-edit';open.textContent='체중·체성분 기록';open.onclick=()=>{window.openProfile?.();host.scrollIntoView({block:'start'});};profileStrip.appendChild(open);}
+  if(profileStrip){const open=document.createElement('button');open.type='button';open.className='profile-edit';open.textContent='체중·체성분 기록';open.onclick=()=>{window.openProfile?.();const fold=host.closest('details');if(fold)fold.open=true;host.scrollIntoView({block:'start'});};profileStrip.appendChild(open);}
   const owner=()=>window.RefitAccountSession?.user?.id||'local';
   const currentSession=()=>window.RefitAccountSession;
   const owns=(id,session)=>owner()===id&&currentSession()===session;

@@ -1,6 +1,58 @@
 (() => {
   'use strict';
   const clips = {
+    '레그 프레스': 'leg-press',
+    '레그 컬': 'lying-leg-curl',
+    '레그 익스텐션': 'leg-extension-machine',
+    '힙 어덕션 머신': 'hip-adduction-machine',
+    '힙 어브덕션 머신': 'hip-abduction-machine',
+    '힙 쓰러스트': 'bodyweight-hip-thrust',
+    '바벨 힙 쓰러스트': 'barbell-hip-thrust',
+    '브이 스쿼트': 'v-squat-machine',
+    '리버스 브이 스쿼트': 'reverse-v-squat-machine',
+    '글루트 킥백 머신': 'glute-kickback-machine',
+    '스미스머신 데드리프트': 'smith-deadlift',
+    '스미스머신 스쿼트': 'smith-squat',
+    '핵 스쿼트 머신': 'hack-squat-machine',
+    '시티드 레그 컬': 'seated-leg-curl',
+    '힙 쓰러스트 머신': 'hip-thrust-machine',
+    '원레그 익스텐션': 'single-leg-extension',
+    '수평 레그 프레스': 'horizontal-leg-press',
+    '스미스머신 오버헤드 프레스': 'smith-overhead-press',
+    '스미스머신 슈러그': 'smith-shrug',
+    '숄더 프레스 머신': 'shoulder-press-machine',
+    '페이스 풀': 'rope-face-pull',
+    '케이블 리버스 플라이': 'cable-reverse-fly',
+    '리어 델토이드 플라이 머신': 'rear-delt-fly-machine',
+    '레터럴 레이즈 머신': 'lateral-raise-machine',
+    '케이블 레터럴 레이즈': 'cable-lateral-raise',
+    '스미스머신 벤치프레스': 'smith-bench-press',
+    '스미스머신 인클라인 벤치프레스': 'smith-incline-bench-press',
+    '스탠딩 케이블 플라이': 'standing-cable-fly',
+    '인클라인 벤치프레스': 'barbell-incline-bench-press',
+    '체스트 프레스 머신': 'chest-press-machine',
+    '펙덱 플라이 머신': 'pec-deck-fly-machine',
+    '인클라인 벤치프레스 머신': 'incline-chest-press-machine',
+    '시티드 딥스 머신': 'seated-dip-machine',
+    '클로즈 그립 벤치프레스': 'close-grip-bench-press',
+    '시티드 덤벨 트라이셉 익스텐션': 'seated-db-overhead-triceps',
+    '케이블 오버헤드 트라이셉 익스텐션': 'rope-overhead-triceps',
+    '바벨 리스트 컬': 'barbell-wrist-curl',
+    '스컬 크러셔': 'ez-bar-skull-crusher',
+    '케이블 푸시 다운': 'straight-bar-pushdown',
+    '바벨 프리쳐 컬': 'barbell-preacher-curl',
+    '프리쳐 컬 머신': 'preacher-curl-machine',
+    '케이블 해머컬': 'rope-hammer-curl',
+    '케이블 로프 푸시 다운': 'rope-triceps-pushdown',
+    '브이 업': 'v-up',
+    '행잉 레그 레이즈': 'hanging-leg-raise',
+    '복근 롤아웃': 'ab-wheel-rollout',
+    '행잉 니 레이즈': 'hanging-knee-raise',
+    '복근 크런치 머신': 'ab-crunch-machine',
+    '케이블 크런치': 'kneeling-cable-crunch',
+    '캡틴스 체어 니 레이즈': 'captains-chair-knee-raise',
+    '체스트 프레스': 'chest-press-machine',
+
     '저처 스쿼트': 'zercher-squat',
     '점프 스쿼트': 'jump-squat',
     '런지': 'bodyweight-forward-lunge',
@@ -123,8 +175,8 @@
     if (!id) return null;
     const video = document.createElement('video');
     video.className = className;
-    video.src = `./assets/exercises/videos/pacefit-${id}-loop.mp4?v=20261219-loops-1`;
-    video.poster = `./assets/exercises/videos/pacefit-${id}-poster.jpg?v=20261219-loops-1`;
+    video.src = `./assets/exercises/videos/pacefit-${id}-loop.mp4?v=20261220-extra50`;
+    video.poster = `./assets/exercises/videos/pacefit-${id}-poster.jpg?v=20261220-extra50`;
     video.muted = true;
     video.defaultMuted = true;
     video.loop = true;
@@ -191,4 +243,3 @@
   new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true });
   schedule();
 })();
-

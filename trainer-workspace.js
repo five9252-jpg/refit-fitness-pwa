@@ -102,10 +102,12 @@
   'use strict';
   const valid=(raw,weight)=>raw!==''&&Number.isFinite(Number(raw))&&Number(raw)>= (weight?0:1)&&Number(raw)<=(weight?1000:100)&&(weight?Number.isInteger(Number(raw)*10):Number.isInteger(Number(raw)));
   const add=(raw,amount,weight)=>amount===0?0:Math.min(weight?1000:100,Math.round(((Number.isFinite(Number(raw))?Number(raw):0)+amount)*10)/10);
-  root.PacefitLessonNumbers={valid,add};
+  const validKind=(raw,kind)=>valid(raw,kind==='weight')&&(kind!=='sets'||Number(raw)<=30);
+  root.PacefitLessonNumbers={valid,add,validKind};
   if(typeof document==='undefined')return;
   let dialog=null,target=null,panel=null,scrollTop=0;
-  const selector='.class-journal-form input[name="set_weight"],.class-journal-form input[name="set_reps"]';
+  const selector='.class-journal-form input[name="set_weight"],.class-journal-form input[name="set_reps"],input[data-pf-number]';
+  const kind=input=>input.dataset.pfNumber||(input.name==='set_weight'?'weight':'reps');
   function fit(){if(dialog?.open){const v=root.visualViewport;dialog.style.setProperty('--lesson-picker-height',(v?.height||root.innerHeight)+'px');dialog.style.setProperty('--lesson-picker-bottom',Math.max(0,root.innerHeight-((v?.offsetTop||0)+(v?.height||root.innerHeight)))+'px');}}
   function close(){if(!dialog?.open)return;const prior=target,priorPanel=panel,savedScroll=scrollTop;dialog.close();target=null;panel=null;if(prior?.isConnected){prior.focus({preventScroll:true});if(priorPanel?.isConnected)priorPanel.scrollTop=savedScroll;}}
   function mount(){
@@ -116,11 +118,11 @@
     dialog.querySelector('[data-number-close]').onclick=close;
     dialog.addEventListener('cancel',e=>{e.preventDefault();close();});
     dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close();}});
-    dialog.querySelector('.class-number-quick').onclick=e=>{const b=e.target.closest('[data-number-add]');if(!b||!target)return;const direct=dialog.querySelector('[data-number-direct]');direct.value=String(add(direct.value,Number(b.dataset.numberAdd),target.name==='set_weight'));dialog.querySelector('.class-number-error').textContent='';};
+    dialog.querySelector('.class-number-quick').onclick=e=>{const b=e.target.closest('[data-number-add]');if(!b||!target)return;const direct=dialog.querySelector('[data-number-direct]');direct.value=String(add(direct.value,Number(b.dataset.numberAdd),kind(target)==='weight'));dialog.querySelector('.class-number-error').textContent='';};
     dialog.querySelector('[data-number-apply]').onclick=()=>{
       if(!target?.isConnected||target.disabled){close();return;}
-      const input=dialog.querySelector('[data-number-direct]'),weight=target.name==='set_weight';
-      if(!valid(input.value,weight)){dialog.querySelector('.class-number-error').textContent=weight?'무게는 0~1,000kg, 소수 첫째 자리까지 입력해주세요.':'횟수는 1~100회 사이 정수로 입력해주세요.';return;}
+      const input=dialog.querySelector('[data-number-direct]'),weight=kind(target)==='weight';
+      if(!validKind(input.value,kind(target))){dialog.querySelector('.class-number-error').textContent=weight?'무게는 0~1,000kg, 소수 첫째 자리까지 입력해주세요.':kind(target)==='sets'?'세트는 1~30 사이 정수로 입력해주세요.':'횟수는 1~100회 사이 정수로 입력해주세요.';return;}
       target.value=String(Number(input.value));target.dispatchEvent(new Event('input',{bubbles:true}));target.dispatchEvent(new Event('change',{bubbles:true}));close();
     };
     dialog.querySelector('[data-number-direct]').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();dialog.querySelector('[data-number-apply]').click();}});
@@ -128,12 +130,12 @@
   function open(input){
     if(input.disabled||input.closest('[inert]')||input.closest('fieldset:disabled'))return;
     mount();target=input;panel=input.closest('.dc-body,.trainer-panel');scrollTop=panel?.scrollTop||0;
-    const weight=input.name==='set_weight',direct=dialog.querySelector('[data-number-direct]');
-    const row=input.closest('.class-set-row'),rows=[...input.closest('[data-exercise-entry]').querySelectorAll('.class-set-row')];
-    const name=input.closest('[data-exercise-entry]').querySelector('[name="exercise_name"]')?.value||'운동';
-    dialog.querySelector('h3').textContent=weight?'무게 선택 · kg':'횟수 선택 · 회';dialog.querySelector('[data-number-context]').textContent=name+' · '+(rows.indexOf(row)+1)+'세트';
-    direct.value=input.value;direct.min=weight?'0':'1';direct.max=weight?'1000':'100';direct.step=weight?'0.1':'1';direct.inputMode=weight?'decimal':'numeric';
-    dialog.querySelector('.class-number-quick').innerHTML=(weight?[0,2.5,5,10,20]:[0,1,2,5,10]).map(n=>'<button type="button" data-number-add="'+n+'">'+(n===0?'초기화':'+'+n+(weight?'kg':'회'))+'</button>').join('');dialog.querySelector('.class-number-error').textContent='';
+    const weight=kind(input)==='weight',isSets=kind(input)==='sets',direct=dialog.querySelector('[data-number-direct]');
+    const entry=input.closest('[data-exercise-entry]'),row=input.closest('.class-set-row'),rows=entry?[...entry.querySelectorAll('.class-set-row')]:[];
+    const name=entry?.querySelector('[name="exercise_name"]')?.value||input.closest('form,.dialog')?.querySelector('[name=exercise],#manualExercise')?.value||'운동';
+    dialog.querySelector('h3').textContent=weight?'무게 선택 · kg':isSets?'세트 수 선택':'횟수 선택 · 회';dialog.querySelector('[data-number-context]').textContent=name+(entry?' · '+(rows.indexOf(row)+1)+'세트':'');
+    direct.value=input.value;direct.min=weight?'0':'1';direct.max=weight?'1000':isSets?'30':'100';direct.step=weight?'0.1':'1';direct.inputMode=weight?'decimal':'numeric';
+    dialog.querySelector('.class-number-quick').innerHTML=(weight?[0,2.5,5,10,20]:[0,1,2,5,10]).map(n=>'<button type="button" data-number-add="'+n+'">'+(n===0?'초기화':'+'+n+(weight?'kg':isSets?'세트':'회'))+'</button>').join('');dialog.querySelector('.class-number-error').textContent='';
     if(!dialog.open)dialog.showModal();fit();dialog.querySelector('[data-number-close]').focus({preventScroll:true});
   }
   // Readonly on the original table avoids opening the phone keyboard before the sheet.
@@ -143,4 +145,3 @@
   root.visualViewport?.addEventListener('resize',fit);root.visualViewport?.addEventListener('scroll',fit);root.addEventListener('resize',fit);root.addEventListener('refit:session-ended',close);
   new MutationObserver(prepare).observe(document.body,{childList:true,subtree:true});prepare();
 })(typeof window==='undefined'?globalThis:window);
-

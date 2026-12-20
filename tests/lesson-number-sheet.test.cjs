@@ -11,3 +11,10 @@ test('sheet updates only the existing field through normal form events and never
  assert.ok(code.includes("target.dispatchEvent(new Event('input'"));assert.ok(code.includes("target.dispatchEvent(new Event('change'"));assert.ok(code.includes('prior.focus({preventScroll:true})'));assert.ok(code.includes('priorPanel.scrollTop=savedScroll'));assert.ok(code.includes("input.readOnly=true"));assert.ok(!code.includes('.rpc('));assert.ok(!code.includes('.submit('));assert.ok(!code.includes('.requestSubmit('));
 });
 
+test('shared numeric sheet enforces set limit independently of repetition and weight',()=>{
+ const {validKind}=window.PacefitLessonNumbers;
+ assert.equal(validKind('30','sets'),true);assert.equal(validKind('31','sets'),false);
+ assert.equal(validKind('100','reps'),true);assert.equal(validKind('100','sets'),false);
+ assert.equal(validKind('0','weight'),true);assert.equal(validKind('0','sets'),false);
+ assert.equal(validKind('2.5','weight'),true);assert.equal(validKind('2.5','sets'),false);
+});

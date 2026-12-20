@@ -190,3 +190,37 @@
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initProfileChoices);else initProfileChoices();
 })();
+/* Consolidated detail layouts; preserve original controls, handlers and form ownership. */
+(() => {
+  'use strict';
+  if(typeof document==='undefined')return;
+  function foldNodes(parent,nodes,title,className){
+    nodes=nodes.filter(Boolean);if(!nodes.length)return null;
+    const d=document.createElement('details');d.className=className;const s=document.createElement('summary');s.textContent=title;d.append(s);nodes[0].before(d);nodes.forEach(n=>d.append(n));return d;
+  }
+  function manual(){
+    const old=document.getElementById('manualReps');if(!old||old.dataset.pfUnified)return;
+    old.dataset.pfUnified='true';const legacy=old.closest('label');legacy.hidden=true;legacy.style.setProperty('display','none','important');
+    const group=document.createElement('div');group.className='pf-number-grid';
+    group.innerHTML='<label class="field"><span>세트 수</span><input id="pfManualSets" type="number" min="1" max="30" data-pf-number="sets" placeholder="세트 선택"></label><label class="field"><span>세트당 횟수</span><input id="pfManualReps" type="number" min="1" max="100" data-pf-number="reps" placeholder="횟수 선택"></label>';
+    legacy.before(group);const a=group.querySelector('#pfManualSets'),b=group.querySelector('#pfManualReps');
+    const sync=()=>{old.value=a.value&&b.value?a.value+'세트 × '+b.value+'회':'';old.dispatchEvent(new Event('input',{bubbles:true}));};a.addEventListener('input',sync);b.addEventListener('input',sync);
+    const weight=document.getElementById('manualWeight');if(weight)weight.dataset.pfNumber='weight';
+    const dialog=document.getElementById('dialogBackdrop');dialog.classList.add('pf-unified-editor');
+    const close=document.createElement('button');close.type='button';close.className='pf-editor-close';close.textContent='×';close.setAttribute('aria-label','운동 기록 작성 닫기');close.onclick=()=>document.getElementById('cancelDialog').click();dialog.querySelector('h2').after(close);
+    const note=document.getElementById('manualNote')?.closest('label'),quality=dialog.querySelector('.manual-quality');const extras=foldNodes(dialog,[note,quality],'메모·운동 상태 (선택)','pf-editor-options');if(!document.getElementById('manualEquipment')){const label=document.createElement('label');label.className='field';label.innerHTML='<span>기구 이름 (선택)</span><input id="manualEquipment" type="text" maxlength="80" placeholder="예: 가슴 프레스 A기구">';extras.append(label);}dialog.querySelectorAll('.voice-journal,.voice-workout-entry,.voice-journal-help').forEach(el=>extras.append(el));
+    new MutationObserver(()=>{if(!dialog.classList.contains('open'))return;const m=old.value.match(/^(\d+)\s*(?:세트\s*)?[×x*]\s*(\d+)/i);a.value=m?.[1]||'';b.value=m?.[2]||'';}).observe(dialog,{attributes:true,attributeFilter:['class']});
+  }
+  function prepare(){
+    manual();
+    const manualExtras=document.querySelector('#dialogBackdrop .pf-editor-options');if(manualExtras)document.querySelectorAll('#dialogBackdrop .voice-journal,#dialogBackdrop .voice-journal-help').forEach(el=>{if(!manualExtras.contains(el))manualExtras.append(el);});
+    document.querySelectorAll('#trainerRecordForm').forEach(form=>{if(form.dataset.pfUnified)return;form.dataset.pfUnified='true';form.closest('.pf-record-drawer')?.classList.add('pf-unified-editor');for(const [name,kind]of [['weight','weight'],['sets','sets'],['reps','reps']]){const input=form.querySelector('[name='+name+']');if(input)input.dataset.pfNumber=kind;}const note=form.querySelector('[name=note]')?.closest('label'),effort=form.querySelector('[name=effort]')?.closest('label');foldNodes(form,[effort,note],'난이도·메모 (선택)','pf-editor-options');});
+    document.querySelectorAll('.tw-detail-main').forEach(main=>{if(main.dataset.pfUnified)return;main.dataset.pfUnified='true';main.closest('.tw-split')?.classList.add('pf-member-focused');const nodes=['trainerNewPlan','trainerNewLog','openTrainerPeriodReport'].map(id=>main.querySelector('#'+id));foldNodes(main,nodes,'운동 제안·대리 기록·리포트','pf-member-tools');});
+    const body=document.getElementById('bodyRecordsPanel');if(body&&!body.closest('.pf-body-records-fold')){const d=document.createElement('details');d.className='pf-body-records-fold';d.innerHTML='<summary>날짜별 신체 기록·검사표 관리</summary>';body.before(d);d.append(body);}
+    document.querySelectorAll('.pf-review-item').forEach(card=>{if(card.querySelector('.pf-exercise-tools'))return;const nodes=[...card.querySelectorAll('[data-review-up],[data-review-down],[data-review-remove]')];foldNodes(card,nodes,'순서·목록 편집','pf-exercise-tools');});
+  }
+  let pending=false;
+  function queue(){if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;prepare();});}
+  function init(){prepare();new MutationObserver(queue).observe(document.body,{childList:true,subtree:true});}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
