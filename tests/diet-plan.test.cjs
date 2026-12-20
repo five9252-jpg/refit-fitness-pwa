@@ -19,7 +19,7 @@ test('weekly plan keeps chosen meals and recommends only allowed foods', () => {
   let created=0;
   const saved=new Map();
   const context={
-    document:{body:{dataset:{view:'home'}},getElementById:id=>id==='weeklyDietPlan'?root:nodes[id],createElement:()=>{created++;return created===1?node('saveButton'):foodPanel;}},
+    document:{body:{dataset:{view:'home'}},getElementById:id=>id==='weeklyDietPlan'?root:nodes[id],createElement:()=>{created++;return created===1?node('quickMetrics'):created===2?node('saveButton'):foodPanel;}},
     localStorage:{getItem:key=>saved.get(key)??null,setItem:(key,value)=>saved.set(key,value)},
     window:{PacefitNutrition:require('../nutrition-targets.js'),RefitAccountSession:{user:{id:'member-one'}},RefitDietJournal:{goalTargets:()=>null},addEventListener(){}},
     setTimeout(){},Date,Number,String,JSON

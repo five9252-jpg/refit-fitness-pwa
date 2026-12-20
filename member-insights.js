@@ -9,6 +9,18 @@
   function cleanMetrics(rows,today=day(new Date())) {
     return (Array.isArray(rows)?rows:[]).filter(row=>row&&validDate(row.date)&&row.date<=today).map(row=>({id:String(row.id||'').slice(0,100),date:row.date,weight:num(row.weight,20,300),bmr:num(row.bmr,500,4000),recordedAt:Number.isFinite(Date.parse(row.recordedAt))?row.recordedAt:null,source:row.source==='profile'?'profile':'manual'})).filter(row=>row.id&&(row.weight!==null||row.bmr!==null)).sort((a,b)=>b.date.localeCompare(a.date)||String(b.recordedAt||'').localeCompare(String(a.recordedAt||''))).slice(0,360);
   }
+  function appendMetric(before,values,today=day(new Date()),now=new Date().toISOString(),id='body-'+Date.now()){
+    if(before?.demo)return {error:'샘플 모드를 종료한 뒤 내 수치를 기록해 주세요.'};
+    const date=String(values.date||''),weight=num(values.weight,20,300),bmr=num(values.bmr,500,4000),height=num(values.height,80,250);
+    const supplied=k=>values[k]!==undefined&&values[k]!==null&&String(values[k])!=='';
+    if(!validDate(date)||date>today)return {error:'측정일은 오늘 또는 이전의 유효한 날짜로 입력해 주세요.'};
+    if(supplied('weight')&&weight===null||supplied('bmr')&&(bmr===null||!Number.isInteger(bmr))||supplied('height')&&height===null)return {error:'체중20~300kg, 키80~250cm, BMR500~4000 정수 범위를 확인해 주세요.'};
+    if(weight===null&&bmr===null&&height===null)return {error:'변경할 신체 수치를 입력해 주세요.'};
+    if(height!==null&&!before.profile)return {error:'키를 저장하려면 내 프로필을 먼저 만들어 주세요.'};
+    const history=weight!==null||bmr!==null?cleanMetrics([{id,date,weight,bmr,recordedAt:now,source:'manual'},...cleanMetrics(before.bodyMetricsV1,today)],today):cleanMetrics(before.bodyMetricsV1,today);
+    const profile=before.profile?{...before.profile}:null;if(profile){for(const key of ['weight','bmr']){const latest=history.find(r=>r[key]!==null);if(latest)profile[key]=latest[key];}if(height!==null)profile.height=height;}
+    return {state:{...before,profile,bodyMetricsV1:history}};
+  }
   function cleanReports(rows,ownerId,today=day(new Date())) {
     if(!ownerId)return [];
     return (Array.isArray(rows)?rows:[]).filter(row=>row&&row.ownerId===ownerId&&row.shareWithTrainer===true&&Number.isFinite(Date.parse(row.acceptedAt))&&validDate(row.date)&&row.date<=today&&typeof row.image==='string'&&row.image.length<=240000&&/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(row.image)).map(row=>({id:String(row.id||'').slice(0,100),ownerId,date:row.date,name:String(row.name||'체성분 검사표').slice(0,80),image:row.image,shareWithTrainer:true,acceptedAt:row.acceptedAt})).filter(row=>row.id).slice(0,8);
@@ -88,7 +100,7 @@
     const days=[...byDay].sort(([a],[b])=>b.localeCompare(a));
     const content=days.map(([date,entries])=>{const sums={kcal:0,protein:0,carbs:0,fat:0},known={kcal:0,protein:0,carbs:0,fat:0};for(const row of entries)for(const key of Object.keys(sums)){const n=num(row.nutrients?.[key]);if(n!==null){sums[key]+=n;known[key]++;}}
       return `<section class="trainer-diet-day"><h4>${esc(date)} · ${entries.length}개 기록</h4><div class="mi-nutrition-grid">${[['kcal','열량','kcal'],['carbs','탄수화물','g'],['protein','단백질','g'],['fat','지방','g']].map(([key,label,unit])=>`<div class="mi-nutrition"><small>${label}</small><strong>섭취 ${known[key]?fmt(sums[key],key==='kcal'?0:1):'—'} ${unit}</strong><span>권장 참고 ${target?fmt(target[key]):'미입력'} ${target?unit:''}</span>${target&&known[key]?`<span class="mi-nutrition-percent">목표 대비 ${Math.round(sums[key]/Math.max(1,target[key])*100)}%</span><progress max="100" value="${Math.min(100,sums[key]/Math.max(1,target[key])*100)}" aria-label="${label} 목표 대비 ${Math.round(sums[key]/Math.max(1,target[key])*100)}%"></progress>`:''}${known[key]<entries.length?'<small>일부 성분 정보 없음</small>':''}</div>`).join('')}</div>${entries.slice().sort((a,b)=>['아침','점심','저녁','간식'].indexOf(a.meal)-['아침','점심','저녁','간식'].indexOf(b.meal)).map(row=>`<div class="mi-food"><img src="./assets/diet/${foodKey(row.food_name)}-clay.png" alt="" width="48" height="48" loading="lazy"><div><strong>${esc(row.meal)} · ${esc(row.food_name)}</strong><small>${esc(row.amount_g??'—')}g · ${fmt(num(row.nutrients?.kcal))} kcal · 탄 ${fmt(num(row.nutrients?.carbs),1)}g · 단 ${fmt(num(row.nutrients?.protein),1)}g · 지 ${fmt(num(row.nutrients?.fat),1)}g</small>${row.note?`<p>${esc(row.note)}</p>`:''}${row.photo_path?`<img class="mi-meal-photo" data-diet-photo="${esc(row.photo_path)}" alt="식단 사진" loading="lazy">`:''}</div></div>`).join('')}</section>`;});
-    return `<p class="trainer-note">${target?`현재 공유 프로필 기준 ${target.label} 권장 참고량 · ${fmt(target.kcal)}kcal/일 · 단백질 ${target.protein}g · 탄수화물 ${target.carbs}g · 지방 ${target.fat}g. 개인별 식사 처방이 아닙니다.`:'권장 참고량을 계산하려면 회원이 체중과 기초대사량을 입력·공유해야 합니다. 섭취량은 공유된 식단만 합산합니다.'}</p><div class="mi-stats">${stat('불러온 식단',`${rows.length}${rows.length===500?'+':''}건`)}${stat('기록 날짜',days.length+'일')}${stat('최근 식단일',days[0]?.[0]||'—')}${stat('목표 참고',target?.label||'정보 필요')}</div>${dietPeriodSummary(rows,target,period)}${content.slice(0,7).join('')||'<p class="trainer-empty">공유 허용된 식단 기록이 없어요. 기록 유무나 미동의 여부를 단정할 수 없습니다.</p>'}${content.length>7?`<details><summary>이전 ${content.length-7}일 식단 보기</summary>${content.slice(7).join('')}</details>`:''}`;
+    return `<p class="trainer-note">${target?`현재 공유 프로필 기준 ${target.label} 권장 참고량 · ${fmt(target.kcal)}kcal/일 · 단백질 ${target.protein}g · 탄수화물 ${target.carbs}g · 지방 ${target.fat}g. 개인별 식사 처방이 아닙니다.`:'권장 참고량은 체중·기초대사량과 명시한 생활 활동량이 있어야 계산합니다. 이 화면에서 활동량을 확인할 수 없으면 목표를 추정하지 않습니다. 섭취량은 공유된 식단만 합산합니다.'}</p><div class="mi-stats">${stat('불러온 식단',`${rows.length}${rows.length===500?'+':''}건`)}${stat('기록 날짜',days.length+'일')}${stat('최근 식단일',days[0]?.[0]||'—')}${stat('목표 참고',target?.label||'정보 필요')}</div>${dietPeriodSummary(rows,target,period)}${content.slice(0,7).join('')||'<p class="trainer-empty">공유 허용된 식단 기록이 없어요. 기록 유무나 미동의 여부를 단정할 수 없습니다.</p>'}${content.length>7?`<details><summary>이전 ${content.length-7}일 식단 보기</summary>${content.slice(7).join('')}</details>`:''}`;
   }
   function monthlyOverview(logs=[],diets=[],poses=[],metrics=[],profile={}) {
     const months=new Map();
@@ -116,6 +128,6 @@
     const reports=cleanReports(rows,ownerId);
     return `<section class="mi-reports"><h4>공유된 체성분 검사표 ${reports.length}장</h4><p class="trainer-note">회원이 검사표별 서버 저장·트레이너 공유를 별도로 허용한 사진만 표시합니다. 자동 분석하지 않습니다.</p><div class="mi-report-grid">${reports.map(row=>`<details><summary>${esc(row.date)} · ${esc(row.name)}</summary><img src="${row.image}" alt="${esc(row.date)} 체성분 검사표" loading="lazy"></details>`).join('')||'<p class="trainer-empty">별도로 공유된 검사표가 없습니다.</p>'}</div></section>`;
   }
-  root.PacefitMemberInsights={esc,num,fmt,day,validDate,sets,totals,calories,nutrition,foodKey,cleanMetrics,cleanReports,cloudBodyFields,workoutSummary,workoutLogs,dietMarkup,monthlyOverview,historyMarkup,reportsMarkup};
+  root.PacefitMemberInsights={esc,num,fmt,day,validDate,sets,totals,calories,nutrition,foodKey,cleanMetrics,appendMetric,cleanReports,cloudBodyFields,workoutSummary,workoutLogs,dietMarkup,monthlyOverview,historyMarkup,reportsMarkup};
   if(typeof module!=='undefined')module.exports=root.PacefitMemberInsights;
 })(typeof window==='undefined'?globalThis:window);

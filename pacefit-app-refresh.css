@@ -328,3 +328,19 @@ body .plan-portion-summary li{display:flex;justify-content:space-between;align-i
 body .plan-portion-summary strong{white-space:nowrap;font-size:16px;color:#173e33}
 body .plan-portion-summary p,body .plan-food-source{font-size:12px;line-height:1.65;color:#436455;margin:10px 0 0;overflow-wrap:anywhere}
 body .plan-day-total{font-size:14px;font-weight:700;color:#1f5141;padding:12px 0;border-bottom:1px solid #b7cabd;line-height:1.6}
+
+body .plan-macros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px;font-size:11px;font-weight:500;color:#416454}
+body .plan-macros span{padding:8px;background:#e0eae2;border-radius:10px;min-width:0}
+body .plan-macros strong{display:block;font-size:13px;margin-top:4px;white-space:normal;overflow-wrap:anywhere;color:#1d4c3d}
+body .plan-day-total>small{display:block;font-size:12px;font-weight:400;line-height:1.6;margin-top:10px}
+body .nutrition-activity-settings{padding:16px 0;margin-bottom:12px;border-bottom:1px solid #b3cbbd}
+body .nutrition-activity-settings p{font-size:12px;line-height:1.65;color:#436352}
+body #nutritionApplyActivity{min-height:46px;border:1px solid #234f40;border-radius:13px;padding:10px 16px;background:#d9fa65;color:#173e33;font:700 14px system-ui;box-shadow:0 3px 0 #87a752}
+
+body #nutritionQuickMetrics{margin:18px 0;padding:14px;border:1px solid #b4cbbc;border-radius:16px;background:#e0eae2}
+body #nutritionQuickMetrics>summary{font-weight:700;font-size:14px;padding:4px 0;color:#204e3d;cursor:pointer}
+body #nutritionMetricForm{display:grid;gap:12px;margin-top:16px}
+body .nutrition-metric-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+body #nutritionMetricForm button,body .diet-metrics-open{min-height:44px;border:1px solid #668e78;border-radius:12px;background:#f0f6ee;color:#214d3e;padding:10px 12px;font:inherit;font-size:13px;box-shadow:0 2px 0 #a3b8aa}
+body #nutritionMetricHistory .mi-history{font-size:12px;line-height:1.7;margin-top:12px}
+body #nutritionMetricHistory .mi-history-list>div{display:flex;flex-wrap:wrap;gap:8px;padding:8px 0;border-bottom:1px solid #bfd0c3}

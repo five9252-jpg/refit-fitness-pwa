@@ -24,9 +24,9 @@
   function updateStatus() {
     const goal = document.querySelector('#nutritionGoal');
     const goalNames = {maintain:'유지', gain:'증량', loss:'감량'};
-    const kcal = document.querySelector('#nutritionTargetCards')?.textContent.match(/[\d,]+\s*kcal/);
+    const kcal = document.querySelector('#nutritionTargetCards .nutrition-target-card b')?.textContent.match(/[\d,]+\s*kcal/);
     const target = descriptions.get(document.querySelector('.nutrition-targets'));
-    if (target) target.textContent = [goalNames[goal?.value] || '목표', kcal?.[0]].filter(Boolean).join(' · ');
+    if (target) target.textContent = kcal ? [goalNames[goal?.value] || '목표', kcal[0]].join(' · ') : '목표 미설정';
     const week = descriptions.get(document.querySelector('#weeklyDietPlan'));
     if (week) week.textContent = document.querySelector('#dietPlanWeek')?.value || '7일 계획';
   }

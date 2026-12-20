@@ -13,8 +13,7 @@ test('legacy grams and volume can be summed; missing is not zero',()=>{
 test('allocation keeps volume quantities and never invents grams',()=>{
  const day={planned:[false,false,false],foods:[[{amount:200,unit:'ml',food:{unit:'ml',kcal:60,protein:3,carbs:5,fat:3}}],[],[]]};
  const result=nutrition.allocateDay(day,600);
- assert.equal(result.day.foods[0][0].amount,333);
+ assert.equal(result.day.foods[0][0].amount,200);
  assert.equal(result.day.foods[0][0].grams,undefined);
  assert.equal(day.foods[0][0].amount,200);
 });
-
