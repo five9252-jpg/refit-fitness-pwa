@@ -344,3 +344,22 @@ body .nutrition-metric-grid{display:grid;grid-template-columns:repeat(2,minmax(0
 body #nutritionMetricForm button,body .diet-metrics-open{min-height:44px;border:1px solid #668e78;border-radius:12px;background:#f0f6ee;color:#214d3e;padding:10px 12px;font:inherit;font-size:13px;box-shadow:0 2px 0 #a3b8aa}
 body #nutritionMetricHistory .mi-history{font-size:12px;line-height:1.7;margin-top:12px}
 body #nutritionMetricHistory .mi-history-list>div{display:flex;flex-wrap:wrap;gap:8px;padding:8px 0;border-bottom:1px solid #bfd0c3}
+
+/* Only the editable goal/experience/frequency block. */
+#profileBackdrop .pf-profile-choices{padding:18px;margin:16px 0 22px;border-radius:22px;background:#e4ede1;color:#183f35;box-shadow:0 8px 24px #123c3512}
+#profileBackdrop .pf-profile-choices>header h3{margin:0 0 5px;font-size:19px;color:#183f35;letter-spacing:-.03em}
+#profileBackdrop .pf-profile-choices>header p{font-size:13px;margin:0 0 17px;color:#4c6556;line-height:1.6}
+#profileBackdrop .pf-profile-source{display:none!important}
+#profileBackdrop .pf-profile-choice-group{padding:0;margin:20px 0 0;border:0;min-width:0}
+#profileBackdrop .pf-profile-choice-group legend{padding:0;margin:0 0 10px;font-size:15px;font-weight:800;color:#183f35}
+#profileBackdrop .pf-profile-choice-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#profileBackdrop .pf-profile-choice{position:relative;display:flex;align-items:center;justify-content:center;min-height:48px;width:100%;padding:11px 12px;border:1px solid #b9cebb;border-radius:13px;background:#f8f9f1;color:#244c3d;font:inherit;font-size:14px;font-weight:750;line-height:1.45;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-align:center;box-shadow:none;cursor:pointer}
+#profileBackdrop .pf-profile-choice[aria-pressed=true]{background:#d4e992;color:#173d2f;border:2px solid #477448;padding:10px 11px;box-shadow:0 3px 8px #254b2c16}
+#profileBackdrop .pf-profile-choice[aria-pressed=true]::after{content:'✓';margin-left:7px;font-weight:900;flex-shrink:0}
+#profileBackdrop .pf-profile-choice:focus-visible{outline:3px solid #2f7c62;outline-offset:3px}
+#profileBackdrop .pf-profile-frequency .pf-profile-choice-options{grid-template-columns:repeat(3,minmax(0,1fr))}
+#profileBackdrop .pf-profile-choices>.field{margin:13px 0 0}
+#profileBackdrop .pf-profile-choices>.field input{font-size:16px;background:#fafbf5;color:#173d2f}
+@media(max-width:360px){#profileBackdrop .pf-profile-choices{padding:14px}#profileBackdrop .pf-profile-choice{font-size:13px;padding:10px 8px}#profileBackdrop .pf-profile-choice[aria-pressed=true]{padding:9px 7px}}
+
+#profileBackdrop .pf-profile-choices > [hidden]{display:none!important}

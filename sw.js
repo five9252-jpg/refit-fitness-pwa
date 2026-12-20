@@ -1,4 +1,4 @@
-const CACHE_NAME = 'refit-shell-v218-diet-framework-20261220';
+const CACHE_NAME = 'refit-shell-v219-profile-choices-20261220';
 const SHELL_ASSETS = [
   './pacefit-app-refresh.css?v=20261219-2',
   './pacefit-app-refresh.js?v=20261219-2',

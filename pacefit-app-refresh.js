@@ -153,3 +153,40 @@
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
+
+/* Profile choices: preserve existing values, validation and save handlers. */
+(() => {
+ 'use strict';
+ if(typeof document==='undefined')return;
+ function initProfileChoices(){
+  const backdrop=document.getElementById('profileBackdrop'),name=document.getElementById('profileName');
+  if(!backdrop||!name||document.getElementById('pfProfileChoices'))return;
+  const core=document.createElement('section');core.id='pfProfileChoices';core.className='pf-profile-choices';
+  const header=document.createElement('header');header.innerHTML='<h3>운동 목표·경험</h3><p>내게 맞는 항목을 골라주세요. 나중에 바꿀 수 있어요.</p>';core.append(header);
+  const nameLabel=name.closest('label');nameLabel.before(core);core.append(nameLabel);
+  const syncs=[];
+  for(const [id,title,otherId] of [['profileGoalInput','운동 목표','goalOtherWrap'],['profileExperience','운동 경험','experienceOtherWrap'],['profileDays','주간 운동 목표',null]]){
+   const select=document.getElementById(id);if(!select)continue;
+   const source=select.closest('label');source.classList.add('pf-profile-source');select.classList.add('pf-native-select');core.append(source);
+   const group=document.createElement('fieldset');group.className='pf-profile-choice-group'+(id==='profileDays'?' pf-profile-frequency':'');
+   const legend=document.createElement('legend');legend.textContent=title;group.append(legend);
+   const choices=document.createElement('div');choices.className='pf-profile-choice-options';group.append(choices);
+   const pairs=[...select.options].filter(o=>!o.hidden&&!o.disabled).map(option=>{
+    const button=document.createElement('button');button.type='button';button.className='pf-profile-choice';button.textContent=option.textContent;
+    button.dataset.value=option.value;button.setAttribute('aria-pressed','false');choices.append(button);
+    button.addEventListener('click',()=>{select.value=option.value;select.dispatchEvent(new Event('input',{bubbles:true}));select.dispatchEvent(new Event('change',{bubbles:true}));sync();});
+    return {button,option};
+   });
+   function sync(){for(const {button,option} of pairs){const pressed=String(select.value===option.value);if(button.getAttribute('aria-pressed')!==pressed)button.setAttribute('aria-pressed',pressed);}const other=otherId&&document.getElementById(otherId);if(other)other.hidden=select.value!=='기타';}
+   select.addEventListener('change',sync);syncs.push(sync);core.append(group);
+   const other=otherId&&document.getElementById(otherId);if(other)core.append(other);
+   sync();
+  }
+  const syncAll=()=>syncs.forEach(fn=>fn());
+  new MutationObserver(syncAll).observe(backdrop,{attributes:true,attributeFilter:['class']});
+  // openProfile populates native controls synchronously; class mutation syncs
+  // the visual choices after hydration without writing any profile data.
+  window.addEventListener('refit:session-ended',syncAll);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initProfileChoices);else initProfileChoices();
+})();
