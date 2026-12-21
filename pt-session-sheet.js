@@ -149,7 +149,7 @@
   d.addEventListener('cancel',e=>{if(busy)e.preventDefault();});refresh();return true;
  };
  root.PacefitShowWorkoutSummary=logId=>{if(!root.RefitAccountBridge?.getState()?.logs?.some(l=>l.id===logId))return false;api.personal(logId);return true;};
- function buttons(){document.querySelectorAll('#logList .log-item[data-log-id]').forEach(card=>{if(card.querySelector('[data-personal-report]'))return;const button=document.createElement('button');button.type='button';button.className='wr-open-report';button.dataset.personalReport=card.dataset.logId;button.textContent='운동 리포트 · 확인 서명';button.onclick=e=>{e.stopPropagation();api.personal(button.dataset.personalReport);};card.append(button);});}
+ function buttons(){document.querySelectorAll('#logList .log-item[data-log-id]').forEach(card=>{if(!card.dataset.logId||card.querySelector('[data-personal-report]'))return;const button=document.createElement('button');button.type='button';button.className='wr-open-report';button.dataset.personalReport=card.dataset.logId;button.textContent='운동 리포트 · 확인 서명';button.onclick=e=>{e.stopPropagation();api.personal(button.dataset.personalReport);};card.append(button);});}
  const list=document.getElementById('logList');if(list){new MutationObserver(buttons).observe(list,{childList:true,subtree:true});buttons();}
 })(typeof window==='undefined'?globalThis:window);
 
