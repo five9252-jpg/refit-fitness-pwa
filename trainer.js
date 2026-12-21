@@ -919,7 +919,13 @@ window.PacefitCollectLessonWorkout=form=>{
   return entries.map(entry=>{
     const name=String(entry.querySelector('[name=exercise_name]').value||'').trim(),note=String(entry.querySelector('[name=exercise_note]').value||'').trim(),sameWeight=entry.querySelector('[data-same-weight]').checked;
     const rows=[...entry.querySelectorAll('.class-set-row')].map(row=>({weight:row.querySelector('[name=set_weight]').value,reps:row.querySelector('[name=set_reps]').value}));
-    const sets=rows.filter((set,index)=>!(set.weight===''&&set.reps==='')&&!(sameWeight&&index===rows.length-1&&set.reps===''&&set.weight===rows[0]?.weight));
+    const sets=rows.filter((set,index)=>{
+      if(set.weight===''&&set.reps==='')return false;
+      // A trailing carry-forward weight is the next-set placeholder, not a performed set.
+      const previous=rows[index-1];
+      if(index===rows.length-1&&set.reps===''&&((sameWeight&&set.weight===rows[0]?.weight)||(previous?.reps!==''&&previous?.reps!=null&&set.weight===previous.weight)))return false;
+      return true;
+    });
     if(!name&&(sets.length||note))throw Error('입력한 세트의 운동 이름을 선택해주세요.');
     if(!name)return null;
     if(name.length>80||note.length>300||sets.length>30)throw Error('운동명·코멘트 길이와 세트 수를 확인해주세요.');

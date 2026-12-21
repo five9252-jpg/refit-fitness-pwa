@@ -4,6 +4,14 @@ function form(items){return{querySelectorAll:()=>items.map(item=>({querySelector
 test('all entered sets are collected with no completion controls; blank rows excluded',()=>{
  const result=window.PacefitCollectLessonWorkout(form([{name:'벤치프레스',sets:[['100','12'],['120','12'],['120','12'],['','']]}]));assert.equal(result[0].sets.length,3);assert.equal(result[0].sets[2].weight,120);
 });
+test('four performed sets save despite carried 22.5kg in next row and blank extra exercise',()=>{
+ const r=window.PacefitCollectLessonWorkout(form([{name:'하이로우',sets:[['22.5','12'],['22.5','12'],['22.5','12'],['22.5','12'],['22.5','']]},{name:'',sets:[['','']]}]));
+ assert.equal(r.length,1);assert.equal(r[0].sets.length,4);assert.equal(r[0].sets[3].weight,22.5);
+});
+test('different or solitary incomplete weights still require correction',()=>{
+ assert.throws(()=>window.PacefitCollectLessonWorkout(form([{name:'스쿼트',sets:[['40','12'],['50','']]}])),/모두 채워/);
+ assert.throws(()=>window.PacefitCollectLessonWorkout(form([{name:'스쿼트',sets:[['40','']]}])),/모두 채워/);
+});
 test('partial fields and unnamed entered exercises cannot silently disappear',()=>{
  assert.throws(()=>window.PacefitCollectLessonWorkout(form([{name:'스쿼트',sets:[['','12']]}])),/모두 채워/);
  assert.throws(()=>window.PacefitCollectLessonWorkout(form([{name:'',sets:[['40','12']]}])),/운동 이름/);
@@ -13,4 +21,3 @@ test('explicit zero bodyweight accepted; bad reps rejected; same-weight trailing
  assert.throws(()=>window.PacefitCollectLessonWorkout(form([{name:'풀업',sets:[['0','0']]}])),/모두 채워/);
  const r=window.PacefitCollectLessonWorkout(form([{name:'벤치프레스',same:true,sets:[['40','12'],['40','']]}]));assert.equal(r[0].sets.length,1);
 });
-
