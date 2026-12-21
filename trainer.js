@@ -520,6 +520,7 @@
           if(pendingMedia.length){renderMedia();save.disabled=false;showError('일지 내용은 저장했지만 첨부를 모두 저장하지 못했어요. 남은 첨부를 다시 시도해주세요.');return;}
           trainerScheduleView(selected,mode);
           if(row.session_type==='PT')window.PacefitPTSheet?.open({client:s.client,trainerId:s.user.id,memberId:row.member_id,session:row,memberName:memberName(row.member_id),guard:()=>sameSession(s),onComplete:()=>trainerScheduleView(selected,mode)});
+          else window.PacefitDirectClients?.showSaved({session:s,guard:()=>sameSession(s)},{name:memberName(row.member_id)},{lesson_date:seoulDay(new Date(row.session_at)),session_type:row.session_type,duration_minutes:row.duration_minutes,title:row.title,workout_items:workoutItems,summary:String(fields.get('lesson_summary')||'').trim(),next_steps:String(journal.next_steps??''),ink_pages:[]});
         }catch(error){save.disabled=false;showError(error?.message||'수업일지를 저장하지 못했어요.');}
       };
     };

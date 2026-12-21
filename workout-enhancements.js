@@ -290,3 +290,26 @@
     return true;
   };
 })();
+/* Manual workout saves use the same saved-record screen as the active workout. */
+(() => {
+ function install(){
+  const button=document.getElementById('saveManual');if(!button||button.dataset.savedFeedback||typeof button.onclick!=='function')return;button.dataset.savedFeedback='true';
+  const original=button.onclick;let busy=false;
+  button.onclick=async function(event){
+    if(busy)return;busy=true;button.disabled=true;
+    const before=new Set((window.RefitAccountBridge?.getState()?.logs||[]).map(log=>log.id));
+    const owner=window.RefitAccountSession?.user?.id||'local';
+    try{
+      await original.call(this,event);
+      if(owner!==(window.RefitAccountSession?.user?.id||'local'))return;
+      const saved=(window.RefitAccountBridge?.getState()?.logs||[]).find(log=>!before.has(log.id));
+      if(saved&&!document.getElementById('dialogBackdrop')?.classList.contains('open')){
+        if(!window.PacefitShowWorkoutSummary?.(saved.id))window.PacefitOpenWorkoutLog?.(saved.id);
+      }
+    }catch{window.toast?.('저장 처리에 실패했어요. 입력한 내용을 확인하고 다시 시도해주세요.');}
+    finally{busy=false;button.disabled=false;}
+  };
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();
+ window.addEventListener('load',install,{once:true});
+})();

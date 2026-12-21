@@ -344,17 +344,23 @@
     if (event.target.closest('.exercise')) captureDrafts();
   });
 
+  let savingWorkout=false;
   document.getElementById('saveWorkout').onclick = async () => {
+    if(savingWorkout)return;savingWorkout=true;
+    try {
     const part = window.getPlan().split, items = [];
     for (const row of document.querySelectorAll('#exerciseList .exercise')) {
       const ex = window.getCurrentRoutine(part).find(item => item.name === row.dataset.name);
       if (!ex) continue;
       const sets = [];
-      for (const set of row.querySelectorAll('.set-entry')) {
+      const setRows=[...row.querySelectorAll('.set-entry')];
+      for (const set of setRows) {
         const weightText = setValue(set), repsText = set.querySelector('[data-set-reps]').value.trim();
         if (!repsText) {
           const same = !!set.querySelector('[data-same-weight]')?.checked;
-          const untouched = !weightText || same || (set.dataset.setNumber === '1' && ex.equipment === '맨몸' && weightText === '0');
+          const previous=setRows[setRows.indexOf(set)-1];
+          const carryForward=set===setRows.at(-1)&&previous&&previous.querySelector('[data-set-reps]').value.trim()!==''&&weightText===setValue(previous);
+          const untouched = !weightText || same || carryForward || (set.dataset.setNumber === '1' && ex.equipment === '맨몸' && weightText === '0');
           if (untouched) continue;
           window.toast(`${ex.name}: ${set.dataset.setNumber}세트의 횟수를 입력해주세요.`);
           set.querySelector('[data-set-reps]').focus();
@@ -400,7 +406,7 @@
     window.renderPlan();
     if (photos.error) window.toast('운동 기록은 저장했지만 사진은 저장되지 않았어요.');
     window.dispatchEvent(new CustomEvent('pacefit:workout-saved', {detail:{logId:log.id}}));
-    if (!profile && !current.onboardingSkipped) window.openProfile();
+    } finally { savingWorkout=false; }
   };
 
   document.getElementById('homeFree').addEventListener('click', event => {
