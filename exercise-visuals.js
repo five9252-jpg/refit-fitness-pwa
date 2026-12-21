@@ -138,6 +138,13 @@
   if (Array.isArray(window.PACEFIT_LIBRARY)) {
     window.PACEFIT_LIBRARY.forEach(item => { if (!muscleInfo[item.name]) muscleInfo[item.name] = inferMuscles(item); });
   }
+  /* foundation movement art */
+  for(const item of window.PACEFIT_FOUNDATION||[]){
+    muscleInfo[item.name]={main:item.main,assist:item.assist,mobility:item.guideType==='mobility'};
+    const file='videos/pacefit-'+item.clip+'-poster.jpg';
+    exerciseFiles[item.name]=file;
+    if(typeof exerciseImages!=='undefined')exerciseImages[item.name]='./assets/exercises/'+file;
+  }
   window.PacefitMuscles = muscleInfo;
   const muscleStyle = document.createElement('style');
   muscleStyle.textContent = `
@@ -183,7 +190,7 @@
         const info = muscleInfo[row.dataset.name];
         const meta = row.querySelector('.exercise-meta');
         if (info && meta && !row.querySelector('.exercise-muscles')) {
-          meta.insertAdjacentHTML('afterend', `<div class="exercise-muscles"><span><b>주동근</b> ${info.main}</span><span><b>협력근</b> ${info.assist}</span></div>`);
+          meta.insertAdjacentHTML('afterend', `<div class="exercise-muscles"><span><b>${info.mobility?'가동범위':'주동근'}</b> ${info.main}</span><span><b>${info.mobility?'스트레칭 부위':'협력근'}</b> ${info.assist}</span></div>`);
         }
         if (exerciseAtlasCell[row.dataset.name]?.file) return;
         const tile = row.querySelector('.exercise-sketch-tile');
@@ -199,3 +206,4 @@
     renderPlan();
   }
 })();
+

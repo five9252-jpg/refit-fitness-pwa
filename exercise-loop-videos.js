@@ -1,6 +1,14 @@
 (() => {
   'use strict';
   const clips = {
+    '팔로프 프레스': 'foundation-pallof-press',
+    '밴드 사이드 워크': 'foundation-band-side-walk',
+    '어깨 월 슬라이드': 'foundation-shoulder-wall-slide',
+    '의자 앉았다 일어나기': 'foundation-chair-sit-to-stand',
+    '막대 힙 힌지': 'foundation-dowel-hip-hinge',
+    '앞꿈치 들기': 'foundation-toe-raise',
+    '발목 무릎-벽 가동성': 'foundation-knee-to-wall',
+    '한발 균형 서기': 'foundation-one-leg-stand',
     '풀업': 'pull-up',
     '친업': 'chin-up',
     '펜들레이 로우': 'pendlay-row',
@@ -225,8 +233,8 @@
     if (!id) return null;
     const video = document.createElement('video');
     video.className = className;
-    video.src = `./assets/exercises/videos/pacefit-${id}-loop.mp4?v=20261221-extra50`;
-    video.poster = `./assets/exercises/videos/pacefit-${id}-poster.jpg?v=20261221-extra50`;
+    video.src = `./assets/exercises/videos/pacefit-${id}-loop.mp4?v=20261221-foundation8`;
+    video.poster = `./assets/exercises/videos/pacefit-${id}-poster.jpg?v=20261221-foundation8`;
     video.muted = true;
     video.defaultMuted = true;
     video.loop = true;

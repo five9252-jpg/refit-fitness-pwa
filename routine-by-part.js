@@ -3,9 +3,10 @@
   const bridge = window.RefitAccountBridge;
   if (!bridge || typeof window.getPlan !== 'function' || typeof window.renderPlan !== 'function') return;
 
-  const bodyParts = ['가슴', '등', '어깨', '팔', '하체'];
+  const bodyParts = ['가슴', '등', '어깨', '팔', '하체', '복근'];
   const parts = [...bodyParts, '자유', '조합'];
   const defaults = {
+    복근: ['팔로프 프레스', '데드버그', '버드독'],
     가슴: ['체스트 프레스', '인클라인 덤벨 프레스', '덤벨 체스트 프레스'],
     등: ['랫 풀다운', '시티드 로우', '시티드 하이백 로우'],
     어깨: ['덤벨 숄더 프레스', '머신 레터럴 레이즈', '벤트오버 레터럴 레이즈'],
@@ -45,9 +46,25 @@
   ].forEach(ex => { if (!catalog.has(ex.name)) catalog.set(ex.name, ex); });
   (window.PACEFIT_LIBRARY || []).forEach(ex => {
     if (parts.includes(ex.category) && !catalog.has(ex.name)) {
-      catalog.set(ex.name, { name: ex.name, group: `${ex.category} · ${ex.equipment || '운동'}`, equipment: ex.equipment === '맨몸' ? '맨몸' : '', sets: 2, reps: 10 });
+      catalog.set(ex.name, { name: ex.name, group: `${ex.category} · ${ex.equipment || '운동'}`, equipment: ex.unweighted || ex.equipment === '맨몸' ? '맨몸' : '', sets: ex.sets || 2, reps: ex.reps || 10 });
     }
   });
+  /* foundation catalog bridge */
+  const oldCategory = window.exerciseCategory;
+  window.exerciseCategory = item => String(item?.group || '').includes('복근') ? '복근' : oldCategory(item);
+  const oldAddExercise = window.PacefitAddExercise;
+  window.PacefitAddExercise = name => {
+    const ex = catalog.get(name);
+    if (!ex) return oldAddExercise?.(name) || false;
+    const {split} = window.getPlan(), current = bridge.getState(), rows = window.getCurrentRoutine(split);
+    if (rows.some(x=>x.name===name)) { window.toast('이미 오늘 루틴에 들어 있는 운동이에요.'); return false; }
+    if (rows.length>=12) { window.toast('루틴은 최대 12종목까지 추가할 수 있어요.'); return false; }
+    captureDrafts();
+    const key=split==='조합'?`조합:${bodyParts.filter(p=>(current.routineChoice?.parts||[]).includes(p)).join('|')}`:split;
+    return window.commitState({...current,routineEdits:{...(current.routineEdits||{}),[key]:[ex,...rows].map(x=>({name:x.name,sets:x.sets,reps:x.reps}))}},'오늘 루틴에 운동을 추가했어요.');
+  };
+  const addExerciseButton=document.getElementById?.('addRoutineExercise');
+  if(addExerciseButton)addExerciseButton.onclick=()=>window.PacefitAddExercise(document.getElementById('addRoutineSelect').value);
   const state = () => bridge.getState();
   const escapeText = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const byDate = (a, b) => String(b.date).localeCompare(String(a.date)) || String(b.loggedAt || '').localeCompare(String(a.loggedAt || ''));
@@ -206,6 +223,8 @@
     section.innerHTML = `<div class="actual-heading">오늘 실제 운동 기록 · 세트별 입력</div><div class="set-entry-list">${sets.map((set, index) => setMarkup(index + 1, set.reps, set.weight, index > 0 && set.same)).join('')}</div><div class="set-actions"><button type="button" class="set-add">＋ ${sets.length + 1}세트 추가</button><span class="set-help">무게가 같으면 체크만 유지하세요.</span></div>`;
     const equipment = row.querySelector('[data-equipment]'), rir = row.querySelector('[data-rir]'), form = row.querySelector('[data-form]');
     if (saved) { if (equipment) equipment.value = saved.equipment; if (rir) rir.value = saved.rir; if (form) form.checked = saved.form; }
+    const foundation=(window.PACEFIT_FOUNDATION||[]).find(i=>i.name===ex.name);
+    if(foundation){const hint=document.createElement('p');hint.className='set-help pf-foundation-hint';hint.textContent=foundation.recordHint+' 외부 중량이 없으면 0kg으로 기록하세요. 밴드 저항은 kg으로 환산하지 않아요.';section.append(hint);}
     syncInherited(section);
     section.querySelector('.set-add').onclick = () => { addSet(section, ex.reps); captureDrafts(); };
   }
@@ -220,6 +239,8 @@
 
   window.renderPlan = function () {
     oldRenderPlan();
+    const selector=document.getElementById('addRoutineSelect'), names=new Set(window.getCurrentRoutine(window.getPlan().split).map(x=>x.name));
+    selector.innerHTML='<option value="">종목을 선택하세요</option>'+bodyParts.map(part=>'<optgroup label="'+part+'">'+[...catalog.values()].filter(x=>exercisePart(x)===part).map(x=>'<option value="'+escapeText(x.name)+'" '+(names.has(x.name)?'disabled':'')+'>'+escapeText(x.name)+(names.has(x.name)?' · 추가됨':'')+'</option>').join('')+'</optgroup>').join('');
     const { split, latest } = window.getPlan();
     const applied = state().trainerPlanApplied;
     const activeRoutine = window.getCurrentRoutine(split);
@@ -393,4 +414,3 @@
 
   window.persist();
 })();
-

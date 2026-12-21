@@ -1,7 +1,8 @@
 /* Exercise matching is shared by trainer autocomplete and personal exercise search. */
 ((root)=>{
   const normalize=value=>String(value??'').normalize('NFKC').toLocaleLowerCase('ko-KR').replace(/[^\p{L}\p{N}]/gu,'');
-  function score(name,query){const a=normalize(name),b=normalize(query);if(!b)return 1;if(b.length<2)return 0;if(a===b)return 1000;if(a.includes(b))return 800+(a.startsWith(b)?50:0)-Math.min(30,a.length-b.length);const grams=new Set(Array.from({length:Math.max(0,b.length-1)},(_,i)=>b.slice(i,i+2)));const pairs=[...grams].filter(g=>a.includes(g)).length;const overlap=[...new Set(b)].filter(c=>a.includes(c)).length;return overlap>=2&&overlap===new Set(b).size?650+pairs*2:pairs?400+pairs*10:overlap>=2?100+overlap:0;}
+  function rawScore(name,query){const a=normalize(name),b=normalize(query);if(!b)return 1;if(b.length<2)return 0;if(a===b)return 1000;if(a.includes(b))return 800+(a.startsWith(b)?50:0)-Math.min(30,a.length-b.length);const grams=new Set(Array.from({length:Math.max(0,b.length-1)},(_,i)=>b.slice(i,i+2)));const pairs=[...grams].filter(g=>a.includes(g)).length;const overlap=[...new Set(b)].filter(c=>a.includes(c)).length;return overlap>=2&&overlap===new Set(b).size?650+pairs*2:pairs?400+pairs*10:overlap>=2?100+overlap:0;}
+  function score(name,query){let value=rawScore(name,query);const n=normalize(name);for(const item of root.PACEFIT_FOUNDATION||[]){if(!n.startsWith(normalize(item.name)))continue;for(const alias of item.aliases||[])value=Math.max(value,Math.min(950,rawScore(alias,query)));}return value;}
   root.PacefitExerciseSearch={normalize,score,matches:(name,query)=>score(name,query)>0};
 })(typeof window==='undefined'?globalThis:window);
 /* Shared navigation, contextual tools and dismissible product guidance. */
@@ -10,6 +11,12 @@
   if(typeof document==='undefined')return;
   const imageMap={'journal.png':'schedule.png','profile.png':'member.png','workout-start.png':'settings.png','workout-log.png':'workout.png','nutrition.png':'nutrition.png','body-area.png':'body-area.png'};
   function prepare(root=document){
+    const manual=document.getElementById('manualExercise');
+    if(manual?.tagName==='SELECT'){
+      for(const i of window.PACEFIT_FOUNDATION||[])if(![...manual.options].some(o=>o.value===i.name)){const option=document.createElement('option');option.value=i.name;option.textContent=i.name;manual.append(option);}
+      if(!manual.dataset.foundationReady){manual.dataset.foundationReady='true';const hint=document.createElement('p');hint.className='photo-help pf-foundation-hint';hint.hidden=true;(manual.closest('label')||manual).after(hint);const update=()=>{const i=(window.PACEFIT_FOUNDATION||[]).find(x=>x.name===manual.value);hint.hidden=!i;hint.textContent=i?i.recordHint+' 외부 중량이 없으면 0kg으로 기록하세요.':'';const weight=document.getElementById('manualWeight');if(i&&weight&&!weight.value)weight.value='0';};manual.addEventListener('change',update);update();}
+    }
+
     root.querySelectorAll('img[src*="assets/ui-3d-web/"]').forEach(img=>{
       if(img.closest('[data-bottom-trainer=notices]')){img.src='./assets/ui-refresh/notice.png';return;}
       const name=img.getAttribute('src').split('/').pop().split('?')[0];
@@ -45,6 +52,8 @@
       if(input.dataset.exerciseSuggest)return;input.dataset.exerciseSuggest='true';input.removeAttribute('list');input.autocomplete='off';
       const panel=document.createElement('div');panel.className='pf-exercise-suggestions';panel.id='pfExerciseSuggest'+(++suggestId);panel.hidden=true;panel.setAttribute('aria-label','운동 검색 결과');
       const head=input.closest('.class-exercise-entry-head');(head||input).after(panel);input.setAttribute('aria-controls',panel.id);let shown=8;
+      const foundationRecordHint=()=>{let hint=panel.parentElement.querySelector('[data-foundation-for="'+panel.id+'"]');const item=(window.PACEFIT_FOUNDATION||[]).find(i=>i.name===input.value.trim());if(!item){hint?.remove();return;}if(!hint){hint=document.createElement('p');hint.className='class-entry-note';hint.dataset.foundationFor=panel.id;panel.after(hint);}hint.textContent=item.recordHint+' 밴드 등 외부 중량이 없으면 0kg으로 기록하세요.';};
+      input.addEventListener('input',foundationRecordHint);input.addEventListener('change',foundationRecordHint);foundationRecordHint();
       const hide=()=>{panel.hidden=true;};
       function choose(name){input.value=name;hide();input.dispatchEvent(new Event('input',{bubbles:true}));input.dispatchEvent(new Event('change',{bubbles:true}));hide();input.focus({preventScroll:true});input.blur();}
       function render(){const query=input.value.trim(),api=window.PacefitExerciseSearch;panel.replaceChildren();if(api.normalize(query).length<2){hide();return;}

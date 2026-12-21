@@ -1,0 +1,100 @@
+{
+  "date": "2026-12-21",
+  "status": "local-reviewed",
+  "completed": 0,
+  "catalogBefore": 409,
+  "catalogAfter": 417,
+  "uniqueVideoBefore": 202,
+  "uniqueVideoAfter": 210,
+  "remaining": 207,
+  "items": [
+    {
+      "id": "pf-001",
+      "name": "팔로프 프레스",
+      "clip": "foundation-pallof-press",
+      "status": "local-reviewed",
+      "visualReview": "passed",
+      "bytes": 153833,
+      "sha256": "2be33d5099f1fb74fd9b78fd02eed5ba45a2a09552e84932e9f1f4114d4e77a4",
+      "sourceLocal": "assets/exercises/videos/pacefit-foundation-pallof-press-sprite.png",
+      "sourceSha256": "ba8faf4ec7aaee6148605fcddaed9916a54a5c2679405711fd774349741c4d98"
+    },
+    {
+      "id": "pf-002",
+      "name": "밴드 사이드 워크",
+      "clip": "foundation-band-side-walk",
+      "status": "local-reviewed",
+      "visualReview": "passed",
+      "bytes": 193728,
+      "sha256": "7ce37ac790a0ab1dc8c26c1dd3f591cd08cb3a62b49c0d8f5856bdebbb49b993",
+      "sourceLocal": "assets/exercises/videos/pacefit-foundation-band-side-walk-sprite.png",
+      "sourceSha256": "ca82a54e0764e7dc167c21de4d47dd160d037906e6e64ed9f3bf8fc8790557a7"
+    },
+    {
+      "id": "pf-003",
+      "name": "어깨 월 슬라이드",
+      "clip": "foundation-shoulder-wall-slide",
+      "status": "local-reviewed",
+      "visualReview": "passed",
+      "bytes": 185130,
+      "sha256": "e3b97a2a01db270b6d78e68ee70d16ba384f167b408d2cec5c3f6e253bb64e8e",
+      "sourceLocal": "assets/exercises/videos/pacefit-foundation-shoulder-wall-slide-sprite.png",
+      "sourceSha256": "2f53f8a4d2068cb2b8a2fb0a5d8e25a174b15a28ffcc178c4f1959319ccbc226"
+    },
+    {
+      "id": "pf-004",
+      "name": "의자 앉았다 일어나기",
+      "clip": "foundation-chair-sit-to-stand",
+      "status": "local-reviewed",
+      "visualReview": "passed",
+      "bytes": 197043,
+      "sha256": "24a37d7d3a775685e7c6794dc1923f8bdfd21b54cceb4f94481df9edf3e6d8ee",
+      "sourceLocal": "assets/exercises/videos/pacefit-foundation-chair-sit-to-stand-sprite.png",
+      "sourceSha256": "5bbe646a4feff01541bea5de9a402fcd8af207efc90bee804f6e4ac009df3f22"
+    },
+    {
+      "id": "pf-005",
+      "name": "막대 힙 힌지",
+      "clip": "foundation-dowel-hip-hinge",
+      "status": "local-reviewed",
+      "visualReview": "passed",
+      "bytes": 171146,
+      "sha256": "4dc88abf066625dde93aefd7d9d61b4ac43970122d5adf32dd7efff94d8a39bf",
+      "sourceLocal": "assets/exercises/videos/pacefit-foundation-dowel-hip-hinge-sprite.png",
+      "sourceSha256": "685e7703f9c533107ec6ab1b666f671395e4282a9b8f2741b7087322429a19bf"
+    },
+    {
+      "id": "pf-006",
+      "name": "앞꿈치 들기",
+      "clip": "foundation-toe-raise",
+      "status": "local-reviewed",
+      "visualReview": "passed",
+      "bytes": 102444,
+      "sha256": "05152e1d77073bf93e5cf53291abcdde989ccde2b45316dbd1da35db8f318c25",
+      "sourceLocal": "assets/exercises/videos/pacefit-foundation-toe-raise-sprite.png",
+      "sourceSha256": "21f7fbecb2f0f47c43fc6ebf7070f9e5b5180398846b19ee02aab8e22140b106"
+    },
+    {
+      "id": "pf-007",
+      "name": "발목 무릎-벽 가동성",
+      "clip": "foundation-knee-to-wall",
+      "status": "local-reviewed",
+      "visualReview": "passed",
+      "bytes": 245200,
+      "sha256": "6e199a07ecc27fe78e405d5822f3f9ad7c3f0ac3c930eac5ee6e85cf022ac28e",
+      "sourceLocal": "assets/exercises/videos/pacefit-foundation-knee-to-wall-sprite.png",
+      "sourceSha256": "13ebb35b015afcad2e0a3b6f1f596a4aeb566669152c3bd87971b611f6e3e04c"
+    },
+    {
+      "id": "pf-008",
+      "name": "한발 균형 서기",
+      "clip": "foundation-one-leg-stand",
+      "status": "local-reviewed",
+      "visualReview": "passed",
+      "bytes": 161483,
+      "sha256": "020190fb5487203a4cb586ecd8489d8cffd776a62c67511a8cc506209a01e0af",
+      "sourceLocal": "assets/exercises/videos/pacefit-foundation-one-leg-stand-sprite.png",
+      "sourceSha256": "8b4d734ea60b1a2e445158f9197bd023664b7081267a55ea1387c3b2bb2e0c7a"
+    }
+  ]
+}

@@ -6,7 +6,7 @@
   const localISO = date => `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
   const parseISO = value => new Date(`${value}T12:00:00`);
   const today = localISO(new Date());
-  const categories = ['전체','가슴','등','어깨','팔','하체'];
+  const categories = ['전체','가슴','등','어깨','팔','하체','복근'];
   let chosenCategory = '전체';
   let selectedDate = today;
   let shownMonth = new Date().getMonth();

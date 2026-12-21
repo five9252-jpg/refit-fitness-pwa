@@ -13,7 +13,7 @@
   const muscleText = (item) => window.PacefitMuscles?.[item.name] || null;
   const muscleMarkup = (item) => {
     const muscles = muscleText(item);
-    return muscles ? `<span class="library-muscles"><b>주동근</b> ${esc(muscles.main)} <i>·</i> <b>협력근</b> ${esc(muscles.assist)}</span>` : '';
+    return muscles ? `<span class="library-muscles"><b>${item.guideType==='mobility'?'가동범위':'주동근'}</b> ${esc(muscles.main)} <i>·</i> <b>${item.guideType==='mobility'?'스트레칭 부위':'협력근'}</b> ${esc(muscles.assist)}</span>` : '';
   };
   const categories = ['전체', ...new Set(items.map(item => item.category).filter(Boolean))];
   let category = '전체';
@@ -70,11 +70,11 @@
     const body = document.getElementById('exerciseDialogBody');
     if (!backdrop || !title || !body) return;
     title.textContent = item.name;
-    const source = /^https:\/\/burnfit\.io\//.test(item.sourceUrl || '') ? item.sourceUrl : 'https://burnfit.io/라이브러리/';
-    const review = item.reviewStatus === 'individual-draft' ? '개별 설명 초안 · 전문가 검증 전' : '운동군별 공통 안내 초안 · 종목별 자세 검증 전';
-    const canAdd = ['가슴', '등', '어깨', '팔', '하체'].includes(item.category);
+    const source = /^https:\/\/(?:burnfit\.io|elitefts\.com|www\.youtube\.com|www\.locala\.org\.uk|www\.nhs\.uk|www\.nhsinform\.scot|www\.opalreturntowork\.nhs\.uk)\//.test(item.sourceUrl || '') ? item.sourceUrl : 'https://burnfit.io/라이브러리/';
+    const review = item.catalogOrigin === 'pacefit-foundation' ? '동작 자료를 참고한 페이스핏 안내 · 개인별 처방은 아니에요' : item.reviewStatus === 'individual-draft' ? '개별 설명 초안 · 전문가 검증 전' : '운동군별 공통 안내 초안 · 종목별 자세 검증 전';
+    const canAdd = ['가슴', '등', '어깨', '팔', '하체', '복근'].includes(item.category);
     const isRepresentative = isAreaArt(item);
-    body.innerHTML = `<div class="library-detail-visual">${visual(item, true)}</div>${muscleMarkup(item)}<p class="library-detail-meta">${review}</p><div class="library-detail-grid"><section><h3>준비 자세</h3><p>${esc(item.setup || '장비와 위치를 확인하고 편안한 시작 자세를 잡으세요.')}</p></section><section><h3>운동 중</h3><p>${esc(item.movement || '동작을 천천히 수행하고 가능한 범위에서 돌아오세요.')}</p></section><section><h3>주의할 점</h3><p>${esc(item.caution || '통증이 있거나 움직임이 불안정하면 중단하고 전문가에게 확인하세요.')}</p></section></div><p class="library-detail-meta">${imagePath(item) ? (isRepresentative ? '부위 안내 그림 · 해당 운동 동작을 재현한 그림은 아닙니다' : '페이스핏 운동 그림') : '부위 안내 그림'} · ${esc(item.category)}${item.equipment ? ' · ' + esc(item.equipment) : ''}</p>${canAdd ? '<button class="library-add" id="libraryAddToRoutine" type="button">오늘 루틴에 추가</button>' : ''}<a class="source-link" href="${esc(source)}" target="_blank" rel="noopener noreferrer">운동명 참고: 번핏 공개 라이브러리</a>`;
+    body.innerHTML = `<div class="library-detail-visual">${visual(item, true)}</div>${muscleMarkup(item)}<p class="library-detail-meta">${review}</p><div class="library-detail-grid"><section><h3>준비 자세</h3><p>${esc(item.setup || '장비와 위치를 확인하고 편안한 시작 자세를 잡으세요.')}</p></section><section><h3>운동 중</h3><p>${esc(item.movement || '동작을 천천히 수행하고 가능한 범위에서 돌아오세요.')}</p></section><section><h3>주의할 점</h3><p>${esc(item.caution || '통증이 있거나 움직임이 불안정하면 중단하고 전문가에게 확인하세요.')}</p></section></div><p class="library-detail-meta">${imagePath(item) ? (isRepresentative ? '부위 안내 그림 · 해당 운동 동작을 재현한 그림은 아닙니다' : '페이스핏 운동 그림') : '부위 안내 그림'} · ${esc(item.category)}${item.equipment ? ' · ' + esc(item.equipment) : ''}</p>${item.recordHint ? '<p class="library-detail-meta">'+esc(item.recordHint)+'</p>' : ''}${canAdd ? '<button class="library-add" id="libraryAddToRoutine" type="button">오늘 루틴에 추가</button>' : ''}<a class="source-link" href="${esc(source)}" target="_blank" rel="noopener noreferrer">${esc(item.sourceLabel || '운동명 참고: 번핏 공개 라이브러리')}</a>`;
     if (canAdd) document.getElementById('libraryAddToRoutine').addEventListener('click', () => {
       if (!window.PacefitAddExercise?.(item.name)) return;
       backdrop.classList.remove('open');
@@ -107,5 +107,8 @@
     const item = items.find(row => row.id === button.dataset.libraryId);
     if (item) showDetail(item);
   });
+  const sourceNote=document.querySelector('.library-source');if(sourceNote&&window.PACEFIT_FOUNDATION?.length)sourceNote.innerHTML='기존 운동명 목록: <a href="https://burnfit.io/라이브러리/" target="_blank" rel="noopener noreferrer">번핏 공개 라이브러리</a>. 페이스핏 기초운동 '+window.PACEFIT_FOUNDATION.length+'종목은 각 상세 화면의 동작 자료를 참고했습니다. 안내와 그림은 페이스핏에서 제작했어요.';
+  /* foundation detail routing */
+  document.addEventListener('click',event=>{const button=event.target.closest('[data-exercise-detail]');if(!button)return;const item=items.find(i=>i.name===button.dataset.exerciseDetail&&i.catalogOrigin==='pacefit-foundation');if(item){event.preventDefault();event.stopImmediatePropagation();showDetail(item);}},true);
   render();
 })();
