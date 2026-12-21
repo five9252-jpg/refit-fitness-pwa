@@ -1,4 +1,4 @@
-const CACHE_NAME = 'refit-shell-v232-coaching20-20261221';
+const CACHE_NAME = 'refit-shell-v233-coaching-routes-20261221';
 const SHELL_ASSETS = [
   './exercise-coaching.css?v=20261221-1',
   './assets/exercises/pacefit-barbell-back-squat-v2.jpg',
@@ -222,6 +222,8 @@ self.addEventListener('notificationclick', (event) => {
     return self.clients.openWindow(url);
   })());
 });
+
+
 
 
 
