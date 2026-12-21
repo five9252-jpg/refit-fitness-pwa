@@ -1,4 +1,4 @@
-const CACHE_NAME = 'refit-shell-v221-workout-reports-20261221';
+const CACHE_NAME = 'refit-shell-v222-loops50-20261221';
 const SHELL_ASSETS = [
   './pacefit-app-refresh.css?v=20261219-2',
   './pacefit-app-refresh.js?v=20261219-2',
@@ -198,7 +198,6 @@ self.addEventListener('notificationclick', (event) => {
     return self.clients.openWindow(url);
   })());
 });
-
 
 
 

@@ -1,6 +1,56 @@
 (() => {
   'use strict';
   const clips = {
+    '풀업': 'pull-up',
+    '친업': 'chin-up',
+    '펜들레이 로우': 'pendlay-row',
+    '인버티드 로우': 'inverted-row',
+    '시티드 로우 머신': 'seated-row-machine',
+    '시티드 케이블 로우': 'seated-cable-row',
+    '랫풀다운': 'lat-pulldown',
+    '하이퍼 익스텐션': 'roman-chair-back-extension',
+    '티바 로우 머신': 't-bar-row-machine',
+    '패러럴그립 랫풀다운': 'parallel-grip-lat-pulldown',
+    '언더그립 랫풀다운': 'underhand-lat-pulldown',
+    '스미스머신 로우': 'smith-bent-over-row',
+    '케이블 암 풀다운': 'straight-arm-cable-pulldown',
+    '어시스트 풀업 머신': 'assisted-pull-up',
+    '언더그립 바벨 로우': 'underhand-barbell-row',
+    '원암 케이블 풀다운': 'single-arm-cable-pulldown',
+    '하이 로우 머신': 'high-row-machine',
+    '원암 시티드 케이블 로우': 'single-arm-seated-cable-row',
+    '체스트 서포티드 티바 로우': 'chest-supported-t-bar-row',
+    '풀오버 머신': 'pullover-machine',
+    '피스톨 박스 스쿼트': 'pistol-box-squat',
+    '케틀벨 스모 데드리프트': 'kb-sumo-deadlift',
+    '원레그 컬': 'single-leg-lying-curl',
+    '원레그 프레스': 'single-leg-sled-press',
+    '시티드 원레그 컬': 'single-leg-seated-curl',
+    '케이블 킥백': 'cable-glute-kickback',
+    '케이블 풀 스루': 'cable-pull-through',
+    '스미스머신 카프 레이즈': 'smith-calf-raise',
+    '덤벨 스탠딩 카프 레이즈': 'db-standing-calf-raise',
+    '케틀벨 백워드 런지': 'kb-reverse-lunge',
+    '스미스머신 불가리안 스플릿 스쿼트': 'smith-bulgarian-split-squat',
+    '덤벨 프론트 스쿼트': 'db-front-squat',
+    '덤벨 워킹 런지': 'db-walking-lunge',
+    '케이블 프론트 레이즈': 'cable-front-raise',
+    '숄더 탭': 'plank-shoulder-tap',
+    'Y 레이즈': 'prone-y-raise',
+    '케이블 인터널 로테이션': 'cable-internal-rotation',
+    '케이블 익스터널 로테이션': 'cable-external-rotation',
+    '랜드마인 프레스': 'landmine-press',
+    '원암 랜드마인 프레스': 'single-arm-landmine-press',
+    '딥스': 'parallel-bar-dip',
+    '로우 풀리 케이블 플라이': 'low-cable-fly',
+    '어시스트 딥스 머신': 'assisted-dip',
+    '리버스 바벨 리스트 컬': 'reverse-barbell-wrist-curl',
+    '트라이셉 익스텐션 머신': 'triceps-extension-machine',
+    '덤벨 스파이더 컬': 'db-spider-curl',
+    '45도 사이드 벤드': 'roman-chair-side-bend',
+    '케이블 사이드 벤드': 'cable-side-bend',
+    '사이드 크런치': 'side-crunch',
+    '케이블 트위스트': 'standing-cable-twist',
     '레그 프레스': 'leg-press',
     '레그 컬': 'lying-leg-curl',
     '레그 익스텐션': 'leg-extension-machine',
@@ -175,8 +225,8 @@
     if (!id) return null;
     const video = document.createElement('video');
     video.className = className;
-    video.src = `./assets/exercises/videos/pacefit-${id}-loop.mp4?v=20261220-extra50`;
-    video.poster = `./assets/exercises/videos/pacefit-${id}-poster.jpg?v=20261220-extra50`;
+    video.src = `./assets/exercises/videos/pacefit-${id}-loop.mp4?v=20261221-extra50`;
+    video.poster = `./assets/exercises/videos/pacefit-${id}-poster.jpg?v=20261221-extra50`;
     video.muted = true;
     video.defaultMuted = true;
     video.loop = true;
