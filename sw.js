@@ -1,4 +1,4 @@
-const CACHE_NAME = 'refit-shell-v236-coaching-highlight-20261221';
+const CACHE_NAME = 'refit-shell-v238-action-coach-voice-20261221';
 const SHELL_ASSETS = [
   './sprout-context.css?v=20261221-1',
   './sprout-context.js?v=20261221-1',

@@ -10,7 +10,19 @@
   'use strict';
   if(typeof document==='undefined')return;
   const imageMap={'journal.png':'schedule.png','profile.png':'member.png','workout-start.png':'settings.png','workout-log.png':'workout.png','nutrition.png':'nutrition.png','body-area.png':'body-area.png'};
+  // Only fixed product copy at named locations. Never traverse saved notes or member content.
+  const staticCopy=[
+    ['#welcomeTitle + p','오늘도 내 페이스로 시작해볼까요?','오늘 할 운동부터 골라요.'],
+    ['#homeTitle','무엇을 할까요?','오늘 할 일을 골라요'],
+    ['.home-intro > p','원하는 항목을 선택해 시작하세요.','운동을 시작하거나, 지난 기록을 확인해요.'],
+    ['#libraryTitle + p','운동을 찾고, 주동근·협력근을 확인해요. 자세와 주의점은 상세 화면에서 볼 수 있어요.','배울 운동부터 찾아요. 운동을 누르면 자세와 주의점을 확인해요.'],
+    ['#demoNoteText','아직 운동 기록이 없어요. 직접 기록을 시작하거나 샘플 화면을 살펴보세요.','첫 기록은 한 종목부터. 직접 남기거나 샘플 화면을 먼저 살펴봐요.'],
+    ['#demoNoteText','아직 운동 기록이 없어요. 오늘 첫 운동을 기록해보세요.','첫 기록은 한 종목부터 남겨요.'],
+    ['#dialogBackdrop .dialog > p','운동한 내용을 간단히 남겨두면 다음 추천에 참고할 수 있어요.','오늘 한 운동부터 골라요. 무게와 횟수를 남겨요.']
+  ];
+  function applyStaticCopy(){for(const [selector,before,after] of staticCopy)for(const node of document.querySelectorAll(selector)){if(!node.children.length&&node.textContent.trim()===before)node.textContent=after;}}
   function prepare(root=document){
+    applyStaticCopy();
     const manual=document.getElementById('manualExercise');
     if(manual?.tagName==='SELECT'){
       for(const i of window.PACEFIT_FOUNDATION||[])if(![...manual.options].some(o=>o.value===i.name)){const option=document.createElement('option');option.value=i.name;option.textContent=i.name;manual.append(option);}
@@ -37,7 +49,7 @@
   function foldLongCopy(root=document){
     const items=[...(root.matches?.('p')?[root]:[]),...root.querySelectorAll('p')];
     for(const p of items){
-      if(p.closest('.pf-copy-fold,.pf-product-tip,summary,label,[role=alert],[role=status],.trainer-error,.ps-error,.account-error,.pose-disclaimer,.diet-consent,.trainer-permission-choice,.dc-check,.ot-consent')||p.querySelector('button,input,a,textarea')||p.hidden)continue;
+      if(p.closest('.pf-copy-fold,.pf-product-tip,.pf-coaching,summary,label,[role=alert],[role=status],.trainer-error,.ps-error,.account-error,.pose-disclaimer,.diet-consent,.trainer-permission-choice,.dc-check,.ot-consent')||p.querySelector('button,input,a,textarea')||p.hidden)continue;
       const text=p.textContent.trim(),style=getComputedStyle(p),height=p.getBoundingClientRect().height,line=parseFloat(style.lineHeight)||parseFloat(style.fontSize)*1.6;
       if(text.length<60||height<line*2.9||/동의|개인정보|전송|권한|통증|의료|주의|삭제|저장하지 못|오류/.test(text))continue;
       const fold=document.createElement('details');fold.className='pf-copy-fold';
@@ -83,7 +95,7 @@
     nav.addEventListener('click',e=>{const b=e.target.closest('[data-diet-panel]');if(b)select(b.dataset.dietPanel);});
     nav.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const list=[...nav.querySelectorAll('button')],i=list.indexOf(document.activeElement),next=e.key==='Home'?0:e.key==='End'?list.length-1:(i+(e.key==='ArrowRight'?1:-1)+list.length)%list.length;select(list[next].dataset.dietPanel);list[next].focus();});select('today');
     page.querySelector('.diet-header .eyebrow')?.remove();
-    const intro=page.querySelector('.diet-header p');if(intro)intro.textContent='먹은 식사를 골라 간편하게 기록하세요.';
+    const intro=page.querySelector('.diet-header p');if(intro)intro.textContent='먹은 끼니부터 골라요. 음식과 분량을 남겨요.';
     const icon=document.createElement('img');icon.src='./assets/ui-refresh/nutrition.png';icon.alt='';icon.className='pf-page-mark';header.prepend(icon);
   }
   // Keep one task in view; move existing forms so their validation and handlers remain intact.
@@ -125,7 +137,7 @@
       const card=[...content.children].find(el=>el.classList.contains('trainer-card')&&el.querySelector('#scheduleJumpDate'));
       if(card){const fold=document.createElement('details');fold.className='pf-workspace-timetable';fold.innerHTML='<summary><span>시간표 · 일정 관리</span><small>날짜별 조회와 수업 추가</small></summary>';card.before(fold);fold.append(card);const form=content.querySelector('#classScheduleForm')?.closest('details');if(form)fold.append(form);
         const add=document.createElement('button');add.type='button';add.className='trainer-primary pf-today-add';add.textContent='+ 수업 추가';today.append(add);add.onclick=()=>{fold.open=true;if(form)form.open=true;form?.scrollIntoView({block:'start',behavior:'smooth'});};
-        const empty=today.querySelector('.trainer-empty');if(empty)empty.textContent='오늘 예정된 수업이 없어요. 새 수업을 추가해보세요.';
+        const empty=today.querySelector('.trainer-empty');if(empty)empty.textContent='오늘 수업이 없어요. 수업 추가부터 시작하세요.';
       }
     }
     content.querySelectorAll('.tw-member').forEach(card=>{if(card.querySelector('.pf-member-avatar'))return;const name=card.querySelector('.tw-member-name');if(name){const icon=document.createElement('img');icon.className='pf-member-avatar';icon.src='./assets/ui-refresh/member.png';icon.alt='';name.prepend(icon);}});
@@ -152,7 +164,7 @@
     }
     document.addEventListener('click',event=>{const b=event.target.closest('#openPoseCheck');if(!b)return;const select=document.getElementById('poseExercise');if(select&&b.dataset.poseExercise){select.value=b.dataset.poseExercise;select.dispatchEvent(new Event('change',{bubbles:true}));}},true);
     if(body)new MutationObserver(detailTool).observe(body,{childList:true});
-    const overview=document.querySelector('.workout-overview');if(overview){const tip=document.createElement('p');tip.className='pf-workout-guide';tip.textContent='운동 목록을 확인하고 시작하세요. 무게와 횟수는 숫자를 눌러 입력하며, 운동 중에도 목록을 수정할 수 있어요.';overview.after(tip);}
+    const overview=document.querySelector('.workout-overview');if(overview){const tip=document.createElement('p');tip.className='pf-workout-guide';tip.textContent='할 운동부터 확인해요. 시작한 뒤 숫자를 눌러 무게와 횟수를 남겨요. 운동 목록은 중간에도 바꿔요.';overview.after(tip);}
     prepare();foldLongCopy();prepareExerciseInputs();unifyDiet();focusDiet();unifyTrainer();
     const observer=new MutationObserver(records=>{for(const r of records)for(const node of r.addedNodes)if(node.nodeType===1){if(node.matches('img[src*="assets/ui-3d-web/"]'))prepare(node.parentElement);else prepare(node);foldLongCopy(node);prepareExerciseInputs(node);}focusDiet();unifyTrainer();});
     observer.observe(document.body,{childList:true,subtree:true});
@@ -171,7 +183,7 @@
   const backdrop=document.getElementById('profileBackdrop'),name=document.getElementById('profileName');
   if(!backdrop||!name||document.getElementById('pfProfileChoices'))return;
   const core=document.createElement('section');core.id='pfProfileChoices';core.className='pf-profile-choices';
-  const header=document.createElement('header');header.innerHTML='<h3>운동 목표·경험</h3><p>내게 맞는 항목을 골라주세요. 나중에 바꿀 수 있어요.</p>';core.append(header);
+  const header=document.createElement('header');header.innerHTML='<h3>운동 목표·경험</h3><p>지금 내게 맞는 항목부터 골라요. 나중에 바꿔도 돼요.</p>';core.append(header);
   const nameLabel=name.closest('label');nameLabel.before(core);core.append(nameLabel);
   const syncs=[];
   for(const [id,title,otherId] of [['profileGoalInput','운동 목표','goalOtherWrap'],['profileExperience','운동 경험','experienceOtherWrap'],['profileDays','주간 운동 목표',null]]){

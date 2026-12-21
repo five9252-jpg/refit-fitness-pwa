@@ -20,13 +20,13 @@
   window.PacefitCoachingUI={render(item){
     const g=item?.coaching;if(!g)return null;if(!document.getElementById('pfCoachingStyle')){const style=document.createElement('link');style.id='pfCoachingStyle';style.rel='stylesheet';style.href='./exercise-coaching.css?v=20261221-highlight-1';document.head.append(style);}const host=coachingNode('div',null,'pf-coaching');
     const rich=(tag,text,cls)=>coachingText(tag,text,g.highlights,cls);
-    const quick=coachingNode('section',null,'pf-coaching-quick');quick.dataset.coachingSummary='';quick.append(coachingNode('h3','핵심 자세'));const cues=coachingNode('ol');for(const text of g.quick)cues.append(rich('li',text));quick.append(cues);host.append(quick);
-    const warning=coachingNode('section',null,'pf-coaching-warning');warning.append(coachingNode('h3','먼저 기억할 주의점'),coachingNode('p',g.warning));host.append(warning);
-    const more=coachingNode('details',null,'pf-coaching-more');more.dataset.coachingDetail='';more.append(coachingNode('summary','자세히 배우기 · 설정·동작·호흡·실수 교정'));host.append(more);
+    const quick=coachingNode('section',null,'pf-coaching-quick');quick.dataset.coachingSummary='';quick.append(coachingNode('h3','이렇게 움직여요'));const cues=coachingNode('ol');for(const text of g.quick)cues.append(rich('li',text));quick.append(cues);host.append(quick);
+    const warning=coachingNode('section',null,'pf-coaching-warning');warning.append(coachingNode('h3','이것만은 주의하세요'),coachingNode('p',g.warning));host.append(warning);
+    const more=coachingNode('details',null,'pf-coaching-more');more.dataset.coachingDetail='';more.append(coachingNode('summary','설정·호흡·실수 교정 펼치기'));host.append(more);
     const section=(title,texts,ordered=false)=>{const box=coachingNode('section',null,'pf-coaching-section');if(title==='멈추고 확인할 때')box.className+=' pf-coaching-stop';box.append(coachingNode('h3',title));if(Array.isArray(texts)){const list=coachingNode(ordered?'ol':'ul');for(const t of texts)list.append(rich('li',t));box.append(list);}else box.append(rich('p',texts));more.append(box);};
     section('운동 목적 · 주요 근육',g.main);section('이 안내의 기준',g.scope);section('기구 설정',g.setup,true);section('시작 자세',g.start);section('동작 순서',g.steps,true);section('호흡',g.breathing);section('속도와 조절',g.tempo);
-    const errors=coachingNode('section',null,'pf-coaching-section');errors.append(coachingNode('h3','흔한 실수 · 이렇게 고쳐요'));for(const mistake of g.mistakes){const entry=coachingNode('div',null,'pf-coaching-mistake');entry.append(coachingNode('strong',mistake.issue),coachingNode('p',mistake.fix));errors.append(entry);}more.append(errors);
-    section('어려울 때 조절',g.adjust);section('멈추고 확인할 때',g.stop);
+    const errors=coachingNode('section',null,'pf-coaching-section');errors.append(coachingNode('h3','이럴 땐 이렇게 바꿔요'));for(const mistake of g.mistakes){const entry=coachingNode('div',null,'pf-coaching-mistake');entry.append(coachingNode('strong',mistake.issue),coachingNode('p',mistake.fix));errors.append(entry);}more.append(errors);
+    section('어렵다면 이렇게 낮춰요',g.adjust);section('멈추고 확인할 때',g.stop);
     const sources=coachingNode('section',null,'pf-coaching-section pf-coaching-sources');sources.append(coachingNode('h3','참고 자료'));for(const source of g.sources){const url=coachingSource(source.url);if(!url)continue;const a=coachingNode('a',source.title);a.href=url;a.target='_blank';a.rel='noopener noreferrer';sources.append(a,coachingNode('small',source.scope));}sources.append(coachingNode('p','공개 기술 자료를 참고해 작성한 일반 안내 · '+g.checkedAt+' 확인. 개인의 통증·부상 상태를 평가하거나 처방한 내용은 아니에요.'));more.append(sources);
     return host;
   }};

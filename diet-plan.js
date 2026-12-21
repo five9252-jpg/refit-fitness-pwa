@@ -34,7 +34,7 @@
     let weekInput,daysRoot,generate,status;
     if(trainer){
       root.classList.add('weekly-diet-plan');
-      root.innerHTML='<h3>회원 주간 식단표</h3><p>직접 정한 식사는 유지하고 빈칸만 추천합니다.</p><div class="weekly-plan-controls"><input type="date" aria-label="식단표 시작 주"><button type="button">분량까지 추천</button></div><div class="diet-plan-days"></div><p class="diet-plan-help" role="status"></p>';
+      root.innerHTML='<h3>회원 주간 식단표</h3><p>먼저 정한 식사를 적어두세요. 빈칸은 추천으로 채워요.</p><div class="weekly-plan-controls"><input type="date" aria-label="식단표 시작 주"><button type="button">분량까지 추천</button></div><div class="diet-plan-days"></div><p class="diet-plan-help" role="status"></p>';
       weekInput=root.querySelector('input[type=date]');daysRoot=root.querySelector('.diet-plan-days');generate=root.querySelector('.weekly-plan-controls button');status=root.querySelector('[role=status]');
     }else{
       weekInput=root.querySelector('#dietPlanWeek');daysRoot=root.querySelector('#dietPlanDays');generate=root.querySelector('#dietPlanGenerate');status=root.querySelector('#dietPlanStatus');generate.textContent='분량까지 추천';
@@ -60,7 +60,7 @@
         if(canWrite){const adjust=document.createElement('button');adjust.type='button';adjust.dataset.planAllocate=String(i);adjust.textContent='기본 분량 범위에서 조절';article.append(adjust);}
         const sums=day.foods.map(items=>window.PacefitNutrition?.sumFoods(items));
         const known=sums.filter(s=>s?.kcal!=null),unknown=3-known.length,total=known.reduce((n,s)=>n+s.kcal,0);
-        const daily=document.createElement('div');daily.className='plan-day-total';daily.setAttribute('role','status');const daySum=window.PacefitNutrition?.sumDay(day),text=unknown?`분량 확인 ${known.length}/3끼 · 하루 총열량 미확인`:`3끼 계획 약 ${Math.round(total).toLocaleString()} kcal`+(target?` / 하루 참고 목표 ${target.kcal.toLocaleString()} kcal · ${Math.abs(Math.round(total-target.kcal))} kcal ${total>target.kcal?'초과':'미배정'}`:' · 목표 미설정');daily.innerHTML=esc(text)+macroLine(daySum)+(target?`<small>과일·유제품 등 간식 여유 약 ${Math.round(target.kcal*.1)} kcal를 따로 둡니다. 실제로 먹은 양은 합계에 추가 기록하세요.</small>`:'<small>목표·영양에서 생활 활동량을 적용하면 참고 목표를 계산할 수 있어요.</small>');article.querySelector('.diet-plan-meals').before(daily);
+        const daily=document.createElement('div');daily.className='plan-day-total';daily.setAttribute('role','status');const daySum=window.PacefitNutrition?.sumDay(day),text=unknown?`분량 확인 ${known.length}/3끼 · 하루 총열량 미확인`:`3끼 계획 약 ${Math.round(total).toLocaleString()} kcal`+(target?` / 하루 참고 목표 ${target.kcal.toLocaleString()} kcal · ${Math.abs(Math.round(total-target.kcal))} kcal ${total>target.kcal?'초과':'미배정'}`:' · 목표 미설정');daily.innerHTML=esc(text)+macroLine(daySum)+(target?`<small>과일·유제품 등 간식 여유 약 ${Math.round(target.kcal*.1)} kcal를 따로 둡니다. 실제로 먹은 양은 합계에 추가 기록하세요.</small>`:'<small>목표·영양에서 생활 활동량부터 골라요. 그다음 참고 목표를 확인해요.</small>');article.querySelector('.diet-plan-meals').before(daily);
       });
     }
     const key=week=>`pacefitWeeklyDietPlanV1:${owner()}:${week}`;
@@ -77,7 +77,7 @@
       const target=getTarget();
       const openDay=daysRoot.querySelector?.('.diet-plan-day[open]')?.dataset.dayIndex;
       daysRoot.innerHTML=plan.days.map((day,i)=>`<details class="diet-plan-day" data-day-index="${i}" ${openDay===String(i)?'open':''}><summary class="diet-plan-day-head"><strong>${day.name}요일 <small>${day.date.slice(5)}</small></strong><span class="diet-plan-day-preview">${labels.map((label,j)=>`${label} ${day.meals[j]||'미정'}`).map(esc).join(' · ')}</span><span class="diet-plan-day-chevron" aria-hidden="true"></span></summary><div class="diet-plan-meals">${labels.map((label,j)=>`<div class="diet-plan-meal"><label>${label}<input data-plan-meal="${i}:${j}" value="${esc(day.meals[j]||'')}" maxlength="120" placeholder="추천 또는 직접 입력" ${canWrite?'':'readonly'}></label><label class="diet-plan-fixed"><input type="checkbox" data-plan-fixed="${i}:${j}" ${day.planned[j]?'checked':''} ${canWrite?'':'disabled'}> 직접 정한 식사</label></div>`).join('')}</div></details>`).join('');
-      if(!trainer)status.textContent=target?`하루 참고 목표 ${target.kcal.toLocaleString()} kcal. 직접 정한 식사는 유지하고, 고정하지 않은 DB 분량은 목표에 맞춰 조절합니다. 하루 목표의 약10%는 간식 여유로 두고, 세 끼는 25·35·30%를 참고해 배분합니다. 분량을 모르는 고정 식사가 있으면 하루 합계를 확정하지 않습니다. 식품별 기본 범위 이상으로 억지로 늘리지 않습니다. 실제 섭취 기록과 계획은 별개입니다.`:'식단표는 참고 아이디어입니다. 실제 섭취량은 식단 기록에 남겨 주세요.';
+      if(!trainer)status.textContent=target?`하루 참고 목표 ${target.kcal.toLocaleString()} kcal. 직접 정한 식사는 유지하고, 고정하지 않은 DB 분량은 목표에 맞춰 조절합니다. 하루 목표의 약10%는 간식 여유로 두고, 세 끼는 25·35·30%를 참고해 배분합니다. 분량을 모르는 고정 식사가 있으면 하루 합계를 확정하지 않습니다. 식품별 기본 범위 이상으로 억지로 늘리지 않습니다. 실제 섭취 기록과 계획은 별개입니다.`:'계획은 참고하고, 실제 먹은 음식과 양은 식단 기록에 따로 남겨요.';
       addNutritionEditors();
       signalPlanUpdate();
     }

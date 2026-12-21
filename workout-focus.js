@@ -127,7 +127,7 @@
       return;
     }
     if (phase === 'saved') {
-      flow.innerHTML = '<p class="pf-flow-kicker">저장 완료</p><h3>오늘 운동 기록을 저장했어요.</h3><button type="button" class="pf-flow-primary" data-flow-record>운동 기록 보기</button>';
+      flow.innerHTML = '<p class="pf-flow-kicker">저장 완료</p><h3>오늘 기록을 저장했어요. 아래에서 확인해요.</h3><button type="button" class="pf-flow-primary" data-flow-record>운동 기록 보기</button>';
       return;
     }
     flow.innerHTML = `<p class="pf-flow-kicker">오늘 운동 마무리</p><h3>운동 강도는 어땠나요?</h3><div class="pf-effort-choices">${[['쉬웠어요','쉬움'],['적당했어요','적당함'],['힘들었어요','어려움'],['통증이 있었어요','통증']].map(([value,label]) => `<button type="button" data-focus-effort="${value}" aria-pressed="${value === selectedEffort}">${label}</button>`).join('')}</div><p>선택한 강도는 다음 운동 추천에 참고해요.</p><button type="button" class="pf-flow-primary" data-flow-save ${saving ? 'disabled' : ''}>${saving ? '저장 중…' : '운동 완료 · 오늘 기록 보기'}</button>`;
@@ -274,8 +274,8 @@
     if (!row || !set) return;
     const weight = set.querySelector('[data-set-weight]')?.value.trim();
     const reps = set.querySelector('[data-set-reps]')?.value.trim();
-    if (weight === '' || reps === '') { window.toast?.('무게와 횟수를 선택해주세요.'); return; }
-    if (completedSets.has(set)) { window.toast?.('완료한 세트입니다. 다음 세트를 확인해주세요.'); return; }
+    if (weight === '' || reps === '') { window.toast?.('먼저 무게와 횟수를 골라요.'); return; }
+    if (completedSets.has(set)) { window.toast?.('이미 완료한 세트예요. 다음 세트로 넘어가요.'); return; }
     completedSets.add(set);
     const entries = sets();
     if (setIndex + 1 < entries.length) { setIndex++; startRest(); return; }

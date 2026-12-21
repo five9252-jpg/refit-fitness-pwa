@@ -8,8 +8,8 @@
    const card=el('details',null,'exercise-card'),summary=el('summary'),name=el('span',item.name),content=el('div',null,'exercise-content'),media=el('div',null,'media');
    summary.append(el('span',String(i+1).padStart(2,'0'),'num'),name);name.append(el('small',[item.category,item.equipment].filter(Boolean).join(' · ')));card.append(summary,content);content.append(media);
    const clip=item.coaching?.hideLoop?null:window.PacefitExerciseLoopClips?.[item.name];let started=false;
-   if(!clip)media.append(el('p',item.coaching?.mediaNote||'이 운동은 영상이 아직 없어요. 아래 자세 안내를 확인해주세요.'));
-   card.addEventListener('toggle',()=>{if(!card.open){media.querySelector('video')?.pause();return;}if(started||!clip)return;started=true;const video=el('video');video.controls=true;video.loop=true;video.muted=true;video.playsInline=true;video.preload='none';video.setAttribute('aria-label',item.name+' 두 자세 참고 영상');video.src='./assets/exercises/videos/pacefit-'+clip+'-loop.mp4';video.poster='./assets/exercises/videos/pacefit-'+clip+'-poster.jpg';video.addEventListener('error',()=>{media.replaceChildren(el('p','영상을 불러오지 못했어요. 아래 자세 안내를 확인해주세요.'));},{once:true});media.append(video,el('p','두 자세를 번갈아 보여주는 참고 영상이에요. 재생 버튼을 눌러 확인하세요.'));});
+   if(!clip)media.append(el('p',item.coaching?.mediaNote||'영상은 준비 중이에요. 아래 동작부터 확인해요.'));
+   card.addEventListener('toggle',()=>{if(!card.open){media.querySelector('video')?.pause();return;}if(started||!clip)return;started=true;const video=el('video');video.controls=true;video.loop=true;video.muted=true;video.playsInline=true;video.preload='none';video.setAttribute('aria-label',item.name+' 두 자세 참고 영상');video.src='./assets/exercises/videos/pacefit-'+clip+'-loop.mp4';video.poster='./assets/exercises/videos/pacefit-'+clip+'-poster.jpg';video.addEventListener('error',()=>{media.replaceChildren(el('p','영상을 불러오지 못했어요. 아래 자세를 먼저 확인하세요.'));},{once:true});media.append(video,el('p','재생을 눌러 두 자세를 비교해요. 두 자세가 번갈아 나오는 참고 영상이에요.'));});
    if(item.coaching&&window.PacefitCoachingUI){content.append(window.PacefitCoachingUI.render(item));}else{
    const step=(label,text,cls='')=>{const section=el('section',null,'step '+cls);section.append(el('h3',label),el('p',text));content.append(section);};
    step('01 · 준비 자세',item.setup||'장비와 시작 자세를 트레이너에게 확인해주세요.');step('02 · 움직임',item.movement||'트레이너에게 배운 범위에서 천천히 움직여요.');step('주의할 점',item.caution||'통증이 있거나 움직임이 불안정하면 멈추고 트레이너에게 확인하세요.','caution');
@@ -22,4 +22,3 @@
  }
  window.addEventListener('hashchange',render);render();
 })();
-
