@@ -1,0 +1,66 @@
+[
+  {
+    "clip": "foundation-pallof-press",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/153833",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "foundation-band-side-walk",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/193728",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "foundation-shoulder-wall-slide",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/185130",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "foundation-chair-sit-to-stand",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/197043",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "foundation-dowel-hip-hinge",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/171146",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "foundation-toe-raise",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/102444",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "foundation-knee-to-wall",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/245200",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "foundation-one-leg-stand",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/161483",
+    "bytes": 128,
+    "ok": true
+  }
+]
