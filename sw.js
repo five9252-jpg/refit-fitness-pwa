@@ -1,5 +1,7 @@
-const CACHE_NAME = 'refit-shell-v233-coaching-routes-20261221';
+const CACHE_NAME = 'refit-shell-v235-sprout-context-20261221';
 const SHELL_ASSETS = [
+  './sprout-context.css?v=20261221-1',
+  './sprout-context.js?v=20261221-1',
   './exercise-coaching.css?v=20261221-1',
   './assets/exercises/pacefit-barbell-back-squat-v2.jpg',
   './assets/exercises/pacefit-barbell-curl-v2.jpg',

@@ -346,13 +346,13 @@
       const request=cloudVersion===null?client.from('user_app_data').insert(row):client.from('user_app_data').update(row).eq('user_id',ownerId).eq('updated_at',cloudVersion);
       const {data:saved,error}=await request.select('updated_at').maybeSingle();
       if(accountEpoch!==epoch||currentUser?.id!==ownerId||cloudOwner!==ownerId)return;
-      if(error?.code==='23505'||(!error&&!saved)){pill.textContent='다른 기기 변경과 충돌 · 계정에서 서버 기록 확인';pendingSync=false;return;}
+      if(error?.code==='23505'||(!error&&!saved)){pill.textContent='다른 기기 변경과 충돌 · 계정에서 서버 기록 확인';pendingSync=false;globalThis.dispatchEvent?.(new CustomEvent('pacefit:save-failed',{detail:{scope:'conflict'}}));return;}
       if(error)throw error;
       cloudVersion=saved.updated_at;lastCloudUpdatedAt=Date.parse(cloudVersion);localDirty=editRevision!==revision;
       if(localDirty){pendingSync=true;return;}
-      pill.textContent=cloudExerciseConsent?'서버에 저장됨':'프로필만 서버 저장';
+      pill.textContent=cloudExerciseConsent?'서버에 저장됨':'프로필만 서버 저장';globalThis.dispatchEvent?.(new CustomEvent('pacefit:cloud-saved'));
     }
-    catch(error){if(accountEpoch!==epoch)return;pill.textContent='기기에 저장됨 · 서버 저장 실패';console.warn('Refit cloud sync failed',error);}
+    catch(error){if(accountEpoch!==epoch)return;pill.textContent='기기에 저장됨 · 서버 저장 실패';globalThis.dispatchEvent?.(new CustomEvent('pacefit:save-failed',{detail:{scope:'server'}}));console.warn('Refit cloud sync failed',error);}
     finally{syncBusy=false;if(pendingSync){pendingSync=false;scheduleSync();}}
   }
   async function loadCloudState() {
