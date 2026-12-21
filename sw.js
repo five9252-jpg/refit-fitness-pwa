@@ -1,5 +1,9 @@
-const CACHE_NAME = 'refit-shell-v238-action-coach-voice-20261221';
+const CACHE_NAME = 'refit-shell-v239-schedule-import-20261221';
 const SHELL_ASSETS = [
+  './schedule-import.css?v=20261221-1',
+  './schedule-import-core.js?v=20261221-1',
+  './schedule-import.js?v=20261221-1',
+  './schedule-import-worker.js?v=20261221-1',
   './sprout-context.css?v=20261221-1',
   './sprout-context.js?v=20261221-1',
   './exercise-coaching.css?v=20261221-highlight-1',
