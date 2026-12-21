@@ -102,7 +102,7 @@
       if (Array.isArray(edits)) return edits.map(row => {
         const original = catalog.get(row?.name);
         return original ? {...original,
-          sets:3,
+          sets:Number.isInteger(row.sets) && row.sets >= 1 && row.sets <= 30 ? row.sets : 3,
           reps:Number.isInteger(row.reps) && row.reps >= 1 && row.reps <= 100 ? row.reps : original.reps} : null;
       }).filter(Boolean).slice(0,12);
       return [...new Map(chosen.flatMap(value => window.getCurrentRoutine(value)).map(item => [item.name,item])).values()].slice(0,12);
@@ -123,7 +123,7 @@
       const original = catalog.get(row?.name);
       if (!original) return null;
       return {...original,
-        sets:3,
+        sets:Number.isInteger(row.sets) && row.sets >= 1 && row.sets <= 30 ? row.sets : 3,
         reps:Number.isInteger(row.reps) && row.reps >= 1 && row.reps <= 100 ? row.reps : original.reps};
     }).filter(Boolean).slice(0, 12);
     const recentNames = (state().logs || []).filter(log => logHasPart(log, part)).sort(byDate)
@@ -417,6 +417,41 @@
       document.getElementById('homeStart').click();
     }
   }, true);
+
+  // Explainable recommendation v1. Daily conditions stay in memory, outside synced health data.
+  const engine=window.PacefitRecommendation;
+  if(engine){
+    let conditions={minutes:40,light:false,equipment:['머신','덤벨','케이블','맨몸'],avoid:[]},lastPlan=null;
+    const baseRoutine=window.getCurrentRoutine,baseRender=window.renderPlan;
+    const keyFor=part=>part==='조합'?`조합:${bodyParts.filter(p=>(state().routineChoice?.parts||[]).includes(p)).join('|')}`:part;
+    const protectedFor=part=>part==='자유'||Array.isArray(state().routineEdits?.[keyFor(part)])||(state().trainerPlanApplied?.date===today()&&state().trainerPlanApplied?.bodyPart===part);
+    window.getCurrentRoutine=function(part){
+      const original=baseRoutine(part);if(!parts.includes(part)||part==='자유')return original;
+      const selected=part==='조합'?bodyParts.filter(p=>(state().routineChoice?.parts||[]).includes(p)):[part];
+      lastPlan=engine.plan({parts:selected,profile:state().profile||{},settings:conditions,catalog:[...catalog.values()],original,protectedPlan:protectedFor(part)});return lastPlan.items;
+    };
+    const panel=document.createElement('details');panel.className='pf-recommend-settings';panel.innerHTML='<summary>오늘 운동 조건 · 시간·장비·컨디션</summary><p>오늘 조건은 이 화면에서만 적용돼요. 계정 전환·새로고침 시 초기화돼요.</p><label>가능한 시간 <select data-rec-time aria-label="오늘 가능한 시간"><option value="20">20분</option><option value="40" selected>40분</option><option value="60">60분</option></select></label><label><input type="checkbox" data-rec-light>오늘은 가볍게</label><fieldset><legend>사용 가능한 장비 · 하나 이상</legend>'+['머신','덤벨','케이블','맨몸'].map(x=>`<label><input type="checkbox" data-rec-equipment="${x}" checked>${x}</label>`).join('')+'</fieldset><fieldset><legend>불편한 부위 · 관련 동작 추천 보류</legend>'+bodyParts.map(x=>`<label><input type="checkbox" data-rec-avoid="${x}">${x}</label>`).join('')+'</fieldset><button type="button" data-rec-apply>오늘 조건 적용</button><button type="button" data-rec-full>주간 횟수에 맞는 기본 구성 선택</button><p role="status" data-rec-status></p><p>시간은 종목 수 조절 기준이며 완료 시간 보장이 아니에요. 통증이 있으면 운동을 멈추고 확인해주세요.</p>';
+    partScreen.querySelector('.home-parts').append(panel);
+    panel.querySelector('[data-rec-apply]').onclick=()=>{const equipment=[...panel.querySelectorAll('[data-rec-equipment]:checked')].map(x=>x.dataset.recEquipment);if(!equipment.length){panel.querySelector('[data-rec-status]').textContent='장비를 하나 이상 선택해주세요.';return;}conditions={minutes:Number(panel.querySelector('[data-rec-time]').value),light:panel.querySelector('[data-rec-light]').checked,equipment,avoid:[...panel.querySelectorAll('[data-rec-avoid]:checked')].map(x=>x.dataset.recAvoid)};window.renderPlan();panel.querySelector('[data-rec-status]').textContent=window.PacefitRecommendationStatus().blocked?'불편한 부위가 있어 저장된 계획의 시작을 보류했어요. 트레이너에게 계획을 확인해주세요.':!window.getCurrentRoutine(window.getPlan().split).length?'현재 부위·장비·불편 조건에 맞는 검토된 후보가 없어요. 다른 부위를 선택하거나 트레이너에게 확인해주세요.':'오늘 추천에 조건을 적용했어요. 트레이너·직접 수정 계획은 자동 변경하지 않아요.';};
+    partScreen.querySelector('#startSelectedParts').addEventListener('click',()=>{if(document.getElementById('homeStart').disabled){panel.open=true;panel.querySelector('[data-rec-status]').textContent='이 조건에서는 운동 시작을 보류했어요. 불편한 부위·사용 장비와 저장된 계획을 확인해주세요.';window.toast('추천 조건을 확인해주세요.');}});
+    const reset=document.createElement('button');reset.type='button';reset.textContent='이 부위의 직접 수정 대신 기본 추천 사용';panel.append(reset);reset.onclick=()=>{const current=state(),part=window.getPlan().split;if(part==='자유'||(current.trainerPlanApplied?.date===today()&&current.trainerPlanApplied?.bodyPart===part)){panel.querySelector('[data-rec-status]').textContent='자유 운동·오늘 트레이너 계획은 유지해요.';return;}if([...document.querySelectorAll('#exerciseList [data-set-reps]')].some(x=>x.value.trim())){panel.querySelector('[data-rec-status]').textContent='작성한 세트가 있어 기본 추천으로 바꾸지 않았어요.';return;}const edits={...(current.routineEdits||{})};delete edits[keyFor(part)];window.commitState({...current,routineEdits:edits},'이 부위의 기본 추천을 적용했어요. 운동일지 기록은 유지돼요.');};
+    panel.querySelector('[data-rec-full]').onclick=()=>{const p=state().profile||{},chosen=(p.days||2)<=3?['가슴','등','하체','복근']:['가슴','등','어깨'];if(window.commitState({...state(),routineChoice:{date:today(),part:'조합',parts:chosen}},'기본 구성을 선택했어요.'))panel.querySelector('[data-rec-status]').textContent=(p.days||2)<=3?'주 1~3회: 전신 기본 구성을 선택했어요.':'주 4~5회: 상체 기본 구성을 선택했어요. 다른 날은 하체·복근을 선택하세요. 자동 주간 배정은 아니에요.';};
+    window.PacefitRecommendationStatus=()=>({reason:document.getElementById('basisText').textContent,reasons:window.getPlan().split==='자유'?['직접 구성한 자유 운동을 유지해요.']:(lastPlan?.reasons||[]),blocked:protectedFor(window.getPlan().split)&&conditions.avoid.length>0});
+    window.PacefitSwapExercise=name=>{const list=window.getCurrentRoutine(window.getPlan().split),ex=list.find(x=>x.name===name);if(ex&&!(state().trainerPlanApplied?.date===today()&&state().trainerPlanApplied?.bodyPart===window.getPlan().split))openSwap(ex,list);else window.toast('트레이너 지정 계획은 트레이너에게 교체를 요청해주세요.');};
+    function showNext(row){const box=row.querySelector('[data-recommendation]');if(!box)return;const equipment=row.querySelector('[data-equipment]')?.value.trim()||'';box.replaceChildren();const label=document.createElement('strong');label.textContent='지난 기록으로 보는 다음 목표';const note=document.createElement('p');note.textContent=engine.next(row.dataset.name,equipment,state().logs||[],Number(row.querySelector('[data-rec-step]')?.value)||0,window.getCurrentRoutine(window.getPlan().split).find(x=>x.name===row.dataset.name)?.sets);box.append(label,note);if(equipment){const wrap=document.createElement('label');wrap.textContent='이 장비의 실제 최소 증량 ';const step=document.createElement('select');step.setAttribute('aria-label',row.dataset.name+' 최소 증량');step.dataset.recStep='';for(const [v,t] of [[0,'미확인'],[.5,'0.5kg'],[1,'1kg'],[2.5,'2.5kg'],[5,'5kg']]){const o=document.createElement('option');o.value=v;o.textContent=t;step.append(o);}step.onchange=()=>{note.textContent=engine.next(row.dataset.name,equipment,state().logs||[],Number(step.value),window.getCurrentRoutine(window.getPlan().split).find(x=>x.name===row.dataset.name)?.sets);};wrap.append(step);box.append(wrap);}}
+    window.renderPlan=function(){baseRender();const {split}=window.getPlan(),routine=window.getCurrentRoutine(split),protectedPlan=protectedFor(split),basis=document.getElementById('basisText');if(split!=='자유'){basis.textContent=(lastPlan?.reasons||[]).join(' · ')+' 추천 수치와 후보 목록은 페이스핏의 보수적 시작 기준이며 AI 진단이 아니에요.';document.getElementById('planDesc').textContent=protectedPlan?'저장된 계획을 유지했어요. 오늘 조건과 맞는지 직접 확인해주세요.':`목표·경험과 오늘 조건으로 구성했어요. ${conditions.minutes}분은 종목 수 조절 기준이에요.`;if(!routine.length)document.getElementById('exerciseList').innerHTML='<p role="status">현재 장비·불편한 부위 조건에 맞는 검토된 후보가 없어요. 조건을 확인하거나 트레이너에게 문의해주세요.</p>';}
+      const blocked=protectedPlan&&conditions.avoid.length>0;document.getElementById('homeStart').disabled=blocked||(!routine.length&&split!=='자유');if(blocked)basis.textContent+=' 불편한 부위가 선택되어 저장 계획의 시작을 보류했어요. 트레이너에게 계획을 확인해주세요.';
+      document.querySelectorAll('#exerciseList .exercise').forEach(row=>{const ex=routine.find(x=>x.name===row.dataset.name);if(!ex)return;if(protectedPlan&&state().trainerPlanApplied?.date===today())return;showNext(row);const swap=document.createElement('button');swap.type='button';swap.textContent='비슷한 운동으로 교체';swap.onclick=()=>openSwap(ex,routine);row.querySelector('.exercise-info')?.append(swap);});
+    };
+    function openSwap(ex,routine){
+      if([...document.querySelectorAll('#exerciseList [data-set-reps]')].some(x=>x.value.trim())){window.toast('작성한 세트가 있어 교체를 보류했어요. 기록을 마친 뒤 다음 운동에서 교체해주세요.');return;}
+      const choices=engine.swaps(ex.name,[...catalog.values()],conditions,routine.map(x=>x.name)),d=document.createElement('dialog');d.className='pt-sheet-dialog';d.setAttribute('aria-label','운동 교체');const h=document.createElement('h3');h.textContent=ex.name+' 교체';const body=document.createElement('div');body.className='pt-sheet-body';body.innerHTML='<label>교체 이유 <select aria-label="교체 이유"><option>기구 사용 중</option><option>동작이 어려움</option><option>취향에 안 맞음</option></select></label><p>같은 동작 역할의 검토된 후보예요. 중량은 이전 종목에서 옮기지 않아요. 통증 때문이라면 동작을 중단하고 오늘 조건에서 불편한 부위를 선택해주세요.</p>';if(!choices.length){const p=document.createElement('p');p.textContent='현재 조건에서 같은 역할의 대체 후보가 없어요. 무리해서 다른 운동으로 바꾸지 말고 트레이너에게 확인해주세요.';body.append(p);}choices.forEach(choice=>{const b=document.createElement('button');b.type='button';b.textContent=choice.name;b.onclick=()=>{captureDrafts();const rows=routine.map(x=>x.name===ex.name?{...choice,sets:ex.sets,reps:ex.reps}:x),current=state();if(window.commitState({...current,routineEdits:{...(current.routineEdits||{}),[keyFor(window.getPlan().split)]:rows.map(x=>({name:x.name,sets:x.sets,reps:x.reps}))}},body.querySelector('select').value+' · 운동을 교체했어요. 새 운동 무게는 직접 확인해주세요.'))d.close();};body.append(b);});const close=document.createElement('button');close.textContent='닫기';close.onclick=()=>d.close();body.append(close);d.append(h,body);document.body.append(d);d.addEventListener('close',()=>d.remove(),{once:true});d.showModal();
+    }
+    document.getElementById('exerciseList').addEventListener('change',e=>{if(e.target.matches('[data-equipment]'))queueMicrotask(()=>showNext(e.target.closest('.exercise')));});
+    window.addEventListener('refit:session-ended',()=>{draft.clear();conditions={minutes:40,light:false,equipment:['머신','덤벨','케이블','맨몸'],avoid:[]};panel.querySelectorAll('input').forEach(x=>x.checked=x.hasAttribute('data-rec-equipment'));panel.querySelector('[data-rec-time]').value='40';panel.querySelector('[data-rec-status]').textContent='';document.querySelectorAll('dialog[aria-label="운동 교체"]').forEach(x=>x.close());});
+    window.addEventListener('refit:session-ready',()=>{draft.clear();conditions={minutes:40,light:false,equipment:['머신','덤벨','케이블','맨몸'],avoid:[]};panel.querySelectorAll('input').forEach(x=>x.checked=x.hasAttribute('data-rec-equipment'));panel.querySelector('[data-rec-time]').value='40';panel.querySelector('[data-rec-status]').textContent='';window.renderPlan();});
+    const css=document.createElement('style');css.textContent='.pf-recommend-settings{margin-top:16px;color:#214d40}.pf-recommend-settings label{display:inline-flex;align-items:center;gap:7px;margin:8px;font-size:14px}.pf-recommend-settings fieldset{border:1px solid #b6c8bd;border-radius:12px;margin:12px 0}.pf-recommend-settings select{max-width:100%}.pf-recommend-settings p{font-size:13px;line-height:1.6}.pf-recommend-settings button{margin:5px;padding:12px}.exercise-recommendation p{font-size:13px;line-height:1.7;overflow-wrap:anywhere}';document.head.append(css);
+  }
 
   window.persist();
 })();

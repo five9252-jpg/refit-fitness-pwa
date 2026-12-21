@@ -1,5 +1,6 @@
-const CACHE_NAME = 'refit-shell-v229-share-link-20261221';
+const CACHE_NAME = 'refit-shell-v230-recommendation-20261221';
 const SHELL_ASSETS = [
+  './recommendation-core.js?v=20261221-1',
   './pacefit-app-refresh.css?v=20261219-2',
   './pacefit-app-refresh.js?v=20261219-2',
   './assets/ui-refresh/schedule.png',
@@ -198,6 +199,7 @@ self.addEventListener('notificationclick', (event) => {
     return self.clients.openWindow(url);
   })());
 });
+
 
 
 

@@ -67,6 +67,7 @@
   controls.className = 'pf-focus-controls';
   controls.innerHTML = '<div class="pf-focus-roster" hidden></div><button type="button" class="pf-focus-start">목록 확정 · 운동 시작</button><div class="pf-focus-toolbar" hidden><div><small class="pf-focus-progress"></small><strong class="pf-focus-title"></strong></div><button type="button" class="pf-focus-end">목록 수정</button></div>';
   list.before(controls);
+  const reason=document.createElement('details');reason.className='pf-recommend-reason';reason.innerHTML='<summary>왜 이 운동 구성인가요?</summary><ul></ul>';controls.prepend(reason);
   const startButton = controls.querySelector('.pf-focus-start');
   const toolbar = controls.querySelector('.pf-focus-toolbar');
   const roster = controls.querySelector('.pf-focus-roster');
@@ -200,15 +201,19 @@
     }
     document.body.classList.toggle('pf-workout-focus', started);
     document.body.classList.toggle('pf-workout-session', begun && phase !== 'saved');
+    const rec=window.PacefitRecommendationStatus?.();reason.hidden=!rec;reason.querySelector('ul').replaceChildren(...(rec?.reasons||[]).map(text=>{const li=document.createElement('li');li.textContent=text;return li;}));startButton.disabled=!!rec?.blocked;
     startButton.textContent = begun ? '목록 확정 · 운동 이어하기' : '목록 확정 · 운동 시작';
     document.body.classList.toggle('pf-workout-review', !started && all.length > 0);
     startButton.hidden = started || !all.length;
     toolbar.hidden = !started;
     roster.hidden = started || !all.length;
-    if (!started && all.length) roster.innerHTML = `<p class="pf-review-title">오늘 운동 목록 <small>${all.length}개</small></p>${all.map((row, index) => { const media = row.querySelector('.exercise-sketch'); const src = media?.getAttribute('src'); return `<article class="pf-review-item">${src ? `<img class="pf-review-image" src="${escape(src)}" alt="${escape(row.dataset.name || '')} 자세 이미지">` : ''}<div class="pf-review-copy"><strong>${index + 1}. ${escape(row.dataset.name || '')}</strong><small>${escape(row.querySelector('.exercise-meta')?.textContent || '')}</small><div class="pf-review-actions"><button type="button" data-review-detail="${index}">자세 보기</button><button type="button" data-review-up="${index}" ${index === 0 ? 'disabled' : ''}>위로</button><button type="button" data-review-down="${index}" ${index === all.length - 1 ? 'disabled' : ''}>아래로</button><button type="button" data-review-remove="${index}">빼기</button></div></div></article>`; }).join('')}`;
+    if (!started && all.length) roster.innerHTML = `<p class="pf-review-title">오늘 운동 목록 <small>${all.length}개</small></p>${all.map((row, index) => { const media = row.querySelector('.exercise-sketch'); const src = media?.getAttribute('src'); return `<article class="pf-review-item">${src ? `<img class="pf-review-image" src="${escape(src)}" alt="${escape(row.dataset.name || '')} 자세 이미지">` : ''}<div class="pf-review-copy"><strong>${index + 1}. ${escape(row.dataset.name || '')}</strong><small>${escape(row.querySelector('.exercise-meta')?.textContent || '')}</small><div class="pf-review-actions"><button type="button" data-review-detail="${index}">자세 보기</button><button type="button" data-review-swap="${index}">비슷한 운동</button><button type="button" data-review-goal="${index}">지난 기록·다음 목표</button><button type="button" data-review-up="${index}" ${index === 0 ? 'disabled' : ''}>위로</button><button type="button" data-review-down="${index}" ${index === all.length - 1 ? 'disabled' : ''}>아래로</button><button type="button" data-review-remove="${index}">빼기</button></div></div></article>`; }).join('')}`;
     renderPhase();
   }
 
+  function openGoal(row){
+    const engine=window.PacefitRecommendation;if(!engine||!row)return;const d=document.createElement('dialog');d.className='pt-sheet-dialog';d.setAttribute('aria-label','지난 기록과 다음 목표');const body=document.createElement('div');body.className='pt-sheet-body';const h=document.createElement('h3');h.textContent=row.dataset.name;const label=document.createElement('label');label.textContent='같은 기구 기록을 구분할 이름 ';const input=document.createElement('input');input.setAttribute('aria-label','기구 이름');input.maxLength=80;input.value=row.querySelector('[data-equipment]')?.value||'';label.append(input);const unitLabel=document.createElement('label');unitLabel.textContent='이 장비의 실제 최소 증량 ';const unit=document.createElement('select');unit.setAttribute('aria-label','장비 최소 증량');[[0,'미확인'],[.5,'0.5kg'],[1,'1kg'],[2.5,'2.5kg'],[5,'5kg']].forEach(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;unit.append(o);});unitLabel.append(unit);const note=document.createElement('p');note.setAttribute('role','status');const updateGoal=()=>{note.textContent=engine.next(row.dataset.name,input.value.trim(),window.RefitAccountBridge.getState().logs||[],Number(unit.value),window.getCurrentRoutine(window.getPlan().split).find(x=>x.name===row.dataset.name)?.sets);};input.oninput=()=>{unit.value='0';updateGoal();};unit.onchange=updateGoal;const apply=document.createElement('button');apply.textContent='기구 이름 적용·닫기';apply.onclick=()=>{const field=row.querySelector('[data-equipment]');if(field){field.value=input.value.trim();field.dispatchEvent(new Event('change',{bubbles:true}));}d.close();};const cancel=document.createElement('button');cancel.textContent='닫기';cancel.onclick=()=>d.close();body.append(h,label,unitLabel,note,apply,cancel);d.append(body);document.body.append(d);const ended=()=>d.close();window.addEventListener('refit:session-ended',ended);d.addEventListener('close',()=>{window.removeEventListener('refit:session-ended',ended);d.remove();},{once:true});d.showModal();updateGoal();
+  }
   function openPicker(kind) {
     const set = currentSet();
     pickerInput = set?.querySelector(kind === 'weight' ? '[data-set-weight]' : '[data-set-reps]');
@@ -288,6 +293,9 @@
   }
 
   controls.addEventListener('click', event => {
+    const swap=event.target.closest('[data-review-swap]'),goal=event.target.closest('[data-review-goal]');
+    if(swap){window.PacefitSwapExercise?.(rows()[Number(swap.dataset.reviewSwap)]?.dataset.name);return;}
+    if(goal){openGoal(rows()[Number(goal.dataset.reviewGoal)]);return;}
     const detail = event.target.closest('[data-review-detail]');
     const remove = event.target.closest('[data-review-remove]');
     const moveUp = event.target.closest('[data-review-up]');
@@ -295,6 +303,7 @@
     if (detail) { rows()[Number(detail.dataset.reviewDetail)]?.querySelector('[data-exercise-detail], .exercise-detail-link')?.click(); return; }
     if (remove) { rows()[Number(remove.dataset.reviewRemove)]?.querySelector('.remove-routine-exercise')?.click(); requestAnimationFrame(update); return; }
     if (moveUp || moveDown) { const button = moveUp || moveDown; window.PacefitMoveExercise?.(rows()[Number(button.dataset.reviewUp ?? button.dataset.reviewDown)]?.dataset.name, moveUp ? -1 : 1); return; }
+    if (event.target.closest('.pf-focus-start')&&window.PacefitRecommendationStatus?.().blocked) return;
     if (event.target.closest('.pf-focus-start')) { started = true; if (!begun) { sessionStartedAt = Date.now(); sessionEndedAt = 0; accumulatedRestMs = 0; restStartedAt = 0; phase = 'set'; exerciseIndex = 0; setIndex = 0; completedSets = new WeakSet(); finishedExercises.clear(); } begun = true; update(); card.scrollIntoView({block: 'start', behavior: 'smooth'}); }
     else if (event.target.closest('.pf-focus-end')) { started = false; closePicker(); update(); card.scrollIntoView({block: 'start', behavior: 'smooth'}); }
   });
@@ -409,4 +418,3 @@
   };
   update();
 })();
-
