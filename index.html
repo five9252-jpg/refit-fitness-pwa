@@ -3,6 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="preload" href="./vendor/supabase.js" as="script">
+  <link rel="preload" href="./assets/mascot/sprout-loading.png" as="image">
+<style>#paceBoot{position:fixed;inset:0;z-index:4000;display:grid;place-content:center;justify-items:center;gap:12px;background:#e5ede8;color:#173e36;text-align:center;padding:24px;font-family:system-ui,sans-serif}#paceBoot img{width:112px;height:112px;object-fit:contain}#paceBoot p{margin:0;font-size:16px;line-height:1.6}#paceBoot button{padding:14px 24px;background:#174b43;color:white;border:0;border-radius:14px;font:inherit}#paceBoot button[hidden]{display:none}</style>
   <link rel="stylesheet" href="./pacefit-prototype.css?v=20261116-prototype-1">
   <script src="./record-period.js?v=20261121-detail-overview-1"></script>
   <meta name="theme-color" content="#023F46" />
@@ -11,7 +14,7 @@
   <script src="./backend-config.js?v=20261105-login-id-3"></script>
   <script>if(window.REFIT_CONFIG&&(window.REFIT_CONFIG.supabaseUrl||window.REFIT_CONFIG.supabasePublishableKey))document.documentElement.classList.add('refit-backend-on')</script>
   <link rel="manifest" href="./manifest.webmanifest" />
-  <link rel="icon" href="./assets/brand/facefit-logo-social.png" type="image/png" />
+  <link rel="icon" href="./assets/pwa/icon-192.png" type="image/png" />
   <link rel="apple-touch-icon" href="./assets/pwa/apple-touch-icon.png" />
   <link rel="stylesheet" href="./diet-journal.css?v=20261208-summary-tabs-1" />
   <title>페이스핏 — 한 세트부터, 내 페이스로</title>
@@ -149,8 +152,11 @@ body[data-view=journal] .progress-more summary{font-size:12px}
 <link rel="stylesheet" href="./ot-intake.css?v=20261216-ot-1"><script src="./ot-intake.js?v=20261216-ot-1" defer></script>
 </head>
 <body>
+<div id="paceBoot" role="status"><img src="./assets/mascot/sprout-loading.png" width="112" height="112" alt="새싹이"><p id="paceBootMessage">로딩 중이니 조금만 기다려주세요.</p><button hidden type="button" onclick="location.reload()">다시 시도</button></div>
+<script>window.paceBootTimer=setTimeout(function(){var b=document.getElementById("paceBoot");if(b){document.getElementById("paceBootMessage").textContent="연결이 지연되고 있어요. 다시 시도해주세요.";b.querySelector("button").hidden=false;}},15000)</script>
+<noscript><style>#paceBoot{display:none}</style>자바스크립트를 켠 뒤 새로고침해주세요.</noscript>
   <div class="app">
-    <header class="topbar"><div class="brand" aria-label="페이스핏 운동 메이트"><img class="brand-logo-web" src="./assets/brand/facefit-logo-web.png" alt="페이스핏" /><span class="brand-copy"><span class="brand-tagline">운동 메이트</span></span></div><div class="top-right"><button type="button" class="profile-edit" id="appBackButton" aria-label="이전 화면으로 돌아가기" hidden>← 뒤로</button><button type="button" class="profile-edit" id="journalNoticeButton" aria-label="새 일지 알림" aria-expanded="false">일지 <span id="journalNoticeCount" hidden>0</span></button><a class="profile-edit guide-open" href="./가이드-미리보기.html" aria-label="페이스핏 이용 가이드 열기">이용 가이드</a><div class="avatar">나</div></div><div class="account-status" aria-label="계정 및 저장 상태"><span class="local-pill" id="localPill">이 기기에 저장 중</span></div></header><div id="journalNoticeList" class="journal-notice-list" hidden></div>
+    <header class="topbar"><div class="brand" aria-label="페이스핏 운동 메이트"><img class="brand-logo-web" src="./assets/brand/facefit-logo-compact.png" alt="페이스핏" /><span class="brand-copy"><span class="brand-tagline">운동 메이트</span></span></div><div class="top-right"><button type="button" class="profile-edit" id="appBackButton" aria-label="이전 화면으로 돌아가기" hidden>← 뒤로</button><button type="button" class="profile-edit" id="journalNoticeButton" aria-label="새 일지 알림" aria-expanded="false">일지 <span id="journalNoticeCount" hidden>0</span></button><a class="profile-edit guide-open" href="./가이드-미리보기.html" aria-label="페이스핏 이용 가이드 열기">이용 가이드</a><div class="avatar">나</div></div><div class="account-status" aria-label="계정 및 저장 상태"><span class="local-pill" id="localPill">이 기기에 저장 중</span></div></header><div id="journalNoticeList" class="journal-notice-list" hidden></div>
     <section class="hello" aria-labelledby="welcomeTitle"><div class="welcome-copy"><div class="date" id="todayLabel"></div><h1 id="welcomeTitle">안녕하세요, <span id="profileGreeting">운동 메이트</span>님</h1><p>오늘도 내 페이스로 시작해볼까요?</p></div><div class="week" id="weekStrip"></div></section>
     <nav class="pace-nav" aria-label="주요 화면"><button type="button" data-view-target="home" aria-current="page">홈</button><button type="button" data-view-target="workout">운동</button><button type="button" data-view-target="diet">식단</button><button type="button" data-view-target="journal">기록</button><button type="button" data-view-target="library">운동 찾기</button></nav>
     <section class="diet-page" id="dietPage" aria-labelledby="dietTitle">
@@ -385,6 +391,7 @@ body[data-view=journal] .progress-more summary{font-size:12px}
 <script src="./nutrition-targets.js?v=20261216-food-volume-1" defer></script>
 <script src="./member-insights.js?v=20261207-clay-icons-1" defer></script>
 <script src="./profile-onboarding.js?v=20261203-transitions-1" defer></script>
+<script src="./startup.js?v=20261221-1" defer></script>
 <script src="./account.js?v=20261203-signup-flow-1" defer></script>
 <script src="./member-notifications.js?v=20261204-health-ui-1" defer></script>
 <script src="./body-records.js?v=20261116-prototype-1" defer></script>

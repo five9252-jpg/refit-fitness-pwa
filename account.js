@@ -41,7 +41,7 @@
   }
 
   const escapeHtml = value => String(value == null ? '' : value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-  const show = (root, html) => { root.innerHTML = html; root.hidden = false; };
+  const show = (root, html) => { root.innerHTML = html; root.hidden = false; window.PacefitStartup?.ready(); };
   function mountGate() {
     const gate = document.createElement('div'); gate.id = 'accountGate'; gate.className = 'account-gate'; gate.hidden = true;
     document.body.appendChild(gate); return gate;
@@ -86,6 +86,7 @@
   style.textContent += '.account-info{color:#23513b;background:#edf7ee;padding:10px;border-radius:10px;line-height:1.5}.account-help-links{gap:4px 12px;border-top:1px solid #e7ece7;padding-top:10px}.account-help-links .account-link{min-height:36px;padding:5px 0;font-size:12px;text-align:left}.account-help-links{border-top:0!important;padding-top:0!important}.account-help-links .account-link{border:0!important;box-shadow:none!important;background:transparent!important}.account-consent-hub details{margin:12px 0;padding:12px;border:1px solid #e1e9e4;border-radius:12px}.account-consent-hub summary{cursor:pointer;font-weight:800}.account-consent-hub p{font-size:12px;line-height:1.6;color:#53666d}.top-right .admin-open[hidden]{display:none}';
 
   function localMode() {
+    window.PacefitStartup?.ready();
     document.getElementById('localPill').textContent = '이 기기에 저장 중';
     accountButton.textContent = '저장 안내'; accountButton.onclick = () => mountLocalNotice();
     try { if (!JSON.parse(localStorage.getItem(localConsentKey) || 'null')?.acceptedAt) mountLocalNotice(); } catch { mountLocalNotice(); }
@@ -98,11 +99,16 @@
     gate.querySelector('#returnLocal').onclick = () => { document.documentElement.classList.remove('refit-backend-on'); gate.hidden = true; localMode(); window.dispatchEvent(new CustomEvent('refit:local-ready')); };
     return;
   }
+  const loadingGate=()=>show(gate,window.PacefitStartup.loading());
+  const readDeadline=(promise,ms=12000)=>window.PacefitStartup.deadline(promise,ms);
+  function connectionError(){show(gate,'<section class="account-panel"><h1>연결이 잠시 느려요</h1><p role="alert">인터넷 연결을 확인하고 다시 시도해주세요.</p><button type="button" class="save-manual" onclick="location.reload()">다시 시도</button></section>');}
   if (!window.supabase || !window.supabase.createClient) {
-    show(gate, '<section class="account-panel"><div class="eyebrow">계정 서버 연결</div><h1>서버 기능을 불러오는 중이에요</h1><p>서버 저장을 확인한 뒤 앱을 열겠습니다.</p></section>');
-    const sdk=document.createElement('script');sdk.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';sdk.onload=()=>startServer();sdk.onerror=()=>show(gate,'<section class="account-panel"><h1>계정 연결을 불러오지 못했어요</h1><p>인터넷 연결 후 새로고침해 주세요. 서버 저장이 확인되지 않아 앱을 열지 않았습니다.</p><button class="cancel" onclick="location.reload()">다시 시도</button></section>');document.head.appendChild(sdk);return;
+    loadingGate();const sdk=document.createElement('script');let settled=false;
+    const timer=setTimeout(()=>{if(settled)return;settled=true;sdk.remove();connectionError();},12000);
+    sdk.src='./vendor/supabase.js';sdk.onload=()=>{if(settled)return;settled=true;clearTimeout(timer);try{startServer();}catch{connectionError();}};
+    sdk.onerror=()=>{if(settled)return;settled=true;clearTimeout(timer);connectionError();};document.head.appendChild(sdk);return;
   }
-  startServer();
+  try{startServer();}catch{connectionError();}
   function startServer() {
   client = window.supabase.createClient(cfg.supabaseUrl, cfg.supabasePublishableKey, {auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:authStorage}});
   const pill = document.getElementById('localPill');
@@ -128,7 +134,7 @@
     adminButton.hidden = true;
     document.documentElement.classList.add('refit-backend-on');
     const notice=message?`<p class="${tone==='success'?'account-info':'account-error'}" role="${tone==='success'?'status':'alert'}">${escapeHtml(message)}</p>`:'';
-    show(gate, `<section class="account-panel" role="dialog" aria-modal="true" aria-labelledby="accountTitle"><div class="eyebrow">개인 운동 기록</div><h1 id="accountTitle">로그인</h1><p>아이디 또는 가입 이메일로 로그인하세요.</p>${notice}<div class="field"><label for="loginId">아이디 또는 이메일</label><input id="loginId" type="text" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="254" required></div><div class="field"><label for="accountPassword">비밀번호</label><input id="accountPassword" type="password" autocomplete="current-password" minlength="8" required></div><label class="account-remember"><input id="rememberLogin" type="checkbox" ${rememberLogin()?'checked':''}> 이 기기에서 자동 로그인</label><div class="account-actions"><button class="save-manual" id="signInButton">로그인</button><button class="cancel" id="signUpButton">새 계정 만들기</button></div><div class="account-actions account-help-links"><button class="account-link" id="findLoginId">아이디 찾기</button><button class="account-link" id="resetPassword">비밀번호 찾기</button><button class="account-link" id="resendEmailLink">인증 메일 다시 받기</button></div></section>`);
+    show(gate, `<section class="account-panel" role="dialog" aria-modal="true" aria-labelledby="accountTitle"><div class="pf-auth-brand"><img src="./assets/mascot/sprout-loading.png" width="48" height="48" alt="새싹이"><span>PACEFIT</span></div><h1 id="accountTitle">다시 만나 반가워요</h1><p>내 페이스의 운동을 이어가요.</p>${notice}<div class="field"><label for="loginId">아이디 또는 이메일</label><input id="loginId" type="text" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="254" required></div><div class="field"><label for="accountPassword">비밀번호</label><input id="accountPassword" type="password" autocomplete="current-password" minlength="8" required></div><label class="account-remember"><input id="rememberLogin" type="checkbox" ${rememberLogin()?'checked':''}> 이 기기에서 자동 로그인</label><div class="account-actions"><button class="save-manual" id="signInButton">로그인</button><button class="cancel" id="signUpButton">새 계정 만들기</button></div><div class="account-actions account-help-links"><button class="account-link" id="findLoginId">아이디 찾기</button><button class="account-link" id="resetPassword">비밀번호 찾기</button><button class="account-link" id="resendEmailLink">인증 메일 다시 받기</button></div></section>`);
     if(direction) gate.querySelector('.account-panel')?.classList.add('pf-signup-screen',`pf-step-${direction}`);
     gate.querySelector('#signInButton').onclick = async () => {
       const identifier=gate.querySelector('#loginId').value.trim().toLowerCase();
@@ -139,11 +145,11 @@
       const button=gate.querySelector('#signInButton');button.disabled=true;
       try {
         if(isEmail){
-          const {data,error}=await client.auth.signInWithPassword({email:identifier,password});
+          const {data,error}=await readDeadline(client.auth.signInWithPassword({email:identifier,password}));
           if(error) throw error;
           if(data.user) await finishSession(data.user);
         }else{
-          const {data,error}=await client.functions.invoke('username-login',{body:{username:identifier,password}});
+          const {data,error}=await readDeadline(client.functions.invoke('username-login',{body:{username:identifier,password}}));
           if(error||!data?.access_token||!data?.refresh_token) throw error||new Error('invalid_credentials');
           const {data:sessionData,error:sessionError}=await client.auth.setSession({access_token:data.access_token,refresh_token:data.refresh_token});
           if(sessionError) throw sessionError;
@@ -508,8 +514,9 @@
       try {detachPreviousAccountState(currentUser?.id);} catch(error){finishingUserId=null;pill.textContent='기기 기록을 보관하지 못해 계정 전환을 멈췄어요';return;}
       accountEpoch++;clearTimeout(syncTimer);cloudOwner=null;cloudVersion=null;lastCloudUpdatedAt=0;localDirty=false;pendingSync=false;editRevision++;}
     currentUser=user;const epoch=accountEpoch;
-    try {if(!(await ensureConsent(user))||epoch!==accountEpoch)return;await loadCloudState();if(epoch!==accountEpoch)return;if(authAction==='find-id')await foundIdView();}
-    catch(error){if(epoch!==accountEpoch)return;show(gate,`<section class="account-panel"><h1>계정 데이터를 불러오지 못했어요</h1><p class="account-error">${escapeHtml(authErrorKo(error))}</p><button id="retryAccount" class="cancel">다시 시도</button><button id="signOutError" class="cancel">로그아웃</button></section>`);gate.querySelector('#retryAccount').onclick=()=>finishSession(user);gate.querySelector('#signOutError').onclick=async()=>{await client.auth.signOut();currentUser=null;authView();};}
+    loadingGate();
+    try {await readDeadline((async()=>{if(!(await ensureConsent(user))||epoch!==accountEpoch)return;await loadCloudState();if(epoch!==accountEpoch)return;if(authAction==='find-id')await foundIdView();})());}
+    catch(error){if(epoch!==accountEpoch)return;if(error?.name==='TimeoutError')accountEpoch++;show(gate,`<section class="account-panel"><h1>계정 데이터를 불러오지 못했어요</h1><p class="account-error">${escapeHtml(authErrorKo(error))}</p><button id="retryAccount" class="cancel">다시 시도</button><button id="signOutError" class="cancel">로그아웃</button></section>`);gate.querySelector('#retryAccount').onclick=()=>finishSession(user);gate.querySelector('#signOutError').onclick=async()=>{await client.auth.signOut();currentUser=null;authView();};}
     finally {if(finishingUserId===user.id)finishingUserId=null;}
   }
   const basePersist=window.persist;
@@ -519,12 +526,12 @@
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)void refreshCloudIfNewer();});
   accountButton.onclick=()=>authView();
   gate.hidden=false;
-  show(gate,'<section class="account-panel"><div class="eyebrow">안전한 계정 연결</div><h1>연결 상태를 확인하고 있어요</h1><p>계정과 동의 기록을 확인한 다음 화면을 열겠습니다.</p></section>');
-  client.auth.getSession().then(({data,error})=>{
+  loadingGate();
+  readDeadline(client.auth.getSession()).then(({data,error})=>{
     if(error||!data.session){authView(authCallbackNotice);return;}
     if(authAction==='reset-password'){newPasswordView();return;}
     finishSession(data.session.user);
-  });
+  }).catch(()=>connectionError());
   client.auth.onAuthStateChange((event,session)=>{
     if(event==='PASSWORD_RECOVERY'&&session){setTimeout(()=>newPasswordView(),0);return;}
     if(event==='SIGNED_IN'&&session&&session.user&&session.user.id!==(currentUser&&currentUser.id)){

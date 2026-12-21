@@ -415,3 +415,25 @@ body .class-form .trainer-field{margin:0!important}
 
 body .pf-exercise-tools{margin:8px 0;border:0;background:transparent}body .pf-exercise-tools>summary{font-size:12px;color:#46665b;cursor:pointer;padding:10px}body .pf-exercise-tools>button{display:inline-flex;margin:4px;min-height:40px}body #dialogBackdrop label[hidden]{display:none!important}
 body #saveManual{background-color:#d9ff54;color:#173e36;border-color:#92b246;font-weight:800}body .pf-review-actions>.pf-exercise-tools{flex-basis:100%;width:100%}
+/* Legacy account/forms unified with PACEFIT surfaces · 2026-12-21 */
+#accountGate{background:rgba(3,39,35,.78);padding:20px 16px;backdrop-filter:blur(5px)}
+#accountGate .account-panel{box-sizing:border-box;width:min(100%,440px);max-height:calc(100dvh - 40px);padding:26px 22px!important;border-radius:24px!important;border:1px solid #b0c9bc!important;background:#e5ede8!important;color:#173e36;box-shadow:0 16px 48px #052a2545!important}
+#accountGate h1{font-size:25px;line-height:1.35;letter-spacing:-.04em;margin:14px 0 8px}
+#accountGate .field{gap:8px;margin:18px 0}#accountGate .field label{font-size:13px;font-weight:750;color:#385f51}
+#accountGate .field :is(input,textarea){box-sizing:border-box;width:100%;min-height:50px;border:1px solid #aec7b9!important;border-radius:14px!important;background:#f7faf6!important;padding:12px 14px;font-size:16px;color:#173e36;box-shadow:inset 0 2px 4px #173e3610}
+#accountGate .account-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px}#accountGate .account-actions button{min-width:0;min-height:48px;border-radius:14px;font-size:14px;padding:12px 10px;line-height:1.45}
+#accountGate .save-manual{background:#174b43!important;color:#fff!important;border:1px solid #174b43!important}
+#accountGate .cancel{background:#f1f6ef!important;color:#244f41!important;border:1px solid #b0c9bc!important}
+#accountGate .account-help-links{margin-top:20px;padding-top:16px!important;border-top:1px solid #bed0c5!important;gap:8px}
+#accountGate .account-help-links .account-link{display:flex;align-items:center;justify-content:center;min-height:44px;padding:10px 8px!important;border:1px solid #bad0c0!important;border-radius:12px;background:#dce8df!important;box-shadow:none!important;text-decoration:none!important;font-size:12px;text-align:center;color:#315e4b}
+#accountGate #resendEmailLink{grid-column:1/-1}#accountGate .account-remember{font-size:13px;line-height:1.5;margin:20px 0;gap:10px}
+.pf-auth-brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:15px;letter-spacing:.08em;color:#234e41}.pf-auth-brand img{object-fit:contain}
+body input[type=checkbox]:not([role=switch]){appearance:none;-webkit-appearance:none;display:inline-grid;place-content:center;box-sizing:border-box;width:22px!important;height:22px!important;min-width:22px;min-height:22px!important;flex:0 0 22px;margin:2px 0;border:1.5px solid #7d9f8c!important;border-radius:7px!important;background:#f8fbf5!important;box-shadow:inset 0 1px 2px #173e3610;vertical-align:middle;cursor:pointer}
+body input[type=checkbox]:not([role=switch]):checked{background:#295d48!important;border-color:#295d48!important}
+body input[type=checkbox]:not([role=switch]):checked:after{content:'';width:9px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:translateY(-1px) rotate(-45deg)}
+body input[type=radio]{accent-color:#295d48}body input[type=checkbox]:disabled{opacity:.5;cursor:not-allowed}
+body :is(.account-panel,.dialog,.diet-dialog,.trainer-panel,.lj-panel,.dc-dialog,.pt-sheet-dialog,.service-dialog) a{color:#245841;text-underline-offset:4px;text-decoration-thickness:1px}
+#accountGate .pf-loading-panel{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;background:transparent!important;border:0!important;box-shadow:none!important;color:#edf5e9!important;padding:24px!important}
+#accountGate .pf-loading-panel h1{font-size:21px;color:#edf5e9;margin:0}#accountGate .pf-loading-panel p{font-size:15px;color:#d7e7d9;margin:0}#accountGate .pf-loading-panel img{object-fit:contain;animation:pf-sprout-breathe 1.8s ease-in-out infinite}.pf-loading-dots{letter-spacing:6px;color:#cbeb83;font-size:10px}
+@keyframes pf-sprout-breathe{50%{transform:translateY(-5px)}}@media(prefers-reduced-motion:reduce){#accountGate .pf-loading-panel img{animation:none}}@media(max-width:360px){#accountGate .account-panel{padding:22px 18px!important}#accountGate .account-actions{grid-template-columns:1fr}#accountGate h1{font-size:23px}}
+#accountGate{padding:20px 16px!important}#accountGate .pf-loading-panel{max-height:none;overflow:visible}

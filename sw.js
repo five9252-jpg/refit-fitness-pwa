@@ -1,5 +1,35 @@
-const CACHE_NAME = 'refit-shell-v230-recommendation-20261221';
+const CACHE_NAME = 'refit-shell-v231-startup-ui-20261221';
 const SHELL_ASSETS = [
+  './assets/exercises/pacefit-barbell-back-squat-v2.jpg',
+  './assets/exercises/pacefit-barbell-curl-v2.jpg',
+  './assets/exercises/pacefit-barbell-row-v2.jpg',
+  './assets/exercises/pacefit-bench-press-v2.jpg',
+  './assets/exercises/pacefit-bulgarian-split-squat-v2.jpg',
+  './assets/exercises/pacefit-deadlift-v2.jpg',
+  './assets/exercises/pacefit-front-squat-v2.jpg',
+  './assets/exercises/pacefit-goblet-squat-v2.jpg',
+  './assets/exercises/pacefit-hip-thrust-v2.jpg',
+  './assets/exercises/pacefit-jump-squat-v2.jpg',
+  './assets/exercises/pacefit-lateral-raise-v2.jpg',
+  './assets/exercises/pacefit-leg-extension-v2.jpg',
+  './assets/exercises/pacefit-leg-press-v2.jpg',
+  './assets/exercises/pacefit-lunge-v2.jpg',
+  './assets/exercises/pacefit-overhead-press-v2.jpg',
+  './assets/exercises/pacefit-pull-up-v2.jpg',
+  './assets/exercises/pacefit-romanian-deadlift-v2.jpg',
+  './assets/exercises/pacefit-seated-leg-curl-v2.jpg',
+  './assets/exercises/pacefit-standing-calf-raise-v2.jpg',
+  './assets/exercises/pacefit-sumo-deadlift-v2.jpg',
+  './assets/exercises/pacefit-hack-squat-v2.jpg',
+  './assets/exercises/pacefit-hip-adduction-v2.jpg',
+  './assets/exercises/pacefit-hip-abduction-v2.jpg',
+  './assets/exercises/pacefit-seated-calf-raise-v2.jpg',
+  './assets/exercises/pacefit-nordic-hamstring-curl-v2.jpg',
+
+  './assets/brand/facefit-logo-compact.png',
+  './startup.js?v=20261221-1',
+  './vendor/supabase.js',
+  './assets/mascot/sprout-loading.png',
   './recommendation-core.js?v=20261221-1',
   './recommendation-core.js?v=20261221-1',
   './pacefit-app-refresh.css?v=20261219-2',
@@ -90,17 +120,7 @@ const SHELL_ASSETS = [
   './workout-enhancements.js?v=20261208-summary-tabs-1',
   './workout-focus.css?v=20261216-session-keep-1',
   './workout-focus.js?v=20261216-three-sets-1',
-  './exercise-loop-videos.js?v=20261219-loops-1',
-  './assets/exercises/videos/pacefit-squat-loop.mp4',
-  './assets/exercises/videos/pacefit-squat-poster.jpg',
-  './assets/exercises/videos/pacefit-deadlift-loop.mp4',
-  './assets/exercises/videos/pacefit-deadlift-poster.jpg',
-  './assets/exercises/videos/pacefit-bench-press-loop.mp4',
-  './assets/exercises/videos/pacefit-bench-press-poster.jpg',
-  './assets/exercises/videos/pacefit-overhead-press-loop.mp4',
-  './assets/exercises/videos/pacefit-overhead-press-poster.jpg',
-  './assets/exercises/videos/pacefit-barbell-row-loop.mp4',
-  './assets/exercises/videos/pacefit-barbell-row-poster.jpg',
+  './exercise-loop-videos.js?v=20261219-loops-1',  './assets/exercises/videos/pacefit-squat-poster.jpg',  './assets/exercises/videos/pacefit-deadlift-poster.jpg',  './assets/exercises/videos/pacefit-bench-press-poster.jpg',  './assets/exercises/videos/pacefit-overhead-press-poster.jpg',  './assets/exercises/videos/pacefit-barbell-row-poster.jpg',
   './member-notifications.js?v=20261125-1',
   './calorie-estimate.js',
   './docs/운동-칼로리-추정-근거.md',
@@ -127,9 +147,7 @@ const SHELL_ASSETS = [
   './supabase/schema.sql',
   './supabase/diet.sql',
   './supabase/README.md',
-  './assets/brand/facefit-logo-web.png',
-  './assets/brand/facefit-logo-social.png',
-  './assets/pwa/icon-192.png',
+  './assets/brand/facefit-logo-web.png',  './assets/pwa/icon-192.png',
   './assets/pwa/icon-512.png',
   './assets/pwa/apple-touch-icon.png',
 ];
@@ -137,7 +155,7 @@ const SHELL_ASSETS = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(SHELL_ASSETS.map(asset => new Request(new URL(asset, self.location.href), { cache: 'reload' }))))
+      .then((cache) => cache.addAll([...new Set(SHELL_ASSETS)].map(asset => new Request(new URL(asset, self.location.href), { cache: 'reload' }))))
       .then(() => self.skipWaiting())
   );
 });
@@ -160,7 +178,10 @@ self.addEventListener('fetch', (event) => {
     const cache = await caches.open(CACHE_NAME);
     try {
       const freshUI = request.mode === 'navigate' || /\.(css|js|html)$/.test(new URL(request.url).pathname);
-      const response = await fetch(request, freshUI ? { cache: 'no-cache' } : undefined);
+      const existing=await cache.match(request),controller=new AbortController();
+      const timer=setTimeout(()=>controller.abort(),existing?4000:15000);let response;
+      try{response=await fetch(request,{...(freshUI?{cache:'no-cache'}:{}),signal:controller.signal});}finally{clearTimeout(timer);}
+      if(existing&&freshUI&&response.status>=500)return existing;
       if (response.ok && response.status !== 206) {
         try { await cache.put(request, response.clone()); } catch { /* Cache storage must not fail a valid network response. */ }
       }
@@ -200,7 +221,6 @@ self.addEventListener('notificationclick', (event) => {
     return self.clients.openWindow(url);
   })());
 });
-
 
 
 
