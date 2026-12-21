@@ -1,4 +1,4 @@
-const CACHE_NAME = 'refit-shell-v240-schedule-import-height-20261221';
+const CACHE_NAME = 'refit-shell-v241-loops10-20261222';
 const SHELL_ASSETS = [
   './schedule-import.css?v=20261221-2',
   './schedule-import-core.js?v=20261221-1',
@@ -228,19 +228,3 @@ self.addEventListener('notificationclick', (event) => {
     return self.clients.openWindow(url);
   })());
 });
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

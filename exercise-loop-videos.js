@@ -1,6 +1,16 @@
 (() => {
   'use strict';
   const clips = {
+    '플레이트 숄더 프레스': 'plate-shoulder-press',
+    '이지바 프론트 레이즈': 'ezbar-front-raise',
+    '케틀벨 원레그 데드리프트': 'kettlebell-single-leg-deadlift',
+    '바벨 백워드 런지': 'barbell-reverse-lunge',
+    '피스톨 스쿼트': 'bodyweight-pistol-squat',
+    '바벨 핵 스쿼트': 'barbell-hack-squat',
+    '바벨 레터럴 런지': 'barbell-lateral-lunge',
+    '스티프 레그 데드리프트': 'stiff-leg-barbell-deadlift',
+    '바벨 스탠딩 카프 레이즈': 'barbell-standing-calf-raise',
+    '정지 백 스쿼트': 'paused-back-squat',
     '팔로프 프레스': 'foundation-pallof-press',
     '밴드 사이드 워크': 'foundation-band-side-walk',
     '어깨 월 슬라이드': 'foundation-shoulder-wall-slide',
@@ -235,8 +245,8 @@
     if (!id) return null;
     const video = document.createElement('video');
     video.className = className;
-    video.src = `./assets/exercises/videos/pacefit-${id}-loop.mp4?v=20261221-foundation8`;
-    video.poster = `./assets/exercises/videos/pacefit-${id}-poster.jpg?v=20261221-foundation8`;
+    video.src = `./assets/exercises/videos/pacefit-${id}-loop.mp4?v=20261222-daily10`;
+    video.poster = `./assets/exercises/videos/pacefit-${id}-poster.jpg?v=20261222-daily10`;
     video.muted = true;
     video.defaultMuted = true;
     video.loop = true;
@@ -303,4 +313,3 @@
   new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true });
   schedule();
 })();
-
