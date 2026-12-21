@@ -216,6 +216,8 @@
     '덤벨 루마니안 데드리프트': 'dumbbell-rdl',
     '맨몸 카프 레이즈': 'bodyweight-calf-raise',
   };
+  window.PacefitExerciseLoopClips=Object.freeze({...clips});
+  if(document.getElementById('guideList')) return; // Public guide loads only the existing clip map.
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const css = document.createElement('style');
   css.textContent = '.exercise-sketch-tile video,.library-visual video{width:100%;height:100%;object-fit:contain;display:block}.library-detail-visual video,#exerciseDialogBody figure video{display:block;width:min(100%,360px);aspect-ratio:1;object-fit:contain;margin:auto;border-radius:12px;background:#003447}';
@@ -301,3 +303,4 @@
   new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true });
   schedule();
 })();
+

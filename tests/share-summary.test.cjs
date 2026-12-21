@@ -17,7 +17,8 @@ test('native sharing includes the file and clickable site text in the same paylo
  vm.runInNewContext(fs.readFileSync('direct-client-report.js','utf8'),{window,TextEncoder,Uint8Array,Blob,File});
  const file=new File(['sample'],'summary.png',{type:'image/png'}),R=window.PacefitDirectReport;
  assert.equal(R.canShare(file),true);await R.share(file);assert.equal(calls.length,1);assert.equal(calls[0].files[0],file);assert.match(calls[0].text,/https:\/\/myfacefit\.co\.kr\//);assert.equal(checks[0].text,calls[0].text);
- window.navigator.canShare=()=>false;await assert.rejects(R.share(file),/사이트 링크 복사/);assert.equal(calls.length,1);
+ window.navigator.canShare=()=>false;await assert.rejects(R.share(file),/운동 안내 링크 복사/);assert.equal(calls.length,1);
  window.navigator.canShare=()=>true;window.navigator.share=async()=>{const e=new Error('cancel');e.name='AbortError';throw e;};await assert.rejects(R.share(file),{name:'AbortError'});
 });
+
 
