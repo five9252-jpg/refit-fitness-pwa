@@ -44,7 +44,13 @@
     "checkedAt": "2026-12-21",
     "reviewStatus": "source-informed",
     "hideLoop": true,
-    "mediaNote": "백스쿼트에 맞는 동작 영상은 준비 중이에요. 아래 자세 안내를 확인해주세요."
+    "mediaNote": "백스쿼트에 맞는 동작 영상은 준비 중이에요. 아래 자세 안내를 확인해주세요.",
+    "highlights": [
+      "등 위 근육",
+      "발바닥 전체",
+      "몸통을 유지할 수 있는 깊이",
+      "일어날 때 내쉬어요"
+    ]
   },
   {
     "id": "bf-008",
@@ -89,7 +95,13 @@
       }
     ],
     "checkedAt": "2026-12-21",
-    "reviewStatus": "source-informed"
+    "reviewStatus": "source-informed",
+    "highlights": [
+      "가슴 가까이",
+      "발끝 방향",
+      "몸통이 무너지지 않는 범위",
+      "일어나며 내쉬되"
+    ]
   },
   {
     "id": "bf-017",
@@ -134,7 +146,13 @@
       }
     ],
     "checkedAt": "2026-12-21",
-    "reviewStatus": "source-informed"
+    "reviewStatus": "source-informed",
+    "highlights": [
+      "등과 골반",
+      "발 전체",
+      "골반이 말려 들리지 않는 범위",
+      "밀어낼 때 내쉬어요"
+    ]
   },
   {
     "id": "bf-019",
@@ -179,7 +197,13 @@
       }
     ],
     "checkedAt": "2026-12-21",
-    "reviewStatus": "source-informed"
+    "reviewStatus": "source-informed",
+    "highlights": [
+      "기구 회전축",
+      "발목 위 정강이 앞쪽",
+      "허벅지 위치를 유지",
+      "펼 때 내쉬고"
+    ]
   },
   {
     "id": "bf-055",
@@ -229,7 +253,13 @@
       }
     ],
     "checkedAt": "2026-12-21",
-    "reviewStatus": "source-informed"
+    "reviewStatus": "source-informed",
+    "highlights": [
+      "무릎과 회전축",
+      "뒤·아래로",
+      "골반을 고정",
+      "굽힐 때 내쉬고"
+    ]
   },
   {
     "id": "bf-015",
@@ -274,7 +304,13 @@
       }
     ],
     "checkedAt": "2026-12-21",
-    "reviewStatus": "source-informed"
+    "reviewStatus": "source-informed",
+    "highlights": [
+      "엉덩이를 뒤로",
+      "다리 가까이",
+      "허리 모양을 유지",
+      "서며 내쉬고"
+    ]
   },
   {
     "id": "bf-028",
@@ -319,7 +355,13 @@
       }
     ],
     "checkedAt": "2026-12-21",
-    "reviewStatus": "source-informed"
+    "reviewStatus": "source-informed",
+    "highlights": [
+      "등 위쪽",
+      "발 전체",
+      "허리를 젖히지 말고",
+      "올릴 때 내쉬고"
+    ]
   },
   {
     "id": "bf-176",
@@ -364,7 +406,13 @@
       }
     ],
     "checkedAt": "2026-12-21",
-    "reviewStatus": "source-informed"
+    "reviewStatus": "source-informed",
+    "highlights": [
+      "가슴 중간 높이",
+      "손목을 팔뚝과 나란히",
+      "어깨가 앞으로 쏠리지 않게",
+      "밀 때 내쉬고"
+    ]
   },
   {
     "id": "bf-160",
@@ -409,7 +457,13 @@
       }
     ],
     "checkedAt": "2026-12-21",
-    "reviewStatus": "source-informed"
+    "reviewStatus": "source-informed",
+    "highlights": [
+      "발·엉덩이·등 위쪽",
+      "손목 아래로 팔뚝",
+      "반동 없이",
+      "밀며 내쉬는"
+    ]
   },
   {
     "id": "bf-164",
@@ -454,7 +508,13 @@
       }
     ],
     "checkedAt": "2026-12-21",
-    "reviewStatus": "source-informed"
+    "reviewStatus": "source-informed",
+    "highlights": [
+      "등받이와 발",
+      "손목과 팔뚝",
+      "어깨가 편한 깊이",
+      "밀며 내쉬고"
+    ]
   },
   {
     "id": "bf-317",
@@ -499,7 +559,13 @@
       }
     ],
     "checkedAt": "2026-12-21",
-    "reviewStatus": "source-informed"
+    "reviewStatus": "source-informed",
+    "highlights": [
+      "허벅지 패드를 고정",
+      "팔꿈치를 아래로",
+      "윗가슴 방향",
+      "당기며 내쉬고"
+    ]
   },
   {
     "id": "bf-316",
@@ -544,7 +610,13 @@
       }
     ],
     "checkedAt": "2026-12-21",
-    "reviewStatus": "source-informed"
+    "reviewStatus": "source-informed",
+    "highlights": [
+      "무릎을 약간",
+      "몸통을 흔들지 않고",
+      "손목을 곧게",
+      "당길 때 내쉬고"
+    ]
   },
   {
     "id": "bf-321",
@@ -589,7 +661,13 @@
       }
     ],
     "checkedAt": "2026-12-21",
-    "reviewStatus": "source-informed"
+    "reviewStatus": "source-informed",
+    "highlights": [
+      "허리 자세를 유지",
+      "몸통을 들썩이지 않아요",
+      "중량을 제어",
+      "당길 때 내쉬고"
+    ]
   },
   {
     "id": "bf-338",
@@ -634,7 +712,13 @@
       }
     ],
     "checkedAt": "2026-12-21",
-    "reviewStatus": "source-informed"
+    "reviewStatus": "source-informed",
+    "highlights": [
+      "역그립",
+      "팔꿈치를 몸 옆·아래로",
+      "가슴 지지를 유지",
+      "당길 때 내쉬고"
+    ]
   },
   {
     "id": "bf-124",
@@ -679,7 +763,13 @@
       }
     ],
     "checkedAt": "2026-12-21",
-    "reviewStatus": "source-informed"
+    "reviewStatus": "source-informed",
+    "highlights": [
+      "배·골반을 안정",
+      "손목 아래에 팔꿈치",
+      "허리를 젖히지 않는 범위",
+      "밀 때 내쉬고"
+    ]
   },
   {
     "id": "bf-125",
@@ -724,7 +814,13 @@
       }
     ],
     "checkedAt": "2026-12-21",
-    "reviewStatus": "source-informed"
+    "reviewStatus": "source-informed",
+    "highlights": [
+      "약간 굽힌 팔꿈치",
+      "과하게 으쓱하지 않고",
+      "편한 범위",
+      "들며 내쉬고"
+    ]
   },
   {
     "id": "bf-199",
@@ -769,7 +865,13 @@
       }
     ],
     "checkedAt": "2026-12-21",
-    "reviewStatus": "source-informed"
+    "reviewStatus": "source-informed",
+    "highlights": [
+      "팔꿈치를 몸 옆",
+      "손목을 꺾지 않고",
+      "천천히 내려요",
+      "올릴 때 내쉬고"
+    ]
   },
   {
     "id": "bf-211",
@@ -814,7 +916,13 @@
       }
     ],
     "checkedAt": "2026-12-21",
-    "reviewStatus": "source-informed"
+    "reviewStatus": "source-informed",
+    "highlights": [
+      "윗팔을 몸 옆",
+      "손목을 곧게",
+      "윗팔이 크게 움직이지 않게",
+      "아래로 밀 때 내쉬고"
+    ]
   },
   {
     "id": "bf-271",
@@ -859,7 +967,13 @@
       }
     ],
     "checkedAt": "2026-12-21",
-    "reviewStatus": "source-informed"
+    "reviewStatus": "source-informed",
+    "highlights": [
+      "어깨 아래",
+      "머리·몸통·골반을 한 줄",
+      "숨을 쉬면서",
+      "계속 들이쉬고 내쉬어요"
+    ]
   },
   {
     "id": "bf-264",
@@ -904,7 +1018,12 @@
       }
     ],
     "checkedAt": "2026-12-21",
-    "reviewStatus": "source-informed"
+    "reviewStatus": "source-informed",
+    "highlights": [
+      "발을 바닥에",
+      "목을 당기지 않고",
+      "윗등을 작게",
+      "올릴 때 내쉬고"
+    ]
   }
 ]
-

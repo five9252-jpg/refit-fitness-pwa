@@ -1,8 +1,8 @@
-const CACHE_NAME = 'refit-shell-v235-sprout-context-20261221';
+const CACHE_NAME = 'refit-shell-v236-coaching-highlight-20261221';
 const SHELL_ASSETS = [
   './sprout-context.css?v=20261221-1',
   './sprout-context.js?v=20261221-1',
-  './exercise-coaching.css?v=20261221-1',
+  './exercise-coaching.css?v=20261221-highlight-1',
   './assets/exercises/pacefit-barbell-back-squat-v2.jpg',
   './assets/exercises/pacefit-barbell-curl-v2.jpg',
   './assets/exercises/pacefit-barbell-row-v2.jpg',
@@ -123,7 +123,7 @@ const SHELL_ASSETS = [
   './workout-enhancements.js?v=20261208-summary-tabs-1',
   './workout-focus.css?v=20261216-session-keep-1',
   './workout-focus.js?v=20261216-three-sets-1',
-  './exercise-loop-videos.js?v=20261219-loops-1',  './assets/exercises/videos/pacefit-squat-poster.jpg',  './assets/exercises/videos/pacefit-deadlift-poster.jpg',  './assets/exercises/videos/pacefit-bench-press-poster.jpg',  './assets/exercises/videos/pacefit-overhead-press-poster.jpg',  './assets/exercises/videos/pacefit-barbell-row-poster.jpg',
+  './exercise-loop-videos.js?v=20261219-loops-1',  './assets/exercises/videos/pacefit-squat-poster.jpg',  './assets/exercises/videos/pacefit-deadlift-poster.jpg',  './assets/exercises/videos/pacefit-bench-press-poster.jpg',  './assets/exercises/videos/pacefit-overhead-press-poster.jpg',  './assets/exercises/videos/pacefit-barbell-row-poster.jpg',
   './member-notifications.js?v=20261125-1',
   './calorie-estimate.js',
   './docs/운동-칼로리-추정-근거.md',
@@ -150,7 +150,7 @@ const SHELL_ASSETS = [
   './supabase/schema.sql',
   './supabase/diet.sql',
   './supabase/README.md',
-  './assets/brand/facefit-logo-web.png',  './assets/pwa/icon-192.png',
+  './assets/brand/facefit-logo-web.png',  './assets/pwa/icon-192.png',
   './assets/pwa/icon-512.png',
   './assets/pwa/apple-touch-icon.png',
 ];

@@ -2,13 +2,28 @@
   'use strict';
   // Shared, DOM-safe coaching view for the library and anonymous exercise guide.
   const coachingNode=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e;};
+  const coachingText=(tag,text,phrases=[],cls='')=>{
+    const node=coachingNode(tag,null,cls),value=String(text??'');
+    const candidates=Array.isArray(phrases)?phrases.filter(p=>typeof p==='string'&&p.length>=2&&p.length<=48):[];
+    let position=0,count=0;
+    while(position<value.length&&count<2){
+      let next=null;for(const phrase of candidates){const start=value.indexOf(phrase,position);if(start>=0&&(!next||start<next.start||(start===next.start&&phrase.length>next.phrase.length)))next={start,phrase};}
+      if(!next)break;
+      if(next.start>position)node.append(coachingNode('span',value.slice(position,next.start)));
+      node.append(coachingNode('strong',next.phrase,'pf-coaching-key'));
+      position=next.start+next.phrase.length;count++;
+    }
+    if(position<value.length)node.append(coachingNode('span',value.slice(position)));
+    return node;
+  };
   const coachingSource=value=>{try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password&&['acefitness.org','nasm.org','mayoclinic.org','youtube.com','roguefitness.com','puregym.com','technogym.com','lifefitness.co.nz','sacredheart.elsevierpure.com'].some(d=>u.hostname===d||u.hostname==='www.'+d)?u.href:null;}catch{return null;}};
   window.PacefitCoachingUI={render(item){
-    const g=item?.coaching;if(!g)return null;if(!document.getElementById('pfCoachingStyle')){const style=document.createElement('link');style.id='pfCoachingStyle';style.rel='stylesheet';style.href='./exercise-coaching.css?v=20261221-1';document.head.append(style);}const host=coachingNode('div',null,'pf-coaching');
-    const quick=coachingNode('section',null,'pf-coaching-quick');quick.dataset.coachingSummary='';quick.append(coachingNode('h3','핵심 자세'));const cues=coachingNode('ol');for(const text of g.quick)cues.append(coachingNode('li',text));quick.append(cues);host.append(quick);
+    const g=item?.coaching;if(!g)return null;if(!document.getElementById('pfCoachingStyle')){const style=document.createElement('link');style.id='pfCoachingStyle';style.rel='stylesheet';style.href='./exercise-coaching.css?v=20261221-highlight-1';document.head.append(style);}const host=coachingNode('div',null,'pf-coaching');
+    const rich=(tag,text,cls)=>coachingText(tag,text,g.highlights,cls);
+    const quick=coachingNode('section',null,'pf-coaching-quick');quick.dataset.coachingSummary='';quick.append(coachingNode('h3','핵심 자세'));const cues=coachingNode('ol');for(const text of g.quick)cues.append(rich('li',text));quick.append(cues);host.append(quick);
     const warning=coachingNode('section',null,'pf-coaching-warning');warning.append(coachingNode('h3','먼저 기억할 주의점'),coachingNode('p',g.warning));host.append(warning);
     const more=coachingNode('details',null,'pf-coaching-more');more.dataset.coachingDetail='';more.append(coachingNode('summary','자세히 배우기 · 설정·동작·호흡·실수 교정'));host.append(more);
-    const section=(title,texts,ordered=false)=>{const box=coachingNode('section',null,'pf-coaching-section');box.append(coachingNode('h3',title));if(Array.isArray(texts)){const list=coachingNode(ordered?'ol':'ul');for(const t of texts)list.append(coachingNode('li',t));box.append(list);}else box.append(coachingNode('p',texts));more.append(box);};
+    const section=(title,texts,ordered=false)=>{const box=coachingNode('section',null,'pf-coaching-section');if(title==='멈추고 확인할 때')box.className+=' pf-coaching-stop';box.append(coachingNode('h3',title));if(Array.isArray(texts)){const list=coachingNode(ordered?'ol':'ul');for(const t of texts)list.append(rich('li',t));box.append(list);}else box.append(rich('p',texts));more.append(box);};
     section('운동 목적 · 주요 근육',g.main);section('이 안내의 기준',g.scope);section('기구 설정',g.setup,true);section('시작 자세',g.start);section('동작 순서',g.steps,true);section('호흡',g.breathing);section('속도와 조절',g.tempo);
     const errors=coachingNode('section',null,'pf-coaching-section');errors.append(coachingNode('h3','흔한 실수 · 이렇게 고쳐요'));for(const mistake of g.mistakes){const entry=coachingNode('div',null,'pf-coaching-mistake');entry.append(coachingNode('strong',mistake.issue),coachingNode('p',mistake.fix));errors.append(entry);}more.append(errors);
     section('어려울 때 조절',g.adjust);section('멈추고 확인할 때',g.stop);
@@ -129,4 +144,3 @@
   document.addEventListener('click',event=>{const button=event.target.closest('[data-exercise-detail]');if(!button)return;const name=String(button.dataset.exerciseDetail||'').replace(/\s+/g,'');const item=items.find(i=>(i.coaching||i.catalogOrigin==='pacefit-foundation')&&i.name.replace(/\s+/g,'')===name);if(item){event.preventDefault();event.stopImmediatePropagation();showDetail(item);}},true);
   render();
 })();
-
