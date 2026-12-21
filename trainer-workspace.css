@@ -135,3 +135,30 @@ body:has(.class-journal-form) .pace-quick-add{display:none!important}
 #scheduleHoursStatus{display:block;grid-column:1/-1;flex-basis:100%;width:100%;font-size:11px;line-height:1.5;white-space:normal}
 .tw-member-name{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px}.tw-member-name>strong{overflow-wrap:anywhere}.tw-member-labels{display:inline-flex;align-items:center;flex-wrap:wrap;gap:5px;vertical-align:middle}.tw-kind-badge,.tw-account-badge{display:inline-flex;align-items:center;min-height:24px;box-sizing:border-box;padding:3px 8px;border-radius:8px;font-size:11px;line-height:1.4;font-weight:650;white-space:nowrap}.tw-kind-badge{background:#dcebe4;color:#24584b;border:1px solid #b9d1c5}.tw-account-badge{background:#eef3f1;color:#47635a;border:1px solid #c5d4cd}.tw-account-badge.is-direct{background:#edf0f2;color:#52616b;border-color:#cbd3d7}.tw-account-badge.is-linked{background:#e3eee8;color:#315f4e;border-color:#c0d4c7}.tw-account-sharing{margin:12px 0}.tw-account-sharing>summary{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 
+/* Workout reports and save-success completion, scoped to session dialogs. */
+.pt-sheet-dialog .wr-report{color:#173f38;font-size:15px;line-height:1.65}
+.pt-sheet-dialog .wr-report h2{margin:12px 0 20px;font-size:26px;line-height:1.3}
+.pt-sheet-dialog .wr-report h3{margin:10px 0;font-size:18px;line-height:1.45}
+.pt-sheet-dialog .wr-report p{white-space:pre-wrap;overflow-wrap:anywhere}
+.pt-sheet-dialog .wr-note{font-size:13px;color:#49665d;line-height:1.7;margin:10px 0}
+.pt-sheet-dialog .wr-body,.pt-sheet-dialog .wr-exercise,.pt-sheet-dialog .wr-comment{border:1px solid #c4d9cf;border-radius:18px;padding:16px;background:#f6f9f3;margin:14px 0;min-width:0}
+.pt-sheet-dialog .wr-anatomy{position:relative;max-width:460px;margin:auto;isolation:isolate;background:#edf3e9;border-radius:14px;overflow:hidden}
+.pt-sheet-dialog .wr-anatomy img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;filter:grayscale(1);opacity:.6}
+.pt-sheet-dialog .wr-anatomy svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pt-sheet-dialog .wr-main{fill:#b4de38;stroke:#4c711e;stroke-width:.35;fill-opacity:.88}
+.pt-sheet-dialog .wr-assist{fill:#80b5a1;stroke:#245e48;stroke-width:.3;fill-opacity:.65}
+.pt-sheet-dialog .wr-legend{display:grid;gap:5px;font-size:14px;color:#24583f;font-weight:750}
+.pt-sheet-dialog .wr-stats{display:flex;gap:12px;flex-wrap:wrap;padding:12px 16px;background:#dcebcf;border-radius:14px}
+.pt-sheet-dialog .wr-exercise>h3{margin-top:0}.pt-sheet-dialog .wr-tags{font-size:13px;color:#41652d;background:#e6f0cf;padding:7px 10px;border-radius:10px}
+.pt-sheet-dialog .wr-compare{margin:14px 0;padding:12px;border-radius:12px;background:#e7efdf}
+.pt-sheet-dialog .wr-before-after{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin:10px 0}
+.pt-sheet-dialog .wr-before-after span{font-size:12px}.pt-sheet-dialog .wr-before-after strong{display:block;font-size:16px;word-break:keep-all}
+.pt-sheet-dialog .wr-compare>p{font-size:14px;font-weight:750;margin:8px 0}.pt-sheet-dialog .wr-compare small{font-size:12px;color:#486151}
+.pt-sheet-dialog .wr-report details{border-top:1px solid #cbdacd;padding-top:12px;margin-top:12px}.pt-sheet-dialog .wr-report summary,.pt-sheet-dialog .wr-original>summary{cursor:pointer;font-weight:750;font-size:14px}
+.pt-sheet-dialog .wr-first{padding:10px;background:#eaf1e6;border-radius:10px;font-size:13px}
+.pt-sheet-dialog .wr-complete{text-align:center;padding:26px 14px;color:#173f38}.pt-sheet-dialog .wr-complete>span{display:grid;place-items:center;width:86px;height:86px;margin:0 auto 18px;border-radius:50%;background:#d4ef5c;color:#184c35;font-size:52px;font-weight:900}.pt-sheet-dialog .wr-complete h2{font-size:27px}.pt-sheet-dialog .wr-complete p{font-size:16px;line-height:1.7}
+.pt-sheet-dialog .wr-complete .wr-note{font-size:13px}.pt-sheet-dialog [data-view-report]{width:100%;background:#d4ef5c}.pt-sheet-dialog [hidden]{display:none!important}
+.pt-sheet-dialog [data-sign-save]{background:#d4ef5c;font-weight:800;margin:10px 0;width:100%}.pt-sheet-dialog .wr-record-saved{padding:12px;border-radius:12px;background:#dcebcf;color:#214d35;font-weight:800}
+.wr-open-report{margin:10px 0 4px;min-height:44px;padding:10px 14px;border-radius:12px;border:1px solid #7f9d88;background:#e4efda;color:#184f38;font:inherit;font-size:13px;font-weight:750;cursor:pointer}
+@media(max-width:360px){.pt-sheet-dialog .wr-body,.pt-sheet-dialog .wr-exercise,.pt-sheet-dialog .wr-comment{padding:12px}.pt-sheet-dialog .wr-before-after strong{font-size:14px}.pt-sheet-dialog .wr-report h2{font-size:23px}}
+
