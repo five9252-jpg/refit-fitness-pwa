@@ -1,0 +1,402 @@
+[
+  {
+    "clip": "pull-up",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/238228",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "chin-up",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/226554",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "pendlay-row",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/182082",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "inverted-row",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/224258",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "seated-row-machine",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/285795",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "seated-cable-row",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/199123",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "lat-pulldown",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/244975",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "roman-chair-back-extension",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/174122",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "t-bar-row-machine",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/223775",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "parallel-grip-lat-pulldown",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/202090",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "underhand-lat-pulldown",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/242856",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "smith-bent-over-row",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/267685",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "straight-arm-cable-pulldown",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/242128",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "assisted-pull-up",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/279720",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "underhand-barbell-row",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/235657",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "single-arm-cable-pulldown",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/169754",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "high-row-machine",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/291070",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "single-arm-seated-cable-row",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/188291",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "chest-supported-t-bar-row",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/278485",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "pullover-machine",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/239602",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "pistol-box-squat",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/267674",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "kb-sumo-deadlift",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/289734",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "single-leg-lying-curl",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/192226",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "single-leg-sled-press",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/262245",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "single-leg-seated-curl",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/201977",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "cable-glute-kickback",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/184946",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "cable-pull-through",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/210282",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "smith-calf-raise",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/228814",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "db-standing-calf-raise",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/197429",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "kb-reverse-lunge",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/253871",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "smith-bulgarian-split-squat",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/318709",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "db-front-squat",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/259988",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "db-walking-lunge",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/228677",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "cable-front-raise",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/166689",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "plank-shoulder-tap",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/142417",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "prone-y-raise",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/174769",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "cable-internal-rotation",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/142371",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "cable-external-rotation",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/165717",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "landmine-press",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/205712",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "single-arm-landmine-press",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/185342",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "parallel-bar-dip",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/221719",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "low-cable-fly",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/186811",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "assisted-dip",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/248080",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "reverse-barbell-wrist-curl",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/180428",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "triceps-extension-machine",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/220860",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "db-spider-curl",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/185166",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "roman-chair-side-bend",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/205682",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "cable-side-bend",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/208466",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "side-crunch",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/167522",
+    "bytes": 128,
+    "ok": true
+  },
+  {
+    "clip": "standing-cable-twist",
+    "status": 206,
+    "contentType": "video/mp4",
+    "contentRange": "bytes 0-127/188079",
+    "bytes": 128,
+    "ok": true
+  }
+]
