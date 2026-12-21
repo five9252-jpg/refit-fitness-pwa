@@ -275,14 +275,14 @@
     document.querySelectorAll('#libraryGrid .library-card').forEach(card => {
       const name = card.querySelector('.library-card-copy strong')?.textContent?.trim();
       const tile = card.querySelector('.library-visual');
-      if (tile && clips[name] && !tile.querySelector('video') && tile.dataset.loopVideoFailed !== clips[name]) tile.replaceChildren(makeVideo(name));
+      if (tile && !tile.querySelector('[data-coaching-media-unavailable]') && clips[name] && !tile.querySelector('video') && tile.dataset.loopVideoFailed !== clips[name]) tile.replaceChildren(makeVideo(name));
     });
     const dialog = document.getElementById('exerciseBackdrop');
     if (!dialog?.classList.contains('open')) return;
     const name = document.getElementById('exerciseDialogTitle')?.textContent?.trim();
     if (!clips[name]) return;
     const target = dialog.querySelector('.library-detail-visual, #exerciseDialogBody figure');
-    if (target && !target.querySelector('video') && target.dataset.loopVideoFailed !== clips[name]) {
+    if (target && !target.querySelector('[data-coaching-media-unavailable]') && !target.querySelector('video') && target.dataset.loopVideoFailed !== clips[name]) {
       const old = target.querySelector('img');
       if (old) old.replaceWith(makeVideo(name));
       else target.prepend(makeVideo(name));

@@ -1,5 +1,20 @@
 (() => {
   'use strict';
+  // Shared, DOM-safe coaching view for the library and anonymous exercise guide.
+  const coachingNode=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e;};
+  const coachingSource=value=>{try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password&&['acefitness.org','nasm.org','mayoclinic.org','youtube.com','roguefitness.com','puregym.com','technogym.com','lifefitness.co.nz','sacredheart.elsevierpure.com'].some(d=>u.hostname===d||u.hostname==='www.'+d)?u.href:null;}catch{return null;}};
+  window.PacefitCoachingUI={render(item){
+    const g=item?.coaching;if(!g)return null;if(!document.getElementById('pfCoachingStyle')){const style=document.createElement('link');style.id='pfCoachingStyle';style.rel='stylesheet';style.href='./exercise-coaching.css?v=20261221-1';document.head.append(style);}const host=coachingNode('div',null,'pf-coaching');
+    const quick=coachingNode('section',null,'pf-coaching-quick');quick.dataset.coachingSummary='';quick.append(coachingNode('h3','핵심 자세'));const cues=coachingNode('ol');for(const text of g.quick)cues.append(coachingNode('li',text));quick.append(cues);host.append(quick);
+    const warning=coachingNode('section',null,'pf-coaching-warning');warning.append(coachingNode('h3','먼저 기억할 주의점'),coachingNode('p',g.warning));host.append(warning);
+    const more=coachingNode('details',null,'pf-coaching-more');more.dataset.coachingDetail='';more.append(coachingNode('summary','자세히 배우기 · 설정·동작·호흡·실수 교정'));host.append(more);
+    const section=(title,texts,ordered=false)=>{const box=coachingNode('section',null,'pf-coaching-section');box.append(coachingNode('h3',title));if(Array.isArray(texts)){const list=coachingNode(ordered?'ol':'ul');for(const t of texts)list.append(coachingNode('li',t));box.append(list);}else box.append(coachingNode('p',texts));more.append(box);};
+    section('운동 목적 · 주요 근육',g.main);section('이 안내의 기준',g.scope);section('기구 설정',g.setup,true);section('시작 자세',g.start);section('동작 순서',g.steps,true);section('호흡',g.breathing);section('속도와 조절',g.tempo);
+    const errors=coachingNode('section',null,'pf-coaching-section');errors.append(coachingNode('h3','흔한 실수 · 이렇게 고쳐요'));for(const mistake of g.mistakes){const entry=coachingNode('div',null,'pf-coaching-mistake');entry.append(coachingNode('strong',mistake.issue),coachingNode('p',mistake.fix));errors.append(entry);}more.append(errors);
+    section('어려울 때 조절',g.adjust);section('멈추고 확인할 때',g.stop);
+    const sources=coachingNode('section',null,'pf-coaching-section pf-coaching-sources');sources.append(coachingNode('h3','참고 자료'));for(const source of g.sources){const url=coachingSource(source.url);if(!url)continue;const a=coachingNode('a',source.title);a.href=url;a.target='_blank';a.rel='noopener noreferrer';sources.append(a,coachingNode('small',source.scope));}sources.append(coachingNode('p','공개 기술 자료를 참고해 작성한 일반 안내 · '+g.checkedAt+' 확인. 개인의 통증·부상 상태를 평가하거나 처방한 내용은 아니에요.'));more.append(sources);
+    return host;
+  }};
   const items = Array.isArray(window.PACEFIT_LIBRARY)
     ? window.PACEFIT_LIBRARY.map((item, index) => ({ id: String(index), ...item })) : [];
   const search = document.getElementById('librarySearch');
@@ -43,6 +58,7 @@
   };
   const isAreaArt = (item) => typeof exerciseAtlasCell !== 'undefined' && Boolean(exerciseAtlasCell[item.name]?.areaArt);
   const visual = (item, detail = false) => {
+    if(item.coaching?.hideLoop)return `<p data-coaching-media-unavailable class="library-detail-meta">${esc(item.coaching.mediaNote)}</p>`;
     const image = imagePath(item);
     if (image) return `<img src="${esc(image)}" alt="${esc(item.name)} ${isAreaArt(item) ? '부위 안내 그림' : '운동 자세 그림'}" loading="lazy" decoding="async" />`;
     const areaImage = window.PacefitAreaImages?.[item.category] || window.PacefitAreaImages?.['기타'];
@@ -71,10 +87,11 @@
     if (!backdrop || !title || !body) return;
     title.textContent = item.name;
     const source = /^https:\/\/(?:burnfit\.io|elitefts\.com|www\.youtube\.com|www\.locala\.org\.uk|www\.nhs\.uk|www\.nhsinform\.scot|www\.opalreturntowork\.nhs\.uk)\//.test(item.sourceUrl || '') ? item.sourceUrl : 'https://burnfit.io/라이브러리/';
-    const review = item.catalogOrigin === 'pacefit-foundation' ? '동작 자료를 참고한 페이스핏 안내 · 개인별 처방은 아니에요' : item.reviewStatus === 'individual-draft' ? '개별 설명 초안 · 전문가 검증 전' : '운동군별 공통 안내 초안 · 종목별 자세 검증 전';
+    const review = item.coaching ? '공개 기술 자료를 참고한 상세 안내 · 개인별 처방은 아니에요' : item.catalogOrigin === 'pacefit-foundation' ? '동작 자료를 참고한 페이스핏 안내 · 개인별 처방은 아니에요' : item.reviewStatus === 'individual-draft' ? '개별 설명 초안 · 전문가 검증 전' : '운동군별 공통 안내 초안 · 종목별 자세 검증 전';
     const canAdd = ['가슴', '등', '어깨', '팔', '하체', '복근'].includes(item.category);
     const isRepresentative = isAreaArt(item);
-    body.innerHTML = `<div class="library-detail-visual">${visual(item, true)}</div>${muscleMarkup(item)}<p class="library-detail-meta">${review}</p><div class="library-detail-grid"><section><h3>준비 자세</h3><p>${esc(item.setup || '장비와 위치를 확인하고 편안한 시작 자세를 잡으세요.')}</p></section><section><h3>운동 중</h3><p>${esc(item.movement || '동작을 천천히 수행하고 가능한 범위에서 돌아오세요.')}</p></section><section><h3>주의할 점</h3><p>${esc(item.caution || '통증이 있거나 움직임이 불안정하면 중단하고 전문가에게 확인하세요.')}</p></section></div><p class="library-detail-meta">${imagePath(item) ? (isRepresentative ? '부위 안내 그림 · 해당 운동 동작을 재현한 그림은 아닙니다' : '페이스핏 운동 그림') : '부위 안내 그림'} · ${esc(item.category)}${item.equipment ? ' · ' + esc(item.equipment) : ''}</p>${item.recordHint ? '<p class="library-detail-meta">'+esc(item.recordHint)+'</p>' : ''}${canAdd ? '<button class="library-add" id="libraryAddToRoutine" type="button">오늘 루틴에 추가</button>' : ''}<a class="source-link" href="${esc(source)}" target="_blank" rel="noopener noreferrer">${esc(item.sourceLabel || '운동명 참고: 번핏 공개 라이브러리')}</a>`;
+    body.innerHTML = `<div class="library-detail-visual">${visual(item, true)}</div>${muscleMarkup(item)}<p class="library-detail-meta">${review}</p>${item.coaching ? '<div data-coaching-host></div>' : `<div class="library-detail-grid"><section><h3>준비 자세</h3><p>${esc(item.setup || '장비와 위치를 확인하고 편안한 시작 자세를 잡으세요.')}</p></section><section><h3>운동 중</h3><p>${esc(item.movement || '동작을 천천히 수행하고 가능한 범위에서 돌아오세요.')}</p></section><section><h3>주의할 점</h3><p>${esc(item.caution || '통증이 있거나 움직임이 불안정하면 중단하고 전문가에게 확인하세요.')}</p></section></div>`}<p class="library-detail-meta">${imagePath(item) ? (isRepresentative ? '부위 안내 그림 · 해당 운동 동작을 재현한 그림은 아닙니다' : '페이스핏 운동 그림') : '부위 안내 그림'} · ${esc(item.category)}${item.equipment ? ' · ' + esc(item.equipment) : ''}</p>${item.recordHint ? '<p class="library-detail-meta">'+esc(item.recordHint)+'</p>' : ''}${canAdd ? '<button class="library-add" id="libraryAddToRoutine" type="button">오늘 루틴에 추가</button>' : ''}${item.coaching ? '' : `<a class="source-link" href="${esc(source)}" target="_blank" rel="noopener noreferrer">${esc(item.sourceLabel || '운동명 참고: 번핏 공개 라이브러리')}</a>`}`;
+    if(item.coaching)body.querySelector('[data-coaching-host]').append(window.PacefitCoachingUI.render(item));
     if (canAdd) document.getElementById('libraryAddToRoutine').addEventListener('click', () => {
       if (!window.PacefitAddExercise?.(item.name)) return;
       backdrop.classList.remove('open');
@@ -112,3 +129,4 @@
   document.addEventListener('click',event=>{const button=event.target.closest('[data-exercise-detail]');if(!button)return;const item=items.find(i=>i.name===button.dataset.exerciseDetail&&i.catalogOrigin==='pacefit-foundation');if(item){event.preventDefault();event.stopImmediatePropagation();showDetail(item);}},true);
   render();
 })();
+

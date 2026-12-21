@@ -1,5 +1,6 @@
-const CACHE_NAME = 'refit-shell-v231-startup-ui-20261221';
+const CACHE_NAME = 'refit-shell-v232-coaching20-20261221';
 const SHELL_ASSETS = [
+  './exercise-coaching.css?v=20261221-1',
   './assets/exercises/pacefit-barbell-back-squat-v2.jpg',
   './assets/exercises/pacefit-barbell-curl-v2.jpg',
   './assets/exercises/pacefit-barbell-row-v2.jpg',
