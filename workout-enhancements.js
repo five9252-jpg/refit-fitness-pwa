@@ -82,15 +82,22 @@
 
   $('#exerciseList').insertAdjacentHTML('afterend', `<section class="cardio-add" aria-label="유산소 운동 추가"><label><input type="checkbox" id="cardioEnabled"> 오늘 운동 끝에 유산소 추가</label><div class="cardio-fields" id="cardioFields" hidden><label>운동 종류<select id="cardioType"><option>걷기</option><option>러닝</option><option>실내 자전거</option><option>일립티컬</option><option>계단 오르기</option><option>로잉 머신</option><option>줄넘기</option><option>기타</option></select></label><label>시간 (분)<input id="cardioMinutes" type="number" min="1" max="240" step="1" placeholder="예: 20"></label><label>거리 (km, 선택)<input id="cardioDistance" type="number" min="0" max="100" step="0.1" placeholder="선택"></label></div><small class="cardio-hint">유산소만 기록해도 저장할 수 있어요.</small></section>`);
   $('#cardioEnabled').onchange = () => { $('#cardioFields').hidden = !$('#cardioEnabled').checked; if ($('#cardioEnabled').checked) $('#cardioMinutes').focus(); };
+  $('#cardioFields').insertAdjacentHTML('beforeend','<label data-cardio-motion>속도 (km/h, 선택)<input id="cardioSpeed" type="number" min="0.1" max="30" step="0.1" placeholder="예: 5"></label><label data-cardio-motion>경사 (%, 선택)<input id="cardioGrade" type="number" min="0" max="15" step="0.5" placeholder="미입력 시 평지 0%"></label><small class="cardio-hint" data-cardio-motion style="grid-column:1/-1">걷기 3.1~6km/h · 러닝 8.1~20km/h, 경사 0~15%에서 속도·경사식으로 추정해요. 범위 밖은 기록만 저장해요. 같은 속도·경사로 이어간 구간의 참고값이며 손잡이 지지·인터벌은 반영하지 못해요.</small>');
+  const syncMotion=()=>document.querySelectorAll('[data-cardio-motion]').forEach(n=>n.hidden=!['걷기','러닝'].includes($('#cardioType').value));
+  $('#cardioType').addEventListener('change',syncMotion);syncMotion();
   window.PacefitCardio = {
     read() {
       if (!$('#cardioEnabled').checked) return {data:null,error:null};
       const minutes=Number($('#cardioMinutes').value), rawDistance=$('#cardioDistance').value.trim(), distance=rawDistance===''?null:Number(rawDistance);
       if (!Number.isInteger(minutes) || minutes<1 || minutes>240) { $('#cardioMinutes').focus(); return {data:null,error:'유산소 시간을 1~240분으로 입력해주세요.'}; }
       if (distance!==null && (!Number.isFinite(distance) || distance<0 || distance>100)) { $('#cardioDistance').focus(); return {data:null,error:'유산소 거리를 0~100km로 입력해주세요.'}; }
-      return {data:{type:$('#cardioType').value,minutes,distance},error:null};
+      const motion=['걷기','러닝'].includes($('#cardioType').value),speedRaw=$('#cardioSpeed').value.trim(),gradeRaw=$('#cardioGrade').value.trim(),speedKmh=motion&&speedRaw!==''?Number(speedRaw):null,gradePercent=motion&&gradeRaw!==''?Number(gradeRaw):null;
+      if(speedKmh!==null&&(!Number.isFinite(speedKmh)||speedKmh<.1||speedKmh>30))return {data:null,error:'속도는 0.1~30km/h로 입력해주세요.'};
+      if(gradePercent!==null&&(!Number.isFinite(gradePercent)||gradePercent<0||gradePercent>15))return {data:null,error:'경사는 0~15%로 입력해주세요.'};
+      if(gradePercent!==null&&speedKmh===null)return {data:null,error:'경사를 반영하려면 속도도 입력해주세요.'};
+      return {data:{type:$('#cardioType').value,minutes,distance,speedKmh,gradePercent},error:null};
     },
-    clear() { $('#cardioEnabled').checked=false; $('#cardioFields').hidden=true; $('#cardioMinutes').value=''; $('#cardioDistance').value=''; }
+    clear() { $('#cardioEnabled').checked=false; $('#cardioFields').hidden=true; $('#cardioMinutes').value=''; $('#cardioDistance').value=''; $('#cardioSpeed').value=''; $('#cardioGrade').value=''; }
   };
 
   const card = $('#journalCard');
@@ -197,13 +204,13 @@
     for(let i=periods-1;i>=0;i--){const d=periodStart(now);if(performancePeriod==='month')d.setMonth(d.getMonth()-i);else d.setDate(d.getDate()-i*7);rows.push({date:localISO(d),sessions:0,kcal:0,sets:0,dietKcal:0,dietDays:new Set(),exercises:new Set()});}
     const bucket=new Map(rows.map(row=>[row.date,row]));
     const validLogs=logs().filter(log=>/^\d{4}-\d{2}-\d{2}$/.test(log.date||'')&&log.date>=rows[0].date&&log.date<=today);
-    for(const log of validLogs){const row=bucket.get(localISO(periodStart(parseISO(log.date))));if(!row)continue;row.sessions++;row.kcal+=Math.max(0,Number(log.calorieEstimate?.kcal)||0);for(const item of log.items||[]){if(item.name)row.exercises.add(item.name);row.sets+=Array.isArray(item.setDetails)&&item.setDetails.length?item.setDetails.length:Number(item.sets)||0;}}
+    for(const log of validLogs){const row=bucket.get(localISO(periodStart(parseISO(log.date))));if(!row)continue;row.sessions++;row.kcal+=Math.max(0,Number(window.PacefitCalories?.savedEstimate(log)?.kcal)||0);for(const item of log.items||[]){if(item.name)row.exercises.add(item.name);row.sets+=Array.isArray(item.setDetails)&&item.setDetails.length?item.setDetails.length:Number(item.sets)||0;}}
     const target=window.RefitDietJournal?.goalTargets?.()||null;
     let dietRows=[],dietError='';
     try{dietRows=await (window.RefitDietJournal?.history?.(rows[0].date,today)||[]);}catch{dietError='식단 기록을 불러오지 못했어요.';}
     if(run!==overallRenderId)return;
     for(const entry of dietRows){if(!/^\d{4}-\d{2}-\d{2}$/.test(entry.date||''))continue;const row=bucket.get(localISO(periodStart(parseISO(entry.date))));if(!row)continue;const kcal=Number(entry.nutrients?.kcal);if(Number.isFinite(kcal)&&kcal>0){row.dietKcal+=kcal;row.dietDays.add(entry.date);}}
-    const current=rows.at(-1),prior=rows.at(-2),estimated=validLogs.filter(log=>localISO(periodStart(parseISO(log.date)))===current.date&&Number(log.calorieEstimate?.kcal)>0),workoutTarget=Number(window.RefitAccountBridge?.getState?.()?.profile?.days)||0;
+    const current=rows.at(-1),prior=rows.at(-2),estimated=validLogs.filter(log=>localISO(periodStart(parseISO(log.date)))===current.date&&Number(window.PacefitCalories?.savedEstimate(log)?.kcal)>0),workoutTarget=Number(window.RefitAccountBridge?.getState?.()?.profile?.days)||0;
     const currentKeys=[...new Set(validLogs.filter(log=>log.date>=current.date).flatMap(log=>(log.items||[]).map(item=>JSON.stringify([item.name,item.equipment||'']))))];
     const compared=currentKeys.map(key=>{const points=pointsFor(key).filter(point=>point.date<=today);return {latest:points.filter(point=>point.date>=current.date).at(-1),previous:points.filter(point=>point.date<current.date).at(-1)};}).filter(pair=>pair.latest&&pair.previous);
     const improved=compared.filter(({latest,previous})=>latest.weight>previous.weight||latest.weight===previous.weight&&latest.reps>previous.reps).length;
@@ -262,7 +269,7 @@
     const reps = all.reduce((sum,s)=>sum+(Number(s.reps)||0),0);
     const volume = all.reduce((sum,s)=>sum+(Number(s.weight)||0)*(Number(s.reps)||0),0);
     const timing = log.sessionTiming;
-    const metrics = [ ['총 운동시간',time(timing?.elapsedSeconds ?? (log.strengthMinutes ? log.strengthMinutes*60 : undefined))], ['총 휴식시간',time(timing?.restSeconds)], ['예상 칼로리',log.calorieEstimate ? `약 ${log.calorieEstimate.kcal} kcal` : '정보 부족'], ['총 든 무게',`${Number(volume.toFixed(1)).toLocaleString()} kg`], ['총 움직인 횟수',`${reps}회`], ['운동 종목 · 세트',`${items.length}종목 · ${all.length}세트`] ];
+    const metrics = [ ['총 운동시간',time(timing?.elapsedSeconds ?? (log.strengthMinutes ? log.strengthMinutes*60 : undefined))], ['총 휴식시간',time(timing?.restSeconds)], ['예상 칼로리',(window.PacefitCalories?.savedEstimate(log) || (log.sessionTiming?.elapsedSeconds>0&&log.calorieEstimate)) ? `약 ${log.calorieEstimate.kcal} kcal` : '시간·체중 정보 필요'], ['총 든 무게',`${Number(volume.toFixed(1)).toLocaleString()} kg`], ['총 움직인 횟수',`${reps}회`], ['운동 종목 · 세트',`${items.length}종목 · ${all.length}세트`] ];
     return `<div class="pf-result-metrics">${metrics.map(([label,value])=>`<div><span>${label}</span><strong>${esc(value)}</strong></div>`).join('')}</div><p class="pf-result-note">운동시간은 시작부터 완료까지 휴식 포함 경과시간이에요. 휴식은 휴식 화면에서 보낸 시간이며, 총 중량은 입력 중량 × 반복 횟수의 합계예요. 칼로리는 체중·시간 기준 추정치입니다.</p><div class="pf-result-exercises">${items.map(item=>`<details><summary><strong>${esc(item.name)}</strong><span>${setsOf(item).length}세트</span></summary>${setsOf(item).map((set,i)=>`<div class="pf-result-set"><span>${i+1}세트</span><span>${esc(set.weight)}kg × ${esc(set.reps)}회${set.rpe!=null?` · RPE ${esc(set.rpe)}`:''}</span></div>`).join('')}</details>`).join('')}</div>`;
   }
   window.PacefitWorkoutSummaryHTML = summary;

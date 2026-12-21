@@ -37,13 +37,13 @@
     return (Array.isArray(log?.items)?log.items:[]).flatMap(sets).reduce((r,s)=>({sets:r.sets+1,reps:r.reps+s.reps,weights:r.weights+s.weight,volume:r.volume+s.weight*s.reps}),{sets:0,reps:0,weights:0,volume:0});
   }
   function calories(log,profile={}) {
-    const stored=num(log?.calorieEstimate?.kcal,0,10000);
-    if(stored!==null)return {kcal:stored,label:'기록 당시 체중·시간 기준',approximate:false};
-    const t=totals(log),weight=num(profile.weight,20,300);if(weight===null||!t.sets)return {kcal:null,label:'체중·운동 정보 필요',approximate:false};
-    const recorded=num(log.strengthMinutes??log.durationMinutes??log.calorieEstimate?.strengthMinutes,1,300);
-    const minutes=recorded??(t.reps*3/60+Math.max(0,t.sets-1));
-    const met=String(log.effort||'').includes('힘들')?6:3.5;
-    return {kcal:Math.round(met*3.5*weight/200*minutes/5)*5,approximate:recorded===null,label:recorded===null?'시간 미기록 · 1회 3초·세트 사이 60초·현재 체중으로 참고 추정':'입력 시간·현재 체중 기준 MET 추정'};
+    const measured=num(log?.sessionTiming?.elapsedSeconds,1,18000),recorded=num(log?.strengthMinutes??log?.durationMinutes??log?.calorieEstimate?.strengthMinutes,1,300),cardioTime=num(log?.cardio?.minutes??log?.calorieEstimate?.cardioMinutes,1,240);
+    if(measured===null&&recorded===null&&cardioTime===null)return {kcal:null,label:'운동 시간 미기록 · 칼로리 계산 안 함',approximate:false};
+    const stored=num(log?.calorieEstimate?.kcal,0,10000);if(stored!==null)return {kcal:stored,label:'기록 당시 체중·시간 기준 추정값',approximate:true};
+    const weight=num(profile.weight,20,300);if(weight===null)return {kcal:null,label:'체중 정보 필요',approximate:false};
+    const engine=root.PacefitCalorieCore||(typeof require==='function'?require('./calorie-estimate.js'):null),minutes=totals(log).sets?(recorded??(measured===null?null:measured/60)):null;
+    const value=engine?.estimate({weightKg:weight,strengthMinutes:minutes,cardio:log.cardio,strengthMode:log.strengthMode||'unknown'});
+    return value?{kcal:value.kcal,approximate:true,label:'기록 시간·현재 체중 기준 추정'}:{kcal:null,label:'계산 가능한 운동 시간·유형 필요',approximate:false};
   }
   function nutrition(profile={},mode,metrics=[]) {
     const engine=root.PacefitNutrition||(typeof require==='function'?require('./nutrition-targets.js'):null);
@@ -131,3 +131,4 @@
   root.PacefitMemberInsights={esc,num,fmt,day,validDate,sets,totals,calories,nutrition,foodKey,cleanMetrics,appendMetric,cleanReports,cloudBodyFields,workoutSummary,workoutLogs,dietMarkup,monthlyOverview,historyMarkup,reportsMarkup};
   if(typeof module!=='undefined')module.exports=root.PacefitMemberInsights;
 })(typeof window==='undefined'?globalThis:window);
+

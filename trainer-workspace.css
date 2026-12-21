@@ -162,3 +162,5 @@ body:has(.class-journal-form) .pace-quick-add{display:none!important}
 .wr-open-report{margin:10px 0 4px;min-height:44px;padding:10px 14px;border-radius:12px;border:1px solid #7f9d88;background:#e4efda;color:#184f38;font:inherit;font-size:13px;font-weight:750;cursor:pointer}
 @media(max-width:360px){.pt-sheet-dialog .wr-body,.pt-sheet-dialog .wr-exercise,.pt-sheet-dialog .wr-comment{padding:12px}.pt-sheet-dialog .wr-before-after strong{font-size:14px}.pt-sheet-dialog .wr-report h2{font-size:23px}}
 
+.pt-sheet-dialog .wr-performance-hero{padding:18px;margin:12px 0 18px;background:#d9edc3;border:1px solid #9cb67b;border-radius:18px;color:#193f2a}.pt-sheet-dialog .wr-performance-hero strong{display:block;font-size:24px;line-height:1.4;margin:8px 0}.pt-sheet-dialog .wr-performance-hero p{font-size:16px;font-weight:750;line-height:1.7}.pt-sheet-dialog .wr-performance-hero small{font-size:12px}.pt-sheet-dialog .wr-performance-title{font-size:21px}.pt-sheet-dialog .wr-calorie-note{margin:20px 0;padding:12px;border-top:1px solid #cad8ca;color:#526957;font-size:13px}.pt-sheet-dialog .wr-compare>p{font-size:17px}
+

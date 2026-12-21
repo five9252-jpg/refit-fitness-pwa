@@ -366,8 +366,9 @@
     const photos = await window.savePendingPhotos('workout');
     const effort = document.querySelector('input[name="sessionEffort"]:checked')?.value || '적당했어요';
     const current = state(), profile = current.sampleProfile ? null : current.profile;
-    const calorieEstimate = window.PacefitCalories?.estimate({weightKg:profile?.weight,strengthMinutes,cardio,effort}) || null;
-    const log = {id:`log-${Date.now()}-${Math.random().toString(36).slice(2,8)}`,loggedAt:new Date().toISOString(),date:today(),bodyPart:part,title:`${part} · 헬스장 운동`,effort,note,photoIds:photos.ids,items,cardio,strengthMinutes,calorieEstimate,sessionTiming};
+    const strengthMode=window.PacefitCalories?.readStrengthMode?.()||'unknown';
+    const calorieEstimate = window.PacefitCalories?.estimate({weightKg:profile?.weight,strengthMinutes,cardio,strengthMode,strengthTimeSource:sessionTiming?'session-clock':'manual'}) || null;
+    const log = {id:`log-${Date.now()}-${Math.random().toString(36).slice(2,8)}`,loggedAt:new Date().toISOString(),date:today(),bodyPart:part,title:`${part} · 헬스장 운동`,effort,note,photoIds:photos.ids,items,cardio,strengthMinutes,strengthMode,calorieEstimate,sessionTiming};
     const saved = window.commitState({...current,demo:false,sampleProfile:false,profile,onboardingSkipped:current.sampleProfile?false:current.onboardingSkipped,logs:[...(current.demo?[]:current.logs),log]},'오늘 운동 기록을 저장했어요.');
     if (!saved) { await window.deleteMedia(photos.ids); return; }
     draft.clear();

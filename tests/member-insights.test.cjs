@@ -7,11 +7,11 @@ test('actual per-set weight/repetition changes determine all totals',()=>{
 test('invalid sets cannot inflate totals',()=>{
   assert.deepEqual(I.totals({items:[{sets:999,weight:-1,reps:12},{setDetails:[{weight:10,reps:NaN},{weight:20,reps:3.4}]}]}),{sets:0,reps:0,weights:0,volume:0});
 });
-test('saved calories take priority and missing time estimates disclose assumptions',()=>{
+test('saved timed calories take priority and missing time is never fabricated',()=>{
   const log={items:[{sets:3,weight:20,reps:10}],effort:'적당했어요'};
-  assert.equal(I.calories({...log,calorieEstimate:{kcal:250}},{weight:70}).kcal,250);
+  assert.equal(I.calories({...log,strengthMinutes:30,calorieEstimate:{kcal:250}},{weight:70}).kcal,250);
   assert.equal(I.calories(log,{}).kcal,null);
-  assert.equal(I.calories(log,{weight:70}).approximate,true);
+  assert.equal(I.calories(log,{weight:70}).approximate,false);
   assert.match(I.calories(log,{weight:70}).label,/시간 미기록/);
   assert.equal(I.calories({...log,strengthMinutes:40},{weight:70}).kcal,170);
 });
@@ -81,3 +81,4 @@ test('missing workout timestamp is shown as unknown, not made up',()=>{
   assert.match(I.workoutLogs([{id:'a',date:'2026-11-14',items:[]}]),/기록 시각 미입력/);
   assert.match(I.workoutLogs([{id:'a',date:'2026-11-14',loggedAt:'2026-11-14T00:30:00Z',items:[]}]),/09:30/);
 });
+
