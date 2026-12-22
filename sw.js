@@ -1,5 +1,7 @@
-const CACHE_NAME = 'refit-shell-v254-member-picker-20261222';
+const CACHE_NAME = 'refit-shell-v255-questionnaire-send-20261222';
 const SHELL_ASSETS = [
+  './questionnaire-send.js?v=20261222-1',
+  './questionnaire-send.css?v=20261222-1',
   './schedule-member-picker.js?v=20261222-1',
   './schedule-photo-fields.js?v=20261222-refine-1',
   './schedule-photo-reader.js?v=20261222-refine-1',
@@ -59,11 +61,11 @@ const SHELL_ASSETS = [
   './direct-client-store.js?v=20261218-direct-schedule-1',
   './direct-client-report.js?v=20261217-direct-1',
   './direct-client-schedule.js?v=20261218-direct-schedule-1',
-  './direct-clients.js?v=20261222-members-1',
+  './direct-clients.js?v=20261222-send-1',
   './trainer-schedule-hours.js?v=20261217-hours-1',
   './pt-session-sheet.js?v=20261217-pt-sheet-1',
   './ot-intake.css?v=20261216-ot-1',
-  './ot-intake.js?v=20261216-ot-1',
+  './ot-intake.js?v=20261222-send-1',
   './ot-guide.html',
   './pacefit-services-core.js?v=20261117-services-1',
   './pacefit-services.js?v=20261219-navigation-1',
