@@ -1,4 +1,4 @@
-const CACHE_NAME = 'refit-shell-v246-name-candidates-20261222';
+const CACHE_NAME = 'refit-shell-v247-loops97-20261222';
 const SHELL_ASSETS = [
   './schedule-photo-fields.js?v=20261222-2',
   './schedule-photo-reader.js?v=20261222-1',
