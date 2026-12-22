@@ -153,5 +153,7 @@
     return {reload:loadServer};
   }
   window.PacefitDietPlan={mountTrainer:(root,memberId,canWrite,memberState)=>mount(root,{memberId,canWrite,memberState})};
-  mount(document.getElementById('weeklyDietPlan'));
+  const personalRoot=document.getElementById('weeklyDietPlan');
+  if(window.PacefitStartup?.whenVisible)window.PacefitStartup.whenVisible(personalRoot?.closest('#dietPage')||personalRoot,()=>mount(personalRoot));else mount(personalRoot);
 })();
+

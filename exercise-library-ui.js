@@ -95,6 +95,7 @@
     }).sort((a,b)=>query&&window.PacefitExerciseSearch?window.PacefitExerciseSearch.score(b.name,query)-window.PacefitExerciseSearch.score(a.name,query):0);
   };
   const render = () => {
+    if(window.PacefitStartup?.canRender&&!window.PacefitStartup.canRender(grid))return;
     const list = matching();
     count.textContent = `검색 결과 ${list.length}개 · 전체 ${items.length}개`;
     const saved=favorites();
@@ -150,5 +151,7 @@
   const sourceNote=document.querySelector('.library-source');if(sourceNote&&window.PACEFIT_FOUNDATION?.length)sourceNote.innerHTML='기존 운동명 목록: <a href="https://burnfit.io/라이브러리/" target="_blank" rel="noopener noreferrer">번핏 공개 라이브러리</a>. 페이스핏 기초운동 '+window.PACEFIT_FOUNDATION.length+'종목은 각 상세 화면의 동작 자료를 참고했습니다. 안내와 그림은 페이스핏에서 제작했어요.';
   /* Shared detailed routing for coached exercises and foundation movements. */
   document.addEventListener('click',event=>{const button=event.target.closest('[data-exercise-detail]');if(!button)return;const name=String(button.dataset.exerciseDetail||'').replace(/\s+/g,'');const item=items.find(i=>(i.coaching||i.auditReview||i.catalogOrigin==='pacefit-foundation')&&i.name.replace(/\s+/g,'')===name);if(item){event.preventDefault();event.stopImmediatePropagation();showDetail(item);}},true);
-  render();
+  const startLibrary=()=>{if(window.PacefitStartup?.whenVisible)window.PacefitStartup.whenVisible(grid,render,{once:false});else render();};
+  if(document.readyState==='loading'||document.readyState==='interactive')document.addEventListener('DOMContentLoaded',startLibrary,{once:true});else startLibrary();
 })();
+

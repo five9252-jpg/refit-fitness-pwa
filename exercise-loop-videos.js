@@ -430,83 +430,43 @@
   css.textContent = '.exercise-sketch-tile video,.library-visual video{width:100%;height:100%;object-fit:contain;display:block}.library-detail-visual video,#exerciseDialogBody figure video{display:block;width:min(100%,360px);aspect-ratio:1;object-fit:contain;margin:auto;border-radius:12px;background:#003447}';
   document.head.append(css);
 
-  const visible = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      const video = entry.target;
-      if (entry.isIntersecting && !reduced.matches) video.play().catch(() => {});
-      else video.pause();
-    }
-  }, { rootMargin: '100px' });
-  const makeVideo = (name, className = '') => {
-    const id = clips[name];
-    if (!id) return null;
-    const video = document.createElement('video');
-    video.className = className;
-    video.src = `./assets/exercises/videos/pacefit-${id}-loop.mp4?v=20261222-final97`;
-    video.poster = `./assets/exercises/videos/pacefit-${id}-poster.jpg?v=20261222-final97`;
-    video.muted = true;
-    video.defaultMuted = true;
-    video.loop = true;
-    video.autoplay = !reduced.matches;
-    video.playsInline = true;
-    video.preload = 'metadata';
-    video.setAttribute('aria-label', `${name} 동작 반복 영상`);
-    let retries = 0;
-    video.addEventListener('error', () => {
-      if (!video.isConnected) return;
-      if (retries++ < 2) setTimeout(() => {
-        if (!video.isConnected) return;
-        video.load();
-        if (!reduced.matches) video.play().catch(() => {});
-      }, 800 * retries);
-      else { video.controls = true; video.title = '영상을 눌러 다시 재생하세요'; }
-    });
-    video.addEventListener('click', () => {
-      if (video.error) video.load();
-      video.play().catch(() => { video.controls = true; });
-    });
-    visible.observe(video);
-    return video;
-  };
-  const update = () => {
-    document.querySelectorAll('.pf-review-item img.pf-review-image').forEach(img => {
-      const name = (img.alt || '').replace(/ 자세 이미지$/, '');
-      if (clips[name]) img.replaceWith(makeVideo(name, 'pf-review-image'));
-    });
-    document.querySelectorAll('#exerciseList .exercise').forEach(row => {
-      const tile = row.querySelector('.exercise-sketch-tile');
-      if (tile && clips[row.dataset.name] && !tile.querySelector('video') && tile.dataset.loopVideoFailed !== clips[row.dataset.name]) {
-        tile.replaceChildren(makeVideo(row.dataset.name, 'exercise-sketch'));
-      }
-    });
-    document.querySelectorAll('#libraryGrid .library-card').forEach(card => {
-      const name = card.querySelector('.library-card-copy strong')?.textContent?.trim();
-      const tile = card.querySelector('.library-visual');
-      if (tile && !tile.querySelector('[data-coaching-media-unavailable]') && clips[name] && !tile.querySelector('video') && tile.dataset.loopVideoFailed !== clips[name]) tile.replaceChildren(makeVideo(name));
-    });
-    const dialog = document.getElementById('exerciseBackdrop');
-    if (!dialog?.classList.contains('open')) return;
-    const name = document.getElementById('exerciseDialogTitle')?.textContent?.trim();
-    if (!clips[name]) return;
-    const target = dialog.querySelector('.library-detail-visual, #exerciseDialogBody figure');
-    if (target && !target.querySelector('[data-coaching-media-unavailable]') && !target.querySelector('video') && target.dataset.loopVideoFailed !== clips[name]) {
-      const old = target.querySelector('img');
-      if (old) old.replaceWith(makeVideo(name));
-      else target.prepend(makeVideo(name));
-    }
-  };
-  let scheduled = false;
-  const schedule = () => {
-    if (scheduled) return;
-    scheduled = true;
-    requestAnimationFrame(() => { scheduled = false; update(); });
-  };
-  for (const id of ['workoutCard', 'exerciseList', 'libraryGrid', 'exerciseDialogBody', 'exerciseBackdrop']) {
-    const node = document.getElementById(id);
-    if (node) new MutationObserver(schedule).observe(node, { childList: true, subtree: true, attributes: id === 'exerciseBackdrop', attributeFilter: id === 'exerciseBackdrop' ? ['class'] : undefined });
+  // A hidden preview never gets a network source. Only up to two visible clips play.
+  const videos=new Set(),inView=new Set(),manual=new WeakSet();let playbackPending=false;
+  const screenVisible=video=>!document.hidden&&video.isConnected&&(window.PacefitStartup?.canRender?window.PacefitStartup.canRender(video):video.getClientRects().length>0&&getComputedStyle(video).visibility!=='hidden');
+  const activate=video=>{if(!video.getAttribute('src'))video.src=video.dataset.loopSrc;};
+  function refreshPlayback(){
+    playbackPending=false;
+    for(const video of [...videos])if(!video.isConnected){visible.unobserve(video);videos.delete(video);inView.delete(video);}
+    const candidates=[...inView].filter(screenVisible).sort((a,b)=>Number(!a.closest('.library-detail-visual,#exerciseDialogBody'))-Number(!b.closest('.library-detail-visual,#exerciseDialogBody')));
+    for(const video of candidates)if(!video.getAttribute('poster'))video.poster=video.dataset.loopPoster;
+    const selected=new Set(candidates.filter(v=>!reduced.matches||manual.has(v)).slice(0,2));
+    for(const video of videos){if(selected.has(video)){activate(video);video.play().catch(()=>{});}else video.pause();}
   }
-  reduced.addEventListener('change', () => document.querySelectorAll('video[src*="pacefit-"][src*="-loop.mp4"]').forEach(video => reduced.matches ? video.pause() : video.play().catch(() => {})));
-  // Entry screens can mount the workout card after this script has initialized.
-  new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true });
+  const queuePlayback=()=>{if(playbackPending)return;playbackPending=true;requestAnimationFrame(refreshPlayback);};
+  const visible=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting)inView.add(entry.target);else inView.delete(entry.target);}queuePlayback();},{rootMargin:'0px'});
+  const makeVideo=(name,className='')=>{
+    const id=clips[name];if(!id)return null;
+    const video=document.createElement('video');video.className=className;
+    video.dataset.loopSrc='./assets/exercises/videos/pacefit-'+id+'-loop.mp4?v=20261222-final97';
+    video.dataset.loopPoster='./assets/exercises/videos/pacefit-'+id+'-poster.jpg?v=20261222-final97';
+    video.muted=true;video.defaultMuted=true;video.loop=true;video.autoplay=false;video.playsInline=true;video.preload='none';
+    video.setAttribute('aria-label',name+' 동작 반복 영상');
+    let retries=0;
+    video.addEventListener('error',()=>{if(!screenVisible(video)||!video.getAttribute('src'))return;if(retries++<2)setTimeout(()=>{if(!screenVisible(video)||!inView.has(video))return;video.load();queuePlayback();},800*retries);else {video.controls=true;video.title='영상을 눌러 다시 재생하세요';}});
+    video.addEventListener('click',()=>{if(!screenVisible(video))return;manual.add(video);activate(video);if(video.error)video.load();video.play().catch(()=>{video.controls=true;});});
+    videos.add(video);visible.observe(video);return video;
+  };
+  const update=()=>{
+    document.querySelectorAll('.pf-review-item img.pf-review-image').forEach(img=>{const name=(img.alt||'').replace(/ 자세 이미지$/,'');if(clips[name])img.replaceWith(makeVideo(name,'pf-review-image'));});
+    document.querySelectorAll('#exerciseList .exercise').forEach(row=>{const tile=row.querySelector('.exercise-sketch-tile');if(tile&&clips[row.dataset.name]&&!tile.querySelector('video')&&tile.dataset.loopVideoFailed!==clips[row.dataset.name])tile.replaceChildren(makeVideo(row.dataset.name,'exercise-sketch'));});
+    document.querySelectorAll('#libraryGrid .library-card').forEach(card=>{const name=card.querySelector('.library-card-copy strong')?.textContent?.trim(),tile=card.querySelector('.library-visual');if(tile&&!tile.querySelector('[data-coaching-media-unavailable]')&&clips[name]&&!tile.querySelector('video')&&tile.dataset.loopVideoFailed!==clips[name])tile.replaceChildren(makeVideo(name));});
+    const dialog=document.getElementById('exerciseBackdrop');
+    if(dialog?.classList.contains('open')){const name=document.getElementById('exerciseDialogTitle')?.textContent?.trim(),target=dialog.querySelector('.library-detail-visual, #exerciseDialogBody figure');if(clips[name]&&target&&!target.querySelector('[data-coaching-media-unavailable]')&&!target.querySelector('video')&&target.dataset.loopVideoFailed!==clips[name]){const old=target.querySelector('img');if(old)old.replaceWith(makeVideo(name));else target.prepend(makeVideo(name));}}
+    queuePlayback();
+  };
+  let scheduled=false;
+  const schedule=()=>{if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{scheduled=false;update();});};
+  reduced.addEventListener('change',queuePlayback);document.addEventListener('visibilitychange',queuePlayback);
+  new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden','style','open','data-view','aria-hidden']});
   schedule();
 })();

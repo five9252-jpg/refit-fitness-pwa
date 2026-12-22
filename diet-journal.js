@@ -125,6 +125,7 @@
     const I=window.PacefitMemberInsights;box.querySelector('#nutritionMetricHistory').innerHTML=I?I.historyMarkup(current.bodyMetricsV1,'weight',current.profile)+I.historyMarkup(current.bodyMetricsV1,'bmr',current.profile):'';
   }
   function renderTargets() {
+    if(window.PacefitStartup?.canRender&&!window.PacefitStartup.canRender($('nutritionTargetCards')))return;
     const goal=$('nutritionGoal'),target=goalTargets();
     const root=$('nutritionTargetCards'),intro=$('nutritionTargetIntro');activitySettings(root);const saved=localStorage.getItem(nutritionGoalKey());if(['loss','maintain','gain'].includes(saved))goal.value=saved;
     if(!target){intro.textContent='체중·기초대사량·생활 활동량을 확인하면 참고 목표가 나옵니다.';root.innerHTML='<p class="diet-empty">생활 활동량을 선택하고 체중·기초대사량을 확인해 주세요. 자동 추정이 1200~4000 kcal 검토 범위를 벗어나면 목표를 만들지 않습니다. 이 범위가 개인에게 적절한 섭취량을 뜻하지는 않습니다.</p>';document.querySelectorAll('[data-nutrient-progress]').forEach(node=>{node.dataset.target=0;node.querySelector('span').textContent='목표 미설정';node.querySelector('i').style.width='0%';});return;}
@@ -148,6 +149,7 @@
     } catch(error) { if(!current(context))return [];lastLoadError=String(error?.message||'서버 연결 오류'); return local; }
   }
   async function render() {
+    if(window.PacefitStartup?.canRender&&!window.PacefitStartup.canRender(root))return;
     const context=snapshot(),ticket=++renderSeq;
     urls.forEach(url=>URL.revokeObjectURL(url));urls=[];
     const rows=await getRows();if(!current(context)||ticket!==renderSeq)return;renderTargets(); drawTotals(rows);
@@ -256,5 +258,6 @@
   }
   window.RefitDietJournal={history,goalTargets,openConsentSettings,clearLocal:async()=>{const context=snapshot(),rows=read(context.id);write([],context.id);for(const row of rows)if(row.photoId)await photoDel(row.photoId,context.id);}};
   window.dispatchEvent(new Event('pacefit:diet-updated'));
-  render();renderTargets();
+  if(window.PacefitStartup?.whenVisible){window.PacefitStartup.whenVisible(root,()=>{void render();},{once:false});window.PacefitStartup.whenVisible($('nutritionTargetCards'),renderTargets,{once:false});}else {render();renderTargets();}
 })();
+
