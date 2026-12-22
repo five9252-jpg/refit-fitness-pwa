@@ -878,7 +878,18 @@
     "id": "bf-032",
     "name": "시티드 카프 레이즈",
     "checkedAt": "2026-12-22",
-    "auditReview": "catalog-consistency-screened"
+    "auditReview": "catalog-consistency-screened",
+    "setup": "머신에 앉아 발 앞부분을 발판에 놓고, 허벅지 패드를 무릎 관절이 아닌 무릎 바로 위 허벅지에 맞춰요. 안전걸이 사용법부터 확인해요.",
+    "movement": "발 앞부분을 발판에 둔 채 뒤꿈치를 들어 패드를 밀어 올려요. 상체와 무릎 위치를 유지하고 뒤꿈치를 천천히 내려요.",
+    "caution": "패드를 무릎뼈에 직접 누르거나 발목을 반동으로 튕기지 마세요. 내려갈 때 아킬레스건·발목이 편한 범위까지만 움직여요.",
+    "reviewStatus": "audited-basic",
+    "recheckedAt": "2026-12-22",
+    "auditSources": [
+      {
+        "title": "ActiveTrax · Seated Calf Raise",
+        "url": "https://instructions.activtrax.com/exercises/show_exercise_instruction/1254"
+      }
+    ]
   },
   {
     "id": "bf-033",
@@ -1040,7 +1051,18 @@
     "id": "bf-061",
     "name": "싱글 레그 글루트 브릿지",
     "checkedAt": "2026-12-22",
-    "auditReview": "catalog-consistency-screened"
+    "auditReview": "catalog-consistency-screened",
+    "setup": "등과 어깨를 바닥에 대고 누워 한쪽 무릎을 굽혀 발을 바닥에 둬요. 반대 다리는 들어 유지하고 골반은 수평으로 맞춰요.",
+    "movement": "바닥에 둔 발로 밀며 그쪽 엉덩이를 사용해 골반을 들어요. 어깨·골반·지지 다리 무릎이 이어지는 범위까지만 올리고 천천히 내려요.",
+    "caution": "들고 있는 다리를 차서 올라오거나 골반을 한쪽으로 돌리지 마세요. 허리를 더 꺾어 높이를 만들지 말고, 어렵다면 양발 브릿지로 바꿔요.",
+    "reviewStatus": "audited-basic",
+    "recheckedAt": "2026-12-22",
+    "auditSources": [
+      {
+        "title": "ACE · Single-leg Glute Bridge",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/145/glute-bridge-single-leg-progression/"
+      }
+    ]
   },
   {
     "id": "bf-062",
@@ -1551,13 +1573,35 @@
     "id": "bf-155",
     "name": "케이블 인터널 로테이션",
     "checkedAt": "2026-12-22",
-    "auditReview": "catalog-consistency-screened"
+    "auditReview": "catalog-consistency-screened",
+    "setup": "케이블을 팔꿈치 높이에 맞추고 운동할 팔이 머신 쪽에 오게 옆으로 서요. 팔꿈치를 약90도로 굽혀 몸 옆에 고정하고 가벼운 중량을 잡아요.",
+    "movement": "팔꿈치와 몸통은 그대로 두고 손을 배 쪽으로 옮기며 어깨를 안쪽으로 돌려요. 몸통을 비틀지 않고 천천히 처음 위치로 돌아가요.",
+    "caution": "팔꿈치가 몸에서 벌어지거나 손목을 꺾아 대신 움직이지 마세요. 어깨가 아프거나 앞쪽으로 밀리는 범위는 줄이고 확인받으세요.",
+    "reviewStatus": "audited-basic",
+    "recheckedAt": "2026-12-22",
+    "auditSources": [
+      {
+        "title": "ASES · Shoulder Exercise Program",
+        "url": "https://ases-assn.org/foundation/patient-exercise-programs/"
+      }
+    ]
   },
   {
     "id": "bf-156",
     "name": "케이블 익스터널 로테이션",
     "checkedAt": "2026-12-22",
-    "auditReview": "catalog-consistency-screened"
+    "auditReview": "catalog-consistency-screened",
+    "setup": "케이블을 팔꿈치 높이에 맞추고 운동할 팔이 머신 반대쪽에 오게 옆으로 서요. 팔꿈치를 약90도로 굽혀 몸 옆에 고정하고 손을 배 앞에서 시작해요.",
+    "movement": "팔꿈치와 몸통은 그대로 두고 손을 몸 바깥쪽으로 옮기며 어깨를 바깥으로 돌려요. 편한 범위에서 멈추고 천천히 배 앞쪽으로 돌아와요.",
+    "caution": "팔꿈치를 뒤로 빼거나 몸통을 돌려 손을 더 멀리 보내지 마세요. 어깨가 아픈 각도까지 억지로 돌리지 말고 가벼운 저항부터 시작해요.",
+    "reviewStatus": "audited-basic",
+    "recheckedAt": "2026-12-22",
+    "auditSources": [
+      {
+        "title": "ASES · Shoulder Exercise Program",
+        "url": "https://ases-assn.org/foundation/patient-exercise-programs/"
+      }
+    ]
   },
   {
     "id": "bf-157",
@@ -2285,19 +2329,55 @@
     "id": "bf-318",
     "name": "하이퍼 익스텐션",
     "checkedAt": "2026-12-22",
-    "auditReview": "catalog-consistency-screened"
+    "auditReview": "catalog-consistency-screened",
+    "setup": "발판과 발목 받침을 고정하고, 엉덩관절을 접을 수 있도록 패드를 골반 접히는 선 아래 허벅지 위쪽에 맞춰요. 팔은 가슴 앞에서 교차해요.",
+    "movement": "허리의 자연스러운 곡선을 유지하며 엉덩관절을 접어 상체를 천천히 내려요. 엉덩관절을 펴 어깨·골반·발목이 한 선이 되는 위치까지만 올라와요.",
+    "caution": "상체가 다리 선을 넘어 뒤로 젖혀지게 올리지 마세요. 반동이나 목 젖히기로 범위를 늘리지 말고 통증이 있으면 멈춰요.",
+    "mediaNote": "45도 로만체어에서 허리를 중립으로 유지하는 엉덩관절 움직임 예시예요. 끝에서 어깨·골반·발목 선을 넘지 않아요.",
+    "reviewStatus": "audited-basic",
+    "recheckedAt": "2026-12-22",
+    "auditSources": [
+      {
+        "title": "The White Coat Trainer · Back Raise",
+        "url": "https://whitecoattrainer.com/blog/back-raise"
+      }
+    ]
   },
   {
     "id": "bf-319",
     "name": "중량 하이퍼 익스텐션",
     "checkedAt": "2026-12-22",
-    "auditReview": "catalog-consistency-screened"
+    "auditReview": "catalog-consistency-screened",
+    "setup": "발판과 발목 받침을 고정하고, 엉덩관절을 접을 수 있도록 패드를 골반 접히는 선 아래 허벅지 위쪽에 맞춰요. 가벼운 원판을 가슴 가까이 안고 시작해요.",
+    "movement": "허리의 자연스러운 곡선을 유지하며 엉덩관절을 접어 상체를 천천히 내려요. 엉덩관절을 펴 어깨·골반·발목이 한 선이 되는 위치까지만 올라와요.",
+    "caution": "상체가 다리 선을 넘어 뒤로 젖혀지게 올리지 마세요. 반동이나 목 젖히기로 범위를 늘리지 말고 통증이 있으면 멈춰요.",
+    "mediaNote": "45도 로만체어에서 허리를 중립으로 유지하는 엉덩관절 움직임 예시예요. 끝에서 어깨·골반·발목 선을 넘지 않아요.",
+    "reviewStatus": "audited-basic",
+    "recheckedAt": "2026-12-22",
+    "auditSources": [
+      {
+        "title": "The White Coat Trainer · Back Raise",
+        "url": "https://whitecoattrainer.com/blog/back-raise"
+      }
+    ]
   },
   {
     "id": "bf-320",
     "name": "백 익스텐션",
     "checkedAt": "2026-12-22",
-    "auditReview": "catalog-consistency-screened"
+    "auditReview": "catalog-consistency-screened",
+    "setup": "발판과 발목 받침을 고정하고, 엉덩관절을 접을 수 있도록 패드를 골반 접히는 선 아래 허벅지 위쪽에 맞춰요. 팔은 가슴 앞에서 교차해요.",
+    "movement": "허리의 자연스러운 곡선을 유지하며 엉덩관절을 접어 상체를 천천히 내려요. 엉덩관절을 펴 어깨·골반·발목이 한 선이 되는 위치까지만 올라와요.",
+    "caution": "상체가 다리 선을 넘어 뒤로 젖혀지게 올리지 마세요. 반동이나 목 젖히기로 범위를 늘리지 말고 통증이 있으면 멈춰요.",
+    "mediaNote": "45도 로만체어에서 허리를 중립으로 유지하는 엉덩관절 움직임 예시예요. 끝에서 어깨·골반·발목 선을 넘지 않아요.",
+    "reviewStatus": "audited-basic",
+    "recheckedAt": "2026-12-22",
+    "auditSources": [
+      {
+        "title": "The White Coat Trainer · Back Raise",
+        "url": "https://whitecoattrainer.com/blog/back-raise"
+      }
+    ]
   },
   {
     "id": "bf-321",
@@ -2357,7 +2437,19 @@
     "id": "bf-331",
     "name": "라잉 바벨 로우",
     "checkedAt": "2026-12-22",
-    "auditReview": "catalog-consistency-screened"
+    "auditReview": "catalog-consistency-screened",
+    "setup": "가슴과 배를 높은 로우 전용 벤치에 받쳐 엎드려요. 바벨이 바닥·받침에 걸리지 않는 높이를 확인하고, 어깨너비 정도로 바를 위에서 잡아요.",
+    "movement": "가슴과 배는 벤치에 둔 채 팔꿈치를 뒤로 보내 바를 벤치 아래 갈비뼈 쪽으로 당겨요. 어깨를 으쓱하지 않고, 팔을 천천히 펴 처음 위치로 돌아가요.",
+    "caution": "바가 벤치에 막히면 억지로 더 당기거나 가슴을 들어 올리지 마세요. 일반 벤치를 불안정한 원판·상자 위에 올려 쓰지 말고, 손목을 꺾거나 허리 반동으로 당기지 마세요.",
+    "mediaNote": "엎드린 로우의 두 지점 참고예요. 컬이 아닌 등 당기기이며, 벤치·바 형태에 따라 당길 수 있는 범위가 달라요.",
+    "reviewStatus": "audited-basic",
+    "recheckedAt": "2026-12-22",
+    "auditSources": [
+      {
+        "title": "Catalyst Athletics · Bench Row",
+        "url": "https://www.catalystathletics.com/exercise/807/Bench-Row/"
+      }
+    ]
   },
   {
     "id": "bf-333",

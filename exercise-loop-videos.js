@@ -69,7 +69,7 @@
     '원암 하이 로우 머신': 'single-arm-high-row-machine',
     '원암 로우 로우 머신': 'single-arm-low-row-machine',
     '비하인드 넥 풀다운': 'behind-neck-lat-pulldown',
-    '백 익스텐션': 'bodyweight-back-extension',
+    '백 익스텐션': 'bodyweight-back-extension-recheck-v2',
     '덤벨 로우': 'bilateral-dumbbell-row',
     '굿모닝 엑서사이즈': 'bodyweight-good-morning',
     '복근 코스터 머신': 'ab-coaster-machine',
@@ -105,11 +105,11 @@
     '언더그립 하이 로우 머신': 'underhand-high-row-machine',
     '로우 로우 머신': 'low-row-machine',
     '원암 레터럴 와이드 풀다운': 'single-arm-lateral-wide-pulldown',
-    '라잉 바벨 로우': 'lying-barbell-row',
+    '라잉 바벨 로우': 'lying-barbell-row-recheck-v2',
     '플로어 시티드 케이블 로우': 'floor-seated-cable-row',
     '정지 바벨 로우': 'paused-barbell-row',
     '맥그립 랫풀다운': 'mag-grip-lat-pulldown',
-    '중량 하이퍼 익스텐션': 'weighted-back-extension',
+    '중량 하이퍼 익스텐션': 'weighted-back-extension-recheck-v2',
     '바벨 풀오버': 'barbell-pullover',
     '바벨 인클라인 로우': 'incline-barbell-row',
     '중량 친업': 'weighted-chin-up',
@@ -223,7 +223,7 @@
     '시티드 로우 머신': 'seated-row-machine',
     '시티드 케이블 로우': 'seated-cable-row',
     '랫풀다운': 'lat-pulldown',
-    '하이퍼 익스텐션': 'roman-chair-back-extension',
+    '하이퍼 익스텐션': 'roman-chair-back-extension-recheck-v2',
     '티바 로우 머신': 't-bar-row-machine',
     '패러럴그립 랫풀다운': 'parallel-grip-lat-pulldown',
     '언더그립 랫풀다운': 'underhand-lat-pulldown',
@@ -286,7 +286,7 @@
     '스미스머신 오버헤드 프레스': 'smith-overhead-press',
     '스미스머신 슈러그': 'smith-shrug',
     '숄더 프레스 머신': 'shoulder-press-machine',
-    '페이스 풀': 'rope-face-pull',
+    '페이스 풀': 'rope-face-pull-recheck-v2',
     '케이블 리버스 플라이': 'cable-reverse-fly',
     '리어 델토이드 플라이 머신': 'rear-delt-fly-machine',
     '레터럴 레이즈 머신': 'lateral-raise-machine',
@@ -470,3 +470,4 @@
   new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden','style','open','data-view','aria-hidden']});
   schedule();
 })();
+

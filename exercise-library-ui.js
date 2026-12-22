@@ -16,7 +16,7 @@
     if(position<value.length)node.append(coachingNode('span',value.slice(position)));
     return node;
   };
-  const coachingSource=value=>{try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password&&['acefitness.org','nasm.org','mayoclinic.org','youtube.com','roguefitness.com','puregym.com','technogym.com','lifefitness.co.nz','sacredheart.elsevierpure.com','ases-assn.org','pilatesanytime.com','catalystathletics.com','concept2.com'].some(d=>u.hostname===d||u.hostname==='www.'+d)?u.href:null;}catch{return null;}};
+  const coachingSource=value=>{try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password&&['acefitness.org','nasm.org','mayoclinic.org','youtube.com','roguefitness.com','puregym.com','technogym.com','lifefitness.co.nz','sacredheart.elsevierpure.com','ases-assn.org','pilatesanytime.com','catalystathletics.com','concept2.com','instructions.activtrax.com','whitecoattrainer.com'].some(d=>u.hostname===d||u.hostname==='www.'+d)?u.href:null;}catch{return null;}};
   window.PacefitCoachingUI={render(item){
     const g=item?.coaching;if(!g)return null;if(!document.getElementById('pfCoachingStyle')){const style=document.createElement('link');style.id='pfCoachingStyle';style.rel='stylesheet';style.href='./exercise-coaching.css?v=20261221-highlight-1';document.head.append(style);}const host=coachingNode('div',null,'pf-coaching');
     const rich=(tag,text,cls)=>coachingText(tag,text,g.highlights,cls);
@@ -154,4 +154,5 @@
   const startLibrary=()=>{if(window.PacefitStartup?.whenVisible)window.PacefitStartup.whenVisible(grid,render,{once:false});else render();};
   if(document.readyState==='loading'||document.readyState==='interactive')document.addEventListener('DOMContentLoaded',startLibrary,{once:true});else startLibrary();
 })();
+
 
