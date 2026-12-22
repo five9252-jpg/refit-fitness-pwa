@@ -179,5 +179,13 @@ body:has(.class-journal-form) .pace-quick-add{display:none!important}
 .dc-schedule-choice .dc-body>p{color:#3f6259;line-height:1.5}
 
 /* Action choices are short; the full-height editor rule must not stretch this dialog. */
-.dc-dialog.dc-schedule-choice[open]{height:auto;min-height:0;width:min(440px,calc(100vw - 28px));max-height:calc(100dvh - 32px);top:50%;transform:translate(-50%,-50%)}
+.dc-dialog.dc-schedule-choice[open]{height:auto;min-height:0;bottom:auto;right:auto;width:min(440px,calc(100vw - 28px));max-height:calc(100dvh - 32px);top:50%;transform:translate(-50%,-50%)}
 .dc-dialog.dc-schedule-choice[open]>.dc-body{flex:0 1 auto;max-height:calc(100dvh - 140px);overflow-y:auto}
+
+/* Calendar copy mode: lightweight explicit banner, no observer or input rerender. */
+.class-copy-banner{position:sticky;top:0;z-index:5;display:grid;gap:8px;margin:0 0 16px;padding:15px;border:1px solid #95b54a;border-radius:16px;background:#e6f3c4;color:#173f35;box-shadow:0 4px 12px #123f3015}
+.class-copy-banner strong{font-size:16px;overflow-wrap:anywhere}.class-copy-banner p{margin:0!important;color:#294e3e!important;font-size:14px!important;line-height:1.5!important}.class-copy-banner button{justify-self:start;min-height:40px}
+.is-copying .class-grid-add,.is-copying .class-day-add{background:#e8f4d3!important;outline:1px dashed #729945;outline-offset:-3px}
+.is-copying .class-grid-add span{opacity:.8!important}
+.dc-schedule-choices .dc-choice-remove,.dc-dialog .dc-remove-actions .dc-choice-remove{color:#8a312c!important;border-color:#c29b90;background:#fff0e9!important}
+.dc-remove-actions{display:flex;gap:10px;flex-wrap:wrap}.dc-remove-actions button{flex:1;min-height:44px}.dc-remove-dialog [data-remove-status]{color:#8a312c}
