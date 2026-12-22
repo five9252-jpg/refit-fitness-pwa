@@ -177,3 +177,7 @@ body:has(.class-journal-form) .pace-quick-add{display:none!important}
 .dc-schedule-choices strong{font-size:18px}.dc-schedule-choices small{font-size:14px;line-height:1.5;color:#3f6259}
 .dc-schedule-choices button:focus-visible{outline:3px solid #71952e;outline-offset:3px}
 .dc-schedule-choice .dc-body>p{color:#3f6259;line-height:1.5}
+
+/* Action choices are short; the full-height editor rule must not stretch this dialog. */
+.dc-dialog.dc-schedule-choice[open]{height:auto;min-height:0;width:min(440px,calc(100vw - 28px));max-height:calc(100dvh - 32px);top:50%;transform:translate(-50%,-50%)}
+.dc-dialog.dc-schedule-choice[open]>.dc-body{flex:0 1 auto;max-height:calc(100dvh - 140px);overflow-y:auto}
