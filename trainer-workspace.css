@@ -164,3 +164,7 @@ body:has(.class-journal-form) .pace-quick-add{display:none!important}
 
 .pt-sheet-dialog .wr-performance-hero{padding:18px;margin:12px 0 18px;background:#d9edc3;border:1px solid #9cb67b;border-radius:18px;color:#193f2a}.pt-sheet-dialog .wr-performance-hero strong{display:block;font-size:24px;line-height:1.4;margin:8px 0}.pt-sheet-dialog .wr-performance-hero p{font-size:16px;font-weight:750;line-height:1.7}.pt-sheet-dialog .wr-performance-hero small{font-size:12px}.pt-sheet-dialog .wr-performance-title{font-size:21px}.pt-sheet-dialog .wr-calorie-note{margin:20px 0;padding:12px;border-top:1px solid #cad8ca;color:#526957;font-size:13px}.pt-sheet-dialog .wr-compare>p{font-size:17px}
 
+
+
+/* Post-save technique entry stays above the anatomy and comparison. */
+.pt-sheet-dialog .wr-guide{border:1px solid #acc78e;background:#f1f7e9}.pt-sheet-dialog .wr-guide-link{display:flex;align-items:center;justify-content:center;min-height:48px;box-sizing:border-box;margin:10px 0;padding:12px 14px;border:1px solid #94af4f;border-radius:14px;background:linear-gradient(#e8f69e,#d5ec6b);box-shadow:0 3px 0 #a2b95c;color:#173f30;font-weight:800;text-decoration:none;line-height:1.45;text-align:center;overflow-wrap:anywhere}.pt-sheet-dialog .wr-guide-link:focus-visible{outline:3px solid #244f42;outline-offset:3px}.pt-sheet-dialog .wr-guide details p{font-size:14px;line-height:1.7}
