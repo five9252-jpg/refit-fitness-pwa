@@ -395,7 +395,7 @@
         s.client.from('trainer_class_sessions').select('id,trainer_id,member_id,session_at,duration_minutes,title,status,session_type,is_fixed,created_at,updated_at').eq('trainer_id',s.user.id).gte('session_at',from).lt('session_at',to).order('session_at',{ascending:true})
       ]);
       if(records.error)throw records.error;
-      const members=(records.data||[]).map(row=>({id:row.user_id,name:displayName(s.user.id,row.user_id,row.profile?.name||'이름 미입력')})),sessions=assertResult(schedules)||[];
+      const members=(records.data||[]).map(row=>({id:row.user_id,name:displayName(s.user.id,row.user_id,row.profile?.name||'이름 미입력'),searchNames:[row.profile?.name].filter(Boolean)})),sessions=assertResult(schedules)||[];
       const journals=sessions.length?assertResult(await s.client.from('trainer_lesson_journals').select('session_id,lesson_summary,private_notes,next_steps,workout_items,lesson_completed,updated_at').in('session_id',sessions.map(row=>row.id)))||[]:[];
       const direct=await window.PacefitDirectSchedule.read(s,from,to,()=>sameSession(s));
       members.push(...direct.members);sessions.push(...direct.sessions);sessions.sort((a,b)=>a.session_at.localeCompare(b.session_at));journals.push(...direct.journals);

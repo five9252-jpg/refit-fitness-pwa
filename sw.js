@@ -1,13 +1,13 @@
-const CACHE_NAME = 'refit-shell-v245-photo-fields-20261222';
+const CACHE_NAME = 'refit-shell-v246-name-candidates-20261222';
 const SHELL_ASSETS = [
-  './schedule-photo-fields.js?v=20261222-1',
+  './schedule-photo-fields.js?v=20261222-2',
   './schedule-photo-reader.js?v=20261222-1',
   './schedule-photo-grid.js?v=20261222-2',
   './schedule-photo-core.js?v=20261222-3',
   './schedule-photo.js?v=20261222-3',
   './schedule-import.css?v=20261222-photo-2',
   './schedule-import-core.js?v=20261221-1',
-  './schedule-import.js?v=20261222-photo-3',
+  './schedule-import.js?v=20261222-photo-4',
   './schedule-import-worker.js?v=20261221-1',
   './sprout-context.css?v=20261221-1',
   './sprout-context.js?v=20261221-1',
@@ -139,7 +139,7 @@ const SHELL_ASSETS = [
   './trainer-workspace.css?v=20261216-notice-media-1',
   './trainer-workspace.js?v=20261218-journal-parity-1',
   './notice-media.js?v=20261216-notice-media-1',
-  './trainer.js?v=20261219-navigation-1',
+  './trainer.js?v=20261222-ocr-name-1',
   './trainer-plans.js?v=20261105-plans-2',
   './pose-check.js?v=18',
   './data/burnfit-library.js',
