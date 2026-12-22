@@ -1,10 +1,11 @@
-const CACHE_NAME = 'refit-shell-v243-loops100-20261222';
+const CACHE_NAME = 'refit-shell-v244-photo-grid-20261222';
 const SHELL_ASSETS = [
-  './schedule-photo-core.js?v=20261222-1',
-  './schedule-photo.js?v=20261222-1',
+  './schedule-photo-grid.js?v=20261222-2',
+  './schedule-photo-core.js?v=20261222-2',
+  './schedule-photo.js?v=20261222-2',
   './schedule-import.css?v=20261222-photo-1',
   './schedule-import-core.js?v=20261221-1',
-  './schedule-import.js?v=20261222-photo-1',
+  './schedule-import.js?v=20261222-photo-2',
   './schedule-import-worker.js?v=20261221-1',
   './sprout-context.css?v=20261221-1',
   './sprout-context.js?v=20261221-1',
