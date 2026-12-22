@@ -244,7 +244,7 @@
     '케이블 킥백': 'cable-glute-kickback',
     '케이블 풀 스루': 'cable-pull-through',
     '스미스머신 카프 레이즈': 'smith-calf-raise',
-    '덤벨 스탠딩 카프 레이즈': 'db-standing-calf-raise',
+    '덤벨 스탠딩 카프 레이즈': 'db-standing-calf-raise-audit-v2',
     '케틀벨 백워드 런지': 'kb-reverse-lunge',
     '스미스머신 불가리안 스플릿 스쿼트': 'smith-bulgarian-split-squat',
     '덤벨 프론트 스쿼트': 'db-front-squat',

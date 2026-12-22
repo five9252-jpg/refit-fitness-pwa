@@ -1,0 +1,2878 @@
+[
+  {
+    "id": "bf-206",
+    "name": "바벨 리스트 컬",
+    "checkedAt": "2026-12-22",
+    "setup": "의자에 앉아 손바닥이 위를 향하게 잡고 전완을 허벅지나 벤치에 받쳐요. 손목은 받침 끝에 둬요.",
+    "movement": "전완과 팔꿈치는 그대로 두고 손목만 천천히 굽혀 올렸다가 내려요.",
+    "caution": "손목을 끝까지 억지로 꺾거나 팔꿈치 컬로 바꾸지 마세요. 가벼운 저항부터 시작해요.",
+    "auditSources": [
+      {
+        "title": "ACE · 손목 굽히기",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/30/wrist-curl-flexion/"
+      }
+    ],
+    "reviewStatus": "audited-basic",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-207",
+    "name": "이지바 리스트 컬",
+    "checkedAt": "2026-12-22",
+    "setup": "의자에 앉아 손바닥이 위를 향하게 잡고 전완을 허벅지나 벤치에 받쳐요. 손목은 받침 끝에 둬요.",
+    "movement": "전완과 팔꿈치는 그대로 두고 손목만 천천히 굽혀 올렸다가 내려요.",
+    "caution": "손목을 끝까지 억지로 꺾거나 팔꿈치 컬로 바꾸지 마세요. 가벼운 저항부터 시작해요.",
+    "auditSources": [
+      {
+        "title": "ACE · 손목 굽히기",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/30/wrist-curl-flexion/"
+      }
+    ],
+    "reviewStatus": "audited-basic",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-208",
+    "name": "덤벨 리스트 컬",
+    "checkedAt": "2026-12-22",
+    "setup": "의자에 앉아 손바닥이 위를 향하게 잡고 전완을 허벅지나 벤치에 받쳐요. 손목은 받침 끝에 둬요.",
+    "movement": "전완과 팔꿈치는 그대로 두고 손목만 천천히 굽혀 올렸다가 내려요.",
+    "caution": "손목을 끝까지 억지로 꺾거나 팔꿈치 컬로 바꾸지 마세요. 가벼운 저항부터 시작해요.",
+    "auditSources": [
+      {
+        "title": "ACE · 손목 굽히기",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/30/wrist-curl-flexion/"
+      }
+    ],
+    "reviewStatus": "audited-basic",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-237",
+    "name": "원암 덤벨 리스트 컬",
+    "checkedAt": "2026-12-22",
+    "setup": "의자에 앉아 손바닥이 위를 향하게 잡고 전완을 허벅지나 벤치에 받쳐요. 손목은 받침 끝에 둬요.",
+    "movement": "전완과 팔꿈치는 그대로 두고 손목만 천천히 굽혀 올렸다가 내려요.",
+    "caution": "손목을 끝까지 억지로 꺾거나 팔꿈치 컬로 바꾸지 마세요. 가벼운 저항부터 시작해요.",
+    "auditSources": [
+      {
+        "title": "ACE · 손목 굽히기",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/30/wrist-curl-flexion/"
+      }
+    ],
+    "reviewStatus": "audited-basic",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-220",
+    "name": "리버스 바벨 리스트 컬",
+    "checkedAt": "2026-12-22",
+    "setup": "손바닥이 아래를 향하게 잡고 전완을 허벅지나 벤치에 받쳐요. 손목은 받침 끝에 둬요.",
+    "movement": "전완을 움직이지 않고 손등을 위로 들어 손목을 폈다가 천천히 내려요.",
+    "caution": "팔꿈치로 중량을 들거나 손목을 튕기지 마세요.",
+    "auditSources": [
+      {
+        "title": "ASES · 손목·전완 운동",
+        "url": "https://ases-assn.org/wp-content/uploads/2021/06/General-Elbow-Care-Handout-1.pdf"
+      }
+    ],
+    "reviewStatus": "audited-basic",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-221",
+    "name": "리버스 덤벨 리스트 컬",
+    "checkedAt": "2026-12-22",
+    "setup": "손바닥이 아래를 향하게 잡고 전완을 허벅지나 벤치에 받쳐요. 손목은 받침 끝에 둬요.",
+    "movement": "전완을 움직이지 않고 손등을 위로 들어 손목을 폈다가 천천히 내려요.",
+    "caution": "팔꿈치로 중량을 들거나 손목을 튕기지 마세요.",
+    "auditSources": [
+      {
+        "title": "ASES · 손목·전완 운동",
+        "url": "https://ases-assn.org/wp-content/uploads/2021/06/General-Elbow-Care-Handout-1.pdf"
+      }
+    ],
+    "reviewStatus": "audited-basic",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-248",
+    "name": "리버스 이지바 리스트 컬",
+    "checkedAt": "2026-12-22",
+    "setup": "손바닥이 아래를 향하게 잡고 전완을 허벅지나 벤치에 받쳐요. 손목은 받침 끝에 둬요.",
+    "movement": "전완을 움직이지 않고 손등을 위로 들어 손목을 폈다가 천천히 내려요.",
+    "caution": "팔꿈치로 중량을 들거나 손목을 튕기지 마세요.",
+    "auditSources": [
+      {
+        "title": "ASES · 손목·전완 운동",
+        "url": "https://ases-assn.org/wp-content/uploads/2021/06/General-Elbow-Care-Handout-1.pdf"
+      }
+    ],
+    "reviewStatus": "audited-basic",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-236",
+    "name": "이지바 비하인드 백 리스트 컬",
+    "checkedAt": "2026-12-22",
+    "setup": "바를 몸 뒤에서 손바닥이 뒤를 향하게 잡고 윗팔과 전완을 안정시켜요. 가벼운 바부터 시작해요.",
+    "movement": "팔꿈치를 굽혀 들지 않고 손목만 작은 범위로 굽혔다가 천천히 돌아와요.",
+    "caution": "어깨를 억지로 뒤로 보내거나 바를 손가락 끝에서 놓치지 마세요.",
+    "auditSources": [
+      {
+        "title": "ACE · 손목 굽히기 기본 원리",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/30/wrist-curl-flexion/"
+      }
+    ],
+    "reviewStatus": "audited-basic",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-244",
+    "name": "비하인드 백 리스트 컬",
+    "checkedAt": "2026-12-22",
+    "setup": "바를 몸 뒤에서 손바닥이 뒤를 향하게 잡고 윗팔과 전완을 안정시켜요. 가벼운 바부터 시작해요.",
+    "movement": "팔꿈치를 굽혀 들지 않고 손목만 작은 범위로 굽혔다가 천천히 돌아와요.",
+    "caution": "어깨를 억지로 뒤로 보내거나 바를 손가락 끝에서 놓치지 마세요.",
+    "auditSources": [
+      {
+        "title": "ACE · 손목 굽히기 기본 원리",
+        "url": "https://www.acefitness.org/resources/everyone/exercise-library/30/wrist-curl-flexion/"
+      }
+    ],
+    "reviewStatus": "audited-basic",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-209",
+    "name": "스컬 크러셔",
+    "checkedAt": "2026-12-22",
+    "setup": "벤치에 등을 지지하고 중량을 어깨 위에서 받쳐요. 윗팔은 편안한 각도로 유지해요.",
+    "movement": "윗팔을 크게 움직이지 않고 팔꿈치를 굽혀 중량을 머리 양옆 또는 이마 부근으로 내렸다가 팔꿈치를 펴요.",
+    "caution": "머리 위로 중량이 지나가요. 가벼운 무게와 보조자를 준비하고 팔꿈치 통증을 참고 반복하지 마세요.",
+    "auditSources": [
+      {
+        "title": "Mayo Clinic · 누운 삼두 익스텐션",
+        "url": "https://www.mayoclinic.org/healthy-lifestyle/fitness/multimedia/triceps-extension/vid-20084676"
+      }
+    ],
+    "reviewStatus": "audited-basic",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-241",
+    "name": "덤벨 스컬 크러셔",
+    "checkedAt": "2026-12-22",
+    "setup": "벤치에 등을 지지하고 중량을 어깨 위에서 받쳐요. 윗팔은 편안한 각도로 유지해요.",
+    "movement": "윗팔을 크게 움직이지 않고 팔꿈치를 굽혀 중량을 머리 양옆 또는 이마 부근으로 내렸다가 팔꿈치를 펴요.",
+    "caution": "머리 위로 중량이 지나가요. 가벼운 무게와 보조자를 준비하고 팔꿈치 통증을 참고 반복하지 마세요.",
+    "auditSources": [
+      {
+        "title": "Mayo Clinic · 누운 삼두 익스텐션",
+        "url": "https://www.mayoclinic.org/healthy-lifestyle/fitness/multimedia/triceps-extension/vid-20084676"
+      }
+    ],
+    "reviewStatus": "audited-basic",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-224",
+    "name": "리스트 롤러",
+    "checkedAt": "2026-12-22",
+    "setup": "가벼운 중량을 단 리스트 롤러를 두 손으로 잡고 몸통과 팔을 안정시켜요.",
+    "movement": "손목을 번갈아 돌려 줄을 감아 중량을 올린 뒤 반대 방향으로 풀어 천천히 내려요.",
+    "caution": "중량을 떨어뜨리거나 어깨·허리 반동으로 감지 마세요.",
+    "reviewStatus": "audited-basic",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-227",
+    "name": "악력기",
+    "checkedAt": "2026-12-22",
+    "setup": "손 크기에 맞는 가벼운 악력기를 잡고 손목을 곧게 두어요.",
+    "movement": "손가락으로 손잡이를 천천히 모았다가 통제하며 펴요.",
+    "caution": "손목을 꺾거나 통증을 참고 끝까지 쥐지 마세요.",
+    "reviewStatus": "audited-basic",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-249",
+    "name": "덤벨 리스트 수피네이션",
+    "checkedAt": "2026-12-22",
+    "setup": "앉아서 팔꿈치를 굽히고 전완을 지지해요. 가벼운 덤벨을 편안한 그립으로 잡아요.",
+    "movement": "팔꿈치 위치를 유지하며 전완을 돌려 손바닥이 위를 향하게 했다가 천천히 돌아와요.",
+    "caution": "손목을 옆으로 꺾어 대신 움직이거나 무거운 저항으로 끝 범위를 비틀지 마세요.",
+    "auditSources": [
+      {
+        "title": "ASES · 전완 회전",
+        "url": "https://ases-assn.org/wp-content/uploads/2021/06/General-Elbow-Care-Handout-1.pdf"
+      }
+    ],
+    "reviewStatus": "audited-basic",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-250",
+    "name": "덤벨 리스트 라디얼 플렉션",
+    "checkedAt": "2026-12-22",
+    "setup": "전완을 지지하고 엄지가 위를 향하게 가벼운 덤벨을 잡아요.",
+    "movement": "전완은 그대로 두고 손목을 엄지 쪽으로 작게 기울였다가 돌아와요.",
+    "caution": "전완 회전이나 팔꿈치 컬과 다른 동작이에요. 통증이 없는 작은 범위부터 시작해요.",
+    "auditSources": [
+      {
+        "title": "ASES · 손목 운동",
+        "url": "https://ases-assn.org/wp-content/uploads/2021/06/General-Elbow-Care-Handout-1.pdf"
+      }
+    ],
+    "reviewStatus": "audited-basic",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-212",
+    "name": "덤벨 프리쳐 컬",
+    "checkedAt": "2026-12-22",
+    "setup": "윗팔을 프리처 패드에 받치고 겨드랑이·좌석 높이를 편안하게 맞춰요. 손목은 곧게 둬요.",
+    "movement": "윗팔을 패드에 둔 채 팔꿈치를 굽혀 올렸다가 천천히 펴요.",
+    "caution": "팔꿈치를 끝에서 튕기거나 겨드랑이·가슴을 패드에서 떼어 반동을 쓰지 마세요.",
+    "reviewStatus": "audited-basic",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-213",
+    "name": "바벨 프리쳐 컬",
+    "checkedAt": "2026-12-22",
+    "setup": "윗팔을 프리처 패드에 받치고 겨드랑이·좌석 높이를 편안하게 맞춰요. 손목은 곧게 둬요.",
+    "movement": "윗팔을 패드에 둔 채 팔꿈치를 굽혀 올렸다가 천천히 펴요.",
+    "caution": "팔꿈치를 끝에서 튕기거나 겨드랑이·가슴을 패드에서 떼어 반동을 쓰지 마세요.",
+    "reviewStatus": "audited-basic",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-214",
+    "name": "이지바 프리쳐 컬",
+    "checkedAt": "2026-12-22",
+    "setup": "윗팔을 프리처 패드에 받치고 겨드랑이·좌석 높이를 편안하게 맞춰요. 손목은 곧게 둬요.",
+    "movement": "윗팔을 패드에 둔 채 팔꿈치를 굽혀 올렸다가 천천히 펴요.",
+    "caution": "팔꿈치를 끝에서 튕기거나 겨드랑이·가슴을 패드에서 떼어 반동을 쓰지 마세요.",
+    "reviewStatus": "audited-basic",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-215",
+    "name": "프리쳐 컬 머신",
+    "checkedAt": "2026-12-22",
+    "setup": "윗팔을 프리처 패드에 받치고 겨드랑이·좌석 높이를 편안하게 맞춰요. 손목은 곧게 둬요.",
+    "movement": "윗팔을 패드에 둔 채 팔꿈치를 굽혀 올렸다가 천천히 펴요.",
+    "caution": "팔꿈치를 끝에서 튕기거나 겨드랑이·가슴을 패드에서 떼어 반동을 쓰지 마세요.",
+    "reviewStatus": "audited-basic",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-259",
+    "name": "덤벨 프리처 해머 컬",
+    "checkedAt": "2026-12-22",
+    "setup": "윗팔을 프리처 패드에 받치고 겨드랑이·좌석 높이를 편안하게 맞춰요. 손목은 곧게 둬요.",
+    "movement": "윗팔을 패드에 둔 채 팔꿈치를 굽혀 올렸다가 천천히 펴요.",
+    "caution": "팔꿈치를 끝에서 튕기거나 겨드랑이·가슴을 패드에서 떼어 반동을 쓰지 마세요.",
+    "reviewStatus": "audited-basic",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-253",
+    "name": "덤벨 스파이더 컬",
+    "checkedAt": "2026-12-22",
+    "setup": "기울어진 벤치에 가슴을 지지하고 팔을 아래로 늘어뜨려요. 발은 바닥에 안정적으로 둬요.",
+    "movement": "윗팔 위치를 유지하며 팔꿈치를 굽혀 중량을 올렸다가 천천히 내려요.",
+    "caution": "가슴을 들거나 어깨를 뒤로 당겨 컬을 대신하지 마세요.",
+    "reviewStatus": "audited-basic",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-254",
+    "name": "이지바 스파이더 컬",
+    "checkedAt": "2026-12-22",
+    "setup": "기울어진 벤치에 가슴을 지지하고 팔을 아래로 늘어뜨려요. 발은 바닥에 안정적으로 둬요.",
+    "movement": "윗팔 위치를 유지하며 팔꿈치를 굽혀 중량을 올렸다가 천천히 내려요.",
+    "caution": "가슴을 들거나 어깨를 뒤로 당겨 컬을 대신하지 마세요.",
+    "reviewStatus": "audited-basic",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-261",
+    "name": "바벨 스파이더 컬",
+    "checkedAt": "2026-12-22",
+    "setup": "기울어진 벤치에 가슴을 지지하고 팔을 아래로 늘어뜨려요. 발은 바닥에 안정적으로 둬요.",
+    "movement": "윗팔 위치를 유지하며 팔꿈치를 굽혀 중량을 올렸다가 천천히 내려요.",
+    "caution": "가슴을 들거나 어깨를 뒤로 당겨 컬을 대신하지 마세요.",
+    "reviewStatus": "audited-basic",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-222",
+    "name": "인클라인 덤벨 컬",
+    "checkedAt": "2026-12-22",
+    "setup": "기울어진 등받이에 기대고 발을 바닥에 두어요. 팔을 편안히 늘어뜨려요.",
+    "movement": "어깨를 고정하고 팔꿈치를 굽혔다가 천천히 펴요. 손목은 그립에 맞춰 곧게 유지해요.",
+    "caution": "어깨 앞쪽이 당기는 각도까지 벤치를 눕히거나 팔을 억지로 뒤로 보내지 마세요.",
+    "reviewStatus": "audited-basic",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-240",
+    "name": "인클라인 덤벨 해머 컬",
+    "checkedAt": "2026-12-22",
+    "setup": "기울어진 등받이에 기대고 발을 바닥에 두어요. 팔을 편안히 늘어뜨려요.",
+    "movement": "어깨를 고정하고 팔꿈치를 굽혔다가 천천히 펴요. 손목은 그립에 맞춰 곧게 유지해요.",
+    "caution": "어깨 앞쪽이 당기는 각도까지 벤치를 눕히거나 팔을 억지로 뒤로 보내지 마세요.",
+    "reviewStatus": "audited-basic",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-147",
+    "name": "숄더 탭",
+    "checkedAt": "2026-12-22",
+    "setup": "손을 어깨 아래 짚고 하이 플랭크를 만들어요. 발 간격은 균형이 잡히게 둬요.",
+    "movement": "골반이 돌아가지 않게 한 손으로 반대 어깨를 가볍게 터치하고 내려요. 양손을 번갈아 반복해요.",
+    "caution": "허리가 처지거나 지지 손목이 아프면 무릎을 대거나 높인 지지면에서 연습해요.",
+    "equipment": "맨몸",
+    "reviewStatus": "audited-basic",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-269",
+    "name": "할로우 락",
+    "checkedAt": "2026-12-22",
+    "setup": "등을 대고 누워 갈비뼈와 골반을 안정시키고 허리가 바닥에서 크게 뜨지 않게 해요.",
+    "movement": "할로우 형태를 유지한 채 몸 전체를 작은 범위로 앞뒤로 굴려요. 팔다리를 따로 휘둘러 반동을 만들지 않아요.",
+    "caution": "허리가 뜨거나 목에 힘이 몰리면 무릎을 굽히고 흔드는 범위를 줄이세요.",
+    "reviewStatus": "audited-basic",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-270",
+    "name": "할로우 포지션",
+    "checkedAt": "2026-12-22",
+    "setup": "등을 대고 누워 무릎을 굽힌 쉬운 자세부터 시작해요.",
+    "movement": "허리와 골반의 안정성을 유지하며 팔·다리를 가능한 만큼 뻗고 계속 호흡하며 버텨요.",
+    "caution": "허리가 뜨면 다리를 높이거나 무릎을 굽혀요. 두 자세를 교대하는 반복 운동으로 세지 않아요.",
+    "reviewStatus": "audited-basic",
+    "auditReview": "catalog-consistency-screened",
+    "mediaNote": "준비 자세와 버티는 자세를 비교한 그림이에요. 두 자세를 번갈아 반복하는 운동이 아니며, 자세를 유지한 시간을 기록해요."
+  },
+  {
+    "id": "bf-283",
+    "name": "RKC 플랭크",
+    "checkedAt": "2026-12-22",
+    "setup": "팔꿈치를 어깨 아래 두고 전완과 발끝으로 플랭크를 만들어요.",
+    "movement": "엉덩이와 복부를 함께 긴장시키며 짧게 버텨요. 팔꿈치와 발을 서로 가까이 당긴다는 느낌으로 바닥을 눌러요.",
+    "caution": "강하게 긴장해도 숨을 참지 마세요. 자세가 무너지면 즉시 쉬어요.",
+    "reviewStatus": "audited-basic",
+    "auditReview": "catalog-consistency-screened",
+    "mediaNote": "준비 자세와 버티는 자세를 비교한 그림이에요. 두 자세를 번갈아 반복하는 운동이 아니며, 자세를 유지한 시간을 기록해요."
+  },
+  {
+    "id": "bf-297",
+    "name": "플랭크 트위스트",
+    "checkedAt": "2026-12-22",
+    "setup": "전완 플랭크에서 발끝과 팔꿈치를 안정적으로 지지해요.",
+    "movement": "골반을 작은 범위로 좌우 기울였다가 가운데로 돌아와요. 어깨는 크게 돌아가지 않게 유지해요.",
+    "caution": "허리를 끝까지 비틀거나 골반을 바닥에 세게 닿게 하지 마세요.",
+    "reviewStatus": "audited-basic",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-117",
+    "name": "시시 스쿼트",
+    "checkedAt": "2026-12-22",
+    "setup": "흔들리지 않는 지지대를 잡고 서서 뒤꿈치를 조금 들어 균형을 잡아요. 먼저 중량 없이 연습해요.",
+    "movement": "엉덩이를 뒤로 앉히는 일반 스쿼트와 달리 무릎을 앞으로 굽히며 몸을 뒤로 기울였다가 돌아와요. 몸통과 허벅지의 선을 유지해요.",
+    "caution": "무릎 부담이 큰 변형이에요. 무릎 통증이 있거나 균형이 어렵다면 일반 스쿼트로 바꾸고 지도자에게 확인해요.",
+    "reviewStatus": "audited-basic",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-118",
+    "name": "중량 시시 스쿼트",
+    "checkedAt": "2026-12-22",
+    "setup": "흔들리지 않는 지지대를 잡고 서서 뒤꿈치를 조금 들어 균형을 잡아요. 먼저 중량 없이 연습해요.",
+    "movement": "엉덩이를 뒤로 앉히는 일반 스쿼트와 달리 무릎을 앞으로 굽히며 몸을 뒤로 기울였다가 돌아와요. 몸통과 허벅지의 선을 유지해요.",
+    "caution": "무릎 부담이 큰 변형이에요. 무릎 통증이 있거나 균형이 어렵다면 일반 스쿼트로 바꾸고 지도자에게 확인해요.",
+    "reviewStatus": "audited-basic",
+    "equipment": "원판 등 중량 · 지지대",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-011",
+    "name": "점프 스쿼트",
+    "checkedAt": "2026-12-22",
+    "setup": "미끄럽지 않은 바닥에서 발을 편안한 너비로 두고 무릎과 엉덩이를 굽혀요.",
+    "movement": "바닥을 밀어 낮게 점프하고 무릎과 엉덩이를 함께 굽혀 부드럽게 착지해요. 균형을 다시 잡은 뒤 반복해요.",
+    "caution": "착지 때 무릎이 안으로 무너지거나 충격을 제어하지 못하면 점프 없는 스쿼트로 바꿔요.",
+    "reviewStatus": "audited-basic",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-044",
+    "name": "바벨 점프 스쿼트",
+    "checkedAt": "2026-12-22",
+    "setup": "빈 바 또는 매우 가벼운 중량을 등 위에 안정적으로 두고 넓은 착지 공간을 확보해요.",
+    "movement": "낮게 앉아 바닥을 밀어 점프한 뒤 무릎과 엉덩이를 굽혀 착지해요. 매번 균형을 다시 잡아요.",
+    "caution": "중량을 든 점프는 충격과 낙상 위험이 커요. 맨몸 점프를 숙달한 뒤 지도하에만 진행하고 무게를 성급히 늘리지 마세요.",
+    "reviewStatus": "audited-basic",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-057",
+    "name": "맨몸 카프 레이즈",
+    "checkedAt": "2026-12-22",
+    "setup": "평평한 바닥에 발을 골반 너비로 두고 균형을 잡아요. 덤벨을 쓰면 몸 옆에 가볍게 들어요.",
+    "movement": "무릎 각도와 몸통을 유지하며 뒤꿈치를 들어 종아리를 수축한 뒤 천천히 바닥에 내려요.",
+    "caution": "발목을 바깥으로 꺾거나 반동으로 튕기지 마세요. 균형이 어렵다면 중량을 줄이고 지지형 변형을 사용해요.",
+    "reviewStatus": "audited-basic",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-095",
+    "name": "덤벨 스탠딩 카프 레이즈",
+    "checkedAt": "2026-12-22",
+    "setup": "평평한 바닥에 발을 골반 너비로 두고 균형을 잡아요. 덤벨을 쓰면 몸 옆에 가볍게 들어요.",
+    "movement": "무릎 각도와 몸통을 유지하며 뒤꿈치를 들어 종아리를 수축한 뒤 천천히 바닥에 내려요.",
+    "caution": "발목을 바깥으로 꺾거나 반동으로 튕기지 마세요. 균형이 어렵다면 중량을 줄이고 지지형 변형을 사용해요.",
+    "reviewStatus": "audited-basic",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-129",
+    "name": "비하인드 넥 프레스",
+    "checkedAt": "2026-12-22",
+    "setup": "목 뒤로 바를 내리는 변형은 어깨 가동성이 충분한 숙련자 기준이에요. 처음에는 앞쪽 숄더 프레스를 먼저 배워요.",
+    "movement": "가벼운 바를 머리 뒤에서 편안한 범위로만 위로 밀고 제어하며 돌아와요. 목을 앞으로 빼서 바를 피하지 않아요.",
+    "caution": "목 뒤 위치를 억지로 만들지 마세요. 어깨·목이 불편하거나 가동성이 부족하면 앞쪽 프레스로 바꿔요.",
+    "reviewStatus": "audited-basic",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-158",
+    "name": "랜드마인 프레스",
+    "checkedAt": "2026-12-22",
+    "setup": "랜드마인 고정부를 고정하고 바 끝을 어깨 앞에서 잡아요. 발과 몸통을 안정시켜요.",
+    "movement": "바의 원호를 따라 앞·위 대각선으로 밀었다가 어깨 앞으로 천천히 돌아와요.",
+    "caution": "일반 오버헤드 프레스처럼 수직으로 억지로 밀거나 허리를 뒤로 젖히지 마세요.",
+    "equipment": "랜드마인 · 바벨",
+    "reviewStatus": "audited-basic",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-159",
+    "name": "원암 랜드마인 프레스",
+    "checkedAt": "2026-12-22",
+    "setup": "랜드마인 고정부를 고정하고 바 끝을 어깨 앞에서 잡아요. 발과 몸통을 안정시켜요.",
+    "movement": "바의 원호를 따라 앞·위 대각선으로 밀었다가 어깨 앞으로 천천히 돌아와요.",
+    "caution": "일반 오버헤드 프레스처럼 수직으로 억지로 밀거나 허리를 뒤로 젖히지 마세요.",
+    "equipment": "랜드마인 · 바벨",
+    "reviewStatus": "audited-basic",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-135",
+    "name": "핸드스탠드 푸시업",
+    "checkedAt": "2026-12-22",
+    "setup": "안전한 벽과 미끄럽지 않은 손 지지면을 준비해요. 지도자와 보조 방법부터 확인해요.",
+    "movement": "물구나무 지지에서 팔꿈치를 굽혀 몸을 천천히 낮췄다가 손으로 바닥을 밀어 올라와요.",
+    "caution": "머리에 체중을 떨어뜨리지 마세요. 물구나무 버티기가 안정되지 않으면 파이크 푸시업부터 연습해요.",
+    "reviewStatus": "audited-basic",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-137",
+    "name": "바벨 업라이트 로우",
+    "checkedAt": "2026-12-22",
+    "setup": "가벼운 중량을 몸 앞에서 잡고 손목과 몸통을 안정시켜요.",
+    "movement": "팔꿈치를 옆으로 보내며 몸 가까이 올렸다가 천천히 내려요. 어깨 높이를 억지로 넘기지 않고 편한 범위를 찾아요.",
+    "caution": "손목이나 어깨가 끼이듯 아프면 그립·범위를 줄이거나 다른 어깨 운동으로 바꿔요.",
+    "reviewStatus": "audited-basic",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-138",
+    "name": "덤벨 업라이트 로우",
+    "checkedAt": "2026-12-22",
+    "setup": "가벼운 중량을 몸 앞에서 잡고 손목과 몸통을 안정시켜요.",
+    "movement": "팔꿈치를 옆으로 보내며 몸 가까이 올렸다가 천천히 내려요. 어깨 높이를 억지로 넘기지 않고 편한 범위를 찾아요.",
+    "caution": "손목이나 어깨가 끼이듯 아프면 그립·범위를 줄이거나 다른 어깨 운동으로 바꿔요.",
+    "reviewStatus": "audited-basic",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-139",
+    "name": "이지바 업라이트 로우",
+    "checkedAt": "2026-12-22",
+    "setup": "가벼운 중량을 몸 앞에서 잡고 손목과 몸통을 안정시켜요.",
+    "movement": "팔꿈치를 옆으로 보내며 몸 가까이 올렸다가 천천히 내려요. 어깨 높이를 억지로 넘기지 않고 편한 범위를 찾아요.",
+    "caution": "손목이나 어깨가 끼이듯 아프면 그립·범위를 줄이거나 다른 어깨 운동으로 바꿔요.",
+    "reviewStatus": "audited-basic",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-186",
+    "name": "바벨 플로어 프레스",
+    "checkedAt": "2026-12-22",
+    "setup": "안전바 또는 보조자를 준비하고 바닥에 누워 무릎을 굽혀 발을 지지해요. 바는 가슴 위에서 받쳐요.",
+    "movement": "팔꿈치를 굽혀 윗팔이 바닥에 가볍게 닿을 때까지 내린 뒤 통제하며 밀어 올려요.",
+    "caution": "팔꿈치를 바닥에 튕기지 마세요. 혼자 무거운 바를 시작 자세로 가져오거나 빼내지 마세요.",
+    "equipment": "바벨 · 바닥",
+    "reviewStatus": "audited-basic",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-180",
+    "name": "시티드 딥스 머신",
+    "checkedAt": "2026-12-22",
+    "setup": "시티드 딥스 머신 좌석과 손잡이를 맞추고 등과 발을 지지해요.",
+    "movement": "팔꿈치를 펴며 손잡이를 아래로 눌렀다가 천천히 돌아와요.",
+    "caution": "몸을 손잡이 사이로 떨어뜨리는 평행봉 딥스와 달라요. 기구 안내판의 설정을 따르고 어깨를 으쓱하지 마세요.",
+    "reviewStatus": "audited-basic",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-179",
+    "name": "덤벨 풀오버",
+    "checkedAt": "2026-12-22",
+    "setup": "평벤치에 등을 길게 지지하고 발을 바닥에 둬요. 중량을 가슴 위에서 안정적으로 잡아요.",
+    "movement": "팔꿈치를 약간 굽힌 각도로 유지하며 중량을 머리 뒤로 천천히 보냈다가 가슴 위로 돌아와요.",
+    "caution": "허리를 꺾어 가동 범위를 늘리거나 중량을 얼굴 위로 떨어뜨리지 마세요. 어깨가 편한 범위로만 움직여요.",
+    "reviewStatus": "audited-basic",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-314",
+    "name": "바벨 풀오버",
+    "checkedAt": "2026-12-22",
+    "setup": "평벤치에 등을 길게 지지하고 발을 바닥에 둬요. 중량을 가슴 위에서 안정적으로 잡아요.",
+    "movement": "팔꿈치를 약간 굽힌 각도로 유지하며 중량을 머리 뒤로 천천히 보냈다가 가슴 위로 돌아와요.",
+    "caution": "허리를 꺾어 가동 범위를 늘리거나 중량을 얼굴 위로 떨어뜨리지 마세요. 어깨가 편한 범위로만 움직여요.",
+    "reviewStatus": "audited-basic",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-326",
+    "name": "케이블 암 풀다운",
+    "checkedAt": "2026-12-22",
+    "setup": "높은 케이블을 마주 보고 무릎을 조금 굽혀요. 팔꿈치를 약간 굽힌 채 손잡이를 잡아요.",
+    "movement": "팔꿈치 각도를 크게 바꾸지 않고 팔을 위에서 허벅지 앞까지 원호로 내렸다가 천천히 올려요.",
+    "caution": "팔꿈치를 접어 당기는 일반 랫풀다운과 달라요. 허리 반동이나 어깨 통증이 생기면 저항과 범위를 줄여요.",
+    "auditSources": [
+      {
+        "title": "Catalyst Athletics · 스트레이트 암 풀다운",
+        "url": "https://www.catalystathletics.com/exercise/907/Straight-Arm-Pulldown/"
+      }
+    ],
+    "reviewStatus": "audited-basic",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-359",
+    "name": "케이블 풀오버",
+    "checkedAt": "2026-12-22",
+    "setup": "높은 케이블을 마주 보고 무릎을 조금 굽혀요. 팔꿈치를 약간 굽힌 채 손잡이를 잡아요.",
+    "movement": "팔꿈치 각도를 크게 바꾸지 않고 팔을 위에서 허벅지 앞까지 원호로 내렸다가 천천히 올려요.",
+    "caution": "팔꿈치를 접어 당기는 일반 랫풀다운과 달라요. 허리 반동이나 어깨 통증이 생기면 저항과 범위를 줄여요.",
+    "auditSources": [
+      {
+        "title": "Catalyst Athletics · 스트레이트 암 풀다운",
+        "url": "https://www.catalystathletics.com/exercise/907/Straight-Arm-Pulldown/"
+      }
+    ],
+    "reviewStatus": "audited-basic",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-332",
+    "name": "비하인드 넥 풀다운",
+    "checkedAt": "2026-12-22",
+    "setup": "목 뒤로 당기는 변형은 어깨 가동성이 충분한 숙련자 기준이에요. 처음에는 앞쪽 랫풀다운을 선택해요.",
+    "movement": "목을 앞으로 빼지 않고 가벼운 바를 뒤쪽으로 편안한 범위까지만 내렸다가 천천히 올려요.",
+    "caution": "바를 목에 부딪히거나 어깨를 억지로 뒤로 꺾지 마세요. 어깨·목 통증이나 가동성 제한이 있으면 앞쪽 풀다운으로 바꿔요.",
+    "reviewStatus": "audited-basic",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-341",
+    "name": "랙풀",
+    "checkedAt": "2026-12-22",
+    "setup": "랙의 안전받침을 무릎 아래 등 통제 가능한 높이에 맞추고 바를 다리 가까이 둬요.",
+    "movement": "몸통을 단단히 지지하고 발로 바닥을 밀며 엉덩관절을 펴서 일어서요. 바를 받침까지 천천히 내려요.",
+    "caution": "팔로 당기는 로우와 달라요. 끝에서 허리를 젖히거나 바를 받침에 튕기지 마세요.",
+    "reviewStatus": "audited-basic",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-342",
+    "name": "스미스머신 랙풀",
+    "checkedAt": "2026-12-22",
+    "setup": "랙의 안전받침을 무릎 아래 등 통제 가능한 높이에 맞추고 바를 다리 가까이 둬요.",
+    "movement": "몸통을 단단히 지지하고 발로 바닥을 밀며 엉덩관절을 펴서 일어서요. 바를 받침까지 천천히 내려요.",
+    "caution": "팔로 당기는 로우와 달라요. 끝에서 허리를 젖히거나 바를 받침에 튕기지 마세요.",
+    "reviewStatus": "audited-basic",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-262",
+    "name": "싯업",
+    "checkedAt": "2026-12-22",
+    "setup": "무릎을 굽히고 바닥 또는 고정된 디클라인 벤치에 등을 지지해요. 중량은 가슴 가까이 둬요.",
+    "movement": "상체를 통제하며 일으켰다가 천천히 내려요. 윗등만 조금 드는 크런치와 구분해요.",
+    "caution": "발 고정 상태를 확인하고 목을 잡아당기거나 허리 통증을 참고 끝까지 올라오지 마세요.",
+    "reviewStatus": "audited-basic",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-288",
+    "name": "디클라인 싯업",
+    "checkedAt": "2026-12-22",
+    "setup": "무릎을 굽히고 바닥 또는 고정된 디클라인 벤치에 등을 지지해요. 중량은 가슴 가까이 둬요.",
+    "movement": "상체를 통제하며 일으켰다가 천천히 내려요. 윗등만 조금 드는 크런치와 구분해요.",
+    "caution": "발 고정 상태를 확인하고 목을 잡아당기거나 허리 통증을 참고 끝까지 올라오지 마세요.",
+    "reviewStatus": "audited-basic",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-289",
+    "name": "중량 디클라인 싯업",
+    "checkedAt": "2026-12-22",
+    "setup": "무릎을 굽히고 바닥 또는 고정된 디클라인 벤치에 등을 지지해요. 중량은 가슴 가까이 둬요.",
+    "movement": "상체를 통제하며 일으켰다가 천천히 내려요. 윗등만 조금 드는 크런치와 구분해요.",
+    "caution": "발 고정 상태를 확인하고 목을 잡아당기거나 허리 통증을 참고 끝까지 올라오지 마세요.",
+    "reviewStatus": "audited-basic",
+    "equipment": "디클라인 벤치 · 원판 등 중량",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-286",
+    "name": "중량 디클라인 크런치",
+    "checkedAt": "2026-12-22",
+    "equipment": "디클라인 벤치 · 원판 등 중량",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-369",
+    "name": "중량 행잉 니 레이즈",
+    "checkedAt": "2026-12-22",
+    "equipment": "철봉 · 안전하게 고정한 중량",
+    "auditReview": "catalog-consistency-screened",
+    "mediaNote": "영상은 복합 동작 중 두 지점만 비교해요. 가속·받기·전환 과정 전체가 아니므로 지도자에게 단계별로 배워요."
+  },
+  {
+    "id": "bf-279",
+    "name": "필라테스 잭나이프",
+    "checkedAt": "2026-12-22",
+    "setup": "매트에 바로 누워 두 팔로 바닥을 지지해요. 먼저 지도자에게 롤오버와 어깨 지지 자세를 배워요.",
+    "movement": "정식 잭나이프는 골반을 들어 어깨 지지로 다리를 위로 뻗고 척추를 통제하며 내려오는 고급 동작이에요. 현재 그림은 골반을 작게 드는 준비 단계만 보여줘요.",
+    "caution": "목·척추 문제나 어깨 지지의 어려움이 있으면 시도하지 마세요. 목으로 체중을 받거나 반동으로 다리를 넘기지 말고 지도자에게 대체 동작을 확인해요.",
+    "auditSources": [
+      {
+        "title": "Pilates Anytime · Jack Knife 기술 지도",
+        "url": "https://www.pilatesanytime.com/exercise-view/6201/video/Pilates-Jack-Knife-by-Meredith-Rogers"
+      }
+    ],
+    "mediaNote": "그림은 잭나이프의 준비 단계인 작은 골반 들기예요. 정식 역자세 전체를 재현하지 않으며, 혼자 따라 하기 위한 완성 동작 안내가 아니에요.",
+    "reviewStatus": "audited-basic",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-301",
+    "name": "캣 카우 스트레치",
+    "checkedAt": "2026-12-22",
+    "setup": "네발 기기 자세에서 손은 어깨 아래, 무릎은 골반 아래에 둬요.",
+    "movement": "숨을 내쉬며 등을 부드럽게 둥글게 했다가, 들이쉬며 등을 편안한 범위로 펴요.",
+    "caution": "목이나 허리를 끝까지 꺾지 마세요. 복근 중량 운동이 아닌 가벼운 가동성 운동이에요.",
+    "guideType": "mobility",
+    "reviewStatus": "audited-basic",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-376",
+    "name": "로잉 머신",
+    "checkedAt": "2026-12-22",
+    "setup": "발판과 스트랩을 맞추고 팔을 편 채 손잡이를 잡아요. 머리와 손목은 중립으로 둬요.",
+    "movement": "밀 때는 다리→몸통→팔 순서로, 돌아올 때는 팔→몸통→다리 순서로 움직여요. 손잡이는 갈비뼈 아래로 당겨요.",
+    "caution": "처음부터 팔로 잡아당기거나 허리를 크게 젖히지 마세요. 편안한 저항에서 순서를 익혀요.",
+    "auditSources": [
+      {
+        "title": "Concept2 · 실내 로잉 기술",
+        "url": "https://www.concept2.com/training/rowing-technique"
+      }
+    ],
+    "reviewStatus": "audited-basic",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-003",
+    "name": "바벨 백스쿼트",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-004",
+    "name": "프론트 스쿼트",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-005",
+    "name": "저처 스쿼트",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-006",
+    "name": "바벨 불가리안 스플릿 스쿼트",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-007",
+    "name": "덤벨 불가리안 스플릿 스쿼트",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-008",
+    "name": "덤벨 고블릿 스쿼트",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-009",
+    "name": "맨몸 스플릿 스쿼트",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-010",
+    "name": "에어 스쿼트",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-012",
+    "name": "덤벨 스플릿 스쿼트",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-013",
+    "name": "케틀벨 고블릿 스쿼트",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-014",
+    "name": "컨벤셔널(바벨) 데드리프트",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-015",
+    "name": "루마니안 데드리프트",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-016",
+    "name": "스모 데드리프트",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-017",
+    "name": "레그 프레스",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-018",
+    "name": "레그 컬",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-019",
+    "name": "레그 익스텐션",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-020",
+    "name": "스탠딩 카프 레이즈",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-021",
+    "name": "힙 어덕션 머신",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-022",
+    "name": "힙 어브덕션 머신",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-023",
+    "name": "런지",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-024",
+    "name": "덤벨 런지",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-025",
+    "name": "스텝업",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-026",
+    "name": "중량 스텝업",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-027",
+    "name": "힙 쓰러스트",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-028",
+    "name": "바벨 힙 쓰러스트",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-029",
+    "name": "브이 스쿼트",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-030",
+    "name": "리버스 브이 스쿼트",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-031",
+    "name": "글루트 킥백 머신",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-032",
+    "name": "시티드 카프 레이즈",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-033",
+    "name": "정지 백 스쿼트",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-034",
+    "name": "트랩바 데드리프트",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-035",
+    "name": "스미스머신 스플릿 스쿼트",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-036",
+    "name": "스미스머신 데드리프트",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-037",
+    "name": "스미스머신 스쿼트",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-038",
+    "name": "케이블 힙 어브덕션",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-039",
+    "name": "핵 스쿼트 머신",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-040",
+    "name": "정지 데드리프트",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-041",
+    "name": "정지 스모 데드리프트",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-042",
+    "name": "바벨 박스 스쿼트",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-043",
+    "name": "바벨 프론트 랙 런지",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-045",
+    "name": "바벨 런지",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-046",
+    "name": "바벨 레터럴 런지",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-047",
+    "name": "바벨 스플릿 스쿼트",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-048",
+    "name": "바벨 스탠딩 카프 레이즈",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-049",
+    "name": "스티프 레그 데드리프트",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-050",
+    "name": "맨몸 오버헤드 스쿼트",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-051",
+    "name": "덤벨 스모 스쿼트",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-052",
+    "name": "덤벨 레그 컬",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-053",
+    "name": "덤벨 스쿼트",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-054",
+    "name": "바벨 핵 스쿼트",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-055",
+    "name": "시티드 레그 컬",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-056",
+    "name": "힙 쓰러스트 머신",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-058",
+    "name": "글루트 브릿지",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-059",
+    "name": "덤벨 루마니안 데드리프트",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-060",
+    "name": "라잉 힙 어브덕션",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-061",
+    "name": "싱글 레그 글루트 브릿지",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-062",
+    "name": "피스톨 박스 스쿼트",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-063",
+    "name": "사이드 라잉 클램",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-064",
+    "name": "맨몸 원레그 데드리프트",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-065",
+    "name": "바벨 원레그 데드리프트",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-066",
+    "name": "덤벨 원레그 데드리프트",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-067",
+    "name": "케틀벨 데드리프트",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-068",
+    "name": "케틀벨 스모 데드리프트",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-069",
+    "name": "덤벨 스모 데드리프트",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-070",
+    "name": "덤벨 스티프 레그 데드리프트",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-071",
+    "name": "덤벨 레터럴 런지",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-072",
+    "name": "케틀벨 레터럴 런지",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-073",
+    "name": "맨몸 레터럴 런지",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-074",
+    "name": "원레그 익스텐션",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-075",
+    "name": "원레그 컬",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-076",
+    "name": "원레그 프레스",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-077",
+    "name": "수평 레그 프레스",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-078",
+    "name": "수평 원레그 프레스",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-079",
+    "name": "시티드 원레그 컬",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-080",
+    "name": "노르딕 햄스트링 컬",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-081",
+    "name": "바벨 스모 스쿼트",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-082",
+    "name": "케틀벨 스모 스쿼트",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-083",
+    "name": "스모 에어 스쿼트",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-084",
+    "name": "피스톨 스쿼트",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-085",
+    "name": "덩키 킥",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-086",
+    "name": "케이블 킥백",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-087",
+    "name": "데피싯 데드리프트",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-088",
+    "name": "런지 트위스트",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-089",
+    "name": "케틀벨 런지 트위스트",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-090",
+    "name": "케이블 풀 스루",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-091",
+    "name": "몬스터 글루트 머신",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-092",
+    "name": "펜듈럼 스쿼트 머신",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-093",
+    "name": "리니어 핵 스쿼트 머신",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-094",
+    "name": "스미스머신 카프 레이즈",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-096",
+    "name": "바벨 백워드 런지",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-097",
+    "name": "케틀벨 백워드 런지",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-098",
+    "name": "맨몸 백워드 런지",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-099",
+    "name": "스탠딩 햄스트링 컬 머신",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-100",
+    "name": "글루트 햄 레이즈",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-101",
+    "name": "스미스머신 불가리안 스플릿 스쿼트",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-102",
+    "name": "벨트 스쿼트 머신",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-103",
+    "name": "세이프티바 스쿼트",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-104",
+    "name": "스미스머신 힙 쓰러스트",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-105",
+    "name": "덩키 카프 레이즈",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-106",
+    "name": "트랩바 스쿼트",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-107",
+    "name": "덤벨 프론트 스쿼트",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-108",
+    "name": "보수볼 원레그 데드리프트",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-109",
+    "name": "보수볼 덤벨 원레그 데드리프트",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-110",
+    "name": "레버리지 스쿼트 머신",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-111",
+    "name": "파이어 하이드런트",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-112",
+    "name": "와이드 에어 스쿼트",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-113",
+    "name": "스탠딩 힙 어브덕션",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-114",
+    "name": "로터리 카프 머신",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-115",
+    "name": "케틀벨 원레그 데드리프트",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-116",
+    "name": "바벨 오버헤드 스쿼트",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-119",
+    "name": "스미스머신 핵 스쿼트",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-120",
+    "name": "덤벨 워킹 런지",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-121",
+    "name": "오버헤드 프레스",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-122",
+    "name": "스미스머신 오버헤드 프레스",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-123",
+    "name": "스미스머신 슈러그",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-124",
+    "name": "덤벨 숄더 프레스",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-125",
+    "name": "덤벨 레터럴 레이즈",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-126",
+    "name": "벤트오버 덤벨 레터럴 레이즈",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-127",
+    "name": "아놀드 덤벨 프레스",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-128",
+    "name": "숄더 프레스 머신",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-130",
+    "name": "덤벨 프론트 레이즈",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-131",
+    "name": "덤벨 슈러그",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-132",
+    "name": "바벨 슈러그",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-133",
+    "name": "페이스 풀",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-134",
+    "name": "핸드스탠드",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened",
+    "mediaNote": "준비 자세와 버티는 자세를 비교한 그림이에요. 두 자세를 번갈아 반복하는 운동이 아니며, 자세를 유지한 시간을 기록해요."
+  },
+  {
+    "id": "bf-136",
+    "name": "케이블 리버스 플라이",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-140",
+    "name": "푸시 프레스",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-141",
+    "name": "리어 델토이드 플라이 머신",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-142",
+    "name": "레터럴 레이즈 머신",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-143",
+    "name": "케이블 레터럴 레이즈",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-144",
+    "name": "케이블 프론트 레이즈",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-145",
+    "name": "이지바 프론트 레이즈",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-146",
+    "name": "시티드 덤벨 리어 레터럴 레이즈",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-148",
+    "name": "시티드 바벨 숄더 프레스",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-149",
+    "name": "시티드 덤벨 숄더 프레스",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-150",
+    "name": "플레이트 숄더 프레스",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-151",
+    "name": "Y 레이즈",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-152",
+    "name": "덤벨 Y 레이즈",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-153",
+    "name": "슈러그 머신",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-154",
+    "name": "케이블 슈러그",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-155",
+    "name": "케이블 인터널 로테이션",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-156",
+    "name": "케이블 익스터널 로테이션",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-157",
+    "name": "원암 케이블 레터럴 레이즈",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-160",
+    "name": "벤치프레스",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-161",
+    "name": "스미스머신 벤치프레스",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-162",
+    "name": "스미스머신 인클라인 벤치프레스",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-163",
+    "name": "덤벨 벤치프레스",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-164",
+    "name": "인클라인 덤벨 벤치프레스",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-165",
+    "name": "덤벨 플라이",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-166",
+    "name": "스탠딩 케이블 플라이",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-167",
+    "name": "인클라인 벤치프레스",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-168",
+    "name": "딥스",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-169",
+    "name": "중량 딥스",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-170",
+    "name": "인클라인 덤벨 플라이",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-171",
+    "name": "푸시업",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-172",
+    "name": "중량 푸시업",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-173",
+    "name": "힌두 푸시업",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-174",
+    "name": "아처 푸시업",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-175",
+    "name": "클로즈그립 푸시업",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-176",
+    "name": "체스트 프레스 머신",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-177",
+    "name": "펙덱 플라이 머신",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-178",
+    "name": "인클라인 벤치프레스 머신",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-181",
+    "name": "로우 풀리 케이블 플라이",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-182",
+    "name": "해머 벤치프레스",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-183",
+    "name": "스포토 벤치프레스",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-184",
+    "name": "어시스트 딥스 머신",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-185",
+    "name": "디클라인 벤치프레스",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-187",
+    "name": "클랩 푸시업",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-188",
+    "name": "디클라인 덤벨 플라이",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-189",
+    "name": "디클라인 푸시업",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-190",
+    "name": "인클라인 푸시업",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-191",
+    "name": "무릎 푸시업",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-192",
+    "name": "파이크 푸시업",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-193",
+    "name": "디클라인 체스트 프레스 머신",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-194",
+    "name": "인클라인 덤벨 트위스트 프레스",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-195",
+    "name": "인클라인 케이블 플라이",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-196",
+    "name": "덤벨 스퀴즈 프레스",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-197",
+    "name": "바벨 컬",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-198",
+    "name": "이지바 컬",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-199",
+    "name": "덤벨 컬",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-200",
+    "name": "덤벨 해머 컬",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-201",
+    "name": "클로즈 그립 벤치프레스",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-202",
+    "name": "덤벨 트라이셉 익스텐션",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-203",
+    "name": "시티드 덤벨 트라이셉 익스텐션",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-204",
+    "name": "케이블 트라이셉 익스텐션",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-205",
+    "name": "덤벨 킥백",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-210",
+    "name": "바벨 라잉 트라이셉 익스텐션",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-211",
+    "name": "케이블 푸시 다운",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-216",
+    "name": "암 컬 머신",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-217",
+    "name": "케이블 해머컬",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-218",
+    "name": "케이블 오버헤드 트라이셉 익스텐션",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-219",
+    "name": "케이블 라잉 트라이셉 익스텐션",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-223",
+    "name": "벤치 딥스",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-225",
+    "name": "리버스 바벨 컬",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-226",
+    "name": "트라이셉 익스텐션 머신",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-228",
+    "name": "케이블 로프 푸시 다운",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-229",
+    "name": "컨센트레이션 컬",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-230",
+    "name": "바벨 JM 프레스",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-231",
+    "name": "스미스머신 JM 프레스",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-232",
+    "name": "리버스 이지바 컬",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-233",
+    "name": "리버스그립 푸시업",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-234",
+    "name": "이지바 트라이셉 익스텐션",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-235",
+    "name": "클로즈그립 스미스머신 벤치프레스",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-238",
+    "name": "덤벨 라잉 트라이셉 익스텐션",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-239",
+    "name": "이지바 라잉 트라이셉 익스텐션",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-242",
+    "name": "시티드 바벨 트라이셉 익스텐션",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-243",
+    "name": "바이셉 컬 머신",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-245",
+    "name": "트라이셉 프레스 머신",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-246",
+    "name": "원암 덤벨 컬",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-247",
+    "name": "원암 덤벨 해머 컬",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-251",
+    "name": "케이블 스트레치 컬",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-252",
+    "name": "케이블 크로스 트라이셉 익스텐션",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-255",
+    "name": "케이블 이지바 푸시 다운",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-256",
+    "name": "리버스 덤벨 컬",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-257",
+    "name": "시티드 덤벨 해머 컬",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-258",
+    "name": "시티드 덤벨 컬",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-260",
+    "name": "덤벨 인클라인 킥백",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-263",
+    "name": "브이 업",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-264",
+    "name": "크런치",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-265",
+    "name": "힐 터치",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-266",
+    "name": "레그 레이즈",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-267",
+    "name": "행잉 레그 레이즈",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-268",
+    "name": "러시안 트위스트",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-271",
+    "name": "플랭크",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened",
+    "mediaNote": "준비 자세와 버티는 자세를 비교한 그림이에요. 두 자세를 번갈아 반복하는 운동이 아니며, 자세를 유지한 시간을 기록해요."
+  },
+  {
+    "id": "bf-272",
+    "name": "덤벨 사이드 벤드",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-273",
+    "name": "복근 롤아웃",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-274",
+    "name": "복근 에어 바이크",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-275",
+    "name": "토즈투 바",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-276",
+    "name": "행잉 니 레이즈",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-277",
+    "name": "복근 크런치 머신",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-278",
+    "name": "케이블 크런치",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-280",
+    "name": "리버스 크런치",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-281",
+    "name": "사이드 플랭크",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened",
+    "mediaNote": "준비 자세와 버티는 자세를 비교한 그림이에요. 두 자세를 번갈아 반복하는 운동이 아니며, 자세를 유지한 시간을 기록해요."
+  },
+  {
+    "id": "bf-282",
+    "name": "45도 사이드 벤드",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-284",
+    "name": "케이블 사이드 벤드",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-285",
+    "name": "디클라인 크런치",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-287",
+    "name": "디클라인 리버스 크런치",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-290",
+    "name": "사이드 크런치",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-291",
+    "name": "케이블 트위스트",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-292",
+    "name": "업도미널 힙 쓰러스트",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-293",
+    "name": "중량 업도미널 힙 쓰러스트",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-294",
+    "name": "토르소 로테이션 머신",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-295",
+    "name": "시티드 니업",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-296",
+    "name": "복근 코스터 머신",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-298",
+    "name": "데드버그",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-299",
+    "name": "버드독",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-300",
+    "name": "캡틴스 체어 니 레이즈",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-302",
+    "name": "굿모닝 엑서사이즈",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-303",
+    "name": "풀업",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-304",
+    "name": "중량 풀업",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-305",
+    "name": "친업",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-306",
+    "name": "중량 친업",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-307",
+    "name": "바벨 로우",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-308",
+    "name": "펜들레이 로우",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-309",
+    "name": "바벨 인클라인 로우",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-310",
+    "name": "덤벨 인클라인 로우",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-311",
+    "name": "인버티드 로우",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-312",
+    "name": "덤벨 로우",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-313",
+    "name": "원암 덤벨 로우",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-315",
+    "name": "시티드 로우 머신",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-316",
+    "name": "시티드 케이블 로우",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-317",
+    "name": "랫풀다운",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-318",
+    "name": "하이퍼 익스텐션",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-319",
+    "name": "중량 하이퍼 익스텐션",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-320",
+    "name": "백 익스텐션",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-321",
+    "name": "티바 로우 머신",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-322",
+    "name": "맥그립 랫풀다운",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-323",
+    "name": "패러럴그립 랫풀다운",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-324",
+    "name": "언더그립 랫풀다운",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-325",
+    "name": "스미스머신 로우",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-327",
+    "name": "정지 바벨 로우",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-328",
+    "name": "어시스트 풀업 머신",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-329",
+    "name": "플로어 시티드 케이블 로우",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-330",
+    "name": "언더그립 바벨 로우",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-331",
+    "name": "라잉 바벨 로우",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-333",
+    "name": "원암 케이블 풀다운",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-334",
+    "name": "원암 레터럴 와이드 풀다운",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-335",
+    "name": "로우 로우 머신",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-336",
+    "name": "원암 로우 로우 머신",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-337",
+    "name": "하이 로우 머신",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-338",
+    "name": "언더그립 하이 로우 머신",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-339",
+    "name": "원암 하이 로우 머신",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-340",
+    "name": "원암 시티드 케이블 로우",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-343",
+    "name": "미드 로우 머신",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-344",
+    "name": "백 익스텐션 머신",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-345",
+    "name": "패러럴그립 풀업",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-346",
+    "name": "원암 풀업",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-347",
+    "name": "원암 케이블 랫풀다운",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-348",
+    "name": "스탠딩 케이블 로우",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-349",
+    "name": "트랩바 로우",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-350",
+    "name": "DY 로우 머신",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-351",
+    "name": "원암 케틀벨 로우",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-352",
+    "name": "하이풀리 케이블 로우",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-353",
+    "name": "클로즈그립 랫풀다운",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-354",
+    "name": "하이풀리 원암 케이블 로우",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-355",
+    "name": "로우풀리 원암 케이블 로우",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-356",
+    "name": "로우풀리 케이블 로프 로우",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-357",
+    "name": "체스트 서포티드 티바 로우",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-358",
+    "name": "프론트 풀다운 머신",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-360",
+    "name": "풀오버 머신",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-361",
+    "name": "리니어 로우 머신",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-362",
+    "name": "클린",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened",
+    "mediaNote": "영상은 복합 동작 중 두 지점만 비교해요. 가속·받기·전환 과정 전체가 아니므로 지도자에게 단계별로 배워요."
+  },
+  {
+    "id": "bf-363",
+    "name": "클린 & 저크",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened",
+    "mediaNote": "영상은 복합 동작 중 두 지점만 비교해요. 가속·받기·전환 과정 전체가 아니므로 지도자에게 단계별로 배워요."
+  },
+  {
+    "id": "bf-364",
+    "name": "저크",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened",
+    "mediaNote": "영상은 복합 동작 중 두 지점만 비교해요. 가속·받기·전환 과정 전체가 아니므로 지도자에게 단계별로 배워요."
+  },
+  {
+    "id": "bf-365",
+    "name": "스내치",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened",
+    "mediaNote": "영상은 복합 동작 중 두 지점만 비교해요. 가속·받기·전환 과정 전체가 아니므로 지도자에게 단계별로 배워요."
+  },
+  {
+    "id": "bf-366",
+    "name": "덤벨 스내치",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened",
+    "mediaNote": "영상은 복합 동작 중 두 지점만 비교해요. 가속·받기·전환 과정 전체가 아니므로 지도자에게 단계별로 배워요."
+  },
+  {
+    "id": "bf-367",
+    "name": "케틀벨 스내치",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened",
+    "mediaNote": "영상은 복합 동작 중 두 지점만 비교해요. 가속·받기·전환 과정 전체가 아니므로 지도자에게 단계별로 배워요."
+  },
+  {
+    "id": "bf-368",
+    "name": "스내치 밸런스",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened",
+    "mediaNote": "영상은 복합 동작 중 두 지점만 비교해요. 가속·받기·전환 과정 전체가 아니므로 지도자에게 단계별로 배워요."
+  },
+  {
+    "id": "bf-370",
+    "name": "행 클린",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened",
+    "mediaNote": "영상은 복합 동작 중 두 지점만 비교해요. 가속·받기·전환 과정 전체가 아니므로 지도자에게 단계별로 배워요."
+  },
+  {
+    "id": "bf-371",
+    "name": "행 스내치",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened",
+    "mediaNote": "영상은 복합 동작 중 두 지점만 비교해요. 가속·받기·전환 과정 전체가 아니므로 지도자에게 단계별로 배워요."
+  },
+  {
+    "id": "bf-372",
+    "name": "클린 하이풀",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened",
+    "mediaNote": "영상은 복합 동작 중 두 지점만 비교해요. 가속·받기·전환 과정 전체가 아니므로 지도자에게 단계별로 배워요."
+  },
+  {
+    "id": "bf-373",
+    "name": "스내치 하이풀",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened",
+    "mediaNote": "영상은 복합 동작 중 두 지점만 비교해요. 가속·받기·전환 과정 전체가 아니므로 지도자에게 단계별로 배워요."
+  },
+  {
+    "id": "bf-374",
+    "name": "트레드밀",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-375",
+    "name": "싸이클",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-377",
+    "name": "계단 오르기",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-378",
+    "name": "줄넘기",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-379",
+    "name": "이단 뛰기",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-380",
+    "name": "하이니 스킵",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-381",
+    "name": "어썰트 바이크",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-382",
+    "name": "스텝밀",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-383",
+    "name": "일립티컬 머신",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-384",
+    "name": "걷기",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-385",
+    "name": "달리기",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-386",
+    "name": "수영",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened",
+    "mediaNote": "전체 운동 중 한 가지 대표 예시예요. 모든 영법·자세·기술을 설명하는 영상은 아니에요."
+  },
+  {
+    "id": "bf-387",
+    "name": "스키 머신",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-388",
+    "name": "쓰러스터",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-389",
+    "name": "버피",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened",
+    "mediaNote": "두 자세 사이의 이동·전환 과정은 생략된 참고 영상이에요. 처음에는 동작을 단계별로 배워요."
+  },
+  {
+    "id": "bf-390",
+    "name": "케틀벨 스윙",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-391",
+    "name": "파머스 워크",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-392",
+    "name": "월볼 샷",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-393",
+    "name": "마운틴 클라이머",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-394",
+    "name": "박스 점프",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-395",
+    "name": "점핑 잭",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-396",
+    "name": "바 머슬업",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened",
+    "mediaNote": "두 자세 사이의 이동·전환 과정은 생략된 참고 영상이에요. 처음에는 동작을 단계별로 배워요."
+  },
+  {
+    "id": "bf-397",
+    "name": "링 머슬업",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened",
+    "mediaNote": "두 자세 사이의 이동·전환 과정은 생략된 참고 영상이에요. 처음에는 동작을 단계별로 배워요."
+  },
+  {
+    "id": "bf-398",
+    "name": "배틀링 로프",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-399",
+    "name": "덤벨 버피",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened",
+    "mediaNote": "두 자세 사이의 이동·전환 과정은 생략된 참고 영상이에요. 처음에는 동작을 단계별로 배워요."
+  },
+  {
+    "id": "bf-400",
+    "name": "덤벨 쓰러스터",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-401",
+    "name": "인치웜",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened",
+    "mediaNote": "두 자세 사이의 이동·전환 과정은 생략된 참고 영상이에요. 처음에는 동작을 단계별로 배워요."
+  },
+  {
+    "id": "bf-402",
+    "name": "스모 데드리프트 하이풀",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-403",
+    "name": "케틀벨 스모 하이풀",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-404",
+    "name": "터키쉬 겟업",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened",
+    "mediaNote": "두 자세 사이의 이동·전환 과정은 생략된 참고 영상이에요. 처음에는 동작을 단계별로 배워요."
+  },
+  {
+    "id": "bf-405",
+    "name": "스탠드 투 스탠드 브릿지",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened",
+    "mediaNote": "두 자세 사이의 이동·전환 과정은 생략된 참고 영상이에요. 처음에는 동작을 단계별로 배워요."
+  },
+  {
+    "id": "bf-406",
+    "name": "풀 백 브릿지",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened",
+    "mediaNote": "두 자세 사이의 이동·전환 과정은 생략된 참고 영상이에요. 처음에는 동작을 단계별로 배워요."
+  },
+  {
+    "id": "bf-407",
+    "name": "요가",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened",
+    "mediaNote": "전체 운동 중 한 가지 대표 예시예요. 모든 영법·자세·기술을 설명하는 영상은 아니에요."
+  },
+  {
+    "id": "bf-408",
+    "name": "킥복싱",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened",
+    "mediaNote": "전체 운동 중 한 가지 대표 예시예요. 모든 영법·자세·기술을 설명하는 영상은 아니에요."
+  },
+  {
+    "id": "bf-409",
+    "name": "타이슨 푸시업",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened",
+    "mediaNote": "두 자세 사이의 이동·전환 과정은 생략된 참고 영상이에요. 처음에는 동작을 단계별로 배워요."
+  },
+  {
+    "id": "bf-410",
+    "name": "원암 케틀벨 스윙",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "bf-411",
+    "name": "데빌 프레스",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened",
+    "mediaNote": "두 자세 사이의 이동·전환 과정은 생략된 참고 영상이에요. 처음에는 동작을 단계별로 배워요."
+  },
+  {
+    "id": "pf-001",
+    "name": "팔로프 프레스",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "pf-002",
+    "name": "밴드 사이드 워크",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "pf-003",
+    "name": "어깨 월 슬라이드",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "pf-004",
+    "name": "의자 앉았다 일어나기",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "pf-005",
+    "name": "막대 힙 힌지",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "pf-006",
+    "name": "앞꿈치 들기",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "pf-007",
+    "name": "발목 무릎-벽 가동성",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  },
+  {
+    "id": "pf-008",
+    "name": "한발 균형 서기",
+    "checkedAt": "2026-12-22",
+    "auditReview": "catalog-consistency-screened"
+  }
+]

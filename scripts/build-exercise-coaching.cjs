@@ -1,3 +1,4 @@
+require('./build-exercise-audit.cjs');
 const fs=require('node:fs');
 const path='data/burnfit-library.js',marker='/* PACEFIT DETAILED COACHING 20 */';
 const first=JSON.parse(fs.readFileSync('data/exercise-coaching-20.json','utf8'));

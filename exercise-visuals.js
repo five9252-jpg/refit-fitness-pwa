@@ -138,6 +138,32 @@
   if (Array.isArray(window.PACEFIT_LIBRARY)) {
     window.PACEFIT_LIBRARY.forEach(item => { if (!muscleInfo[item.name]) muscleInfo[item.name] = inferMuscles(item); });
   }
+  // Audit: distinguish movements that share a name fragment but not a prime mover.
+  const auditedMuscles=item=>{
+    const n=String(item.name||'').replace(/\s/g,'');
+    if(/시시스쿼트/.test(n))return {main:'대퇴사두근',assist:'종아리 · 코어 안정근'};
+    if(/라잉힙어브덕션|스탠딩힙어브덕션|케이블힙어브덕션|사이드라잉클램|파이어하이드런트/.test(n))return {main:'중둔근 · 소둔근',assist:'대퇴근막장근 · 코어 안정근'};
+    if(/리스트수피네이션/.test(n))return {main:'회외근 · 이두',assist:'전완 안정근'};
+    if(/리스트라디얼/.test(n))return {main:'손목 요측 편위근',assist:'전완 안정근'};
+    if(/리버스.*리스트컬/.test(n))return {main:'손목 신전근',assist:'전완 · 손가락 안정근'};
+    if(/리스트컬/.test(n))return {main:'손목 굴곡근',assist:'전완 · 손가락 안정근'};
+    if(/리스트롤러|악력기/.test(n))return {main:'전완 · 손가락 근육',assist:'손목 안정근'};
+    if(/리버스그립푸시업/.test(n))return {main:'대흉근 · 삼두',assist:'앞어깨 · 코어'};
+    if(/클로즈그립.*벤치프레스|벤치딥스/.test(n))return {main:'삼두',assist:'가슴 · 앞어깨'};
+    if(/케이블인터널로테이션/.test(n))return {main:'견갑하근',assist:'대흉근 · 광배근'};
+    if(/케이블익스터널로테이션/.test(n))return {main:'극하근 · 소원근',assist:'뒤어깨 · 견갑 안정근'};
+    if(/숄더탭/.test(n))return {main:'복부 · 몸통 안정근',assist:'어깨 안정근 · 삼두'};
+    if(/업라이트로우/.test(n))return {main:'어깨 옆 · 승모근',assist:'이두 · 전완'};
+    if(/케이블암풀다운|케이블풀오버/.test(n))return {main:'광배근',assist:'대원근 · 삼두 장두 · 코어'};
+    if(/바벨풀오버|덤벨풀오버|풀오버머신/.test(n))return {main:'광배근 · 대흉근',assist:'대원근 · 삼두 장두'};
+    if(/굿모닝/.test(n))return {main:'햄스트링 · 둔근',assist:'척추기립근 · 코어'};
+    if(/중량행잉니레이즈/.test(n))return {main:'복직근 · 고관절 굴곡근',assist:'복사근 · 전완'};
+    if(/캣카우/.test(n))return {main:'척추 굽힘·폄 가동성',assist:'복부 · 척추 주변',mobility:true};
+    if(/스키머신/.test(n))return {main:'광배근 · 삼두',assist:'복부 · 둔근 · 다리'};
+    if(n==='수영')return {main:'광배근 · 어깨 · 가슴',assist:'코어 · 둔근 · 다리'};
+    return null;
+  };
+  for(const item of window.PACEFIT_LIBRARY||[]){const info=auditedMuscles(item);if(info)muscleInfo[item.name]=info;}
   /* foundation movement art */
   for(const item of window.PACEFIT_FOUNDATION||[]){
     muscleInfo[item.name]={main:item.main,assist:item.assist,mobility:item.guideType==='mobility'};

@@ -1,4 +1,4 @@
-// Research drafting helper. The catalog remains marked as unverified until reviewed.
+// Research drafting helper only; not the production builder. Preserve foundation data and run scripts/build-exercise-coaching.cjs to restore authored audit + coaching layers.
 const fs = require('fs');
 const path = require('path');
 const file = path.join(__dirname, 'burnfit-library.json');
@@ -66,6 +66,8 @@ function guide(name, category) {
     return ['몸통을 안정적으로 세우고 가벼운 저항으로 시작해요.', '어깨를 편안한 범위로 천천히 움직여요.', shared];
   }
   if (category === '팔') {
+    if (has('스컬')) return ['벤치에 등을 지지하고 가벼운 중량을 어깨 위에서 받쳐요.', '윗팔을 유지하며 팔꿈치를 굽혀 내렸다가 팔꿈치를 펴요.', '머리 위로 중량이 지나가므로 가벼운 무게와 보조자를 준비하세요.'];
+    if (has('리스트')) return ['전완을 안정적으로 지지하고 가벼운 저항을 잡아요.', '운동명에 맞춰 손목 또는 전완만 작은 범위로 움직여요. 팔꿈치 컬과 구분해요.', '손목을 튕기거나 통증이 있는 범위까지 꺾지 마세요.'];
     if (has('컬', '바이셉')) return ['손목을 곧게 하고 팔꿈치를 편안하게 몸 옆에 둬요.', '팔꿈치를 굽혀 저항을 올렸다가 천천히 내려요.', '몸통을 흔들거나 손목을 꺾어 들어 올리지 마세요.'];
     if (has('익스텐션', '푸시다운', '킥백', '스컬')) return ['팔꿈치와 손목을 안정적으로 두고 가벼운 저항을 잡아요.', '팔꿈치를 펴며 저항을 움직이고 천천히 원위치해요.', '팔꿈치가 아프면 무게와 가동 범위를 줄이세요.'];
     if (has('리스트', '악력')) return ['전완 또는 손을 안정적으로 지지해요.', '손목이나 손가락을 천천히 굽혔다 펴요.', '손목에 통증이 생길 만큼 과하게 꺾지 마세요.'];

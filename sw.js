@@ -1,4 +1,4 @@
-const CACHE_NAME = 'refit-shell-v248-paddle-20261222';
+const CACHE_NAME = 'refit-shell-v249-exercise-audit-20261222';
 const SHELL_ASSETS = [
   './schedule-paddle-core.js?v=20261222-1',
   './schedule-paddle.js?v=20261222-1',
