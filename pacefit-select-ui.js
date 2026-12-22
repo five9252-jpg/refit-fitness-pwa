@@ -26,11 +26,13 @@
     const selected = select.selectedOptions?.[0];
     const value = selected?.textContent?.trim() || '선택하세요';
     if (button.querySelector('.pf-select-value').textContent !== value) button.querySelector('.pf-select-value').textContent = value;
-    button.disabled = select.disabled;
+    if(button.disabled!==select.disabled)button.disabled = select.disabled;
     button.setAttribute('aria-label', `${labelFor(select)}: ${value}`);
   }
-  function enhance() {
-    document.querySelectorAll('select:not(.pf-enhanced):not([multiple])').forEach(select => {
+  function enhance(scope=document) {
+    const selector='select:not(.pf-enhanced):not([multiple])';
+    const candidates=scope.matches?.(selector)?[scope]:scope.querySelectorAll(selector);
+    candidates.forEach(select => {
       if (select.size > 1 || select.classList.contains('pf-native-select')) return;
       select.classList.add('pf-enhanced');
       select.tabIndex = -1;
@@ -47,7 +49,7 @@
       select.addEventListener('invalid', event => { event.preventDefault(); button.focus(); open(select, button); });
       sync(select);
     });
-    document.querySelectorAll('select.pf-enhanced').forEach(sync);
+    if(scope.matches?.('select.pf-enhanced'))sync(scope);else scope.querySelectorAll('select.pf-enhanced').forEach(sync);
   }
   function renderOptions(filter = '') {
     if (!current) return;
@@ -123,7 +125,15 @@
       if (index >= 0) { event.preventDefault(); items[(index + (event.key === 'ArrowDown' ? 1 : items.length - 1)) % items.length]?.focus(); }
     }
   }, true);
-  const observer = new MutationObserver(() => { if (!sheet.hidden && current && !current.isConnected) close(); requestAnimationFrame(enhance); });
-  observer.observe(document.body, {childList: true, subtree: true});
+  const observer = new MutationObserver(records => {
+    if (!sheet.hidden && current && !current.isConnected) close();
+    const scopes=new Set();
+    for(const record of records){
+      const select=record.target.nodeType===1?record.target.closest('select'):record.target.parentElement?.closest('select');if(select)scopes.add(select);
+      for(const node of record.addedNodes)if(node.nodeType===1)scopes.add(node);
+    }
+    for(const scope of scopes)if(scope.isConnected)enhance(scope);
+  });
+  observer.observe(document.body, {childList: true, subtree: true,attributes:true,attributeFilter:['disabled','selected','label']});
   enhance();
 })();

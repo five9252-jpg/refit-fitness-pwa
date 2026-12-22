@@ -84,7 +84,7 @@
   }
   function tickRest() {
     const clock = flow.querySelector('.pf-rest-clock');
-    if (clock) clock.textContent = restTimeText();
+    const text=restTimeText();if (clock&&clock.textContent!==text) clock.textContent = text;
     if (restEndsAt <= Date.now()) {
       clearInterval(restTicker); restTicker = 0;
       const status = flow.querySelector('.pf-rest-status');
@@ -207,13 +207,16 @@
     startButton.hidden = started || !all.length;
     toolbar.hidden = !started;
     roster.hidden = started || !all.length;
-    if (!started && all.length) roster.innerHTML = `<p class="pf-review-title">오늘 운동 목록 <small>${all.length}개</small></p>${all.map((row, index) => { const media = row.querySelector('.exercise-sketch'); const src = media?.getAttribute('src'); return `<article class="pf-review-item">${src ? `<img class="pf-review-image" src="${escape(src)}" alt="${escape(row.dataset.name || '')} 자세 이미지">` : ''}<div class="pf-review-copy"><strong>${index + 1}. ${escape(row.dataset.name || '')}</strong><small>${escape(row.querySelector('.exercise-meta')?.textContent || '')}</small><div class="pf-review-actions"><button type="button" data-review-detail="${index}">자세 보기</button><button type="button" data-review-swap="${index}">비슷한 운동</button><button type="button" data-review-goal="${index}">지난 기록·다음 목표</button><button type="button" data-review-up="${index}" ${index === 0 ? 'disabled' : ''}>위로</button><button type="button" data-review-down="${index}" ${index === all.length - 1 ? 'disabled' : ''}>아래로</button><button type="button" data-review-remove="${index}">빼기</button></div></div></article>`; }).join('')}`;
+    if (!started && all.length) roster.innerHTML = `<p class="pf-review-title">오늘 운동 목록 <small>${all.length}개</small></p>${all.map((row, index) => { const media = row.querySelector('.exercise-sketch'); const src = media?.tagName==='IMG'?media.getAttribute('src'):media?.dataset?.loopPoster; return `<article class="pf-review-item" data-exercise-name="${escape(row.dataset.name || '')}">${src ? `<img class="pf-review-image" loading="lazy" src="${escape(src)}" alt="${escape(row.dataset.name || '')} 자세 이미지">` : ''}<div class="pf-review-copy"><strong>${index + 1}. ${escape(row.dataset.name || '')}</strong><small>${escape(row.querySelector('.exercise-meta')?.textContent || '')}</small><div class="pf-review-actions"><button type="button" data-review-detail="${index}">자세 보기</button><button type="button" data-review-swap="${index}">비슷한 운동</button><button type="button" data-review-goal="${index}">지난 기록·다음 목표</button><button type="button" data-review-up="${index}" ${index === 0 ? 'disabled' : ''}>위로</button><button type="button" data-review-down="${index}" ${index === all.length - 1 ? 'disabled' : ''}>아래로</button><button type="button" data-review-remove="${index}">빼기</button></div></div></article>`; }).join('')}`;
     renderPhase();
   }
 
   function openGoal(row){
     const engine=window.PacefitRecommendation;if(!engine||!row)return;const d=document.createElement('dialog');d.className='pt-sheet-dialog';d.setAttribute('aria-label','지난 기록과 다음 목표');const body=document.createElement('div');body.className='pt-sheet-body';const h=document.createElement('h3');h.textContent=row.dataset.name;const label=document.createElement('label');label.textContent='같은 기구 기록을 구분할 이름 ';const input=document.createElement('input');input.setAttribute('aria-label','기구 이름');input.maxLength=80;input.value=row.querySelector('[data-equipment]')?.value||'';label.append(input);const unitLabel=document.createElement('label');unitLabel.textContent='이 장비의 실제 최소 증량 ';const unit=document.createElement('select');unit.setAttribute('aria-label','장비 최소 증량');[[0,'미확인'],[.5,'0.5kg'],[1,'1kg'],[2.5,'2.5kg'],[5,'5kg']].forEach(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;unit.append(o);});unitLabel.append(unit);const note=document.createElement('p');note.setAttribute('role','status');const updateGoal=()=>{note.textContent=engine.next(row.dataset.name,input.value.trim(),window.RefitAccountBridge.getState().logs||[],Number(unit.value),window.getCurrentRoutine(window.getPlan().split).find(x=>x.name===row.dataset.name)?.sets);};input.oninput=()=>{unit.value='0';updateGoal();};unit.onchange=updateGoal;const apply=document.createElement('button');apply.textContent='기구 이름 적용·닫기';apply.onclick=()=>{const field=row.querySelector('[data-equipment]');if(field){field.value=input.value.trim();field.dispatchEvent(new Event('change',{bubbles:true}));}d.close();};const cancel=document.createElement('button');cancel.textContent='닫기';cancel.onclick=()=>d.close();body.append(h,label,unitLabel,note,apply,cancel);d.append(body);document.body.append(d);const ended=()=>d.close();window.addEventListener('refit:session-ended',ended);d.addEventListener('close',()=>{window.removeEventListener('refit:session-ended',ended);d.remove();},{once:true});d.showModal();updateGoal();
   }
+  let updatePending=false;
+  function scheduleUpdate(){if(updatePending)return;updatePending=true;requestAnimationFrame(()=>{updatePending=false;update();});}
+
   function openPicker(kind) {
     const set = currentSet();
     pickerInput = set?.querySelector(kind === 'weight' ? '[data-set-weight]' : '[data-set-reps]');
@@ -232,10 +235,17 @@
     direct.value = pickerInput.value;
     const nearby = isWeight ? [0, 2.5, 5, 10, 20] : [0, 1, 2, 5, 10];
     quick.innerHTML = [...new Set(nearby.filter(value => value >= 0 && value <= max))].map(value => `<button type="button" data-quick-value="${value}">${value === 0 ? '초기화' : '+' + value + (isWeight ? 'kg' : '회')}</button>`).join('');
+    const rangeKey=[isWeight,max,step].join(':');
+    if(wheel.dataset.rangeKey!==rangeKey){
     wheel.innerHTML = Array.from({length: Math.round(max / step) + (isWeight ? 1 : 0)}, (_, index) => {
       const value = isWeight ? index * step : index + 1;
       return `<button type="button" class="pf-number-option" role="option" data-value="${value}" aria-selected="${value === pickerValue}">${value}</button>`;
     }).join('');
+      wheel.dataset.rangeKey=rangeKey;
+    }else{
+      wheel.querySelector('[aria-selected="true"]')?.setAttribute('aria-selected','false');
+      wheel.querySelector('[data-value="'+pickerValue+'"]')?.setAttribute('aria-selected','true');
+    }
     dialog.hidden = false;
     fitPickerViewport();
     const selected = [...wheel.children].find(node => Number(node.dataset.value) === pickerValue) || wheel.firstElementChild;
@@ -245,7 +255,12 @@
 
   function pickFromScroll() {
     const center = wheel.scrollTop + wheel.clientHeight / 2;
-    const nearest = [...wheel.children].reduce((best, item) => !best || Math.abs(item.offsetTop - wheel.offsetTop + item.clientHeight / 2 - center) < Math.abs(best.offsetTop - wheel.offsetTop + best.clientHeight / 2 - center) ? item : best, null);
+    // Rows share a fixed height. Read the first two positions, not all 601 options.
+    const first=wheel.firstElementChild;if(!first)return;
+    const pitch=first.nextElementSibling?first.nextElementSibling.offsetTop-first.offsetTop:first.offsetHeight;
+    if(!(pitch>0))return;
+    const origin=first.offsetTop-wheel.offsetTop+first.clientHeight/2;
+    const nearest=wheel.children[Math.max(0,Math.min(wheel.children.length-1,Math.round((center-origin)/pitch)))];
     if (!nearest) return;
     pickerValue = Number(nearest.dataset.value);
     wheel.querySelector('[aria-selected="true"]')?.setAttribute('aria-selected', 'false');
@@ -266,7 +281,7 @@
     pickerInput.dispatchEvent(new Event('input', {bubbles: true}));
     pickerInput.dispatchEvent(new Event('change', {bubbles: true}));
     closePicker();
-    requestAnimationFrame(update);
+    scheduleUpdate();
   }
 
   function completeSet() {
@@ -301,7 +316,7 @@
     const moveUp = event.target.closest('[data-review-up]');
     const moveDown = event.target.closest('[data-review-down]');
     if (detail) { rows()[Number(detail.dataset.reviewDetail)]?.querySelector('[data-exercise-detail], .exercise-detail-link')?.click(); return; }
-    if (remove) { rows()[Number(remove.dataset.reviewRemove)]?.querySelector('.remove-routine-exercise')?.click(); requestAnimationFrame(update); return; }
+    if (remove) { rows()[Number(remove.dataset.reviewRemove)]?.querySelector('.remove-routine-exercise')?.click(); scheduleUpdate(); return; }
     if (moveUp || moveDown) { const button = moveUp || moveDown; window.PacefitMoveExercise?.(rows()[Number(button.dataset.reviewUp ?? button.dataset.reviewDown)]?.dataset.name, moveUp ? -1 : 1); return; }
     if (event.target.closest('.pf-focus-start')&&window.PacefitRecommendationStatus?.().blocked) return;
     if (event.target.closest('.pf-focus-start')) { started = true; if (!begun) { sessionStartedAt = Date.now(); sessionEndedAt = 0; accumulatedRestMs = 0; restStartedAt = 0; phase = 'set'; exerciseIndex = 0; setIndex = 0; completedSets = new WeakSet(); finishedExercises.clear(); } begun = true; update(); card.scrollIntoView({block: 'start', behavior: 'smooth'}); }
@@ -389,9 +404,9 @@
   dialog.querySelector('.pf-number-close').addEventListener('click', closePicker);
   dialog.addEventListener('click', event => { if (event.target === dialog) closePicker(); });
   document.addEventListener('keydown', event => { if (event.key === 'Escape' && !dialog.hidden) closePicker(); });
-  list.addEventListener('input', event => { if (started && event.target.closest('.set-entry')) requestAnimationFrame(update); });
+  list.addEventListener('input', event => { if (started && event.target.closest('.set-entry')) scheduleUpdate(); });
   list.addEventListener('click', event => { if (started && event.target.closest('.exercise-focus-toggle')) { event.preventDefault(); event.stopPropagation(); } }, true);
-  list.addEventListener('change', event => { if (started && event.target.closest('.set-entry')) requestAnimationFrame(update); });
+  list.addEventListener('change', event => { if (started && event.target.closest('.set-entry')) scheduleUpdate(); });
 
   const previousRenderPlan = window.renderPlan;
   window.renderPlan = function (...args) {
@@ -414,7 +429,7 @@
       if ((phase === 'next' || phase === 'finish') && nextExerciseIndex() >= 0) phase = 'next';
       else if (phase === 'next') phase = 'finish';
     }
-    requestAnimationFrame(update); return result;
+    scheduleUpdate(); return result;
   };
   update();
 })();

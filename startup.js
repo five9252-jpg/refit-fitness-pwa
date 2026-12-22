@@ -7,8 +7,8 @@
  const covered=()=>document.hidden||visible(document.getElementById('paceBoot'))||visible(document.getElementById('accountGate'))||visible(document.getElementById('roleEntry'));
  const canRender=el=>visible(el)&&!covered();
  const stamp=key=>{const d=document.documentElement.dataset;if(!d[key])d[key]=String(Math.round(performance.now()));};
- function flush(){pending=false;for(const task of [...tasks]){const now=canRender(task.el);if(now&&!task.last){task.last=true;if(task.once)tasks.delete(task);try{task.run();}catch(error){console.error('화면 준비 실패',error);}}else if(!now)task.last=false;}}
- function queue(){if(pending)return;pending=true;requestAnimationFrame(flush);}
+ function flush(){pending=false;const blocked=covered();for(const task of [...tasks]){const now=!blocked&&visible(task.el);if(now&&!task.last){task.last=true;if(task.once)tasks.delete(task);try{task.run();}catch(error){console.error('화면 준비 실패',error);}}else if(!now)task.last=false;}}
+ function queue(){if(pending||!tasks.size)return;pending=true;requestAnimationFrame(flush);}
  function whenVisible(el,run,{once=true}={}){if(!el)return ()=>{};const task={el,run,once,last:false};tasks.add(task);if(!observer){observer=new MutationObserver(queue);observer.observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden','style','open','data-view','aria-hidden']});document.addEventListener('visibilitychange',queue);root.addEventListener('resize',queue);}queue();return ()=>tasks.delete(task);}
  root.PacefitStartup={deadline,loading,canRender,whenVisible,ready(){document.getElementById('paceBoot')?.remove();clearTimeout(root.paceBootTimer);stamp('pacefitShellReadyMs');queue();}};
  root.addEventListener?.('refit:session-ready',()=>{stamp('pacefitAccountReadyMs');queue();});

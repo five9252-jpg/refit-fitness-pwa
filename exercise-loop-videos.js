@@ -458,6 +458,7 @@
   };
   const update=()=>{
     document.querySelectorAll('.pf-review-item img.pf-review-image').forEach(img=>{const name=(img.alt||'').replace(/ 자세 이미지$/,'');if(clips[name])img.replaceWith(makeVideo(name,'pf-review-image'));});
+    document.querySelectorAll('.pf-review-item[data-exercise-name]').forEach(card=>{const name=card.dataset.exerciseName;if(clips[name]&&!card.querySelector('video,img.pf-review-image'))card.prepend(makeVideo(name,'pf-review-image'));});
     document.querySelectorAll('#exerciseList .exercise').forEach(row=>{const tile=row.querySelector('.exercise-sketch-tile');if(tile&&clips[row.dataset.name]&&!tile.querySelector('video')&&tile.dataset.loopVideoFailed!==clips[row.dataset.name])tile.replaceChildren(makeVideo(row.dataset.name,'exercise-sketch'));});
     document.querySelectorAll('#libraryGrid .library-card').forEach(card=>{const name=card.querySelector('.library-card-copy strong')?.textContent?.trim(),tile=card.querySelector('.library-visual');if(tile&&!tile.querySelector('[data-coaching-media-unavailable]')&&clips[name]&&!tile.querySelector('video')&&tile.dataset.loopVideoFailed!==clips[name])tile.replaceChildren(makeVideo(name));});
     const dialog=document.getElementById('exerciseBackdrop');
@@ -467,7 +468,21 @@
   let scheduled=false;
   const schedule=()=>{if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{scheduled=false;update();});};
   reduced.addEventListener('change',queuePlayback);document.addEventListener('visibilitychange',queuePlayback);
-  new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden','style','open','data-view','aria-hidden']});
+  const mediaHosts='.pf-review-item,#exerciseList,#libraryGrid,#exerciseBackdrop';
+  new MutationObserver((records=[])=>{
+    let mount=false,playback=false;
+    for(const record of records){const target=record.target;
+      if(record.type==='attributes'){
+        if(target.matches('#exerciseBackdrop'))mount=true;
+        if(target.matches('#paceBoot,#accountGate,#roleEntry')||[...videos].some(v=>target===v||target.contains(v)))playback=true;
+      }else{
+        if(target.nodeType===1&&target.closest(mediaHosts))mount=true;
+        for(const node of record.addedNodes)if(node.nodeType===1){if(node.matches(mediaHosts)||node.querySelector(mediaHosts))mount=true;if(node.matches('#paceBoot,#accountGate,#roleEntry'))playback=true;}
+        for(const node of record.removedNodes)if(node.nodeType===1&&(node.matches('video[data-loop-src],#paceBoot,#accountGate,#roleEntry')||node.querySelector('video[data-loop-src]')))playback=true;
+      }
+    }
+    if(mount)schedule();else if(playback)queuePlayback();
+  }).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden','style','open','data-view','aria-hidden']});
   schedule();
 })();
 

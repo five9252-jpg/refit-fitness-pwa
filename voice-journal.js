@@ -171,22 +171,11 @@
   mount(document.getElementById('workoutNote'), '개인 운동 메모');
   mount(document.getElementById('manualNote'), '자유 운동 기록 메모');
   const trainerOverlay = document.getElementById('trainerOverlay');
-  if (trainerOverlay) new MutationObserver(() => {
-    const note = trainerOverlay.querySelector('#trainerRecordForm textarea[name="note"]');
-    if (note) mount(note, '트레이너 운동 기록 메모');
-    const lessonFields = [
-      ['textarea[name="lesson_summary"]', '수업 요약'],
-      ['textarea[name="private_notes"]', '트레이너 전용 메모'],
-      ['input[name="exercise_note"]', '운동별 코멘트'],
-      ['textarea[name="next_steps"]', '다음 수업 계획']
-    ];
-    for (const [selector, name] of lessonFields) {
-      trainerOverlay.querySelectorAll(`.class-journal-form ${selector}, .class-next-plan-editor ${selector}`)
-        .forEach(field => mount(field, name));
-    }
+  if (trainerOverlay) new MutationObserver(records => {
+    const fields=[['#trainerRecordForm textarea[name="note"]','트레이너 운동 기록 메모'],['.class-journal-form textarea[name="lesson_summary"]','수업 요약'],['.class-journal-form textarea[name="private_notes"]','트레이너 전용 메모'],['.class-journal-form input[name="exercise_note"]','운동별 코멘트'],['.class-next-plan-editor textarea[name="next_steps"]','다음 수업 계획']];
+    for(const record of records)for(const node of record.addedNodes)if(node.nodeType===1)for(const [selector,name] of fields){if(node.matches(selector))mount(node,name);node.querySelectorAll(selector).forEach(field=>mount(field,name));}
     if (active && !document.contains(active.field)) stopActive();
   }).observe(trainerOverlay, {childList:true,subtree:true});
   document.addEventListener('visibilitychange', () => { if (document.hidden && active) active.recognition.abort(); });
   window.addEventListener('refit:session-ended', () => { if (active) active.recognition.abort(); });
 })();
-

@@ -38,8 +38,13 @@ function mediaHarness(){
 test('42 hidden previews have zero src requests; only two truly visible clips are activated',()=>{
  const h=mediaHarness();assert.equal(h.all.length,42);assert.ok(h.all.every(v=>!v.src&&v.autoplay===false&&v.preload==='none'));
  h.ios[0].f(h.all.map(target=>({target,isIntersecting:true})));h.flush();assert.equal(h.all.filter(v=>v.src).length,0);
- h.state.covered=false;h.mos[0].f();h.flush();assert.equal(h.all.filter(v=>v.src).length,2);assert.equal(h.all.filter(v=>!v.paused).length,2);
- h.document.hidden=true;h.mos[0].f();h.flush();assert.ok(h.all.every(v=>v.paused));
+ h.state.covered=false;h.mos[0].f([{type:'attributes',target:{matches:s=>s.includes('#roleEntry'),contains:()=>false}}]);h.flush();assert.equal(h.all.filter(v=>v.src).length,2);assert.equal(h.all.filter(v=>!v.paused).length,2);
+ h.document.hidden=true;h.mos[0].f([{type:'attributes',target:{matches:s=>s.includes('#roleEntry'),contains:()=>false}}]);h.flush();assert.ok(h.all.every(v=>v.paused));
+});
+test('unrelated journal text never rescans media while a new media host still mounts',()=>{
+ const h=mediaHarness();let scans=0;const original=h.document.querySelectorAll;h.document.querySelectorAll=s=>{scans++;return original(s)};
+ const record={type:'childList',target:{nodeType:1,closest:()=>null},addedNodes:[],removedNodes:[]};for(let i=0;i<100;i++)h.mos[0].f([record]);h.flush();assert.equal(scans,0);
+ h.mos[0].f([{...record,target:{nodeType:1,closest:()=>({})}}]);h.flush();assert.ok(scans>0);
 });
 test('reduced motion gets posters without video transfer and explicit click still plays',()=>{
  const h=mediaHarness();h.state.covered=false;h.reduced.matches=true;h.ios[0].f(h.all.map(target=>({target,isIntersecting:true})));h.flush();

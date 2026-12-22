@@ -20,10 +20,11 @@
     ['#demoNoteText','아직 운동 기록이 없어요. 오늘 첫 운동을 기록해보세요.','첫 기록은 한 종목부터 남겨요.'],
     ['#dialogBackdrop .dialog > p','운동한 내용을 간단히 남겨두면 다음 추천에 참고할 수 있어요.','오늘 한 운동부터 골라요. 무게와 횟수를 남겨요.']
   ];
-  function applyStaticCopy(){for(const [selector,before,after] of staticCopy)for(const node of document.querySelectorAll(selector)){if(!node.children.length&&node.textContent.trim()===before)node.textContent=after;}}
+  function applyStaticCopy(scope=document){for(const [selector,before,after] of staticCopy)for(const node of [...(scope.matches?.(selector)?[scope]:[]),...scope.querySelectorAll(selector)]){if(!node.children.length&&node.textContent.trim()===before)node.textContent=after;}}
   function prepare(root=document){
-    applyStaticCopy();
-    const manual=document.getElementById('manualExercise');
+    applyStaticCopy(root);
+    const candidate=document.getElementById('manualExercise');
+    const manual=root===document||root===candidate||root.contains(candidate)||root.closest?.('#manualExercise')?candidate:null;
     if(manual?.tagName==='SELECT'){
       for(const i of window.PACEFIT_FOUNDATION||[])if(![...manual.options].some(o=>o.value===i.name)){const option=document.createElement('option');option.value=i.name;option.textContent=i.name;manual.append(option);}
       if(!manual.dataset.foundationReady){manual.dataset.foundationReady='true';const hint=document.createElement('p');hint.className='photo-help pf-foundation-hint';hint.hidden=true;(manual.closest('label')||manual).after(hint);const update=()=>{const i=(window.PACEFIT_FOUNDATION||[]).find(x=>x.name===manual.value);hint.hidden=!i;hint.textContent=i?i.recordHint+' 외부 중량이 없으면 0kg으로 기록하세요.':'';const weight=document.getElementById('manualWeight');if(i&&weight&&!weight.value)weight.value='0';};manual.addEventListener('change',update);update();}
@@ -50,8 +51,9 @@
     const items=[...(root.matches?.('p')?[root]:[]),...root.querySelectorAll('p')];
     for(const p of items){
       if(p.closest('.pf-copy-fold,.pf-product-tip,.pf-coaching,summary,label,[role=alert],[role=status],.trainer-error,.ps-error,.account-error,.pose-disclaimer,.diet-consent,.trainer-permission-choice,.dc-check,.ot-consent')||p.querySelector('button,input,a,textarea')||p.hidden)continue;
-      const text=p.textContent.trim(),style=getComputedStyle(p),height=p.getBoundingClientRect().height,line=parseFloat(style.lineHeight)||parseFloat(style.fontSize)*1.6;
-      if(text.length<60||height<line*2.9||/동의|개인정보|전송|권한|통증|의료|주의|삭제|저장하지 못|오류/.test(text))continue;
+      const text=p.textContent.trim();if(text.length<60||/동의|개인정보|전송|권한|통증|의료|주의|삭제|저장하지 못|오류/.test(text))continue;
+      const style=getComputedStyle(p),height=p.getBoundingClientRect().height,line=parseFloat(style.lineHeight)||parseFloat(style.fontSize)*1.6;
+      if(height<line*2.9)continue;
       const fold=document.createElement('details');fold.className='pf-copy-fold';
       const summary=document.createElement('summary'),preview=document.createElement('span');preview.className='pf-copy-preview';
       const first=text.match(/^.*?[.!?。](?:\s|$)/)?.[0];preview.textContent=first&&first.length<100?first:text.slice(0,85)+'…';summary.append(preview);
@@ -60,7 +62,7 @@
   }
   let suggestId=0;
   function prepareExerciseInputs(root=document){
-    root.querySelectorAll('input[name="exercise_name"],#trainerRecordForm input[name="exercise"]').forEach(input=>{
+    [...(root.matches?.('input[name="exercise_name"],#trainerRecordForm input[name="exercise"]')?[root]:[]),...root.querySelectorAll('input[name="exercise_name"],#trainerRecordForm input[name="exercise"]')].forEach(input=>{
       if(input.dataset.exerciseSuggest)return;input.dataset.exerciseSuggest='true';input.removeAttribute('list');input.autocomplete='off';
       const panel=document.createElement('div');panel.className='pf-exercise-suggestions';panel.id='pfExerciseSuggest'+(++suggestId);panel.hidden=true;panel.setAttribute('aria-label','운동 검색 결과');
       const head=input.closest('.class-exercise-entry-head');(head||input).after(panel);input.setAttribute('aria-controls',panel.id);let shown=8;
@@ -166,11 +168,17 @@
     if(body)new MutationObserver(detailTool).observe(body,{childList:true});
     const overview=document.querySelector('.workout-overview');if(overview){const tip=document.createElement('p');tip.className='pf-workout-guide';tip.textContent='할 운동부터 확인해요. 시작한 뒤 숫자를 눌러 무게와 횟수를 남겨요. 운동 목록은 중간에도 바꿔요.';overview.after(tip);}
     prepare();foldLongCopy();prepareExerciseInputs();unifyDiet();focusDiet();unifyTrainer();
-    const observer=new MutationObserver(records=>{for(const r of records)for(const node of r.addedNodes)if(node.nodeType===1){if(node.matches('img[src*="assets/ui-3d-web/"]'))prepare(node.parentElement);else prepare(node);foldLongCopy(node);prepareExerciseInputs(node);}focusDiet();unifyTrainer();});
+    const observer=new MutationObserver(records=>{let diet=false,trainer=false;for(const r of records){
+      if(r.target.nodeType===1&&r.target.closest('#dietMeals,#pfDietPanel-today,#dietForm'))diet=true;
+      for(const node of r.addedNodes)if(node.nodeType===1){if(node.matches('img[src*="assets/ui-3d-web/"]'))prepare(node.parentElement);else prepare(node);foldLongCopy(node);prepareExerciseInputs(node);
+        if(node.matches('#dietMeals,#dietForm,.diet-summary')||node.querySelector('#dietMeals,#dietForm,.diet-summary'))diet=true;
+        if(node.matches('#trainerContent,#trainerNoticeForm,#lessonSettingsForm,.trainer-today-list,.tw-member')||node.querySelector('#trainerNoticeForm,#lessonSettingsForm,.trainer-today-list,.tw-member'))trainer=true;
+      }
+    }if(diet)focusDiet();if(trainer)unifyTrainer();});
     observer.observe(document.body,{childList:true,subtree:true});
     const trainerContent=document.getElementById('trainerContent');if(trainerContent)new MutationObserver(unifyTrainer).observe(trainerContent,{childList:true});
     let copyTimer;window.addEventListener('resize',()=>{clearTimeout(copyTimer);copyTimer=setTimeout(()=>foldLongCopy(),150);});
-    document.addEventListener('click',()=>requestAnimationFrame(()=>foldLongCopy()));
+    let foldQueued=false;document.addEventListener('click',event=>{if(event.target.closest('.class-journal-form,.dc-form,.class-number-dialog,.class-number-backdrop,.pf-number-backdrop,.pf-select-backdrop')&&!event.target.closest('summary'))return;if(foldQueued)return;foldQueued=true;requestAnimationFrame(()=>{foldQueued=false;foldLongCopy();});});
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
@@ -242,6 +250,6 @@
   }
   let pending=false;
   function queue(){if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;prepare();});}
-  function init(){prepare();new MutationObserver(queue).observe(document.body,{childList:true,subtree:true});}
+  function init(){prepare();const selector='#dialogBackdrop,#trainerRecordForm,.tw-detail-main,#bodyRecordsPanel,.pf-review-item';new MutationObserver(records=>{if(records.some(r=>r.target.nodeType===1&&r.target.matches(selector)||[...r.addedNodes].some(n=>n.nodeType===1&&(n.matches(selector)||n.querySelector(selector)))))queue();}).observe(document.body,{childList:true,subtree:true});}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
