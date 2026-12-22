@@ -963,7 +963,7 @@ window.PacefitMountLessonCards=(form,{loadHistory,appendSet})=>{
         const body=document.createElement('div');body.className='class-card-body';while(entry.firstChild)body.append(entry.firstChild);
         const toggle=document.createElement('button');toggle.type='button';toggle.dataset.cardToggle='';toggle.className='class-card-toggle';toggle.innerHTML='<strong></strong><span></span><i aria-hidden="true">⌄</i>';entry.append(toggle,body);
         const compare=document.createElement('details');compare.className='class-previous-compare';compare.innerHTML='<summary>지난 수업 비교</summary><div data-compare-content></div>';
-        body.querySelector('.class-exercise-entry-head').after(compare);
+        body.append(compare);
         compare.addEventListener('toggle',async()=>{
           if(!compare.open)return;const name=entry.querySelector('[name=exercise_name]').value.trim(),target=compare.querySelector('[data-compare-content]');
           if(!name){target.textContent='먼저 운동 이름을 입력해주세요.';return;}
