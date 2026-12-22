@@ -139,9 +139,13 @@
     if(!dialog.open)dialog.showModal();fit();dialog.querySelector('[data-number-close]').focus({preventScroll:true});
   }
   // Readonly on the original table avoids opening the phone keyboard before the sheet.
-  function prepare(){document.querySelectorAll(selector).forEach(input=>{if(input.dataset.numberSheet)return;input.dataset.numberSheet='true';input.readOnly=true;input.setAttribute('aria-haspopup','dialog');input.setAttribute('title','눌러서 숫자 선택');});if(target&&!target.isConnected)close();}
+  function prepare(scope=document){
+    const inputs=scope.matches?.(selector)?[scope]:scope.querySelectorAll(selector);
+    inputs.forEach(input=>{if(input.dataset.numberSheet)return;input.dataset.numberSheet='true';input.readOnly=true;input.setAttribute('aria-haspopup','dialog');input.setAttribute('title','눌러서 숫자 선택');});
+  }
   document.addEventListener('click',e=>{if(e.target.matches(selector)){e.preventDefault();open(e.target);}});
   document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches(selector)){e.preventDefault();open(e.target);}});
   root.visualViewport?.addEventListener('resize',fit);root.visualViewport?.addEventListener('scroll',fit);root.addEventListener('resize',fit);root.addEventListener('refit:session-ended',close);
-  new MutationObserver(prepare).observe(document.body,{childList:true,subtree:true});prepare();
+  new MutationObserver(records=>{for(const record of records)for(const node of record.addedNodes)if(node.nodeType===1)prepare(node);if(target&&!target.isConnected)close();}).observe(document.body,{childList:true,subtree:true});prepare();
 })(typeof window==='undefined'?globalThis:window);
+

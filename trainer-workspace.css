@@ -168,3 +168,12 @@ body:has(.class-journal-form) .pace-quick-add{display:none!important}
 
 /* Post-save technique entry stays above the anatomy and comparison. */
 .pt-sheet-dialog .wr-guide{border:1px solid #acc78e;background:#f1f7e9}.pt-sheet-dialog .wr-guide-link{display:flex;align-items:center;justify-content:center;min-height:48px;box-sizing:border-box;margin:10px 0;padding:12px 14px;border:1px solid #94af4f;border-radius:14px;background:linear-gradient(#e8f69e,#d5ec6b);box-shadow:0 3px 0 #a2b95c;color:#173f30;font-weight:800;text-decoration:none;line-height:1.45;text-align:center;overflow-wrap:anywhere}.pt-sheet-dialog .wr-guide-link:focus-visible{outline:3px solid #244f42;outline-offset:3px}.pt-sheet-dialog .wr-guide details p{font-size:14px;line-height:1.7}
+
+/* Schedule cells offer an explicit action before opening a journal. */
+.dc-schedule-choice{width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 32px)}
+.dc-schedule-choices{display:grid;gap:14px;padding:8px 0 16px}
+.dc-schedule-choices button{display:grid;gap:6px;text-align:left;padding:20px;border:1px solid #a8c4b9;border-radius:18px;background:linear-gradient(#fff,#e5efe9);color:#153f36;box-shadow:0 4px 0 #b2c7bd,0 7px 15px #123d3120;cursor:pointer}
+.dc-schedule-choices button:first-child{background:linear-gradient(#e8f6b6,#d7ed8e)}
+.dc-schedule-choices strong{font-size:18px}.dc-schedule-choices small{font-size:14px;line-height:1.5;color:#3f6259}
+.dc-schedule-choices button:focus-visible{outline:3px solid #71952e;outline-offset:3px}
+.dc-schedule-choice .dc-body>p{color:#3f6259;line-height:1.5}
