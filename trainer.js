@@ -552,7 +552,7 @@
       scheduleCard.prepend(banner);if(scheduleCopy?.uncertain)banner.querySelector('[data-copy-status]').textContent=scheduleCopy.uncertain.date+' '+scheduleCopy.uncertain.time+' 응답이 확인되지 않았어요. 같은 칸을 눌러 중복 없이 확인하세요.';if(scheduleCopy)banner.querySelector('[data-copy-cancel]').onclick=()=>{if(scheduleCopy?.busy)return;scheduleCopy=null;scheduleNotice='복사를 취소했어요.';trainerScheduleView(selected,mode);};
       if(scheduleCopy){overlay.querySelector('#classScheduleForm').inert=true;scheduleCard.classList.add('is-copying');(window.requestAnimationFrame||setTimeout)(()=>{if(banner.isConnected)banner.scrollIntoView({block:'start'});});}
     }
-    const placeCopy=async(slot)=>{const ticket=scheduleCopy;if(!ticket||ticket.busy)return;const msg=overlay.querySelector('[data-copy-status]'),buttons=[...overlay.querySelectorAll('#trainerContent button:not(:disabled),#trainerContent input:not(:disabled),#trainerContent select:not(:disabled)')];buttons.forEach(b=>b.disabled=true);if(msg)msg.textContent='선택한 칸에 등록하는 중…';
+    const placeCopy=async(slot)=>{if(!sameSession(s)||epoch!==viewEpoch)return;const ticket=scheduleCopy;if(!ticket||ticket.busy)return;const msg=overlay.querySelector('[data-copy-status]'),buttons=[...overlay.querySelectorAll('#trainerContent button:not(:disabled),#trainerContent input:not(:disabled),#trainerContent select:not(:disabled)')];buttons.forEach(b=>b.disabled=true);if(msg)msg.textContent='선택한 칸에 등록하는 중…';
       try{const answer=await ticket.place(s,slot.dataset.newSessionDate,slot.dataset.newSessionHour);if(!answer||!sameSession(s)||epoch!==viewEpoch||scheduleCopy!==ticket)return;scheduleCopy=null;scheduleNotice=answer.status==='already'?'이미 등록된 같은 일정을 확인했어요.':'선택한 칸에 일정을 복사했어요.';await trainerScheduleView(slot.dataset.newSessionDate,mode);}
       catch(error){if(sameSession(s)&&epoch===viewEpoch&&scheduleCopy===ticket&&msg){msg.textContent=error.message;msg.focus?.();}}
       finally{buttons.filter(b=>b.isConnected).forEach(b=>b.disabled=false);}
@@ -564,7 +564,7 @@
     if(addDetails)addDetails.open=false;
     const focusSchedule=()=>{const panel=overlay.querySelector(".trainer-panel"),card=overlay.querySelector("#trainerContent .trainer-card");if(panel&&card)panel.scrollTop+=card.getBoundingClientRect().top-panel.getBoundingClientRect().top-10;};
     (window.requestAnimationFrame||setTimeout)(focusSchedule);
-    const browseSchedule=(day,nextMode)=>{trainerScheduleView(day,nextMode);};
+    const browseSchedule=(day,nextMode)=>{if(!sameSession(s)||epoch!==viewEpoch)return;overlay.querySelectorAll('#trainerContent button,#trainerContent input,#trainerContent select').forEach(control=>control.disabled=true);const status=overlay.querySelector('#scheduleHoursStatus');if(status)status.textContent='시간표를 불러오는 중…';trainerScheduleView(day,nextMode);};
     overlay.querySelector("#scheduleJumpDate").onchange=event=>{if(event.target.value)browseSchedule(event.target.value,mode);};
     overlay.querySelectorAll('[data-schedule-day]').forEach(button=>button.onclick=()=>browseSchedule(button.dataset.scheduleDay,mode));
     const startSelect=overlay.querySelector('#scheduleStartHour'),endSelect=overlay.querySelector('#scheduleEndHour');
@@ -621,7 +621,7 @@
     overlay.querySelectorAll('[data-cancel-session]').forEach(button=>button.onclick=()=>{const row=result.sessions.find(r=>r.id===button.dataset.cancelSession);if(row)removeSchedule(row);});
     overlay.querySelectorAll('[data-pt-sheet]').forEach(button=>button.onclick=()=>{const row=result.sessions.find(item=>item.id===button.dataset.ptSheet);if(row)window.PacefitPTSheet?.open({client:s.client,trainerId:s.user.id,memberId:row.member_id,session:row,memberName:memberName(row.member_id),guard:()=>sameSession(s),onComplete:()=>trainerScheduleView(selected,mode)});});
     overlay.querySelectorAll('[data-open-lesson]').forEach(button=>button.onclick=()=>{
-      const row=result.sessions.find(item=>item.id===button.dataset.openLesson);if(!row)return;
+      const row=result.sessions.find(item=>item.id===button.dataset.openLesson);if(!row||!sameSession(s)||epoch!==viewEpoch)return;
       if(scheduleCopy){const pending=scheduleCopy.uncertain,date=seoulDay(sessionDate(row)),time=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(sessionDate(row));if(pending&&pending.date===date&&pending.time===time){placeCopy({dataset:{newSessionDate:date,newSessionHour:time}});return;}const status=overlay.querySelector('[data-copy-status]');if(status)status.textContent='수업이 없는 빈칸을 선택하세요. 기존 일정은 덮어쓰지 않아요.';return;}
       if(!button.matches('.class-grid-event,.class-day-event,.trainer-today-lesson')){openLessonEditor(row);return;}
       const guard=()=>sameSession(s)&&epoch===viewEpoch;

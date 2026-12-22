@@ -15,3 +15,9 @@ test('removing a direct schedule preserves original journal and ink with owner/v
  const client={from(table){assert.equal(table,'trainer_client_lessons');const q={update(v){payload=v;return q},eq(k,v){filters.push([k,v]);return q},select(){return q},async maybeSingle(){if(filters.every(([k,v])=>original[k]===v)){Object.assign(original,payload);return{data:{updated_at:original.updated_at}}}return{data:null}}};return q}};
  const store=new window.PacefitDirectStore.Store({user:{id:'owner'},client},()=>true);await store.cancelSchedule('client','lesson','v1');assert.equal(original.schedule_status,'cancelled');assert.equal(original.workout_items[0].sets[0].weight,20);assert.equal(original.ink_pages[0],'ink');assert.equal(original.journal_saved_at,'saved');assert.ok(filters.some(([k,v])=>k==='trainer_id'&&v==='owner'));assert.ok(filters.some(([k,v])=>k==='updated_at'&&v==='v1'));
 });
+
+test('rapid calendar navigation ignores stale controls and never sends a second read while switching',()=>{
+ const text=fs.readFileSync('trainer.js','utf8'),a=text.indexOf('const browseSchedule='),b=text.indexOf('\n    overlay.querySelector',a);const controls=[{disabled:false},{disabled:false}],calls=[],status={textContent:''};
+ const c={s:{},epoch:1,viewEpoch:1,sameSession:()=>true,overlay:{querySelectorAll:()=>controls,querySelector:()=>status},trainerScheduleView(day,mode){calls.push([day,mode]);c.viewEpoch++}};
+ vm.runInNewContext(text.slice(a,b)+';this.browse=browseSchedule;',c);c.browse('2026-12-29','week');c.browse('2026-12-15','week');assert.equal(calls.length,1);assert.ok(controls.every(x=>x.disabled));assert.match(status.textContent,/불러오는/);
+});
