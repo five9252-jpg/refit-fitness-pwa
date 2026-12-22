@@ -1,4 +1,4 @@
-const CACHE_NAME = 'refit-shell-v256-fast-start-20261222';
+const CACHE_NAME = 'refit-shell-v257-member-questionnaire-20261222';
 // Only the shell is installed eagerly. Visited feature files are cached as used.
 const SHELL_ASSETS = ['./index.html','./manifest.webmanifest','./assets/pwa/icon-192.png','./assets/mascot/sprout-loading.png'];
 const refreshedAssets=new Set();

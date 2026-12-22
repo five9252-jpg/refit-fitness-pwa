@@ -51,15 +51,16 @@
  window.PacefitOT={esc,uuid,readAnswers,statuses};
  async function guest(){
  const q=s=>document.querySelector(s),form=q('#otForm'),message=q('#otMessage'),cfg=window.REFIT_CONFIG,privacy=cfg?.privacy||{};
- let token=location.hash.slice(1);if(token.startsWith('token='))token=token.slice(6);
+ let token=location.hash.slice(1);const memberSpecific=token.startsWith('member=');if(memberSpecific)token=token.slice(7);else if(token.startsWith('token='))token=token.slice(6);
  const fail=e=>{message.textContent=errorMessage(e);message.classList.add('is-error');};
  if(!uuid(token)){q('#otTitle').textContent='문진 링크를 확인해주세요';fail(Error('담당 트레이너에게 받은 전체 링크로 다시 열어주세요.'));return;}
  if(!window.supabase||!cfg?.supabaseUrl){fail(Error('연결 설정을 불러오지 못했어요. 새로고침해주세요.'));return;}
  const db=window.supabase.createClient(cfg.supabaseUrl,cfg.supabasePublishableKey,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
  try{
- const context=unwrap(await db.rpc('ot_intake_context',{link_token:token}));if(!context)throw Error('만료되었거나 중지된 링크입니다. 담당 트레이너에게 문의해주세요.');
+ const context=unwrap(await db.rpc(memberSpecific?'ot_member_intake_context':'ot_intake_context',{link_token:token}));if(!context)throw Error('만료되었거나 중지된 링크입니다. 담당 트레이너에게 문의해주세요.');
  (q('#otRecipient')||q('#otTitle')).textContent=context.trainer_name+'님과 첫 운동 준비';
  q('#otPrivacy').innerHTML=`<p>운영자: ${esc(privacy.operatorName)} · 문의: ${esc(privacy.contactEmail)}<br>제공받는 사람: ${esc(context.trainer_name)}(이 링크의 담당 트레이너)<br>목적: OT 준비, 상담 및 후속 운동 관리. 제출한 답변과 트레이너 상담 메모는 제출일로부터 90일간 조회하며, 이후 일일 정리 시 삭제합니다(최대 91일). 탈퇴 여부와 별개로 적용되며 그전에 삭제를 요청할 수 있습니다.</p><p>주민등록번호·주소·사진은 받지 않습니다. 답변은 Supabase 서울 리전에 저장하며 별도 AI 분석에 보내지 않습니다. 담당 트레이너가 열람하며, 가입 후 별도 연결 승인을 하면 본인 계정에서도 문진 답변과 첫 운동 계획을 볼 수 있습니다. <a href="./privacy.html#ot-intake" target="_blank" rel="noopener">개인정보 안내 자세히 보기</a></p>`;
+ if(memberSpecific){const notice=document.createElement('p');notice.textContent='이 회원 전용 문진표예요. 담당 트레이너가 작성자를 확인한 뒤 회원 정보에 연결합니다. 기존 프로필은 자동으로 바뀌지 않아요.';q('#otPrivacy').append(notice);}
  q('#otDoneContact').textContent='삭제·문의: '+privacy.contactEmail;
  form.hidden=false;message.textContent='';
  form.elements.health_consent.onchange=()=>{form.elements.health_note.disabled=!form.elements.health_consent.checked;if(!form.elements.health_consent.checked)form.elements.health_note.value='';};
@@ -67,7 +68,7 @@
  form.onsubmit=async ev=>{ev.preventDefault();if(!form.reportValidity())return;const answers=pending?.answers||readAnswers(form);if(!/^[0-9]{9,15}$/.test(answers.phone.replace(/\D/g,''))){fail(Error('연락처를 확인해주세요.'));return;}
  // Keep the same request on a network retry, even if the response was lost.
  if(!pending)pending={answers,id:requestId};q('#otSubmit').disabled=true;window.PacefitOTWizard?.freeze(true);message.textContent='보내는 중…';message.classList.remove('is-error');
- try{const result=unwrap(await db.rpc('ot_intake_submit',{link_token:token,submission_id:pending.id,answers:pending.answers}));if(!result?.accepted)throw Error('접수 확인을 받지 못했어요. 다시 시도해주세요.');pending=null;form.reset();form.hidden=true;message.textContent='';q('#otDone').hidden=false;q('#otDone').focus();}
+ try{const result=unwrap(await db.rpc(memberSpecific?'ot_member_intake_submit':'ot_intake_submit',{link_token:token,submission_id:pending.id,answers:pending.answers}));if(!result?.accepted)throw Error('접수 확인을 받지 못했어요. 다시 시도해주세요.');pending=null;form.reset();form.hidden=true;message.textContent='';q('#otDone').hidden=false;q('#otDone').focus();}
  catch(e){if(!/fetch|network/i.test(e.message)){pending=null;requestId=crypto.randomUUID();window.PacefitOTWizard?.freeze(false);}else{e.message='접수 확인을 다시 시도해주세요. 처음 보낸 답변을 그대로 재전송하며 중복 접수하지 않습니다.';}fail(e);}
  finally{q('#otSubmit').disabled=false;}};
  }catch(e){q('#otTitle').textContent='문진을 열지 못했어요';fail(e);}
@@ -118,6 +119,7 @@
  function details(row){return `<p class="ot-small">${esc(date(row.created_at))} 작성 · ${esc(date(row.expires_at))} 조회 종료</p>${[['배우고 싶은 운동',[...(row.preparation?.learn_exercises||[]),row.preparation?.learn_other].filter(Boolean).join(' · ')||'미선택 · OT에서 함께 정하기'],['한 번에 가능한 시간',row.preparation?.session_minutes||'미작성'],['트레이너에게 미리 할 말',row.preparation?.trainer_message||'미작성'],['운동 목표',row.goal],['운동 경험',row.experience],['가능 횟수',row.frequency],['운동의 어려움',row.difficulty],['건강 참고사항',row.health_consent?row.health_note:'별도 동의 없음'],['첫 운동 계획 · 상담 참고',row.first_plan]].map(([k,v])=>`<p><strong>${k}</strong><br><span class="ot-answer">${esc(v||'미작성')}</span></p>`).join('')}<p class="ot-small">현재 상태가 바뀌었다면 담당 트레이너에게 알려주세요. 기존 프로필·운동 기록은 덮어쓰지 않습니다.</p>`;}
  async function trainerRows(host,intakes){
   const s=session();if(!s)return;
+  window.PacefitQuestionnaireSend?.mountInbox(host,intakes);
   try{
    const [connections,links]=await Promise.all([list(s),s.client.from('trainer_member_links').select('member_id').eq('trainer_id',s.user.id).eq('status','active').then(unwrap)]);
    const ids=(links||[]).map(l=>l.member_id);
