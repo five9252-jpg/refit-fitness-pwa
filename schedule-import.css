@@ -8,3 +8,5 @@
 .si-candidates{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;padding:12px;background:#e7f1e8;border-radius:12px;min-width:0}.si-candidates p{flex:1 0 100%;font-size:13px;margin:0;color:#456651}.schedule-import .si-candidates button{flex:1 1 120px;min-width:0;min-height:44px;white-space:normal;overflow-wrap:anywhere;font-size:14px}
 
 .si-photo-detail,.si-member-field{grid-column:1/-1}.si-photo-detail summary{font-size:13px;color:#4d6d5b;cursor:pointer}.si-photo-detail p{margin-top:8px}.si-photo-detail{min-width:0}
+
+.si-member-picker{grid-column:1/-1;display:grid;gap:10px;min-width:0;padding:12px;border:1px solid #ceded2;border-radius:15px;background:#eff6ef}.si-member-picker .si-member-search-note{font-size:13px;line-height:1.6;margin:0;color:#486956}.si-member-results{display:grid;gap:7px;min-width:0}.schedule-import .si-member-results button{width:100%;text-align:left;white-space:normal;overflow-wrap:anywhere;min-height:44px}.schedule-import .si-register-member{width:100%;min-height:44px;white-space:normal;background:#e2efd9!important}.si-member-results:empty{display:none}
