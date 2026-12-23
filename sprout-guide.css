@@ -7,3 +7,5 @@
 .pf-guide-details>summary{cursor:pointer;min-height:44px;padding:12px 0;font-size:12px;font-weight:700;color:#52715b}
 .pf-guide-details>ul{margin-top:0}
 .pf-guide-body #pfGuideLead{margin-bottom:12px}
+
+.pf-illustrated-guide .pf-guide-key{color:#245b35;font-weight:850;background:linear-gradient(transparent 58%,#d5e994 58%);padding:0 .03em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
