@@ -1,4 +1,4 @@
-const CACHE_NAME = 'refit-shell-v279-member-lifecycle-20261223';
+const CACHE_NAME = 'refit-shell-v280-member-history-20261223';
 
 // Only the shell is installed eagerly. Visited feature files are cached as used.
 

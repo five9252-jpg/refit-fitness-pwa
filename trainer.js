@@ -407,7 +407,9 @@
     });
     if(!sameSession(s)||epoch!==viewEpoch||!result)return;
     const selected=localDay(anchor),daySessions=result.sessions.filter(row=>seoulDay(sessionDate(row))===selected),sessionDates=new Set(result.sessions.filter(row=>row.status!=='cancelled').map(row=>seoulDay(sessionDate(row))));
-    const memberName=id=>result.members.find(row=>row.id===id)?.name||'연결 회원';
+    const scheduleMemberNames=new Map(result.members.map(row=>[row.id,row.name]));
+    const memberName=id=>scheduleMemberNames.get(id)||'연결 회원';
+    result.members=result.members.filter(row=>!row.archived);
     const weekDays=Array.from({length:7},(_,i)=>shiftDate(monday,i)),weekMarkup=weekDays.map(day=>`<button class="class-day ${sessionDates.has(localDay(day))?'has-session':''}" type="button" data-schedule-day="${localDay(day)}" aria-pressed="${localDay(day)===selected}"><small>${new Intl.DateTimeFormat('ko-KR',{weekday:'short'}).format(day)}</small><strong>${day.getDate()}일</strong></button>`).join('');
     const monthOffset=(monthStart.getDay()+6)%7,monthDays=Array.from({length:42},(_,i)=>shiftDate(monthStart,i-monthOffset));
     const monthMarkup=`<div class="class-month-grid">${['월','화','수','목','금','토','일'].map(day=>`<div class="class-weekday">${day}</div>`).join('')}${monthDays.map(day=>`<button class="class-day ${sessionDates.has(localDay(day))?'has-session':''} ${day.getMonth()!==anchor.getMonth()?'outside-month':''}" type="button" data-schedule-day="${localDay(day)}" aria-pressed="${localDay(day)===selected}"><strong>${day.getDate()}</strong></button>`).join('')}</div>`;
