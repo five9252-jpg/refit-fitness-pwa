@@ -33,6 +33,7 @@
   const p=read();if(p.disabled||p.muted.includes(key)||!visible(target)||document.getElementById('pfSproutSettings'))return;
   if(document.querySelector('.pf-sprout-context[data-topic="'+key+'"]'))return;
   if(once&&p.seen.includes(key))return;clear();const node=document.createElement('aside');node.className='pf-sprout-context';node.dataset.topic=key;node.setAttribute('aria-label','새싹이 안내');node.innerHTML='<img src="./assets/mascot/sprout-loading.png" width="52" height="52" alt="새싹이"><div class="pf-sprout-copy"><strong>새싹이 코치</strong><p role="status" data-message></p><details hidden><summary>자세히 보기</summary><p data-detail></p></details><button type="button" data-action hidden></button><div class="pf-sprout-options"><button type="button" data-mute>이 안내 그만 보기</button><button type="button" data-settings>안내 설정</button></div></div><button type="button" class="pf-sprout-close" data-dismiss aria-label="새싹이 안내 닫기">×</button>';
+  if(key.startsWith('save-')){node.setAttribute('aria-label','저장 상태 안내');node.querySelector('strong').textContent='저장 상태';}
   node.querySelector('[data-message]').textContent=message;if(detail){node.querySelector('details').hidden=false;node.querySelector('[data-detail]').textContent=detail;}
   function dismiss(){node.remove();if(key.startsWith('save-')&&pending?.scope===key.slice(5))pending=null;}
   node.querySelector('[data-dismiss]').onclick=dismiss;node.querySelector('[data-mute]').onclick=()=>{write({...read(),muted:[...read().muted,key]});dismiss();};node.querySelector('[data-settings]').onclick=settings;
