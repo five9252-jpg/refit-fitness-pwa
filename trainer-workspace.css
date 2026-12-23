@@ -191,3 +191,5 @@ body:has(.class-journal-form) .pace-quick-add{display:none!important}
 .dc-remove-actions{display:flex;gap:10px;flex-wrap:wrap}.dc-remove-actions button{flex:1;min-height:44px}.dc-remove-dialog [data-remove-status]{color:#8a312c}
 
 .pt-sheet-dialog .wr-legend span:first-child{color:#a8302c}.pt-sheet-dialog .wr-legend span:last-child{color:#806000}
+
+.tw-member{position:relative}.tw-member .tw-member-name{padding-right:48px}.tw-member-manage{position:absolute;right:12px;top:12px;min-width:44px;min-height:44px;font-size:25px!important;border:1px solid #b9cfc0!important;border-radius:12px!important;background:#f7faf5!important;color:#24543c!important}.dc-lifecycle-actions{display:grid;gap:10px}.dc-lifecycle-actions>button{width:100%;min-height:48px}.dc-lifecycle-actions [data-act="delete"]{color:#993d31;border-color:#c9a39b}
