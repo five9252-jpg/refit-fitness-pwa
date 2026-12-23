@@ -292,6 +292,7 @@
     if (weight === '' || reps === '') { window.toast?.('먼저 무게와 횟수를 골라요.'); return; }
     if (completedSets.has(set)) { window.toast?.('이미 완료한 세트예요. 다음 세트로 넘어가요.'); return; }
     completedSets.add(set);
+    window.PacefitUI?.success('세트 완료');
     const entries = sets();
     if (setIndex + 1 < entries.length) { setIndex++; startRest(); return; }
     const target = window.getCurrentRoutine?.(window.getPlan().split)?.find(item => item.name === row.dataset.name)?.sets || 1;

@@ -32,6 +32,15 @@
    if(!host?.isConnected)return;let box=host.querySelector(':scope > .pf-ui-feedback');if(!box){box=d.createElement('p');box.className='pf-ui-feedback';host.append(box);}box.dataset.kind=kind;box.setAttribute('role',kind==='error'?'alert':'status');box.textContent=message;box.hidden=false;
    if(kind==='success')haptics.pulse();return box;
   }
+  let successBox=null,successTimer=null;
+  function success(message='저장했어요'){
+   if(d.hidden)return;w.clearTimeout(successTimer);if(successBox)successBox.remove();
+   const box=d.createElement('div');successBox=box;box.className='pf-success-impact';box.setAttribute('role','status');box.setAttribute('aria-live','polite');
+   const check=d.createElement('span');check.className='pf-success-check';check.setAttribute('aria-hidden','true');check.textContent='✓';const text=d.createElement('strong');text.textContent=message;box.append(check,text);
+   if(typeof box.showPopover==='function'){box.setAttribute('popover','manual');d.body.append(box);try{box.showPopover();}catch{box.removeAttribute('popover');(d.querySelector('dialog[open]')||d.body).append(box);}}
+   else (d.querySelector('dialog[open]')||d.body).append(box);
+   haptics.pulse();successTimer=w.setTimeout(()=>{box.remove();if(successBox===box)successBox=null;},1900);return box;
+  }
   function stamp(node){if(!node.matches)return;const k=role(node);if(k&&node.dataset.pfAction!==k)node.dataset.pfAction=k;
    for(const [icon,selector]of Object.entries(ICONS))if(node.matches(selector)){if(node.dataset.pfIcon!==icon)node.dataset.pfIcon=icon;break;}
    // Only fixed product control labels; saved member text is never rewritten.
@@ -57,10 +66,10 @@
    d.addEventListener('submit',event=>{const form=event.target;if(!form.matches?.('form'))return;const previous=trackedForms.get(form);if(previous&&tokens.has(previous)&&previous.disabled){event.preventDefault();event.stopImmediatePropagation();return;}const b=event.submitter||form.querySelector('button[type=submit]');if(!b)return;trackedForms.set(form,b);const owner=epoch;w.queueMicrotask(()=>{if(owner!==epoch||!b.isConnected||!b.disabled||tokens.has(b))return;busy(b,{ownDisabled:false});});},true);
    d.addEventListener('click',event=>{const b=event.target.closest?.('.pf-bottom-nav button,.trainer-bottom-nav button');if(!b)return;if(b.closest('.trainer-bottom-nav')){const next=b.dataset.bottomTrainer;if(next&&next!==trainerPage){trainerPage=next;w.requestAnimationFrame(()=>{const p=d.querySelector('.trainer-panel');if(p)p.scrollTop=0;});}}},true);
    w.addEventListener('pacefit:view-changed',event=>{const next=event.detail?.view;navStart(next,lastView);lastView=next;});
-   w.addEventListener('refit:session-ended',()=>{epoch++;for(const t of [...activeTokens])t.release();d.getElementById('pfUISettings')?.close();queue.clear();});
-   w.addEventListener('pacefit:workout-saved',()=>haptics.pulse());
+   w.addEventListener('refit:session-ended',()=>{epoch++;w.clearTimeout(successTimer);successBox?.remove();successBox=null;for(const t of [...activeTokens])t.release();d.getElementById('pfUISettings')?.close();queue.clear();});
+   w.addEventListener('pacefit:workout-saved',()=>success('운동 기록을 저장했어요'));
   }
-  const api={busy,feedback,haptic:()=>haptics.pulse(),openSettings:settings};w.PacefitUI=api;if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',init,{once:true});else init();return api;
+  const api={busy,feedback,success,haptic:()=>haptics.pulse(),openSettings:settings};w.PacefitUI=api;if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',init,{once:true});else init();return api;
  }
  return{RULES,role,createHaptics,mount};
 });

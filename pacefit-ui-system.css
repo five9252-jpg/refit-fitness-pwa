@@ -71,3 +71,27 @@ body #profileBackdrop .pf-profile-choice[aria-pressed=true]::after{margin:0;posi
 body :is(.pf-profile-choice-options,.pf-effort-choices,.add-part-chips){min-width:0}
 body :is(.pf-effort-choices,.add-part-chips){flex-wrap:wrap}
 body button.pf-action-busy::after{box-sizing:border-box;padding:8px 28px;white-space:normal;overflow-wrap:anywhere;line-height:1.4}
+/* Short tactile feedback; no sound, no additional observers or continuous work. */
+body :is(button,summary,a[role=button]):not(:disabled){-webkit-tap-highlight-color:transparent;transition:transform 90ms ease,box-shadow 90ms ease,background-color 120ms ease}
+body :is(button,summary,a[role=button]):not(:disabled):active{transform:translateY(2px) scale(.975)!important;box-shadow:inset 0 3px 6px #0c352c33!important}
+.pf-success-impact{position:fixed;inset:auto 16px max(24px,env(safe-area-inset-bottom)) 16px;margin:0 auto;width:max-content;max-width:calc(100vw - 32px);display:flex;align-items:center;gap:12px;padding:15px 22px;border:1px solid #adca98;border-radius:20px;background:#e5f2d6;color:#153f34;box-shadow:0 9px 28px #082e3540;z-index:2147483647;pointer-events:none;font-family:inherit;font-size:16px;font-weight:700;line-height:1.5;overflow-wrap:anywhere;animation:pf-save-arrive 200ms ease-out}
+.pf-success-check{display:grid;place-items:center;flex:none;width:35px;height:35px;border-radius:50%;color:#163b2e;background:#d5f36c;font-size:25px;box-shadow:0 3px 0 #8caa43;animation:pf-save-check 260ms ease-out}
+@keyframes pf-save-arrive{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+@keyframes pf-save-check{0%{scale:.65}65%{scale:1.15}100%{scale:1}}
+.pf-notice-dialog{width:min(560px,calc(100vw - 24px));max-width:calc(100vw - 24px);box-sizing:border-box;max-height:calc(100dvh - 24px);padding:0;overflow:hidden;color:#173f35;background:#edf5ee;border:1px solid #a9c5b7;border-radius:24px}
+.pf-notice-dialog[open]{display:flex;flex-direction:column}
+.pf-notice-dialog>header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;flex:none}
+.pf-notice-dialog .dc-body{overflow:auto;min-height:0;padding:0 20px 16px;overscroll-behavior:contain}
+.pf-notice-dialog label{display:block;margin:14px 0;font-weight:700}
+.pf-notice-dialog :is(textarea,select){display:block;width:100%;box-sizing:border-box;min-width:0;margin-top:8px;border:1px solid #a5bdb2;border-radius:14px;background:#fff;color:#193f35;padding:12px;font:inherit;font-size:16px;line-height:1.6}
+.pf-notice-dialog textarea{resize:vertical;min-height:150px}
+.pf-notice-dialog details{border-radius:16px;background:#e0ece2;padding:14px}
+.pf-notice-dialog summary{font-weight:800;cursor:pointer;min-height:32px}
+.pf-notice-dialog :is(p,small){line-height:1.65;overflow-wrap:anywhere}
+.pf-notice-dialog small{display:block;margin-top:10px;color:#416455}
+.pf-notice-dialog button{min-height:46px;padding:10px 15px;border:1px solid #9eb9aa;border-radius:14px;color:#174535;background:linear-gradient(#fff,#e1ebe3);font-family:inherit;font-size:15px;font-weight:700;line-height:1.5;box-shadow:0 3px 0 #b2c5b7}
+.pf-notice-dialog>footer{display:flex;gap:10px;padding:14px 20px max(18px,env(safe-area-inset-bottom));flex:none;border-top:1px solid #c2d4c6}
+.pf-notice-dialog>footer button{flex:1;min-width:0}
+.pf-notice-dialog [data-copy],.pf-notice-dialog [data-save-template]{background:linear-gradient(#e1f696,#d0ec67)}
+.pf-notice-tokens{font-size:14px;color:#245443}
+@media(prefers-reduced-motion:reduce){body :is(button,summary,a[role=button]){transition:none!important}body :is(button,summary,a[role=button]):not(:disabled):active{transform:none!important}.pf-success-impact,.pf-success-check{animation:none!important}}

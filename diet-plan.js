@@ -134,10 +134,10 @@
       if(saveButton.disabled)return;
       const ctx=context(),token=loadToken;const validSave=()=>active(ctx)&&token===loadToken;
       if(!canWrite)return;const missing=recommend();if(missing||plan.days.some(day=>day.meals.some(meal=>!meal.trim()))){status.textContent='빈 식사 칸을 직접 채운 뒤 완성해 주세요.';return;}if(plan.days.some(day=>day.meals.some((meal,j)=>day.planned[j]&&excluded(meal,foods)))){status.textContent='직접 입력한 식사에 제외한 음식이 포함되어 있습니다. 확인·수정한 뒤 완성해 주세요.';return;}
-      const s=session();if(!s?.client||!s?.user){status.textContent=saveLocal()?'이 기기에 식단표를 완성·저장했습니다.':'저장하지 못했습니다.';return;}
+      const s=session();if(!s?.client||!s?.user){status.textContent=(()=>{const ok=saveLocal();if(ok)window.PacefitUI?.success('식단표를 이 기기에 저장했어요');return ok;})()?'이 기기에 식단표를 완성·저장했습니다.':'저장하지 못했습니다.';return;}
       saveButton.disabled=true;status.textContent='식단표를 서버에 저장하는 중…';
       try{
-        if(!trainer){const {data,error}=await s.client.from('diet_consents').select('server_storage').eq('user_id',s.user.id).maybeSingle();if(!validSave())return;if(error)throw error;if(!data?.server_storage){status.textContent=saveLocal()?'이 기기에 식단표를 완성·저장했습니다. 계정 저장은 식단 서버 저장 동의가 필요합니다.':'저장하지 못했습니다.';return;}}
+        if(!trainer){const {data,error}=await s.client.from('diet_consents').select('server_storage').eq('user_id',s.user.id).maybeSingle();if(!validSave())return;if(error)throw error;if(!data?.server_storage){status.textContent=(()=>{const ok=saveLocal();if(ok)window.PacefitUI?.success('식단표를 이 기기에 저장했어요');return ok;})()?'이 기기에 식단표를 완성·저장했습니다. 계정 저장은 식단 서버 저장 동의가 필요합니다.':'저장하지 못했습니다.';return;}}
         if(!validSave())return;
         if(!serverReady)throw Error('서버의 최신 식단표를 먼저 불러온 뒤 저장해 주세요.');
         const payload={member_id:owner(),week_start:plan.week,days:plan.days,updated_by:s.user.id,updated_at:new Date().toISOString()};
@@ -146,7 +146,7 @@
         if(!validSave())return;
         if(!error&&!saved?.length)throw Error('다른 기기에서 식단표가 변경되었습니다. 현재 입력을 유지했습니다. 새로 불러와 비교한 뒤 저장해 주세요.');
         if(!error)serverBaseline=saved[0].updated_at;
-        if(error)throw error;saveLocal();status.textContent=trainer?'회원에게 완성된 식단표를 공유했습니다.':'식단표를 완성해 계정에 저장했습니다. 공유 동의가 켜져 있으면 트레이너도 볼 수 있습니다.';
+        if(error)throw error;saveLocal();window.PacefitUI?.success('식단표를 계정에 저장했어요');status.textContent=trainer?'회원에게 완성된 식단표를 공유했습니다.':'식단표를 완성해 계정에 저장했습니다. 공유 동의가 켜져 있으면 트레이너도 볼 수 있습니다.';
       }catch(error){if(!validSave())return;status.textContent=`서버 저장 실패: ${String(error?.message||'권한 또는 연결 오류').slice(0,140)}`;}finally{saveButton.disabled=false;}
     });
     if(!trainer){window.addEventListener('refit:session-ready',loadServer);window.addEventListener('refit:session-ended',loadServer);}

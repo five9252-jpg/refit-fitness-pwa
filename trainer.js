@@ -524,6 +524,8 @@
             existingMedia.push({...item,id:mediaId,object_path:objectPath,previewUrl:item.previewUrl});
           }
           if(pendingMedia.length){renderMedia();save.disabled=false;showError('일지 내용은 저장했지만 첨부를 모두 저장하지 못했어요. 남은 첨부를 다시 시도해주세요.');return;}
+          if(!sameSession(s)||epoch!==viewEpoch)return;
+          window.PacefitUI?.success('수업일지를 저장했어요');
           trainerScheduleView(selected,mode);
           if(row.session_type==='PT')window.PacefitPTSheet?.open({client:s.client,trainerId:s.user.id,memberId:row.member_id,session:row,memberName:memberName(row.member_id),guard:()=>sameSession(s),onComplete:()=>trainerScheduleView(selected,mode)});
           else window.PacefitDirectClients?.showSaved({session:s,guard:()=>sameSession(s)},{name:memberName(row.member_id)},{lesson_date:seoulDay(new Date(row.session_at)),session_type:row.session_type,duration_minutes:row.duration_minutes,title:row.title,workout_items:workoutItems,summary:String(fields.get('lesson_summary')||'').trim(),next_steps:String(journal.next_steps??''),ink_pages:[]});
@@ -628,7 +630,7 @@
       if(scheduleCopy){const pending=scheduleCopy.uncertain,date=seoulDay(sessionDate(row)),time=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(sessionDate(row));if(pending&&pending.date===date&&pending.time===time){placeCopy({dataset:{newSessionDate:date,newSessionHour:time}});return;}const status=overlay.querySelector('[data-copy-status]');if(status)status.textContent='수업이 없는 빈칸을 선택하세요. 기존 일정은 덮어쓰지 않아요.';return;}
       if(!button.matches('.class-grid-event,.class-day-event,.trainer-today-lesson')){openLessonEditor(row);return;}
       const guard=()=>sameSession(s)&&epoch===viewEpoch;
-      window.PacefitDirectSchedule.chooseLesson(row,{memberName:memberName(row.member_id),guard,onJournal:()=>openLessonEditor(row),onRemove:()=>removeSchedule(row),onCopy:()=>{
+      window.PacefitDirectSchedule.chooseLesson(row,{memberName:memberName(row.member_id),guard,onNotice:()=>window.PacefitTrainerNotice?.open({owner:s.user.id,row,memberName:memberName(row.member_id),guard}),onJournal:()=>openLessonEditor(row),onRemove:()=>removeSchedule(row),onCopy:()=>{
         let ticket;ticket=new window.PacefitDirectSchedule.SlotCopy({owner:s.user.id,row,memberName:memberName(row.member_id),guard:()=>sameSession(s)&&scheduleCopy===ticket&&!overlay.hidden});scheduleCopy=ticket;scheduleNotice='';
         trainerScheduleView(selected,'week');
       }});
