@@ -437,3 +437,32 @@ body :is(.account-panel,.dialog,.diet-dialog,.trainer-panel,.lj-panel,.dc-dialog
 #accountGate .pf-loading-panel h1{font-size:21px;color:#edf5e9;margin:0}#accountGate .pf-loading-panel p{font-size:15px;color:#d7e7d9;margin:0}#accountGate .pf-loading-panel img{object-fit:contain;animation:pf-sprout-breathe 1.8s ease-in-out infinite}.pf-loading-dots{letter-spacing:6px;color:#cbeb83;font-size:10px}
 @keyframes pf-sprout-breathe{50%{transform:translateY(-5px)}}@media(prefers-reduced-motion:reduce){#accountGate .pf-loading-panel img{animation:none}}@media(max-width:360px){#accountGate .account-panel{padding:22px 18px!important}#accountGate .account-actions{grid-template-columns:1fr}#accountGate h1{font-size:23px}}
 #accountGate{padding:20px 16px!important}#accountGate .pf-loading-panel{max-height:none;overflow:visible}
+
+/* PACEFIT surface hierarchy · 2026-12-23
+   Keep outer task cards and real controls. Flatten only named inner wrappers.
+   Button palettes, selected states, permission notices and visibility stay intact. */
+body #workoutCard :is(.routine-editor,.pf-focus-roster){
+  background:transparent!important;border:0!important;border-radius:0!important;
+  box-shadow:none!important;padding:0!important;
+}
+body #workoutCard .routine-editor{margin:14px 0!important}
+body #workoutCard .pf-focus-roster{margin:10px 0 16px!important}
+/* Count remains in the overview badge; rows retain their exercise names. */
+body.pf-workout-review #workoutCard .pf-review-title{display:none}
+body #workoutCard .routine-editor>.add-search-fold{
+  background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+}
+body #workoutCard .routine-editor>.add-search-fold>summary{padding:12px 0!important;box-shadow:none!important}
+body #workoutCard .pf-review-item{border-radius:0!important;box-shadow:none!important;padding:16px 0!important}
+body #workoutCard .pf-review-item:first-of-type{border-top:0}
+body #workoutCard .pf-focus-set-panel{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:14px 0!important}
+body #journalCard .journal-calendar{background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important;padding:16px 0!important}
+body #journalCard .log-details{box-shadow:none!important}
+#profileBackdrop .pf-profile-choices{background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important;padding:0!important;margin:20px 0!important}
+body .pf-workspace-timetable>.trainer-card{margin:0!important;border-radius:0!important;box-shadow:none!important}
+body .class-editor-section .class-exercise-entry{border-radius:0!important;background:transparent!important;box-shadow:none!important;border:0!important;border-top:1px solid #b6cbbd!important}
+body .class-editor-section .class-card-body{background:transparent!important;padding:12px 0!important}
+body .class-editor-section .class-card-toggle{border-radius:0!important;box-shadow:none!important;padding:14px 0!important}
+body .class-editor-section .class-exercise-entry-head{padding-inline:0!important}
+body .pf-diet-panel>.nutrition-targets :is(.nutrition-target-grid,.nutrition-target-history){box-shadow:none!important}
+body .diet-plan-day .plan-food-details{background:transparent!important;border-radius:0!important;box-shadow:none!important;border:0!important;border-top:1px solid #b8cebf!important}
