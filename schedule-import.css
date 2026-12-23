@@ -10,3 +10,11 @@
 .si-photo-detail,.si-member-field{grid-column:1/-1}.si-photo-detail summary{font-size:13px;color:#4d6d5b;cursor:pointer}.si-photo-detail p{margin-top:8px}.si-photo-detail{min-width:0}
 
 .si-member-picker{grid-column:1/-1;display:grid;gap:10px;min-width:0;padding:12px;border:1px solid #ceded2;border-radius:15px;background:#eff6ef}.si-member-picker .si-member-search-note{font-size:13px;line-height:1.6;margin:0;color:#486956}.si-member-results{display:grid;gap:7px;min-width:0}.schedule-import .si-member-results button{width:100%;text-align:left;white-space:normal;overflow-wrap:anywhere;min-height:44px}.schedule-import .si-register-member{width:100%;min-height:44px;white-space:normal;background:#e2efd9!important}.si-member-results:empty{display:none}
+
+/* Definite-height layout keeps escape actions outside the scrollable body. */
+.schedule-import[open]{display:flex!important;flex-direction:column;height:min(900px,90dvh);max-height:90dvh;overflow:hidden}
+.schedule-import>header,.schedule-import>footer{flex:0 0 auto;position:relative;z-index:2}
+.schedule-import>.si-body{flex:1 1 0;min-height:0;max-height:none!important;overflow-y:auto;overscroll-behavior:contain}
+.schedule-import>footer{gap:8px;padding:10px 14px max(10px,env(safe-area-inset-bottom))}
+.schedule-import>footer .si-exit{display:block!important;min-height:44px;flex:0 0 auto}
+.schedule-import>header button{min-height:44px;flex:none}
