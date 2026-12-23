@@ -42,9 +42,9 @@
   function text(value,size=23,bold=false,color='#284d3e'){ctx.font=(bold?'bold ':'')+size+'px sans-serif';const rows=[];String(value||'').split('\n').forEach(p=>{let line='';for(const ch of p){if(ctx.measureText(line+ch).width>900&&line){rows.push(line);line='';}line+=ch;}rows.push(line);});for(const line of rows){if(y+size>1300)page();ctx.font=(bold?'bold ':'')+size+'px sans-serif';ctx.fillStyle=color;ctx.fillText(line,48,y);y+=size+12;}y+=8;}
   page();text(data.title,28,true);text('오늘 해낸 운동 · '+data.items.length+'종 · '+data.items.reduce((n,i)=>n+i.sets.length,0)+'세트',29,true);
   const report=root.PacefitWorkoutReport;
-  if(image&&report){
+  if(image&&report?.paintBodyMap){
    if(y+420>1300)page();const host=document.createElement('div');host.innerHTML=report.bodyMap(data.items);const svg=host.querySelector('svg'),label=host.querySelector('[role="img"]')?.getAttribute('aria-label');
-   if(svg){ctx.save();ctx.filter='grayscale(1)';ctx.globalAlpha=.55;ctx.drawImage(image,200,y,600,400);ctx.restore();ctx.save();ctx.translate(200,y);ctx.scale(6,4);for(const path of svg.querySelectorAll('path')){ctx.fillStyle=path.classList.contains('wr-main')?'#b4de38':'#80b5a1';ctx.globalAlpha=.85;ctx.strokeStyle='#4d7050';ctx.lineWidth=.3;const shape=new Path2D(path.getAttribute('d'));ctx.fill(shape);ctx.stroke(shape);}ctx.restore();y+=420;text(label||'',20);text('운동 종류에 따른 주요·보조 부위 참고 표시이며 실제 자극량 측정값은 아니에요.',18,false,'#56715e');}
+   if(svg){report.paintBodyMap(ctx,image,data.items,200,y,600,400);y+=420;text(label||'',20);text('빨강: 주동근 · 노랑: 보조근 · 여러 운동에서 겹칠수록 진해져요.',18,false,'#56715e');text('운동 종류에 따른 참고 표시예요. 실제 자극량 측정값은 아니에요.',18,false,'#56715e');}
   }
   text('운동별 기록과 지난 기록 비교',27,true);
   const format=v=>Number(v).toLocaleString('ko-KR'),signed=v=>(v>0?'+':'')+format(v);
@@ -81,7 +81,7 @@
   function line(value,x,y,width=904,size=27,bold=false,color='#214d3d'){ctx.font=(bold?'bold ':'')+size+'px sans-serif';ctx.fillStyle=color;let text=String(value||'');if(ctx.measureText(text).width>width){while(text&&ctx.measureText(text+'…').width>width)text=text.slice(0,-1);text+='…';}ctx.fillText(text,x,y);}
   line(model.name,48,150,600,32,true);line(model.date+' · '+model.kind,48,192,904,25);line(model.exerciseCount+'종목 · '+model.setCount+'세트',690,150,260,27,true);
   const image=await anatomy(),report=root.PacefitWorkoutReport;
-  if(image){ctx.save();ctx.filter='grayscale(1)';ctx.globalAlpha=.6;ctx.drawImage(image,365,215,270,180);ctx.restore();if(report){const host=document.createElement('div');host.innerHTML=report.bodyMap(reportProjection(input).items);const svg=host.querySelector('svg');if(svg){ctx.save();ctx.translate(365,215);ctx.scale(2.7,1.8);for(const path of svg.querySelectorAll('path')){ctx.fillStyle=path.classList.contains('wr-main')?'#b4de38':'#80b5a1';ctx.globalAlpha=.85;ctx.fill(new Path2D(path.getAttribute('d')));}ctx.restore();}}}
+  if(image){if(report?.paintBodyMap)report.paintBodyMap(ctx,image,reportProjection(input).items,365,215,270,180);else ctx.drawImage(image,365,215,270,180);ctx.font='18px sans-serif';ctx.fillStyle='#9b302e';ctx.fillText('주동근',650,272);ctx.fillStyle='#8b6800';ctx.fillText('보조근',650,302);ctx.fillStyle='#56715e';ctx.fillText('겹칠수록 진하게',650,332);}
   let y=440;
   for(const item of model.items){line(item.name+' · '+item.sets+'세트',48,y,904,29,true);y+=35;const parts=item.groups.map(g=>(item.assisted?'보조 ':'')+g.weight+'kg × '+g.reps+'회'+(g.count>1?' · '+g.count+'세트':''));let row='';let rows=[];ctx.font='26px sans-serif';for(const part of parts){if(row&&ctx.measureText(row+'  /  '+part).width>904){rows.push(row);row=part;}else row+=(row?'  /  ':'')+part;}if(row)rows.push(row);rows.slice(0,2).forEach((text,i)=>line(text+(i===1&&rows.length>2?' …':''),48,y+i*31,904,26));y+=Math.max(1,Math.min(2,rows.length))*31+26;ctx.strokeStyle='#d5e3d8';ctx.beginPath();ctx.moveTo(48,y-12);ctx.lineTo(952,y-12);ctx.stroke();}
   if(model.omitted)line('외 '+model.omitted+'종목 · 전체 기록에서 확인',48,y,904,24);y=Math.max(y+25,height-314);
