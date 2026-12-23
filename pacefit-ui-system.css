@@ -42,7 +42,8 @@ body #pfUISettings button{padding:10px 14px;border-radius:12px;min-height:44px;c
 body #pfUISettings input{flex:none;margin-top:3px}
 @keyframes pf-ui-spin{to{transform:rotate(360deg)}}
 @keyframes pf-ui-enter{from{opacity:.65;transform:translateY(4px)}to{opacity:1;transform:none}}
-@keyframes pf-ui-dialog{from{opacity:.65;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* Fade only: position transforms belong to each dialog layout. */
+@keyframes pf-ui-dialog{from{opacity:.65}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){body button[data-pf-action],body summary::after{transition:none!important}body.pf-view-enter :is(#paceHome,#workoutCard,#dietPage,#journalCard),body :is(dialog[open],.dialog-backdrop.open>.dialog,.diet-backdrop.open>.diet-dialog,.lj-overlay:not([hidden])>.lj-panel),body :is(.app,#trainerOverlay,#profileBackdrop,#dialogBackdrop,.diet-backdrop,dialog,.ps-panel,.lj-panel,.dc-dialog,.trainer-panel) button.pf-action-busy::before{animation:none!important}}
 
 :root{--pf-chevron:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22m6%209%206%206%206-6%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E")}
