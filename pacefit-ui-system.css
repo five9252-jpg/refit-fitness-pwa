@@ -1,0 +1,72 @@
+/* PACEFIT action roles. Only named product controls are recolored. */
+:root{--pf-action-primary:#d9f75b;--pf-action-selected:#205849;--pf-action-ink:#173e36;--pf-action-danger:#96392f;--pf-action-line:#abc4b6}
+body :is(.app,#trainerOverlay,#profileBackdrop,#dialogBackdrop,.diet-backdrop,dialog,.ps-panel,.lj-panel,.dc-dialog,.trainer-panel) button[data-pf-action]{position:relative;min-height:44px;touch-action:manipulation;font-size:14px;line-height:1.4;transition:transform .12s ease,background-color .14s ease,box-shadow .14s ease!important}
+body :is(.app,#trainerOverlay,#profileBackdrop,#dialogBackdrop,.diet-backdrop,dialog,.ps-panel,.lj-panel,.dc-dialog,.trainer-panel) button[data-pf-action=primary]{background-color:var(--pf-action-primary)!important;color:var(--pf-action-ink)!important;border:1px solid #a8bf56!important;box-shadow:inset 0 1px 0 #ffffff80,0 3px 7px #062b2224!important;min-height:48px;min-width:min(128px,100%);max-width:100%;white-space:normal;font-weight:800}
+body :is(.app,#trainerOverlay,#profileBackdrop,#dialogBackdrop,.diet-backdrop,dialog,.ps-panel,.lj-panel,.dc-dialog,.trainer-panel) button[data-pf-action=secondary]{background-color:#edf4ef!important;color:var(--pf-action-ink)!important;border:1px solid var(--pf-action-line)!important;box-shadow:none!important}
+body :is(.app,#trainerOverlay,#profileBackdrop,#dialogBackdrop,.diet-backdrop,dialog,.ps-panel,.lj-panel,.dc-dialog,.trainer-panel) button[data-pf-action=quiet]{background:transparent!important;background-image:none!important;color:inherit!important;border-color:transparent!important;box-shadow:none!important;text-underline-offset:4px}
+body :is(.app,#trainerOverlay,#profileBackdrop,#dialogBackdrop,.diet-backdrop,dialog,.ps-panel,.lj-panel,.dc-dialog,.trainer-panel) button[data-pf-action=danger]{background:transparent!important;background-image:none!important;color:var(--pf-action-danger)!important;border:1px solid #d5b4ae!important;box-shadow:none!important}
+body :is(.app,#trainerOverlay,#profileBackdrop,#dialogBackdrop,.diet-backdrop,dialog,.ps-panel,.lj-panel,.dc-dialog,.trainer-panel) button[data-pf-action=choice]{background-color:#edf4ef!important;color:var(--pf-action-ink)!important;border:1px solid var(--pf-action-line)!important;box-shadow:none!important}
+body :is(.app,#trainerOverlay,#profileBackdrop,#dialogBackdrop,.diet-backdrop,dialog,.ps-panel,.lj-panel,.dc-dialog,.trainer-panel) button[data-pf-action=choice]:is([aria-pressed=true],[aria-selected=true],[aria-checked=true],.active){background-color:var(--pf-action-selected)!important;color:#fff!important;border-color:var(--pf-action-selected)!important;font-weight:800;box-shadow:none!important}
+body .pf-profile-choice[aria-pressed=true]::after{content:'✓';color:#fff}
+body .add-part-chips button[aria-pressed=true]::after,body .pf-effort-choices button[aria-pressed=true]::after{content:' ✓';font-weight:800}
+body :is(.pf-section-tabs,.ps-tabs) button[aria-selected=true]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+body button[data-pf-icon]::before{content:'';display:inline-block;flex:none;width:18px;height:18px;margin-right:6px;vertical-align:-3px;background:currentColor;-webkit-mask:var(--pf-action-icon) center/contain no-repeat;mask:var(--pf-action-icon) center/contain no-repeat}
+body button[data-pf-icon=close]{min-width:44px}
+body :is(.pf-fold,.pf-editor-options,.pf-member-tools,.add-search-fold,.class-previous-compare,.nutrition-target-reason,.pf-exercise-tools)>summary{list-style:none;cursor:pointer;min-height:44px}
+body :is(.pf-fold,.pf-editor-options,.pf-member-tools,.add-search-fold,.class-previous-compare,.nutrition-target-reason,.pf-exercise-tools)>summary::-webkit-details-marker{display:none}
+body :is(.pf-fold,.pf-editor-options,.pf-member-tools,.add-search-fold,.class-previous-compare,.nutrition-target-reason,.pf-exercise-tools)>summary::after{content:''!important;display:inline-block;width:18px;height:18px;flex:none;background:currentColor!important;border:0!important;border-radius:0!important;box-shadow:none!important;-webkit-mask:var(--pf-chevron) center/contain no-repeat;mask:var(--pf-chevron) center/contain no-repeat;vertical-align:middle;transition:transform .12s ease}
+body details[open]:is(.pf-fold,.pf-editor-options,.pf-member-tools,.add-search-fold,.class-previous-compare,.nutrition-target-reason,.pf-exercise-tools)>summary::after{transform:rotate(180deg)}
+body :is(button[data-pf-action],.pf-bottom-nav button,.trainer-bottom-nav button):not(:disabled):active{transform:translateY(1px)!important;box-shadow:inset 0 1px 3px #153e351a!important}
+body button[data-pf-action]:disabled{opacity:.55!important;cursor:not-allowed}
+body :is(.app,#trainerOverlay,#profileBackdrop,#dialogBackdrop,.diet-backdrop,dialog,.ps-panel,.lj-panel,.dc-dialog,.trainer-panel) button.pf-action-busy{opacity:.85!important;color:transparent!important;cursor:wait;pointer-events:none}
+body :is(.app,#trainerOverlay,#profileBackdrop,#dialogBackdrop,.diet-backdrop,dialog,.ps-panel,.lj-panel,.dc-dialog,.trainer-panel) button.pf-action-busy::after{content:attr(data-pf-busy-label);position:absolute;inset:0;display:grid;place-items:center;color:#173e36;font-size:14px;font-weight:750}
+body :is(.app,#trainerOverlay,#profileBackdrop,#dialogBackdrop,.diet-backdrop,dialog,.ps-panel,.lj-panel,.dc-dialog,.trainer-panel) button.pf-action-busy::before{content:'';position:absolute;left:12px;top:calc(50% - 7px);width:14px;height:14px;margin:0;border:2px solid #173e3655;border-top-color:#173e36;border-radius:50%;background:none!important;-webkit-mask:none;mask:none;animation:pf-ui-spin .75s linear infinite}
+body .pf-ui-feedback{padding:12px 14px;border-radius:12px;border:1px solid #a9c5b7;color:#174d3e;background:#e4f0e8;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+body .pf-ui-feedback[data-kind=success]::before{content:'✓ ';font-weight:850}
+body .pf-ui-feedback[data-kind=error]{border-color:#cda49b;background:#fff3ef;color:#81372e}
+body .pf-ui-feedback[data-kind=error]::before{content:'! ';font-weight:850}
+body :is(.trainer-error,.dc-error,.diet-inline-error){border-left:3px solid #ad5447;padding-left:12px;color:#81372e;line-height:1.6}
+body.pf-view-enter[data-view=home] #paceHome,body.pf-view-enter[data-view=workout] #workoutCard,body.pf-view-enter[data-view=diet] #dietPage,body.pf-view-enter[data-view=journal] #journalCard{animation:pf-ui-enter .16s ease-out both}
+body :is(dialog[open],.dialog-backdrop.open>.dialog,.diet-backdrop.open>.diet-dialog,.lj-overlay:not([hidden])>.lj-panel){animation:pf-ui-dialog .16s ease-out both}
+body .pf-review-image,body .exercise-sketch{isolation:isolate}
+body .pf-focus-pickers strong{font-variant-numeric:tabular-nums;line-height:1.2}
+body .pf-focus-pickers{position:relative;z-index:1}
+body .pf-workout-focus .pf-focus-pickers button{min-height:100px;background:#f8fbf7;color:#143f35}
+body #pfUISettings{box-sizing:border-box;width:min(440px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow:auto;padding:22px;border:1px solid #abc4b6;border-radius:22px;background:#e5ede8;color:#173e36}
+body #pfUISettings::backdrop{background:#062b26b3}
+body #pfUISettings header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+body #pfUISettings h2{font-size:20px;margin:0}
+body #pfUISettings p{font-size:14px;line-height:1.6}
+body #pfUISettings .pf-haptic-option{display:flex;align-items:flex-start;gap:10px;line-height:1.6;margin:22px 0 10px}
+body #pfUISettings button{padding:10px 14px;border-radius:12px;min-height:44px;color:inherit;border:1px solid #abc4b6;background:#f2f7f3;font:inherit}
+body #pfUISettings input{flex:none;margin-top:3px}
+@keyframes pf-ui-spin{to{transform:rotate(360deg)}}
+@keyframes pf-ui-enter{from{opacity:.65;transform:translateY(4px)}to{opacity:1;transform:none}}
+@keyframes pf-ui-dialog{from{opacity:.65;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){body button[data-pf-action],body summary::after{transition:none!important}body.pf-view-enter :is(#paceHome,#workoutCard,#dietPage,#journalCard),body :is(dialog[open],.dialog-backdrop.open>.dialog,.diet-backdrop.open>.diet-dialog,.lj-overlay:not([hidden])>.lj-panel),body :is(.app,#trainerOverlay,#profileBackdrop,#dialogBackdrop,.diet-backdrop,dialog,.ps-panel,.lj-panel,.dc-dialog,.trainer-panel) button.pf-action-busy::before{animation:none!important}}
+
+:root{--pf-chevron:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22m6%209%206%206%206-6%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E")}
+body button[data-pf-icon=back]{--pf-action-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22m14%205-7%207%207%207%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E")}
+body button[data-pf-icon=close]{--pf-action-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22m6%206%2012%2012M18%206%206%2018%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E")}
+body button[data-pf-icon=search]{--pf-action-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M16%2010a6%206%200%201%201-12%200%206%206%200%200%201%2012%200ZM15%2015l6%206%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E")}
+body button[data-pf-icon=edit]{--pf-action-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22m4%2016%2012-12%204%204L8%2020H4ZM14%206l4%204%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E")}
+body button[data-pf-icon=remove]{--pf-action-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M4%206h16M9%206V3h6v3M6%206l1%2015h10l1-15M10%2010v7M14%2010v7%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E")}
+
+
+body #pfWorkoutResult[open]{display:flex;flex-direction:column}body #pfWorkoutResult>header{order:-1;position:sticky;top:-20px;z-index:3;background:#e5ede8;padding:8px 0;min-height:52px}body #pfWorkoutResult>header button{margin-left:auto}
+body .pf-workout-focus .exercise-sketch{max-width:112px;max-height:112px;object-fit:contain}body .pf-workout-focus .pf-focus-set-title{font-size:18px}body [data-pf-status=error]{color:#81372e!important;border-left:3px solid #ad5447;padding-left:12px}
+
+body .area-pick:is(.active,:has(input:checked)),body .part-pill.active{background:#205849!important;background-image:none!important;color:#fff!important;border-color:#205849!important;box-shadow:none!important}
+
+/* Revision: preserve the existing PACEFIT dimensional navigation and brand art. */
+body .pf-bottom-nav button span,body .trainer-bottom-nav button span{background:transparent;-webkit-mask:none;mask:none}body .pf-bottom-nav button span img,body .trainer-bottom-nav button span img{display:block!important}
+
+/* Keep complete labels inside controls; grow vertically instead of clipping text. */
+body :is(.app,#trainerOverlay,#profileBackdrop,#dialogBackdrop,.diet-backdrop,dialog,.ps-panel,.lj-panel,.dc-dialog,.trainer-panel) button[data-pf-action]{box-sizing:border-box;max-width:100%;min-width:0;white-space:normal!important;overflow-wrap:anywhere;word-break:normal;height:auto;min-height:44px;text-align:center}
+body button[data-pf-action] :is(span,strong,small){min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+body #profileBackdrop .pf-profile-choice{display:grid;grid-template-columns:minmax(0,1fr);height:auto!important;min-height:48px;min-width:0;max-width:100%;white-space:normal!important;overflow-wrap:anywhere;word-break:normal;line-height:1.5;padding:11px 10px!important}
+body #profileBackdrop .pf-profile-choice[aria-pressed=true]{grid-template-columns:minmax(0,1fr) auto;column-gap:6px;padding:10px 9px!important}
+body #profileBackdrop .pf-profile-choice[aria-pressed=true]::after{margin:0;position:static;align-self:center}
+body :is(.pf-profile-choice-options,.pf-effort-choices,.add-part-chips){min-width:0}
+body :is(.pf-effort-choices,.add-part-chips){flex-wrap:wrap}
+body button.pf-action-busy::after{box-sizing:border-box;padding:8px 28px;white-space:normal;overflow-wrap:anywhere;line-height:1.4}

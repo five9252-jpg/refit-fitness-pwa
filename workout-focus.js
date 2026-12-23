@@ -130,17 +130,17 @@
       flow.innerHTML = '<p class="pf-flow-kicker">저장 완료</p><h3>오늘 기록을 저장했어요. 아래에서 확인해요.</h3><button type="button" class="pf-flow-primary" data-flow-record>운동 기록 보기</button>';
       return;
     }
-    flow.innerHTML = `<p class="pf-flow-kicker">오늘 운동 마무리</p><h3>운동 강도는 어땠나요?</h3><div class="pf-effort-choices">${[['쉬웠어요','쉬움'],['적당했어요','적당함'],['힘들었어요','어려움'],['통증이 있었어요','통증']].map(([value,label]) => `<button type="button" data-focus-effort="${value}" aria-pressed="${value === selectedEffort}">${label}</button>`).join('')}</div><p>선택한 강도는 다음 운동 추천에 참고해요.</p><button type="button" class="pf-flow-primary" data-flow-save ${saving ? 'disabled' : ''}>${saving ? '저장 중…' : '운동 완료 · 오늘 기록 보기'}</button>`;
+    flow.innerHTML = `<p class="pf-flow-kicker">오늘 운동 마무리</p><h3>운동 강도는 어땠나요?</h3><div class="pf-effort-choices">${[['쉬웠어요','쉬움'],['적당했어요','적당함'],['힘들었어요','어려움'],['통증이 있었어요','통증']].map(([value,label]) => `<button type="button" data-focus-effort="${value}" aria-pressed="${value === selectedEffort}">${label}</button>`).join('')}</div><p>선택한 강도는 다음 운동 추천에 참고해요.</p><button type="button" class="pf-flow-primary" data-flow-save ${saving ? 'disabled' : ''}>${saving ? '저장 중…' : '저장하고 리포트 보기'}</button>`;
   }
 
   const panel = document.createElement('div');
   panel.className = 'pf-focus-set-panel';
-  panel.innerHTML = '<p class="pf-focus-set-title"></p><div class="pf-focus-pickers"><button type="button" data-focus-pick="weight"><small>무게</small><strong>선택</strong></button><button type="button" data-focus-pick="reps"><small>횟수</small><strong>선택</strong></button></div><button type="button" class="pf-focus-complete">세트 완료</button><button type="button" class="pf-focus-skip">이 운동 마치기</button><p class="pf-focus-set-help">숫자를 직접 입력하거나 원하는 값을 눌러 선택하세요.</p>';
+  panel.innerHTML = '<p class="pf-focus-set-title"></p><div class="pf-focus-pickers"><button type="button" data-focus-pick="weight"><small>무게</small><strong>선택</strong></button><button type="button" data-focus-pick="reps"><small>횟수</small><strong>선택</strong></button></div><button type="button" class="pf-focus-complete">세트 완료</button><button type="button" class="pf-focus-skip">이 운동 마치기</button><p class="pf-focus-set-help">숫자를 눌러 무게·횟수를 입력해요.</p>';
 
   const dialog = document.createElement('div');
   dialog.className = 'pf-number-backdrop';
   dialog.hidden = true;
-  dialog.innerHTML = '<div class="pf-number-sheet" role="dialog" aria-modal="true" aria-labelledby="pfNumberTitle"><div class="pf-number-head"><h3 id="pfNumberTitle"></h3><button type="button" class="pf-number-close" aria-label="닫기">×</button></div><p>숫자를 입력하거나 아래 값을 눌러 선택하세요.</p><label class="pf-number-direct">직접 입력<input type="number" inputmode="decimal"></label><div class="pf-number-quick" aria-label="빠른 숫자 선택"></div><div class="pf-number-wheel" role="listbox" tabindex="0"></div><button type="button" class="pf-number-apply">적용</button></div>';
+  dialog.innerHTML = '<div class="pf-number-sheet" role="dialog" aria-modal="true" aria-labelledby="pfNumberTitle"><div class="pf-number-head"><h3 id="pfNumberTitle"></h3><button type="button" class="pf-number-close" aria-label="닫기">×</button></div><p>직접 입력하거나 아래에서 골라요.</p><label class="pf-number-direct">직접 입력<input type="number" inputmode="decimal"></label><div class="pf-number-quick" aria-label="빠른 숫자 선택"></div><div class="pf-number-wheel" role="listbox" tabindex="0"></div><button type="button" class="pf-number-apply">적용</button></div>';
   document.body.append(dialog);
   const pickerBody = document.createElement('div');
   pickerBody.className = 'pf-number-body';
@@ -188,7 +188,7 @@
       panel.querySelector('[data-focus-pick="weight"] strong').textContent = weight?.value !== '' ? `${weight?.value || '0'}kg` : '무게 선택';
       panel.querySelector('[data-focus-pick="reps"] strong').textContent = reps?.value ? `${reps.value}회` : '횟수 선택';
       panel.querySelector('[data-focus-pick="weight"]').disabled = !!weight?.disabled;
-      panel.querySelector('.pf-focus-set-help').textContent = weight?.disabled ? '이전 세트와 같은 무게가 선택됐어요. 바꾸려면 아래 체크를 해제하세요.' : '숫자를 직접 입력하거나 원하는 값을 눌러 선택하세요.';
+      panel.querySelector('.pf-focus-set-help').textContent = weight?.disabled ? '이전 세트와 같은 무게가 선택됐어요. 바꾸려면 아래 체크를 해제하세요.' : '숫자를 눌러 무게·횟수를 입력해요.';
       all.forEach((row, index) => {
         const activeRow = index === exerciseIndex;
         row.classList.toggle('pf-focus-current', activeRow);

@@ -122,7 +122,7 @@
   function historyMarkup(rows,key,profile={}) {
     profile=profile||{};
     const entries=cleanMetrics(rows).filter(row=>row[key]!==null),unit=key==='weight'?'kg':'kcal/일',label=key==='weight'?'체중':'기초대사량';
-    return `<details class="mi-history"><summary>${label} 변화 목록 · 현재 ${fmt(num(profile[key],key==='weight'?20:500,key==='weight'?300:4000),1)} ${unit}</summary>${entries.length?`<div class="mi-history-list">${entries.map((row,i)=>`<div><time>${esc(row.date)}</time><strong>${fmt(row[key],1)} ${unit}</strong><small>${entries[i+1]?`이전 대비 ${(row[key]-entries[i+1][key])>0?'+':''}${fmt(row[key]-entries[i+1][key],1)} ${unit}`:'첫 기록'} · ${row.source==='profile'?'프로필 값 확인':'날짜별 기록'}</small></div>`).join('')}</div>`:'<p class="trainer-note">날짜별 기록이 아직 없습니다. 과거 수치는 임의로 만들지 않습니다.</p>'}</details>`;
+    return `<details class="mi-history"><summary>${label} 변화 목록 · 현재 ${fmt(num(profile[key],key==='weight'?20:500,key==='weight'?300:4000),1)} ${unit}</summary>${entries.length?`<div class="mi-history-list">${entries.map((row,i)=>`<div><time>${esc(row.date)}</time><strong>${fmt(row[key],1)} ${unit}</strong><small>${entries[i+1]?`이전 대비 ${(row[key]-entries[i+1][key])>0?'+':''}${fmt(row[key]-entries[i+1][key],1)} ${unit}`:'첫 기록'} · ${row.source==='profile'?'프로필 값 확인':'날짜별 기록'}</small></div>`).join('')}</div>`:'<p class="trainer-note">날짜별 기록이 없어요. 과거 수치는 추정하지 않아요.</p>'}</details>`;
   }
   function reportsMarkup(rows,ownerId) {
     const reports=cleanReports(rows,ownerId);

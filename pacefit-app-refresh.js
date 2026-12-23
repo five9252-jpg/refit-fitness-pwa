@@ -14,11 +14,11 @@
   const staticCopy=[
     ['#welcomeTitle + p','오늘도 내 페이스로 시작해볼까요?','오늘 할 운동부터 골라요.'],
     ['#homeTitle','무엇을 할까요?','오늘 할 일을 골라요'],
-    ['.home-intro > p','원하는 항목을 선택해 시작하세요.','운동을 시작하거나, 지난 기록을 확인해요.'],
-    ['#libraryTitle + p','운동을 찾고, 주동근·협력근을 확인해요. 자세와 주의점은 상세 화면에서 볼 수 있어요.','배울 운동부터 찾아요. 운동을 누르면 자세와 주의점을 확인해요.'],
-    ['#demoNoteText','아직 운동 기록이 없어요. 직접 기록을 시작하거나 샘플 화면을 살펴보세요.','첫 기록은 한 종목부터. 직접 남기거나 샘플 화면을 먼저 살펴봐요.'],
+    ['.home-intro > p','원하는 항목을 선택해 시작하세요.','운동과 기록을 선택해요.'],
+    ['#libraryTitle + p','운동을 찾고, 주동근·협력근을 확인해요. 자세와 주의점은 상세 화면에서 볼 수 있어요.','운동을 누르면 자세·주의점을 볼 수 있어요.'],
+    ['#demoNoteText','아직 운동 기록이 없어요. 직접 기록을 시작하거나 샘플 화면을 살펴보세요.','첫 운동을 기록하거나 샘플을 살펴봐요.'],
     ['#demoNoteText','아직 운동 기록이 없어요. 오늘 첫 운동을 기록해보세요.','첫 기록은 한 종목부터 남겨요.'],
-    ['#dialogBackdrop .dialog > p','운동한 내용을 간단히 남겨두면 다음 추천에 참고할 수 있어요.','오늘 한 운동부터 골라요. 무게와 횟수를 남겨요.']
+    ['#dialogBackdrop .dialog > p','운동한 내용을 간단히 남겨두면 다음 추천에 참고할 수 있어요.','운동·무게·횟수를 남겨요.']
   ];
   function applyStaticCopy(scope=document){for(const [selector,before,after] of staticCopy)for(const node of [...(scope.matches?.(selector)?[scope]:[]),...scope.querySelectorAll(selector)]){if(!node.children.length&&node.textContent.trim()===before)node.textContent=after;}}
   function prepare(root=document){
@@ -161,12 +161,12 @@
       const type=/스쿼트/.test(name)?'squat':/데드리프트/.test(name)?'deadlift':/런지/.test(name)?'lunge':/벤치프레스|벤치 프레스/.test(name)?'bench':/오버헤드 프레스/.test(name)?'overhead':null;
       body.querySelector('.pf-detail-tools')?.remove();parking.append(tool);
       if(!type)return;
-      const fold=document.createElement('details');fold.className='pf-detail-tools';fold.innerHTML='<summary>선택 도구 · 카메라 자세 분석</summary>';body.append(fold);fold.append(tool);
+      const fold=document.createElement('details');fold.className='pf-detail-tools';fold.innerHTML='<summary>카메라 자세 분석 (선택)</summary>';body.append(fold);fold.append(tool);
       const b=document.getElementById('openPoseCheck');b.dataset.poseExercise=type;
     }
     document.addEventListener('click',event=>{const b=event.target.closest('#openPoseCheck');if(!b)return;const select=document.getElementById('poseExercise');if(select&&b.dataset.poseExercise){select.value=b.dataset.poseExercise;select.dispatchEvent(new Event('change',{bubbles:true}));}},true);
     if(body)new MutationObserver(detailTool).observe(body,{childList:true});
-    const overview=document.querySelector('.workout-overview');if(overview){const tip=document.createElement('p');tip.className='pf-workout-guide';tip.textContent='할 운동부터 확인해요. 시작한 뒤 숫자를 눌러 무게와 횟수를 남겨요. 운동 목록은 중간에도 바꿔요.';overview.after(tip);}
+    const overview=document.querySelector('.workout-overview');if(overview){const tip=document.createElement('p');tip.className='pf-workout-guide';tip.textContent='숫자를 눌러 무게·횟수를 기록해요. 운동은 중간에도 바꿀 수 있어요.';overview.after(tip);}
     prepare();foldLongCopy();prepareExerciseInputs();unifyDiet();focusDiet();unifyTrainer();
     const observer=new MutationObserver(records=>{let diet=false,trainer=false;for(const r of records){
       if(r.target.nodeType===1&&r.target.closest('#dietMeals,#pfDietPanel-today,#dietForm'))diet=true;
@@ -191,7 +191,7 @@
   const backdrop=document.getElementById('profileBackdrop'),name=document.getElementById('profileName');
   if(!backdrop||!name||document.getElementById('pfProfileChoices'))return;
   const core=document.createElement('section');core.id='pfProfileChoices';core.className='pf-profile-choices';
-  const header=document.createElement('header');header.innerHTML='<h3>운동 목표·경험</h3><p>지금 내게 맞는 항목부터 골라요. 나중에 바꿔도 돼요.</p>';core.append(header);
+  const header=document.createElement('header');header.innerHTML='<h3>운동 목표·경험</h3><p>나에게 맞게 선택해요. 나중에 바꿀 수 있어요.</p>';core.append(header);
   const nameLabel=name.closest('label');nameLabel.before(core);core.append(nameLabel);
   const syncs=[];
   for(const [id,title,otherId] of [['profileGoalInput','운동 목표','goalOtherWrap'],['profileExperience','운동 경험','experienceOtherWrap'],['profileDays','주간 운동 목표',null]]){
