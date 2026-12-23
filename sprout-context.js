@@ -144,4 +144,4 @@
  root.PacefitOpenSproutGuide=(role,options={})=>{const id=root.RefitAccountSession?.user?.id,ticket=++serial;return load().then(api=>{if(ticket!==serial||!id||root.RefitAccountSession?.user?.id!==id)return false;return options.automatic?api.request(role):api.open(role);});};
  doc.addEventListener('click',e=>{const button=e.target.closest?.('#enterPersonal,#enterTrainer');if(!button)return;const role=button.id==='enterTrainer'?'trainer':'personal';queueMicrotask(()=>root.PacefitOpenSproutGuide(role,{automatic:true}).catch(()=>{}));});
  root.addEventListener('refit:session-ended',()=>{serial++;root.PacefitSproutGuide?.cancelPending();});
-})(window);
+})(typeof window==='undefined'?globalThis:window);
