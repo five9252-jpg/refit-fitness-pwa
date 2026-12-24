@@ -1,4 +1,4 @@
-const CACHE_NAME = 'refit-shell-v281-notice-feedback-20261223';
+const CACHE_NAME = 'refit-shell-v282-unified-intake-20261224';
 
 // Only the shell is installed eagerly. Visited feature files are cached as used.
 
