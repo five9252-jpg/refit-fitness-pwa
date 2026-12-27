@@ -161,7 +161,7 @@
   const quick = dialog.querySelector('.pf-number-quick');
   const pickerLabel = dialog.querySelector('#pfNumberTitle');
 
-  function closePicker() { direct.blur(); dialog.hidden = true; pickerInput = null; clearTimeout(scrollTimer); }
+  function closePicker() { takeDirectControl(); direct.blur(); dialog.hidden = true; pickerInput = null; clearTimeout(scrollTimer); }
   function completedSetsCount() { return sets().filter(set => completedSets.has(set)).length; }
   function update() {
     const all = rows();
@@ -217,7 +217,10 @@
   let updatePending=false;
   function scheduleUpdate(){if(updatePending)return;updatePending=true;requestAnimationFrame(()=>{updatePending=false;update();});}
 
+  let wheelOwnsValue = false;
+  function takeDirectControl(){ wheelOwnsValue=false; clearTimeout(scrollTimer); }
   function openPicker(kind) {
+    takeDirectControl();
     const set = currentSet();
     pickerInput = set?.querySelector(kind === 'weight' ? '[data-set-weight]' : '[data-set-reps]');
     if (!pickerInput || pickerInput.disabled) return;
@@ -254,6 +257,7 @@
   }
 
   function pickFromScroll() {
+    if(!wheelOwnsValue || dialog.hidden || !pickerInput)return;
     const center = wheel.scrollTop + wheel.clientHeight / 2;
     // Rows share a fixed height. Read the first two positions, not all 601 options.
     const first=wheel.firstElementChild;if(!first)return;
@@ -388,12 +392,15 @@
     else if (event.target.closest('.pf-focus-complete')) completeSet();
     else if (event.target.closest('.pf-focus-skip')) { if (completedSetsCount() < 1) return; stopRest(); finishCurrentExercise(); update(); card.scrollIntoView({block:'start',behavior:'smooth'}); }
   });
-  wheel.addEventListener('scroll', () => { clearTimeout(scrollTimer); scrollTimer = setTimeout(pickFromScroll, 80); }, {passive: true});
-  wheel.addEventListener('click', event => { const option = event.target.closest('[data-value]'); if (!option) return; option.scrollIntoView({block: 'center', behavior: 'smooth'}); pickerValue = Number(option.dataset.value); direct.value = option.dataset.value; });
+  direct.addEventListener('input', takeDirectControl);
+  direct.addEventListener('focus', takeDirectControl);
+  for(const type of ['pointerdown','touchstart','wheel','keydown'])wheel.addEventListener(type,()=>{clearTimeout(scrollTimer);wheelOwnsValue=true;},{passive:true});
+  wheel.addEventListener('scroll', () => { clearTimeout(scrollTimer); if(wheelOwnsValue)scrollTimer = setTimeout(pickFromScroll, 80); }, {passive: true});
+  wheel.addEventListener('click', event => { const option = event.target.closest('[data-value]'); if (!option) return; takeDirectControl(); option.scrollIntoView({block: 'center', behavior: 'smooth'}); pickerValue = Number(option.dataset.value); direct.value = option.dataset.value; });
   quick.addEventListener('click', event => {
     const option = event.target.closest('[data-quick-value]');
     if (!option) return;
-    clearTimeout(scrollTimer);
+    takeDirectControl();
     const amount = Number(option.dataset.quickValue);
     const isWeight = pickerInput?.hasAttribute('data-set-weight');
     const current = Number(direct.value || 0);

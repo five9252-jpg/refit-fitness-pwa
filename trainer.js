@@ -527,8 +527,7 @@
           if(!sameSession(s)||epoch!==viewEpoch)return;
           window.PacefitUI?.success('수업일지를 저장했어요');
           trainerScheduleView(selected,mode);
-          if(row.session_type==='PT')window.PacefitPTSheet?.open({client:s.client,trainerId:s.user.id,memberId:row.member_id,session:row,memberName:memberName(row.member_id),guard:()=>sameSession(s),onComplete:()=>trainerScheduleView(selected,mode)});
-          else window.PacefitDirectClients?.showSaved({session:s,guard:()=>sameSession(s)},{name:memberName(row.member_id)},{lesson_date:seoulDay(new Date(row.session_at)),session_type:row.session_type,duration_minutes:row.duration_minutes,title:row.title,workout_items:workoutItems,summary:String(fields.get('lesson_summary')||'').trim(),next_steps:String(journal.next_steps??''),ink_pages:[]});
+          window.PacefitPTSheet?.pdf({client:s.client,trainerId:s.user.id,memberId:row.member_id,session:row,memberName:memberName(row.member_id),guard:()=>sameSession(s),onComplete:()=>trainerScheduleView(selected,mode)});
         }catch(error){save.disabled=false;showError(error?.message||'수업일지를 저장하지 못했어요.');}
       };
     };

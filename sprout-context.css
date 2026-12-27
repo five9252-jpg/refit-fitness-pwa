@@ -16,3 +16,6 @@
 #accountGate .pf-auth-brand img{width:48px;height:56px;flex-shrink:0;object-fit:contain}
 #accountGate .pf-loading-panel img{animation:none}
 @media(max-width:360px){.pf-sprout-context{grid-template-columns:44px minmax(0,1fr);gap:9px}.pf-sprout-context>img{width:44px;height:54px}}
+
+/* Saved results lead; optional coaching follows. */
+.pf-sprout-compact{margin-top:16px}.pf-sprout-compact img{width:40px;height:40px}

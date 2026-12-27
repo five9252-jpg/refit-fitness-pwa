@@ -78,7 +78,7 @@
 
   if(action){const b=node.querySelector('[data-action]');b.hidden=false;b.textContent=action.label;b.onclick=action.run;}
 
-  if(target.id==='pfWorkoutResult')target.querySelector('header').after(node);else target.prepend(node);
+  if(key==='completion'){node.classList.add('pf-sprout-compact');const options=node.querySelector('.pf-sprout-options'),fold=document.createElement('details'),label=document.createElement('summary');label.textContent='이 안내 설정';fold.append(label,options);node.querySelector('.pf-sprout-copy').append(fold);target.append(node);}else if(target.id==='pfWorkoutResult')target.querySelector('header').after(node);else target.prepend(node);
 
   if(once)write({...read(),seen:[...read().seen,key]});
 

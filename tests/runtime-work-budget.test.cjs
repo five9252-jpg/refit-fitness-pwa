@@ -14,6 +14,6 @@ test('personal wheel reads constant geometry for 601 options and picks the cente
  const first={get offsetTop(){geometry++;return 0},get offsetHeight(){geometry++;return 48},get clientHeight(){geometry++;return 48},nextElementSibling:{get offsetTop(){geometry++;return 48}}};
  const children=Array.from({length:601},(_,i)=>({dataset:{value:String(i*.5)},setAttribute(k,v){if(v==='true')selected=i}}));
  const wheel={scrollTop:48*100-105+24,clientHeight:210,firstElementChild:first,children,get offsetTop(){geometry++;return 0},querySelector(){return null}};
- const c={wheel,direct:{value:''},pickerValue:0};vm.runInNewContext(src.slice(a,b)+';pickFromScroll();',c);assert.equal(selected,100);assert.equal(c.direct.value,'50');assert.ok(geometry<=6,'must not read 601 row positions');
+ const c={wheel,direct:{value:''},pickerValue:0,wheelOwnsValue:true,dialog:{hidden:false},pickerInput:{}};vm.runInNewContext(src.slice(a,b)+';pickFromScroll();',c);assert.equal(selected,100);assert.equal(c.direct.value,'50');assert.ok(geometry<=6,'must not read 601 row positions');
  wheel.scrollTop=1e7;vm.runInNewContext('pickFromScroll()',c);assert.equal(selected,600);
 });

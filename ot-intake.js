@@ -52,7 +52,7 @@
  async function guest(){
  const q=s=>document.querySelector(s),form=q('#otForm'),message=q('#otMessage'),cfg=window.REFIT_CONFIG,privacy=cfg?.privacy||{};
  let token=location.hash.slice(1);const memberSpecific=token.startsWith('member=');if(memberSpecific)token=token.slice(7);else if(token.startsWith('token='))token=token.slice(6);
- const fail=e=>{message.textContent=errorMessage(e);message.classList.add('is-error');};
+ const fail=e=>{message.textContent=errorMessage(e);message.classList.add('is-error');if(form.hidden){const title=q('#otRecipient')||q('#otTitle');title.textContent='문진 링크를 확인해주세요';if(!q('#otRecovery')){const link=document.createElement('a');link.id='otRecovery';link.className='ot-secondary';link.href='./index.html';link.textContent='페이스핏 홈으로';message.after(link);}}};
  if(!uuid(token)){q('#otTitle').textContent='문진 링크를 확인해주세요';fail(Error('담당 트레이너에게 받은 전체 링크로 다시 열어주세요.'));return;}
  if(!window.supabase||!cfg?.supabaseUrl){fail(Error('연결 설정을 불러오지 못했어요. 새로고침해주세요.'));return;}
  const db=window.supabase.createClient(cfg.supabaseUrl,cfg.supabasePublishableKey,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});

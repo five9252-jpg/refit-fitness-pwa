@@ -1,5 +1,5 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
-const context={};vm.createContext(context);vm.runInContext(fs.readFileSync('pacefit-app-refresh.js','utf8'),context);const search=context.PacefitExerciseSearch;
+const context={};vm.createContext(context);vm.runInContext(fs.readFileSync('exercise-search-core.js','utf8'),context);const search=context.PacefitExerciseSearch;
 test('exercise search ignores spaces, punctuation and letter case',()=>{assert.equal(search.score('체스트 프레스','체스트프레스'),1000);assert.equal(search.score('덤벨 (인클라인) 프레스','덤벨인클라인프레스'),1000);assert.equal(search.score('CHEST PRESS','chestpress'),1000);});
 test('two shared letters are candidates regardless of order; one shared letter is not',()=>{assert.ok(search.matches('체스트 프레스','프레스 체스트'));assert.ok(search.matches('사이드 레터럴 레이즈','레터'));assert.ok(search.matches('체스트 프레스','스체'));assert.equal(search.matches('스쿼트','스'),false);assert.equal(search.matches('스쿼트','벤치'),false);});
 test('precise names rank before partial and broad matches',()=>{assert.ok(search.score('체스트 프레스','체스트프레스')>search.score('체스트 프레스 머신','체스트프레스'));assert.ok(search.score('체스트 프레스 머신','체스트프레스')>search.score('덤벨 프레스','체스트프레스'));});
