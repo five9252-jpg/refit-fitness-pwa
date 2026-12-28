@@ -6,7 +6,7 @@ function harness(){
  const src=fs.readFileSync('trainer.js','utf8');vm.runInNewContext(src.slice(src.indexOf('window.PacefitMountLessonCards=')),{window,queueMicrotask:f=>f(),MutationObserver:class{constructor(f){observers.push(f)}observe(){}disconnect(){}},document:{}});window.PacefitMountLessonCards(form,{loadHistory:async()=>null,appendSet(){}});reads=0;
  return{cards,list,listeners,observers,read:()=>reads,reset(){reads=0}};
 }
-test('30 edits in a 900-set journal inspect at most the changed 30-set card per edit',()=>{const h=harness(),target={name:'set_weight',closest:()=>h.cards[0]};for(let i=0;i<30;i++)h.listeners.input({target});assert.equal(h.read(),1800);h.reset();h.listeners.focusin({target});assert.equal(h.read(),60);});
+test('30 edits in a 900-set journal inspect at most the changed 30-set card per edit',()=>{const h=harness(),target={name:'set_weight',closest:s=>s==='.class-set-row'?{classList:{add(){},remove(){}}}:h.cards[0]};for(let i=0;i<30;i++)h.listeners.input({target});assert.equal(h.read(),1800);h.reset();h.listeners.focusin({target});assert.equal(h.read(),60);});
 test('own status text causes no recursive scans; row changes refresh one card only',()=>{const h=harness();h.observers[0]([{target:{nodeType:1,matches:()=>false},addedNodes:[]}]);assert.equal(h.read(),0);h.observers[0]([{target:{nodeType:1,matches:()=>true,closest:()=>h.cards[2]},addedNodes:[]}]);assert.equal(h.read(),60);});
 
 test('personal wheel reads constant geometry for 601 options and picks the centered value',()=>{
@@ -16,4 +16,17 @@ test('personal wheel reads constant geometry for 601 options and picks the cente
  const wheel={scrollTop:48*100-105+24,clientHeight:210,firstElementChild:first,children,get offsetTop(){geometry++;return 0},querySelector(){return null}};
  const c={wheel,direct:{value:''},pickerValue:0,wheelOwnsValue:true,dialog:{hidden:false},pickerInput:{}};vm.runInNewContext(src.slice(a,b)+';pickFromScroll();',c);assert.equal(selected,100);assert.equal(c.direct.value,'50');assert.ok(geometry<=6,'must not read 601 row positions');
  wheel.scrollTop=1e7;vm.runInNewContext('pickFromScroll()',c);assert.equal(selected,600);
+});
+
+
+test('focus highlight changes only the previous and current set',()=>{
+ const h=harness(),calls=[];
+ const row=n=>({classList:{add:c=>calls.push(`add:${n}:${c}`),remove:c=>calls.push(`remove:${n}:${c}`)}}),a=row('a'),b=row('b');
+ const focus=r=>h.listeners.focusin({target:{closest:s=>s==='.class-set-row'?r:h.cards[0]}});
+ focus(a);focus(a);focus(b);assert.deepEqual(calls,['add:a:class-set-current','remove:a:class-set-current','add:b:class-set-current']);
+});
+test('readonly number fields retain their existing Enter picker behavior',()=>{
+ const h=harness();let intercepted=false;
+ h.listeners.keydown({key:'Enter',target:{readOnly:true,matches:()=>true},preventDefault(){intercepted=true},stopPropagation(){intercepted=true}});
+ assert.equal(intercepted,false);
 });

@@ -1035,8 +1035,13 @@ window.PacefitMountLessonCards=(form,{loadHistory,appendSet})=>{
 
     sync(entry);
   });
-  form.addEventListener('focusin',event=>{const entry=event.target.closest('[data-exercise-entry]');if(entry)sync(entry);});
-  form.addEventListener('keydown',event=>{if(event.key==='Enter'&&event.target.matches('[name=set_weight],[name=set_reps]')){event.preventDefault();const row=event.target.closest('.class-set-row');(event.target.name==='set_weight'?row.querySelector('[name=set_reps]'):row.closest('[data-exercise-entry]').querySelector('[data-add-set]')).focus();}});
+  let focusedSet=null;
+  form.addEventListener('focusin',event=>{
+    const next=event.target.closest('.class-set-row');
+    if(focusedSet!==next){focusedSet?.classList.remove('class-set-current');focusedSet=next;focusedSet?.classList.add('class-set-current');}
+    const entry=event.target.closest('[data-exercise-entry]');if(entry)sync(entry);
+  });
+  form.addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.target.readOnly&&event.target.matches('[name=set_weight],[name=set_reps]')){event.preventDefault();event.stopPropagation();const row=event.target.closest('.class-set-row');(event.target.name==='set_weight'?row.querySelector('[name=set_reps]'):(row.nextElementSibling?.querySelector('[name=set_weight]')||row.closest('[data-exercise-entry]').querySelector('[data-add-set]'))).focus();}});
   // Only structural edits need a refresh. Title/count text mutations must not scan the journal again.
   const dirty=new Set();let queued=false;
   const observer=new MutationObserver(records=>{
@@ -1049,3 +1054,5 @@ window.PacefitMountLessonCards=(form,{loadHistory,appendSet})=>{
   sync();observer.observe(list,{childList:true,subtree:true});
   return ()=>{observer.disconnect();dirty.clear();};
 };
+
+

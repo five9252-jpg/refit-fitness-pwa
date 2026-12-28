@@ -69,3 +69,18 @@ body.pf-workout-session #workoutCard .workout-overview{display:none!important}
 #performanceCharts .overall-bar{min-width:0;gap:6px;color:#355c4b}#performanceCharts .overall-bar i{width:72%;max-width:32px;border-radius:7px 7px 3px 3px;box-shadow:inset 0 1px 0 #ffffff40}
 #performanceCharts .overall-bar-value{color:#315b49;font-size:11px;font-weight:700}#performanceCharts .overall-bar small{white-space:nowrap;font-size:10px;color:#567565}
 #performanceCharts .overall-chart>small{display:block;margin-top:10px;color:#577263;font-size:11px}
+/* Existing workout and lesson controls: keep attention on the field being edited. */
+.class-set-row.class-set-current{background:#e6f1df;border-radius:14px;box-shadow:inset 3px 0 #3e7357;padding:7px 5px}
+.class-set-row.class-set-current>small{color:#174b3c;font-weight:850}
+.class-set-row input:focus-visible{outline:3px solid #3f765b;outline-offset:2px}
+.class-card-open>.class-card-toggle{background:#e5eee7}
+.class-card-open .class-set-list{gap:9px}
+.class-card-open .class-set-row input{font-size:18px;min-height:48px}
+.pf-exercise-suggestions{max-height:min(34vh,280px);overflow-y:auto;overscroll-behavior:contain}
+.pf-exercise-suggestions>button{min-height:44px}
+.pf-workout-focus .pf-focus-set-panel{border:2px solid #729b7b;background:#edf4e8}
+.pf-workout-focus .pf-focus-set-help{margin:0 0 12px;line-height:1.5}
+.pf-workout-focus .pf-focus-pickers button{min-height:88px}
+.pf-workout-focus .pf-focus-complete{min-height:56px;font-size:18px}
+@media(prefers-reduced-motion:no-preference){.class-set-row{transition:background-color .12s ease}}
+.dc-dialog.dc-journal-dialog>footer button{word-break:keep-all;overflow-wrap:normal;text-wrap:balance;font-size:13px}

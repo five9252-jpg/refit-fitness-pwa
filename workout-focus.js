@@ -137,6 +137,8 @@
   panel.className = 'pf-focus-set-panel';
   panel.innerHTML = '<p class="pf-focus-set-title"></p><div class="pf-focus-pickers"><button type="button" data-focus-pick="weight"><small>무게</small><strong>선택</strong></button><button type="button" data-focus-pick="reps"><small>횟수</small><strong>선택</strong></button></div><button type="button" class="pf-focus-complete">세트 완료</button><button type="button" class="pf-focus-skip">이 운동 마치기</button><p class="pf-focus-set-help">숫자를 눌러 무게·횟수를 입력해요.</p>';
 
+  panel.querySelector('.pf-focus-pickers').before(panel.querySelector('.pf-focus-set-help'));
+
   const dialog = document.createElement('div');
   dialog.className = 'pf-number-backdrop';
   dialog.hidden = true;
