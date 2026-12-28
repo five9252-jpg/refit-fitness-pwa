@@ -1,5 +1,5 @@
-@font-face{font-family:SUIT;src:url('./assets/fonts/suit/SUIT-Regular.ttf') format('truetype');font-style:normal;font-weight:400;font-display:swap}
-@font-face{font-family:SUIT;src:url('./assets/fonts/suit/SUIT-Bold.ttf') format('truetype');font-style:normal;font-weight:700;font-display:swap}
+@font-face{font-family:SUIT;src:url('./assets/fonts/suit/SUIT-Regular.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:SUIT;src:url('./assets/fonts/suit/SUIT-Bold.woff2') format('woff2');font-style:normal;font-weight:700;font-display:swap}
 body,input,button,select,textarea{font-family:SUIT,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif!important}
 .pf-period{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:14px 0;color:#315b54;font-size:12px}
 .pf-period button,.pf-period input{min-height:40px;background:white;border:1px solid #cbded6;border-radius:9px;padding:7px 10px;color:#174e47;font:inherit}

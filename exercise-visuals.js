@@ -225,7 +225,7 @@
           ? allExercisePool.find(exercise => exercise.name === row.dataset.name) : null;
         const area = item && typeof exerciseCategory === 'function' ? exerciseCategory(item) : '기타';
         const image = window.PacefitAreaImages[area] || window.PacefitAreaImages['기타'];
-        tile.innerHTML = `<img class="exercise-sketch" src="${image}" alt="" loading="lazy" decoding="async" title="${area} 부위 안내 그림 · 종목별 자세 그림은 준비 중">`;
+        tile.innerHTML = `<img class="exercise-sketch" data-pace-image="${image}" alt="" loading="lazy" decoding="async" title="${area} 부위 안내 그림 · 종목별 자세 그림은 준비 중">`;
       });
       return result;
     };
