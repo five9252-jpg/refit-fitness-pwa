@@ -71,3 +71,9 @@ test('saved images are immediate and previous code remains available offline wit
 test('media range, full MP4 and non-GET requests never enter worker caching',async()=>{
  const h=workerHarness();assert.equal(await h.request('a.mp4'),undefined);assert.equal(await h.request('file',{range:true}),undefined);assert.equal(await h.request('save',{method:'POST'}),undefined);assert.equal(h.fetches.length,0);
 });
+
+test('manually choosing a third preview still limits playback to two clips',()=>{
+ const h=mediaHarness();h.state.covered=false;h.ios[0].f(h.all.slice(0,3).map(target=>({target,isIntersecting:true})));h.flush();
+ assert.equal(h.all.filter(v=>!v.paused).length,2);h.all[2].events.click();
+ assert.equal(h.all[2].paused,false);assert.equal(h.all.filter(v=>!v.paused).length,2);
+});

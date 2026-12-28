@@ -423,6 +423,8 @@
     '덤벨 루마니안 데드리프트': 'dumbbell-rdl',
     '맨몸 카프 레이즈': 'bodyweight-calf-raise',
   };
+  // Verified routine display names share the same movement; no fuzzy matching.
+  Object.assign(clips,{"랫 풀다운": "lat-pulldown", "시티드 로우": "seated-row-machine", "머신 카프 레이즈": "standing-calf-machine-routine-v1", "인클라인 덤벨 프레스": "incline-db-bench-press", "시티드 하이백 로우": "high-row-machine", "머신 레터럴 레이즈": "lateral-raise-machine", "벤트오버 레터럴 레이즈": "bent-over-db-rear-fly", "머신 글루트 프레스": "glute-kickback-machine", "덤벨 힙힌지": "dumbbell-rdl", "케이블 트라이셉스 푸시다운": "straight-bar-pushdown", "힐 엘리베이티드 고블릿 스쿼트": "heel-elevated-db-goblet-squat-routine-v1", "덤벨 체스트 프레스": "db-bench-press", "벤치 지지 원암 덤벨 로우": "single-arm-db-row", "덤벨 스텝업": "weighted-step-up", "덤벨 프런트 레이즈": "dumbbell-front-raise", "덤벨 트라이셉스 킥백": "dumbbell-kickback", "덤벨 사이드 런지": "db-lateral-lunge", "파머스 캐리": "dumbbell-farmers-walk", "스쿼트": "air-squat"});
   window.PacefitExerciseLoopClips=Object.freeze({...clips});
   if(document.getElementById('guideList')) return; // Public guide loads only the existing clip map.
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -431,13 +433,13 @@
   document.head.append(css);
 
   // A hidden preview never gets a network source. Only up to two visible clips play.
-  const videos=new Set(),inView=new Set(),manual=new WeakSet();let playbackPending=false;
+  const videos=new Set(),inView=new Set(),manual=new WeakSet();let playbackPending=false,requestedVideo=null;
   const screenVisible=video=>!document.hidden&&video.isConnected&&(window.PacefitStartup?.canRender?window.PacefitStartup.canRender(video):video.getClientRects().length>0&&getComputedStyle(video).visibility!=='hidden');
   const activate=video=>{if(!video.getAttribute('src'))video.src=video.dataset.loopSrc;};
   function refreshPlayback(){
-    playbackPending=false;
+    playbackPending=false;if(requestedVideo&&!requestedVideo.isConnected)requestedVideo=null;
     for(const video of [...videos])if(!video.isConnected){visible.unobserve(video);videos.delete(video);inView.delete(video);}
-    const candidates=[...inView].filter(screenVisible).sort((a,b)=>Number(!a.closest('.library-detail-visual,#exerciseDialogBody'))-Number(!b.closest('.library-detail-visual,#exerciseDialogBody')));
+    const candidates=[...inView].filter(screenVisible).sort((a,b)=>Number(!a.closest('.library-detail-visual,#exerciseDialogBody'))-Number(!b.closest('.library-detail-visual,#exerciseDialogBody'))||Number(b===requestedVideo)-Number(a===requestedVideo));
     for(const video of candidates)if(!video.getAttribute('poster'))video.poster=video.dataset.loopPoster;
     const selected=new Set(candidates.filter(v=>!reduced.matches||manual.has(v)).slice(0,2));
     for(const video of videos){if(selected.has(video)){activate(video);video.play().catch(()=>{});}else video.pause();}
@@ -453,7 +455,7 @@
     video.setAttribute('aria-label',name+' 동작 반복 영상');
     let retries=0;
     video.addEventListener('error',()=>{if(!screenVisible(video)||!video.getAttribute('src'))return;if(retries++<2)setTimeout(()=>{if(!screenVisible(video)||!inView.has(video))return;video.load();queuePlayback();},800*retries);else {video.controls=true;video.title='영상을 눌러 다시 재생하세요';}});
-    video.addEventListener('click',()=>{if(!screenVisible(video))return;manual.add(video);activate(video);if(video.error)video.load();video.play().catch(()=>{video.controls=true;});});
+    video.addEventListener('click',()=>{if(!screenVisible(video))return;manual.add(video);requestedVideo=video;inView.add(video);if(video.error)video.load();refreshPlayback();});
     videos.add(video);visible.observe(video);return video;
   };
   const update=()=>{

@@ -1,0 +1,44 @@
+{
+  "restoredDisplayNames": {
+    "랫 풀다운": "lat-pulldown",
+    "시티드 로우": "seated-row-machine",
+    "머신 카프 레이즈": "standing-calf-machine-routine-v1",
+    "인클라인 덤벨 프레스": "incline-db-bench-press",
+    "시티드 하이백 로우": "high-row-machine",
+    "머신 레터럴 레이즈": "lateral-raise-machine",
+    "벤트오버 레터럴 레이즈": "bent-over-db-rear-fly",
+    "머신 글루트 프레스": "glute-kickback-machine",
+    "덤벨 힙힌지": "dumbbell-rdl",
+    "케이블 트라이셉스 푸시다운": "straight-bar-pushdown",
+    "힐 엘리베이티드 고블릿 스쿼트": "heel-elevated-db-goblet-squat-routine-v1",
+    "덤벨 체스트 프레스": "db-bench-press",
+    "벤치 지지 원암 덤벨 로우": "single-arm-db-row",
+    "덤벨 스텝업": "weighted-step-up",
+    "덤벨 프런트 레이즈": "dumbbell-front-raise",
+    "덤벨 트라이셉스 킥백": "dumbbell-kickback",
+    "덤벨 사이드 런지": "db-lateral-lunge",
+    "파머스 캐리": "dumbbell-farmers-walk",
+    "스쿼트": "air-squat"
+  },
+  "newVariants": [
+    {
+      "name": "머신 카프 레이즈",
+      "clip": "standing-calf-machine-routine-v1",
+      "method": "two-static-pose-crossfade",
+      "bytes": 195312,
+      "decoded": true,
+      "faststart": true,
+      "sha256": "e8a1ebfe6e3ec79c3fea1367b6bb7f79dbecaee90eb9fda458d40dc3a0711652"
+    },
+    {
+      "name": "힐 엘리베이티드 고블릿 스쿼트",
+      "clip": "heel-elevated-db-goblet-squat-routine-v1",
+      "method": "two-static-pose-crossfade",
+      "bytes": 234375,
+      "decoded": true,
+      "faststart": true,
+      "sha256": "f1400a428f9f14cde9ea927c7869d29bd5411eb9bbe7b0c61cff7e917bd71fbf"
+    }
+  ],
+  "canonicalLibraryCountUnchanged": 417
+}

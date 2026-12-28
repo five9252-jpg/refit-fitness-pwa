@@ -1,0 +1,6 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('fs'),vm=require('vm');
+const window={},context={window,document:{getElementById:()=>({})}};vm.createContext(context);vm.runInContext(fs.readFileSync('data/burnfit-library.js','utf8'),context);vm.runInContext(fs.readFileSync('exercise-loop-videos.js','utf8'),context);
+const aliases=JSON.parse(fs.readFileSync('docs/routine-media-alias-20261228.json','utf8')).restoredDisplayNames;
+test('all audited routine names resolve to the intended clip',()=>{for(const [name,clip] of Object.entries(aliases))assert.equal(window.PacefitExerciseLoopClips[name],clip,name);assert.equal(Object.keys(aliases).length,19);});
+test('canonical library coverage is preserved and arbitrary user names stay unmatched',()=>{for(const item of window.PACEFIT_LIBRARY)assert.ok(window.PacefitExerciseLoopClips[item.name],item.name);assert.equal(window.PacefitExerciseLoopClips['내가 만든 스쿼트'],undefined);assert.equal(window.PacefitExerciseLoopClips['스쿼트'],'air-squat');});
+test('each referenced replacement video and poster exists',()=>{for(const clip of Object.values(aliases))for(const suffix of ['-loop.mp4','-poster.jpg']){const n='assets/exercises/videos/pacefit-'+clip+suffix;assert.ok(fs.existsSync(n)||fs.existsSync('output/quick-schedule-close-20261228/'+n),n);}});
