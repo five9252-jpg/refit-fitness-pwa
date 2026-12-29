@@ -57,7 +57,7 @@
   let favoritesOnly = false;
   const favoriteKey = () => `pacefit-exercise-favorites:${window.RefitAccountSession?.user?.id || 'guest'}`;
   const favorites = () => { try { return new Set(JSON.parse(localStorage.getItem(favoriteKey()) || '[]')); } catch { return new Set(); } };
-  const toggleFavorite = name => { const saved=favorites(); if(saved.has(name))saved.delete(name);else saved.add(name);localStorage.setItem(favoriteKey(),JSON.stringify([...saved]));render(); };
+  const toggleFavorite = name => { const saved=favorites(); if(saved.has(name))saved.delete(name);else saved.add(name);localStorage.setItem(favoriteKey(),JSON.stringify([...saved]));window.dispatchEvent(new Event('pacefit:favorites'));render(); };
   window.PacefitExerciseFavorites={list:()=>[...favorites()],toggle:toggleFavorite};
 
   const categoryIcon = (name) => {
@@ -151,6 +151,11 @@
   const sourceNote=document.querySelector('.library-source');if(sourceNote&&window.PACEFIT_FOUNDATION?.length)sourceNote.innerHTML='기존 운동명 목록: <a href="https://burnfit.io/라이브러리/" target="_blank" rel="noopener noreferrer">번핏 공개 라이브러리</a>. 페이스핏 기초운동 '+window.PACEFIT_FOUNDATION.length+'종목은 각 상세 화면의 동작 자료를 참고했습니다. 안내와 그림은 페이스핏에서 제작했어요.';
   /* Shared detailed routing for coached exercises and foundation movements. */
   document.addEventListener('click',event=>{const button=event.target.closest('[data-exercise-detail]');if(!button)return;const name=String(button.dataset.exerciseDetail||'').replace(/\s+/g,'');const item=items.find(i=>(i.coaching||i.auditReview||i.catalogOrigin==='pacefit-foundation')&&i.name.replace(/\s+/g,'')===name);if(item){event.preventDefault();event.stopImmediatePropagation();showDetail(item);}},true);
+  window.PacefitPicks?.strip(search.parentElement,name=>{
+    const item=items.find(i=>i.name===name);
+    if(item)showDetail(item);
+  },name=>items.some(i=>i.name===name));
+  window.addEventListener('refit:session-ready',render);
   const startLibrary=()=>{if(window.PacefitStartup?.whenVisible)window.PacefitStartup.whenVisible(grid,render,{once:false});else render();};
   if(document.readyState==='loading'||document.readyState==='interactive')document.addEventListener('DOMContentLoaded',startLibrary,{once:true});else startLibrary();
 })();

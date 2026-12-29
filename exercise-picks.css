@@ -1,0 +1,21 @@
+.pf-picks,.pf-teach,.pf-choice{min-width:0;max-width:100%;box-sizing:border-box}
+.pf-picks[hidden],.pf-teach[hidden],.pf-teach [hidden]{display:none!important}
+.pf-picks{display:grid;gap:6px;margin:6px 0 10px;grid-column:1/-1;color:#154d40}
+.pf-picks>strong{font-size:13px;line-height:1.5}
+.pf-pick-rail{display:flex;gap:7px;overflow-x:auto;padding:1px 2px 6px;overscroll-behavior-x:contain;scrollbar-width:thin}
+body .pf-picks .pf-pick-rail>button{flex:0 0 auto;width:auto;max-width:225px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:42px;padding:8px 13px;border-radius:16px;color:#174735;background:#edf8c9;border:1px solid #b9ce83;box-shadow:0 2px 0 #bdcca2;font-size:14px;font-weight:750}
+body .pf-choice{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;gap:5px}
+body .pf-choice>button{min-width:0;overflow-wrap:anywhere}
+body .pf-choice button.pf-star,body .pf-teach button.pf-star{width:44px;height:44px;min-width:44px;min-height:44px;display:grid;place-items:center;background:#f4f8f5;color:#29574c;border:1px solid #bbd4c8;border-radius:14px;font-size:23px;padding:0;line-height:1}
+body :is(.pf-choice,.pf-teach) button.pf-star[aria-pressed=true]{color:#234e37;background:#dafa74;border-color:#9abb53}
+body .pf-teach{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:6px 0 10px;color:#164439}
+body .pf-teach>button,body .pf-teach-editor button{padding:8px 12px;font-size:14px;border-radius:13px;background:#e4f0ea;color:#144838;min-height:44px;width:auto;min-width:0;border:1px solid #b0cec0}
+body .pf-teach-text,body .pf-teach-editor{width:100%;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font-size:14px}
+body .pf-teach-editor{display:flex;gap:8px;flex-wrap:wrap}
+body .pf-teach-editor textarea{display:block;border-radius:14px;padding:10px;background:#fff;color:#163931;box-sizing:border-box;width:100%;min-width:0;font-size:16px;line-height:1.5;resize:vertical}
+body .pf-teach-editor small{width:100%;font-size:13px;color:#3f6156}
+body .pf-teach-editor button:first-of-type{background:#174e42;color:white}
+.pf-teach [role=status]:empty{display:none}
+.pf-teach [role=status]{font-size:13px}
+.pf-picks button:active,.pf-teach button:active,.pf-choice .pf-star:active{transform:translateY(2px)}
+.wr-teaching{padding:10px 12px;border-left:3px solid #6d9633;background:#edf5df;color:#183e36;overflow-wrap:anywhere;white-space:pre-wrap}

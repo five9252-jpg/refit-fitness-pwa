@@ -74,6 +74,7 @@
     const query = search.value.trim().toLocaleLowerCase('ko-KR');
     const searchKey=query+'|'+chosenCategory;if(searchKey!==lastSearchKey){lastSearchKey=searchKey;searchLimit=8;}
     if (!fold.open) return;
+    shortcuts?.refresh();
     const current = window.getCurrentRoutine(window.getPlan().split);
     const included=new Set(current.map(row=>row.name));
     done.textContent=current.length ? '목록 보기 · '+current.length+'개' : '닫기';
@@ -85,14 +86,16 @@
       const names = new Set([...recent,'스쿼트','체스트 프레스','랫 풀다운','레그 프레스','시티드 로우','덤벨 숄더 프레스']);
       const available = new Set([...source.options].filter(o=>!o.disabled && o.value).map(o=>o.value));
       const quick = [...names].filter(name=>available.has(name) && !included.has(name)).slice(0,6);
-      results.innerHTML=quick.map(name=>`<button type="button" data-add-name="${esc(name)}"><span>${esc(name)}</span><small>＋ 추가</small></button>`).join('');
+      results.innerHTML=quick.map(name=>`<div class="pf-choice"><button type="button" data-add-name="${esc(name)}"><span>${esc(name)}</span><small>＋ 추가</small></button></div>`).join('');
+      results.querySelectorAll('[data-add-name]').forEach(b=>b.after(window.PacefitPicks.star(b.dataset.addName)));
       $('#addExerciseHint').textContent=quick.length?'최근 운동과 기본 운동':'';
       return;
     }
     const options = [...source.querySelectorAll('optgroup')].flatMap(group => [...group.querySelectorAll('option')].map(option => ({name:option.value,category:group.label,disabled:option.disabled})));
     const matches = options.filter(item => !item.disabled && !included.has(item.name) && (chosenCategory === '전체' || item.category === chosenCategory) && (!query || (window.PacefitExerciseSearch?window.PacefitExerciseSearch.matches(item.name,query):item.name.toLocaleLowerCase('ko-KR').includes(query))));
     if(query&&window.PacefitExerciseSearch)matches.sort((a,b)=>window.PacefitExerciseSearch.score(b.name,query)-window.PacefitExerciseSearch.score(a.name,query));
-    results.innerHTML = matches.slice(0,searchLimit).map(item => `<button type="button" data-add-name="${esc(item.name)}"><span>${esc(item.name)}</span><small>${esc(item.category)} · 추가</small></button>`).join('') || `<p class="add-search-empty">맞는 운동이 없어요. 다른 부위나 이름으로 찾아보세요.</p>`;
+    results.innerHTML = matches.slice(0,searchLimit).map(item => `<div class="pf-choice"><button type="button" data-add-name="${esc(item.name)}"><span>${esc(item.name)}</span><small>${esc(item.category)} · 추가</small></button></div>`).join('') || `<p class="add-search-empty">맞는 운동이 없어요. 다른 부위나 이름으로 찾아보세요.</p>`;
+    results.querySelectorAll('[data-add-name]').forEach(b=>b.after(window.PacefitPicks.star(b.dataset.addName)));
     if(matches.length>searchLimit)results.insertAdjacentHTML('beforeend','<button type="button" data-search-more>검색 결과 더 보기</button>');
     $('#addExerciseHint').textContent = matches.length>searchLimit?`${matches.length}개 중 ${searchLimit}개 표시 · 정확한 이름 순으로 보여요.`:`${matches.length}개 운동`;
   }
@@ -101,7 +104,9 @@
   }
   chips.onclick = event => { const button=event.target.closest('[data-category]'); if(!button)return; chosenCategory=button.dataset.category; renderChips(); searchOptions(); };
   search.oninput = searchOptions;
-  results.onclick = event => { if(event.target.closest('[data-search-more]')){searchLimit+=16;searchOptions();return;}const button=event.target.closest('[data-add-name]'); if(!button)return; const name=button.dataset.addName;
+  const shortcuts=window.PacefitPicks?.strip(search.previousElementSibling,addByName,name=>[...$('#addRoutineSelect').options].some(o=>!o.disabled&&o.value===name)&&!window.getCurrentRoutine(window.getPlan().split).some(item=>item.name===name));
+    results.onclick = event => { if(event.target.closest('[data-search-more]')){searchLimit+=16;searchOptions();return;}const button=event.target.closest('[data-add-name]'); if(!button)return; const name=button.dataset.addName;addByName(name);};
+  function addByName(name){
     const active=document.body.classList.contains('pf-workout-focus');
     if(window.getCurrentRoutine(window.getPlan().split).some(item=>item.name===name))return;
     if(!window.PacefitAddExercise(name))return;

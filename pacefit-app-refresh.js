@@ -57,6 +57,7 @@
   function prepareExerciseInputs(root=document){
     [...(root.matches?.('input[name="exercise_name"],#trainerRecordForm input[name="exercise"]')?[root]:[]),...root.querySelectorAll('input[name="exercise_name"],#trainerRecordForm input[name="exercise"]')].forEach(input=>{
       if(input.dataset.exerciseSuggest)return;input.dataset.exerciseSuggest='true';input.removeAttribute('list');input.autocomplete='off';
+      if(!input.closest('[data-exercise-entry]'))window.PacefitPicks?.strip(input.closest('label')||input,name=>choose(name),()=>true,true);
       const panel=document.createElement('div');panel.className='pf-exercise-suggestions';panel.id='pfExerciseSuggest'+(++suggestId);panel.hidden=true;panel.setAttribute('aria-label','운동 검색 결과');
       const head=input.closest('.class-exercise-entry-head');(head||input).after(panel);input.setAttribute('aria-controls',panel.id);let shown=8;
       const foundationRecordHint=()=>{let hint=panel.parentElement.querySelector('[data-foundation-for="'+panel.id+'"]');const item=(window.PACEFIT_FOUNDATION||[]).find(i=>i.name===input.value.trim());if(!item){hint?.remove();return;}if(!hint){hint=document.createElement('p');hint.className='class-entry-note';hint.dataset.foundationFor=panel.id;panel.after(hint);}hint.textContent=item.recordHint+' 밴드 등 외부 중량이 없으면 0kg으로 기록하세요.';};
@@ -64,16 +65,16 @@
       const hide=()=>{panel.hidden=true;};
       function choose(name){input.value=name;hide();input.dispatchEvent(new Event('input',{bubbles:true}));input.dispatchEvent(new Event('change',{bubbles:true}));hide();const next=input.closest('[data-exercise-entry]')?.querySelector('[name=set_weight]')||input.closest('form')?.querySelector('[name=weight]');if(next)next.focus({preventScroll:true});else{input.focus({preventScroll:true});input.blur();}}
       function render(){const query=input.value.trim(),api=window.PacefitExerciseSearch;panel.replaceChildren();if(!query){
-          const favorites=window.PacefitExerciseFavorites?.list?.()||[];
-          const names=[...new Set(favorites.filter(name=>typeof name==='string'&&name.trim()))].slice(0,8);
-          if(!names.length){hide();return;}
-          const title=document.createElement('small');title.textContent='즐겨찾는 운동 · 바로 선택';panel.append(title);
-          for(const name of names){const b=document.createElement('button');b.type='button';b.textContent=name;b.onclick=()=>choose(name);panel.append(b);}
-          panel.hidden=false;return;
+          hide();return;
+
+
+
+
+
         }if(api.normalize(query).length<2){hide();return;}
-        const names=[...new Set((window.PACEFIT_LIBRARY||[]).map(x=>x.name).filter(Boolean))];const matches=names.map(name=>({name,score:api.score(name,query)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name,'ko'));
+        const names=[...new Set([...(window.PacefitPicks?.names()||[]),...(window.PACEFIT_LIBRARY||[]).map(x=>x.name).filter(Boolean)])];const matches=names.map(name=>({name,score:api.score(name,query)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name,'ko'));
         const title=document.createElement('small');title.textContent=matches.length?'비슷한 운동 '+matches.length+'개':'등록된 운동이 없어도 직접 입력할 수 있어요.';panel.append(title);
-        for(const {name} of matches.slice(0,shown)){const b=document.createElement('button');b.type='button';b.textContent=name;b.onclick=()=>choose(name);panel.append(b);}
+        for(const {name} of matches.slice(0,shown)){const b=document.createElement('button');b.type='button';b.textContent=name;b.onclick=()=>choose(name);const row=document.createElement('div');row.className='pf-choice';row.append(b,window.PacefitPicks.star(name));panel.append(row);}
         if(matches.length>shown){const more=document.createElement('button');more.type='button';more.textContent='검색 결과 더 보기';more.onclick=()=>{shown+=16;render();};panel.append(more);}
         if(!names.includes(query)){const own=document.createElement('button');own.type='button';own.className='pf-exercise-custom';own.textContent='“'+query+'” 직접 입력으로 사용';own.onclick=()=>choose(query);panel.append(own);}
         panel.hidden=false;
