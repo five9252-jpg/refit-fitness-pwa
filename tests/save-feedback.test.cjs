@@ -2,7 +2,7 @@ const test=require('node:test'),assert=require('node:assert/strict'),fs=require(
 test('direct journal persistence does not depend on PDF/canvas rendering',async()=>{
  const s=fs.readFileSync('direct-clients.js','utf8'),start=s.indexOf('let saving=false;async function save()'),end=s.indexOf('footer.querySelector(\'[data-save]\').onclick',start);
  let writes=0;const msg={textContent:'',scrollIntoView(){}},d={dataset:{dirty:'true'}},f={inert:false},record={updated_at:'v2',ink_pages:[]};
- const context={f,d,footer:{querySelectorAll:()=>[]},pendingStroke:null,collect:()=>({}),ink:[],version:'v1',store:()=>({saveLesson:async()=>{writes++;return record;}}),o:{},c:{id:'sample'},id:'lesson',active:()=>true,status:(n,t)=>n.textContent=t,msg,onSaved(){},R:{pages:async()=>{throw Error('canvas unavailable');}}};
+ const context={root:{},f,d,footer:{querySelectorAll:()=>[]},pendingStroke:null,collect:()=>({}),ink:[],version:'v1',store:()=>({saveLesson:async()=>{writes++;return record;}}),o:{},c:{id:'sample'},id:'lesson',active:()=>true,status:(n,t)=>n.textContent=t,msg,onSaved(){},R:{pages:async()=>{throw Error('canvas unavailable');}}};
  vm.runInNewContext(s.slice(start,end)+';this.runSave=save;',context);assert.equal(await context.runSave(),record);assert.equal(writes,1);assert.equal(d.dataset.dirty,undefined);assert.match(msg.textContent,/저장했/);assert.equal(f.inert,false);
 });
 test('failed direct journal write retains draft and does not return a saved record',async()=>{

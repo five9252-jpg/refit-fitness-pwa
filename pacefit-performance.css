@@ -1,0 +1,87 @@
+/* Approved PACEFIT soft-performance system. No remote fonts or new media. */
+html.pf-performance{--pf-bg:#23483c;--pf-surface:#2b5141;--pf-inset:#1c392f;--pf-text:#f5f7ed;--pf-muted:#c0d2c4;--pf-lime:#d6f45c;--pf-paper:#f5f7ee;--pf-paper-ink:#1b392c;--pf-edge:#53765d;--pf-ui-radius:22px;--pf-ui-surface:var(--pf-paper);--pf-ui-ink:var(--pf-paper-ink);--pf-ui-muted:#4b6653;--pf-ui-line:#c1d0b8}
+html.pf-performance body{background:var(--pf-bg)!important;color:var(--pf-text);font-family:SUIT,'Apple SD Gothic Neo',sans-serif;-webkit-font-smoothing:antialiased}
+html.pf-performance body :is(.app,.trainer-panel,#roleGate,.role-gate,.pf-role-panel){background:var(--pf-bg)!important;background-image:none!important;border:0!important;color:var(--pf-text)!important;box-shadow:none!important}
+html.pf-performance body .app{max-width:850px;border-radius:0;padding:20px 22px 120px}
+html.pf-performance body :is(.topbar,.trainer-head){border:0!important;background:transparent!important;color:var(--pf-text)!important}
+html.pf-performance body :is(.pace-home,.diet-page,#journalCard,#workoutCard,.exercise-library,.trainer-panel,.profile-strip) :is(h1,h2){font-weight:800;letter-spacing:-.045em;line-height:1.18}
+html.pf-performance body :is(.pace-home h1,.diet-header h2,.trainer-head h2){font-size:clamp(28px,6.5vw,40px)!important;color:var(--pf-text)!important}
+html.pf-performance body :is(#workoutCard,#journalCard,.card,.diet-card,.diet-meal,.trainer-card,.tw-member,.library-card,.pf-fold-shell,.trainer-today-list,.account-card,.nutrition-targets,.nutrition-target-card,.pf-home-card):not(:where(dialog *,.dialog *,.diet-dialog *,.lj-panel *,.ps-panel *,.class-lesson-editor *)){background:var(--pf-surface)!important;background-image:none!important;color:var(--pf-text)!important;border:0!important;border-radius:22px!important;box-shadow:none!important}
+html.pf-performance body :is(#workoutCard,#journalCard,.card,.diet-card,.diet-meal,.trainer-card,.tw-member,.library-card,.pf-fold-shell,.trainer-today-list,.account-card,.nutrition-targets,.nutrition-target-card,.pf-home-card):not(:where(dialog *,.dialog *,.diet-dialog *,.lj-panel *,.ps-panel *,.class-lesson-editor *)) :is(h1,h2,h3,h4,strong,b,summary){color:var(--pf-text)!important}
+html.pf-performance body :is(#workoutCard,#journalCard,.card,.diet-card,.diet-meal,.trainer-card,.tw-member,.library-card,.pf-fold-shell,.trainer-today-list,.account-card,.nutrition-targets,.nutrition-target-card,.pf-home-card):not(:where(dialog *,.dialog *,.diet-dialog *,.lj-panel *,.ps-panel *,.class-lesson-editor *)) :is(p,small,label,.muted,.trainer-note,.log-meta,.exercise-meta){color:var(--pf-muted)!important}
+html.pf-performance body :is(.metric-card,.exercise-actual,.log-details,.journal-disclosure,.log-extra-disclosure,.diet-nutrients>div,.nutrition-target-grid>*,.diet-advice-grid article,.pf-fold-body,.diet-planned-meal,.diet-plan-day,.diet-plan-meal,.pf-home-summary,.trainer-comments){background:var(--pf-inset)!important;color:var(--pf-text)!important;border:0!important;box-shadow:none!important;border-radius:16px!important}
+html.pf-performance body :is(.diet-nutrients,.nutrition-target-grid){gap:10px}
+html.pf-performance body .diet-nutrients>div{padding:16px 12px}
+html.pf-performance body .diet-nutrients strong{font-size:clamp(21px,5vw,30px);color:var(--pf-text)!important;font-variant-numeric:tabular-nums}
+html.pf-performance body .diet-nutrients :is(span,small){color:var(--pf-muted)!important}
+html.pf-performance body :is(.exercise-row,.log-item,.trainer-log,.trainer-today-lesson,.pf-routine-row){border:0!important;border-bottom:1px solid #64836a70!important;background:transparent!important;color:var(--pf-text)!important;border-radius:0!important;box-shadow:none!important;padding-top:18px;padding-bottom:18px}
+html.pf-performance body :is(.trainer-today-lesson time,.trainer-today-lesson strong,.class-today-card strong){color:var(--pf-text)!important}
+html.pf-performance body :is(.trainer-today-lesson,.class-today-card):first-of-type{border-radius:20px!important;background:#325f46!important}
+html.pf-performance body :is(.hello,.profile-strip,.diet-header,.trainer-head,.section-heading,.library-heading,.pf-home-heading,.account-status,.trainer-empty){color:var(--pf-text)!important}
+html.pf-performance body :is(.hello,.profile-strip,.diet-header,.trainer-head,.section-heading,.library-heading,.pf-home-heading) :is(p,small,span,label){color:var(--pf-muted)!important}
+html.pf-performance body :is(button,.pf-select-trigger){border-radius:15px!important;min-height:44px;font-family:inherit;transition:transform .13s ease,box-shadow .13s ease,background-color .16s ease!important;touch-action:manipulation}
+html.pf-performance body button:where(:not(:disabled):not(.class-grid-add):not(.library-favorite)){background:#eaf0df!important;background-image:linear-gradient(145deg,#ffffff30,#ffffff00)!important;color:#1c3b2b!important;border:1px solid #afc39e!important;box-shadow:0 3px 0 #92a88b,0 5px 12px #102b2010!important}
+html.pf-performance body :is(button[data-pf-action=primary],.trainer-primary,.dc-primary,.diet-save,.diet-primary,.pf-flow-primary,.pf-focus-start,.pf-focus-complete,#saveWorkout,#saveManual,#saveProfile,[data-flow-save],[data-save-lesson],[data-summary-share],.pf-number-apply,.si-confirm){background:#d6f45c!important;background-image:linear-gradient(145deg,#e3fb83,#ceef55)!important;color:#1c3524!important;border-color:#bbd94b!important;box-shadow:0 3px 0 #8fa435,0 6px 13px #122a171c!important;font-weight:800}
+html.pf-performance body :is(button[data-pf-action=quiet],[data-pf-icon=close],.trainer-close,.dc-close,.lj-close,#appBackButton){background:transparent!important;background-image:none!important;border-color:transparent!important;color:inherit!important;box-shadow:none!important}
+html.pf-performance body button[data-pf-action=danger]{background:#fff0e8!important;color:#8b4035!important;border-color:#d6b1a3!important;box-shadow:none!important}
+html.pf-performance body :is(button[aria-pressed=true],button[aria-selected=true],.trainer-tabs button.active,.class-day.active){background:var(--pf-lime)!important;color:#193a25!important;border-color:#cce35e!important;box-shadow:none!important}
+html.pf-performance body :is(button,summary,a[role=button]):not(:disabled):active{transform:translateY(2px) scale(.98)!important;box-shadow:0 1px 0 #78905d!important}
+html.pf-performance body :is(button,summary,a,input,textarea,select):focus-visible{outline:3px solid #dcf783!important;outline-offset:3px}
+html.pf-performance body button:disabled{opacity:.5!important;box-shadow:none!important}
+html.pf-performance body :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select,.pf-select-trigger){background:#f6f8ef!important;color:#1c3c2c!important;border:1px solid #b4c6a8!important;border-radius:13px!important;box-shadow:inset 0 1px 2px #1b402b0b!important;font-size:16px;max-width:100%;min-width:0}
+html.pf-performance body input::placeholder,html.pf-performance body textarea::placeholder{color:#61755e!important;opacity:1}
+html.pf-performance body :is(.pf-bottom-nav,.trainer-bottom-nav){background:#17362b!important;border:1px solid #527155!important;border-radius:24px!important;box-shadow:0 8px 25px #09241635!important;backdrop-filter:none!important;padding:8px!important;gap:4px!important}
+html.pf-performance body :is(.pf-bottom-nav,.trainer-bottom-nav) button{background:transparent!important;background-image:none!important;color:#c8d8c7!important;border:0!important;box-shadow:none!important;border-radius:15px!important;padding:8px 4px!important}
+html.pf-performance body :is(.pf-bottom-nav,.trainer-bottom-nav) button:is(.active,[aria-current=page],[aria-selected=true]){background:#365b3e!important;color:#e2fa91!important}
+html.pf-performance body :is(.pf-bottom-nav,.trainer-bottom-nav) img{width:27px!important;height:27px!important;object-fit:contain}
+html.pf-performance body :is(.pf-bottom-nav,.trainer-bottom-nav) :is(small,span){color:inherit!important}
+/* All editing and reading dialogs share the bright, focused input surface. */
+html.pf-performance body :is(dialog,.dialog,.diet-dialog,.ps-panel,.account-panel,.lj-panel,.body-records-panel,.pose-dialog,.pf-number-dialog,.class-lesson-editor,.class-editor-section,.pf-select-dialog){background:var(--pf-paper)!important;background-image:none!important;color:var(--pf-paper-ink)!important;border:1px solid #c4d2ba!important;border-radius:24px!important;box-shadow:0 20px 65px #0b291c40!important}
+html.pf-performance body :is(dialog,.dialog,.diet-dialog,.ps-panel,.account-panel,.lj-panel,.body-records-panel,.pose-dialog,.class-lesson-editor,.pf-select-dialog) :is(h1,h2,h3,h4,strong,b,summary,legend){color:#1b392c!important}
+html.pf-performance body :is(dialog,.dialog,.diet-dialog,.ps-panel,.account-panel,.lj-panel,.body-records-panel,.pose-dialog,.class-lesson-editor,.pf-select-dialog) :is(p,small,label,.muted,.trainer-note){color:#4d6650!important}
+html.pf-performance body :is(dialog,.dialog,.diet-dialog,.ps-panel,.lj-panel,.body-records-panel,.class-lesson-editor) :is(.card,.trainer-card,.class-card-body,.class-exercise-entry,.pf-fold-body,.log-details,.diet-nutrients>div,.pf-number-options){background:#e7eddd!important;color:#1c3b2b!important;border:0!important;box-shadow:none!important}
+html.pf-performance body :is(dialog,.dialog,.diet-dialog,.ps-panel,.lj-panel) :is(header,footer){background:#edf2e3!important;color:#1b392c!important;border-color:#c9d5bd!important}
+html.pf-performance body :is(.class-card-toggle,.class-card-body,.class-exercise-entry,.class-editor-section){border-radius:18px!important;box-shadow:none!important}
+html.pf-performance body :is(.class-card-toggle,.class-card-toggle strong){color:#1c3b2c!important}
+html.pf-performance body .class-set-row{background:#e5edd8!important;border:0!important;border-radius:12px!important;padding:8px 5px!important;margin:6px 0!important;gap:8px!important}
+html.pf-performance body .class-set-row :is(input,button){min-height:44px!important}
+html.pf-performance body :is(.class-set-columns,.class-set-row small){color:#516b4c!important;font-variant-numeric:tabular-nums}
+html.pf-performance body .class-previous-compare{background:transparent!important;border:0!important;border-top:1px solid #bfceb4!important;padding-top:12px!important;border-radius:0!important;box-shadow:none!important}
+html.pf-performance body :is(.class-grid,.class-month-grid){color:#1e402e!important}
+html.pf-performance body .class-grid-session{background:#d8e9b4!important;color:#21432d!important;border-radius:10px!important;border:0!important;box-shadow:0 2px 3px #143a2420!important}
+html.pf-performance body :is(.class-grid-head,.class-grid-time,.class-grid-cell,.class-grid-table){color:#1e402e!important}
+html.pf-performance body .pf-success-impact{border-radius:22px!important;background:#edfac9!important;color:#234228!important;border:1px solid #b5d16a!important;box-shadow:0 8px 35px #132c2440!important;animation:pf-perf-success .28s ease-out!important}
+html.pf-performance body .pf-success-check{background:#d6f45c!important;color:#294729!important;animation:pf-perf-check .45s ease-out!important}
+html.pf-performance body.pf-view-enter :is(#paceHome,#workoutCard,#dietPage,#journalCard),html.pf-performance body .pf-perf-enter{animation:pf-perf-enter .24s cubic-bezier(.2,.7,.2,1) both!important}
+html.pf-performance body[data-pf-direction=back].pf-view-enter :is(#paceHome,#workoutCard,#dietPage,#journalCard){animation-name:pf-perf-back!important}
+html.pf-performance body :is(dialog[open],.dialog-backdrop.open>.dialog,.diet-backdrop.open>.diet-dialog){animation:pf-perf-dialog .2s ease-out!important}
+/* Never animate fixed dialog transforms: their centering is owned by the dialog. */
+html.pf-performance body .pf-perf-fold{animation:pf-perf-dialog .22s ease-out!important}
+@keyframes pf-perf-enter{from{opacity:.35;translate:14px 0}to{opacity:1;translate:0 0}}
+@keyframes pf-perf-back{from{opacity:.35;translate:-14px 0}to{opacity:1;translate:0 0}}
+@keyframes pf-perf-dialog{from{opacity:.4}to{opacity:1}}
+@keyframes pf-perf-success{from{opacity:0;scale:.95}to{opacity:1;scale:1}}
+@keyframes pf-perf-check{0%{scale:.7}70%{scale:1.1}100%{scale:1}}
+@media(max-width:560px){html.pf-performance body .app{padding:14px 16px 115px}html.pf-performance body .trainer-panel{padding:18px 16px 115px!important}html.pf-performance body .diet-meals{grid-template-columns:1fr}html.pf-performance body .diet-nutrients{grid-template-columns:repeat(2,minmax(0,1fr))}html.pf-performance body .class-lesson-editor{padding:18px!important}}
+@media(prefers-reduced-motion:reduce){html.pf-performance body *,html.pf-performance body *::before,html.pf-performance body *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}html.pf-performance body :is(button,summary,a):active{transform:none!important}}
+
+html.pf-performance body .topbar .brand{background:none!important;box-shadow:none!important;padding:8px 0!important}
+html.pf-performance body :is(.pf-bottom-nav,.trainer-bottom-nav) button[aria-current=true]{background:#365b3e!important;color:#e2fa91!important}
+html.pf-performance body #workoutCard .pf-fold-shell,html.pf-performance body #workoutCard .exercise-item{background:transparent!important;color:var(--pf-text)!important}
+html.pf-performance body #workoutCard :is(.exercise-item,.exercise-row,.exercise-info,.exercise-title,.exercise-header) :is(h3,h4,strong,b){color:var(--pf-text)!important}
+html.pf-performance body #workoutCard :is(.exercise-item,.exercise-row,.exercise-info) :is(small,p,label){color:var(--pf-muted)!important}
+html.pf-performance body .topbar .brand-tagline{color:#c8d8c7!important}
+html.pf-performance body .brand-logo-web{background:#f3f6e9;border-radius:12px;padding:7px 9px}
+html.pf-performance body :is(#journalCard,#workoutCard) .calendar-weekdays span{color:#c6d7c6!important}
+html.pf-performance body :is(#journalCard,#workoutCard) .journal-performance{background:#1c392f!important;color:#f5f7ed!important;border:0!important;border-radius:18px!important}
+html.pf-performance body :is(#journalCard,#workoutCard) .journal-performance :is(h3,h4,strong,b){color:#f5f7ed!important}
+html.pf-performance body :is(#journalCard,#workoutCard) .journal-performance :is(p,small,span){color:#c6d7c6!important}
+html.pf-performance body .journal-performance :is(.performance-grid>div,.performance-stat,.metric){background:#2b5141!important;color:#f5f7ed!important;border:0!important}
+html.pf-performance body #roleEntry{background:#23483c!important;color:#f5f7ed!important}
+html.pf-performance body #roleEntry :is(h1,.role-entry-brand,.role-entry-brand-copy strong){color:#f5f7ed!important}
+html.pf-performance body #roleEntry :is(.role-entry-intro,.role-entry-note,.role-entry-brand-copy small){color:#c6d7c6!important}
+html.pf-performance body #roleEntry .role-choice{background:#2b5141!important;background-image:none!important;border:1px solid #648368!important;border-radius:24px!important;box-shadow:none!important;color:#f5f7ed!important}
+html.pf-performance body #roleEntry .role-choice strong{color:#f5f7ed!important}
+html.pf-performance body #roleEntry .role-choice>span:last-child{color:#c6d7c6!important}
+@media(prefers-reduced-motion:reduce){html.pf-performance:root body :is(*,#pf-reduce-motion),html.pf-performance:root body *::before,html.pf-performance:root body *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;translate:none!important;scale:none!important}}
+html.pf-performance body button{word-break:keep-all!important;overflow-wrap:break-word!important}

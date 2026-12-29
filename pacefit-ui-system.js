@@ -19,7 +19,7 @@
   return{supported,enabled,set,pulse};
  }
  function mount(w){if(w.PacefitUI)return w.PacefitUI;const d=w.document,tokens=new WeakMap(),trackedForms=new WeakMap(),activeTokens=new Set();let epoch=0;
-  const haptics=createHaptics({storage:{getItem:k=>w.localStorage.getItem(k),setItem:(k,v)=>w.localStorage.setItem(k,v)},nav:w.navigator,isVisible:()=>!d.hidden});
+  const haptics=createHaptics({storage:{getItem:k=>w.localStorage.getItem(k),setItem:(k,v)=>w.localStorage.setItem(k,v)},nav:{},isVisible:()=>!d.hidden});
   function busy(button,{label='저장 중…',ownDisabled=true}={}){
    if(!button)return()=>{};if(tokens.has(button))return tokens.get(button).release;
    const old={disabled:button.disabled,label:button.getAttribute('aria-label'),busy:button.getAttribute('aria-busy'),minWidth:button.style.minWidth};
@@ -48,16 +48,16 @@
    if(node.dataset.pfIcon==='close'&&node.textContent.trim()==='×'&&!node.children.length){if(!node.getAttribute('aria-label'))node.setAttribute('aria-label','닫기');node.textContent='';}
   }
   function controls(scope){if(scope.matches?.(CONTROL))stamp(scope);scope.querySelectorAll?.(CONTROL).forEach(stamp);}
-  function settings(){let panel=d.getElementById('pfUISettings');if(panel){panel.showModal();return;}panel=d.createElement('dialog');panel.id='pfUISettings';panel.setAttribute('aria-label','화면·진동 설정');panel.innerHTML='<header><h2>화면·진동 설정</h2><button type="button" aria-label="화면·진동 설정 닫기" data-close>닫기</button></header><label class="pf-haptic-option"><input type="checkbox" data-haptic-choice> 지원 기기에서 완료 진동 사용</label><p data-haptic-help></p><button type="button" data-haptic-test>진동 시험</button><p class="pf-ui-feedback" role="status" data-kind="info">진동은 세트 완료·저장 성공 때만 짧게 한 번 울려요. 강도는 기기 설정에 따라 달라요.</p>';
-   const input=panel.querySelector('[data-haptic-choice]'),test=panel.querySelector('[data-haptic-test]'),help=panel.querySelector('[data-haptic-help]');input.checked=haptics.enabled();input.disabled=!haptics.supported();test.disabled=!input.checked||!haptics.supported();help.textContent=haptics.supported()?'처음에는 꺼져 있어요. 켜도 기기·운영체제 설정에 따라 진동하지 않을 수 있어요.':'이 브라우저에서는 진동을 사용할 수 없어요. 화면의 완료 표시로 알려드려요.';
-   input.onchange=()=>{if(!haptics.set(input.checked)){input.checked=haptics.enabled();feedback(panel,'기기에 설정을 저장하지 못했어요.','error');}test.disabled=!input.checked||!haptics.supported();};test.onclick=()=>{if(!haptics.pulse())feedback(panel,'기기 설정에 따라 진동하지 않을 수 있어요.','info');};panel.querySelector('[data-close]').onclick=()=>panel.close();panel.addEventListener('close',()=>panel.remove(),{once:true});d.body.append(panel);controls(panel);panel.showModal();panel.querySelector('[data-close]').focus();
+  function settings(){let panel=d.getElementById('pfUISettings');if(panel){panel.showModal();return;}panel=d.createElement('dialog');panel.id='pfUISettings';panel.setAttribute('aria-label','화면 반응 설정');panel.innerHTML='<header><h2>화면 반응 설정</h2><button type="button" aria-label="화면 반응 설정 닫기" data-close>닫기</button></header><label class="pf-haptic-option"><input type="checkbox" data-haptic-choice> 완료는 화면 효과로 표시해요</label><p data-haptic-help></p><button type="button" data-haptic-test>완료 표시 보기</button><p class="pf-ui-feedback" role="status" data-kind="info">기기의 동작 줄이기 설정을 켜면 움직임 대신 완료 표시만 보여드려요.</p>';
+   const input=panel.querySelector('[data-haptic-choice]'),test=panel.querySelector('[data-haptic-test]'),help=panel.querySelector('[data-haptic-help]');input.checked=haptics.enabled();input.disabled=!haptics.supported();test.disabled=false;help.textContent=haptics.supported()?'처음에는 꺼져 있어요. 켜도 기기·운영체제 설정에 따라 진동하지 않을 수 있어요.':'세트 완료와 저장 성공 때 체크로 알려드려요. 진동과 소리는 사용하지 않아요.';
+   input.onchange=()=>{if(!haptics.set(input.checked)){input.checked=haptics.enabled();feedback(panel,'기기에 설정을 저장하지 못했어요.','error');}test.disabled=!input.checked||!haptics.supported();};test.onclick=()=>success('이렇게 완료를 알려드려요');panel.querySelector('[data-close]').onclick=()=>panel.close();panel.addEventListener('close',()=>panel.remove(),{once:true});d.body.append(panel);controls(panel);panel.showModal();panel.querySelector('[data-close]').focus();
   }
-  function settingsEntry(scope){const selectors='.pf-header-menu-items,.trainer-settings-links';const hosts=[...(scope.matches?.(selectors)?[scope]:[]),...scope.querySelectorAll?.(selectors)||[]];for(const host of hosts){if(host.querySelector('[data-pf-ui-settings]'))continue;const b=d.createElement('button');b.type='button';b.dataset.pfUiSettings='';b.dataset.pfAction='quiet';b.textContent='화면·진동 설정';b.onclick=settings;host.append(b);}}
+  function settingsEntry(scope){const selectors='.pf-header-menu-items,.trainer-settings-links';const hosts=[...(scope.matches?.(selectors)?[scope]:[]),...scope.querySelectorAll?.(selectors)||[]];for(const host of hosts){if(host.querySelector('[data-pf-ui-settings]'))continue;const b=d.createElement('button');b.type='button';b.dataset.pfUiSettings='';b.dataset.pfAction='quiet';b.textContent='화면 반응 설정';b.onclick=settings;host.append(b);}}
   const queue=new Set();let queued=false;
   function flush(){queued=false;for(const n of queue){if(n.isConnected){controls(n);settingsEntry(n);}}queue.clear();for(const t of [...activeTokens])if(!t.button.isConnected)t.release();}
   function added(node){if(node.nodeType!==1)return;const s=CONTROL+',.pf-header-menu-items,.trainer-settings-links';if(!node.matches(s)&&!node.querySelector(s))return;queue.add(node);if(!queued){queued=true;w.queueMicrotask(flush);}}
   let lastView=d.body?.dataset.view,trainerPage=null;
-  function navStart(next,from){if(next===from)return;d.body.dataset.pfDirection='forward';}
+  function navStart(next,from){if(next===from)return;if(d.body.dataset.pfDirection!=='back')d.body.dataset.pfDirection='forward';}
   function init(){controls(d);settingsEntry(d);
    new w.MutationObserver(records=>{for(const r of records){if(r.type==='attributes'){
       const b=r.target;if(r.attributeName==='disabled'&&b.matches?.('button')){const t=tokens.get(b);if(!b.disabled&&t&&!t.ownDisabled)t.release();else if(b.disabled&&!t&&b.form&&trackedForms.get(b.form)===b)busy(b,{ownDisabled:false});}

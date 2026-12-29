@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html class="pf-performance" lang="ko">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -151,8 +151,8 @@ body[data-view=journal] .progress-more summary{font-size:12px}
 <style>#journalNoticeCount{display:inline-grid;place-items:center;min-width:20px;height:20px;margin-left:3px;padding:0 4px;border-radius:12px;background:#dcfa52;color:#113c35;font-size:12px;font-weight:800}#journalNoticeCount[hidden]{display:none}.journal-notice-list{position:absolute;right:24px;top:76px;z-index:150;width:min(320px,calc(100vw - 40px));max-height:330px;overflow:auto;padding:16px;border:1px solid #b9d4c8;border-radius:18px;background:#f8f9f3;color:#123e3d;box-shadow:0 18px 38px #001e1c66}.journal-notice-list[hidden]{display:none}.journal-notice-list button{display:flex;justify-content:space-between;gap:12px;width:100%;margin-top:8px;padding:10px;border:1px solid #d2e2d9;border-radius:10px;background:white;text-align:left;color:inherit}.journal-notice-list small{white-space:nowrap}</style>
 <link rel="stylesheet" href="./ot-intake.css?v=20261228-fast-start-1"><script src="./ot-intake.js?v=20261227-prelaunch-1" defer></script>
 <link rel="stylesheet" href="./pacefit-ui-system.css?v=20261223-ui-brief-1">
-<script src="./pacefit-ui-system.js?v=20261223-ui-brief-1" defer></script>
-</head>
+<script src="./pacefit-ui-system.js?v=20261229-performance-1" defer></script>
+<link rel="stylesheet" href="./pacefit-performance.css?v=20261229-performance-1"></head>
 <body>
 <div id="paceBoot" role="status"><img src="./assets/mascot/sprout-loading.png" width="112" height="112" alt="새싹이"><p id="paceBootMessage">로딩 중이니 조금만 기다려주세요.</p><button hidden type="button" onclick="location.reload()">다시 시도</button></div>
 <script>window.paceBootTimer=setTimeout(function(){var b=document.getElementById("paceBoot");if(b){document.getElementById("paceBootMessage").textContent="연결이 지연되고 있어요. 다시 시도해주세요.";b.querySelector("button").hidden=false;}},15000)</script>
@@ -511,7 +511,7 @@ body[data-view=journal] .progress-more summary{font-size:12px}
 <script src="./schedule-member-picker.js?v=20261222-1" defer></script>
 <script src="./schedule-import.js?v=20261223-ui-brief-1" defer></script>
 <script src="./trainer-notice.js?v=20261223-notice-1" defer></script>
-</body>
+<script src="./pacefit-performance.js?v=20261229-performance-1" defer></script></body>
 </html>
 
 

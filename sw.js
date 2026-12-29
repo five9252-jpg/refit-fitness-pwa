@@ -1,4 +1,4 @@
-const CACHE_NAME = 'refit-shell-v286-fast-start-20261228';
+const CACHE_NAME = 'refit-shell-v287-performance-20261229';
 
 // Only the shell is installed eagerly. Visited feature files are cached as used.
 
