@@ -39,6 +39,54 @@
  window.PacefitOTAnatomy={labels,figure,mount,parse,summary};
 })();
 
+// Render saved answers on demand. Keep the original submission and access checks intact.
+(() => {
+ const anatomy=window.PacefitOTAnatomy;
+ const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function exercise(name){
+  const guide=window.PacefitDirectReport;
+  const id=guide?.guideSelection({items:[{name}]}).ids[0];
+  const item=id&&guide.guideItems('#e='+id)[0];
+  if(!item)return `<div class="qr-move"><span>${esc(name)}</span></div>`;
+  const clip=!item.coaching?.hideLoop&&window.PacefitExerciseLoopClips?.[item.name];
+  const photo=clip?`<img loading="lazy" src="./assets/exercises/videos/pacefit-${esc(clip)}-poster.jpg?v=20261222-final97" alt="">`:'';
+  return `<a class="qr-move" href="./exercise-guide.html#e=${esc(id)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(name)} 자세와 주의점 새 창에서 보기">${photo}<span>${esc(name)}</span><span aria-hidden="true">›</span></a>`;
+ }
+ anatomy.trainerSummary=function(row,showAuthor=true){
+  const prep=row.preparation||{};
+  const moves=[...new Set([...(Array.isArray(prep.learn_exercises)?prep.learn_exercises:[]),prep.learn_other].filter(Boolean))];
+  const note=row.health_consent===true?row.health_note:'';
+  // Older forms stored free text. Only map complete, known labels.
+  function splitRegions(value,label){
+   const selected=new Set(), rest=[];
+   for(const part of String(value||'').split(' · ')){
+    const names=anatomy.parse(part,label);
+    if(names.length&&names.join(', ')===part.slice(label.length+2))names.forEach(name=>selected.add(name));
+    else if(part)rest.push(part);
+   }
+   return [[...selected],rest.join(' · ')];
+  }
+  const [pain,extra]=splitRegions(note,'불편한 부위');
+  const [strength,goal]=splitRegions(row.goal,'강화 희망 부위');
+  const stats=[['운동 경험',row.experience],['운동 빈도',row.frequency],['가능 시간',prep.session_minutes]];
+  const raw=[['작성자',row.name],['운동 목표',row.goal],...stats,['운동할 때 어려움',row.difficulty],['배우고 싶은 운동',Array.isArray(prep.learn_exercises)?prep.learn_exercises.join(', '):''],['추가 운동',prep.learn_other],['미리 할 말',prep.trainer_message],['건강 관련 주의사항',row.health_consent===true?note:'건강정보 수집에 동의하지 않았어요.']];
+  return `<div class="qr-sheet">
+   ${showAuthor&&row.name?`<div class="qr-author">작성자 · ${esc(row.name)}</div>`:''}
+   <div class="qr-goal"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M2 12h20M4 8v8M7 6v12M17 6v12M20 8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><div><small>운동 목표</small><strong>${esc(goal||(strength.length?'부위별 강화':'함께 정하기'))}</strong></div></div>
+   ${note?`<div class="qr-health"><div class="qr-warning"><span>⚠ ${pain.length?'불편한 부위':'건강 관련 주의사항'}</span><b>${esc(pain.join(' · '))}</b></div>
+    ${pain.length?`${anatomy.figure(pain,'pain')}<div class="qr-hint">회원이 선택한 부위예요. 좌우는 구분하지 않아요.</div>`:''}
+    ${extra?`<div class="qr-note">${esc(extra)}</div>`:''}</div>`:''}
+   <h4>운동 경험과 일정</h4><div class="qr-stats">${stats.map(([label,v])=>`<div><small>${label}</small><strong>${esc(v||'미작성')}</strong></div>`).join('')}</div>
+   <h4>배우고 싶은 운동 <small>${moves.length?moves.length+'종':'함께 정하기'}</small></h4>
+   ${moves.map(exercise).join('')}
+   ${prep.trainer_message?`<h4>미리 할 말</h4><div class="qr-note">${esc(prep.trainer_message)}</div>`:''}
+   ${strength.length?`<h4>강화 희망 부위 · ${esc(strength.join(' · '))}</h4>${anatomy.figure(strength,'strength')}`:''}
+   <details class="qr-all"><summary>문진표 전체 답변 보기</summary><dl class="qs-answers">${raw.filter(([,v])=>v).map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></details>
+  </div>`;
+ };
+})();
+
+
 (()=>{
  'use strict';
  const VERSION='ot-20261217-v2';
@@ -99,7 +147,7 @@
  }
  async function saveLink(values){const n=epoch,s=session();if(!s||s.user.id!==actor)return;overlay.querySelectorAll('#otContent button').forEach(b=>b.disabled=true);try{const r=unwrap(await s.client.from('ot_intake_links').upsert({trainer_id:actor,...(link||{}),...values,updated_at:new Date().toISOString()}).select('token,enabled').single());if(!live(n))return;link=r;render();q('#otAdminStatus').textContent='문진 링크 설정을 저장했어요.';}catch(e){if(live(n)){render();q('#otAdminStatus').textContent=errorMessage(e);}}}
  function renderRows(){const term=q('#otSearch').value.trim(),filter=q('#otFilter').value;const filtered=rows.filter(r=>r.name.includes(term)&&(!filter||r.status===filter));
- q('#otRows').innerHTML=filtered.length?filtered.map(r=>`<details class="ot-person" data-id="${esc(r.id)}"><summary>${esc(r.name)} · ${statuses[r.status]}<span>${esc(new Date(r.created_at).toLocaleDateString('ko-KR'))} 접수 · ${esc(r.goal.slice(0,60))} ▾</span></summary><div class="ot-intake-actions"><button class="ot-secondary ot-danger" type="button" data-ot-delete>문진표 삭제</button></div><details class="ot-contact-fold"><summary>연락처 확인</summary><p class="ot-contact">${esc(r.phone)}</p></details>${window.PacefitOTAnatomy.summary(r)}<details class="ot-management-fold"><summary>회원 연결 · 상담 메모 · 첫 계획 관리</summary><p class="ot-small">제출자 자기 기재 정보 · ${esc(r.consent_version)} 동의 · ${esc(new Date(r.expires_at).toLocaleDateString('ko-KR'))} 조회 종료</p><form data-ot-edit><label class="ot-field">상태<select name="status">${Object.entries(statuses).map(([k,v])=>`<option value="${k}" ${r.status===k?'selected':''}>${v}</option>`).join('')}</select></label><label class="ot-field">상담 메모 · 트레이너만 확인<textarea name="note" maxlength="2000">${esc(r.trainer_note)}</textarea></label><label class="ot-field">첫 개인운동 계획 · 내 상담용<textarea name="plan" maxlength="2000" placeholder="예: 레그프레스 2세트, 걷기 10분. OT에서 확인한 수준에 맞게 작성하세요.">${esc(r.first_plan)}</textarea></label><div class="ot-row"><button class="ot-action" type="submit">관리 내용 저장</button></div><output role="status"></output></form></details></details>`).join(''):'<p>해당하는 접수가 없어요. 링크를 보낸 뒤 새로고침해주세요.</p>';
+ q('#otRows').innerHTML=filtered.length?filtered.map(r=>`<details class="ot-person" data-id="${esc(r.id)}"><summary>${esc(r.name)} · ${statuses[r.status]}<span>${esc(new Date(r.created_at).toLocaleDateString('ko-KR'))} 접수 · ${esc(r.goal.slice(0,60))} ▾</span></summary><div class="ot-intake-actions"><button class="ot-secondary ot-danger" type="button" data-ot-delete>문진표 삭제</button></div><details class="ot-contact-fold"><summary>연락처 확인</summary><p class="ot-contact">${esc(r.phone)}</p></details>${window.PacefitOTAnatomy.trainerSummary(r,false)}<details class="ot-management-fold"><summary>회원 연결 · 상담 메모 · 첫 계획 관리</summary><p class="ot-small">제출자 자기 기재 정보 · ${esc(r.consent_version)} 동의 · ${esc(new Date(r.expires_at).toLocaleDateString('ko-KR'))} 조회 종료</p><form data-ot-edit><label class="ot-field">상태<select name="status">${Object.entries(statuses).map(([k,v])=>`<option value="${k}" ${r.status===k?'selected':''}>${v}</option>`).join('')}</select></label><label class="ot-field">상담 메모 · 트레이너만 확인<textarea name="note" maxlength="2000">${esc(r.trainer_note)}</textarea></label><label class="ot-field">첫 개인운동 계획 · 내 상담용<textarea name="plan" maxlength="2000" placeholder="예: 레그프레스 2세트, 걷기 10분. OT에서 확인한 수준에 맞게 작성하세요.">${esc(r.first_plan)}</textarea></label><div class="ot-row"><button class="ot-action" type="submit">관리 내용 저장</button></div><output role="status"></output></form></details></details>`).join(''):'<p>해당하는 접수가 없어요. 링크를 보낸 뒤 새로고침해주세요.</p>';
  window.PacefitOTConnections?.trainerRows(q('#otRows'),rows);
  q('#otRows').querySelectorAll('[data-id]').forEach(card=>{const row=rows.find(r=>r.id===card.dataset.id),form=card.querySelector('form'),out=form.querySelector('output');form.onsubmit=async ev=>{ev.preventDefault();const n=epoch,s=session();if(!s||s.user.id!==actor)return;const d=new FormData(form);form.querySelectorAll('button').forEach(b=>b.disabled=true);try{const version=unwrap(await s.client.rpc('ot_intake_update',{intake_id:row.id,expected_version:row.version,next_status:d.get('status'),note:d.get('note'),plan:d.get('plan')}));if(!live(n))return;Object.assign(row,{version,status:d.get('status'),trainer_note:d.get('note'),first_plan:d.get('plan')});card.querySelector('summary').firstChild.textContent=row.name+' · '+statuses[row.status];out.textContent='저장했어요.';}catch(e){if(live(n))out.textContent=errorMessage(e);}finally{form.querySelectorAll('button').forEach(b=>b.disabled=false);}};card.querySelector('[data-ot-delete]').onclick=async()=>{if(!confirm(row.name+'님의 이 문진표와 문진 상담 메모를 삭제할까요? 회원 정보와 수업일지는 유지되며 문진표는 복구할 수 없어요.'))return;const n=epoch,s=session();if(!s||s.user.id!==actor)return;try{const deleted=unwrap(await s.client.from('ot_intakes').delete().eq('id',row.id).eq('trainer_id',actor).select('id'));if(!deleted?.length)throw Error('삭제를 확인하지 못했어요. 새로고침해주세요.');if(live(n)){rows=rows.filter(r=>r.id!==row.id);render();q('#otAdminStatus').textContent='선택한 문진표만 삭제했어요. 회원과 수업일지는 유지돼요.';}}catch(e){if(live(n))out.textContent=errorMessage(e);}};});
  }
@@ -116,6 +164,9 @@
  const date=v=>new Date(v).toLocaleDateString('ko-KR');
  const valid=(s,host)=>host.isConnected&&session()?.user?.id===s.user.id;
  const list=async s=>unwrap(await s.client.rpc('ot_connection_list'))||[];
+ function trainerDetails(row){
+  return `<p class="ot-small">${esc(date(row.created_at))} 작성 · ${esc(date(row.expires_at))} 조회 종료</p>${window.PacefitOTAnatomy.trainerSummary(row)}<h4>첫 운동 계획 · 상담 참고</h4><div class="ot-answer">${esc(row.first_plan||'미작성')}</div>`;
+ }
  function details(row){return `<p class="ot-small">${esc(date(row.created_at))} 작성 · ${esc(date(row.expires_at))} 조회 종료</p>${[['배우고 싶은 운동',[...(row.preparation?.learn_exercises||[]),row.preparation?.learn_other].filter(Boolean).join(' · ')||'미선택 · OT에서 함께 정하기'],['한 번에 가능한 시간',row.preparation?.session_minutes||'미작성'],['트레이너에게 미리 할 말',row.preparation?.trainer_message||'미작성'],['운동 목표',row.goal],['운동 경험',row.experience],['가능 횟수',row.frequency],['운동의 어려움',row.difficulty],['건강 참고사항',row.health_consent?row.health_note:'별도 동의 없음'],['첫 운동 계획 · 상담 참고',row.first_plan]].map(([k,v])=>`<p><strong>${k}</strong><br><span class="ot-answer">${esc(v||'미작성')}</span></p>`).join('')}<p class="ot-small">현재 상태가 바뀌었다면 담당 트레이너에게 알려주세요. 기존 프로필·운동 기록은 덮어쓰지 않습니다.</p>`;}
  async function trainerRows(host,intakes){
   const s=session();if(!s)return;
@@ -143,7 +194,7 @@
    }catch(e){if(valid(s,d))d.querySelector('p').textContent=e.message;}
   }await render();
  }
- async function memberDetail(host,memberId){const s=session();if(!s||!host)return;try{const rows=(await list(s)).filter(c=>c.member_id===memberId&&c.trainer_id===s.user.id&&c.status==='approved');if(!valid(s,host)||!rows.length)return;const section=document.createElement('section');section.className='ot-connect-box';section.innerHTML='<h3>연결된 OT 문진</h3>';host.append(section);for(const c of rows){const fold=document.createElement('details');fold.innerHTML=`<summary>${esc(date(c.submitted_at))} OT 문진 · 첫 운동 계획</summary><div></div>`;section.append(fold);fold.ontoggle=async()=>{if(!fold.open)return;try{const r=unwrap(await s.client.rpc('ot_connection_detail',{target_intake:c.intake_id}));if(valid(s,host))fold.querySelector('div').innerHTML=r?details(r):'연결 상태를 다시 확인해주세요.';}catch(e){if(valid(s,host))fold.querySelector('div').textContent=e.message;}};}}catch(e){if(valid(s,host)){const p=document.createElement('p');p.textContent='OT 연결 조회 실패: '+e.message;host.append(p);}}}
+ async function memberDetail(host,memberId){const s=session();if(!s||!host)return;try{const rows=(await list(s)).filter(c=>c.member_id===memberId&&c.trainer_id===s.user.id&&c.status==='approved');if(!valid(s,host)||!rows.length)return;const section=document.createElement('section');section.className='ot-connect-box';section.innerHTML='<h3>연결된 OT 문진</h3>';host.append(section);for(const c of rows){const fold=document.createElement('details');fold.innerHTML=`<summary>${esc(date(c.submitted_at))} OT 문진 · 첫 운동 계획</summary><div></div>`;section.append(fold);fold.ontoggle=async()=>{if(!fold.open)return;try{const r=unwrap(await s.client.rpc('ot_connection_detail',{target_intake:c.intake_id}));if(valid(s,host))fold.querySelector('div').innerHTML=r?trainerDetails(r):'연결 상태를 다시 확인해주세요.';}catch(e){if(valid(s,host))fold.querySelector('div').textContent=e.message;}};}}catch(e){if(valid(s,host)){const p=document.createElement('p');p.textContent='OT 연결 조회 실패: '+e.message;host.append(p);}}}
  function mount(){mountMember(document.querySelector('.pf-header-menu-items'));}
  new MutationObserver(mount).observe(document.body,{childList:true,subtree:true});mount();window.addEventListener('refit:session-ready',mount);window.addEventListener('refit:session-ended',()=>{document.getElementById('otMemberDialog')?.remove();document.querySelectorAll('[data-ot-member-open]').forEach(b=>{b.hidden=true;delete b.dataset.actor;});});
  window.PacefitOTConnections={trainerRows,mountMember,memberDetail,openMember};

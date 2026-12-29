@@ -33,6 +33,20 @@ test('trainer summary uses images with values and a separate learning section',(
  assert.ok(html.includes('크런치'));assert.ok(!html.includes('<script>'));
  const entry=fs.readFileSync('ot-intake.js','utf8');
  assert.ok(entry.includes('<details class="ot-contact-fold">'));assert.ok(entry.includes('<details class="ot-management-fold">'));
- assert.ok(entry.includes('card.querySelector(\'[data-ot-edit]\').before(section)'));
+ const inbox=fs.readFileSync('questionnaire-send.js','utf8');
+ assert.ok(entry.includes('trainerRows(')&&inbox.includes("card.querySelector('[data-ot-edit]')")&&inbox.includes('form.before(box)'));
 });
 
+test('saved trainer answers show only selected areas with consent, retaining original notes',()=>{
+ const source=fs.readFileSync('ot-intake.js','utf8');
+ const start=source.indexOf('// Render saved answers'),end=source.indexOf('})();',start);
+ vm.runInNewContext(source.slice(start,end+5),ctx);
+ const row={goal:'강화 희망 부위: 등',health_consent:true,health_note:'불편한 부위: 무릎 · 불편한 부위: 무릎 · 메모 <script>',frequency:'주 2회'};
+ const html=a.trainerSummary(row);
+ assert.equal((html.match(/is-selected/g)||[]).length,2);
+ assert.ok(html.includes('메모 &lt;script&gt;')&&html.includes('문진표 전체 답변 보기'));
+ assert.ok(!a.trainerSummary({...row,health_consent:false}).includes('무릎'));
+ assert.ok(!a.trainerSummary({health_consent:true,health_note:'무릎이 불편해요'}).includes('ot-anatomy'));
+ assert.ok(source.includes('trainerSummary(r,false)')&&source.includes('trainerDetails(r)'));
+ assert.ok(fs.readFileSync('questionnaire-send.js','utf8').includes('trainerSummary(a,showAuthor)'));
+});
