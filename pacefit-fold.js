@@ -37,9 +37,9 @@
     if (dietHeader && adviceSection) dietHeader.after(adviceSection);
     fold(document.querySelector('.nutrition-targets'), '내 목표 칼로리', '목표 설정');
     fold(document.querySelector('#weeklyDietPlan'), '이번 주 식단표', '7일 계획');
-    fold(document.querySelector('.diet-advice'), '식사 팁', '필요할 때 보기');
+    fold(document.querySelector('.diet-advice'), '식사 팁', '식단 구성과 음료 선택');
     const advice = document.querySelector('.diet-advice-more');
-    if (advice) advice.open = true;
+    if (advice) advice.replaceWith(...advice.querySelectorAll(':scope > :not(summary)'));
     updateStatus();
     document.querySelector('#nutritionGoal')?.addEventListener('change', updateStatus);
     document.querySelector('#dietPlanWeek')?.addEventListener('change', updateStatus);

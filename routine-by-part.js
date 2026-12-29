@@ -61,7 +61,7 @@
     if (rows.length>=12) { window.toast('루틴은 최대 12종목까지 추가할 수 있어요.'); return false; }
     captureDrafts();
     const key=split==='조합'?`조합:${bodyParts.filter(p=>(current.routineChoice?.parts||[]).includes(p)).join('|')}`:split;
-    return window.commitState({...current,routineEdits:{...(current.routineEdits||{}),[key]:[ex,...rows].map(x=>({name:x.name,sets:x.sets,reps:x.reps}))}},'오늘 루틴에 운동을 추가했어요.');
+    return window.commitState({...current,routineEdits:{...(current.routineEdits||{}),[key]:[...rows,ex].map(x=>({name:x.name,sets:x.sets,reps:x.reps}))}},'오늘 루틴에 운동을 추가했어요.');
   };
   const addExerciseButton=document.getElementById?.('addRoutineExercise');
   if(addExerciseButton)addExerciseButton.onclick=()=>window.PacefitAddExercise(document.getElementById('addRoutineSelect').value);
@@ -285,7 +285,7 @@
     const index = items.findIndex(item => item.name === name), next = index + direction;
     if (index < 0 || next < 0 || next >= items.length) return false;
     captureDrafts();
-    [items[index], items[next]] = [items[next], items[index]];
+    items.splice(next, 0, ...items.splice(index, 1));
     const current = state();
     const key = part === '조합' ? `조합:${(current.routineChoice?.parts || []).filter(value => bodyParts.includes(value)).join('|')}` : part;
     return window.commitState({...current, routineEdits:{...(current.routineEdits || {}), [key]:items.map(item => ({name:item.name,sets:item.sets,reps:item.reps}))}}, '운동 순서를 바꿨어요.');
@@ -415,6 +415,7 @@
     const routineEdits = {...(current.routineEdits || {}), 자유: []};
     if (window.commitState({...current, routineEdits, routineChoice:{date:today(),part:'자유'}}, '자유 운동 기록을 시작해요.')) {
       document.getElementById('homeStart').click();
+      document.querySelector('.add-search-fold').open=true;
     }
   }, true);
 

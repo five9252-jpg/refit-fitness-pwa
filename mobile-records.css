@@ -1,0 +1,240 @@
+/* Mobile journal and food journal */
+body #dietPage .diet-advice.pf-fold-shell>.pf-fold {
+  background:#194c44!important;
+  border:0!important;
+  box-shadow:inset 0 1px #ffffff20,0 4px 10px #052d241a!important;
+  border-radius:18px!important;
+}
+body #dietPage .diet-advice .pf-fold>summary {
+  display:flex!important;
+  min-height:54px!important;
+  padding:10px 16px!important;
+  gap:12px!important;
+  color:white!important;
+  box-shadow:none!important;
+}
+body #dietPage .diet-advice .pf-fold-title {
+  color:#fff!important;
+  font-size:16px!important;
+  letter-spacing:0!important;
+  white-space:nowrap;
+}
+body #dietPage .diet-advice .pf-fold-status {
+  color:#d0e6dc!important;
+  font-size:13px!important;
+  font-weight:500!important;
+  letter-spacing:0!important;
+  white-space:normal;
+  word-break:keep-all;
+  flex:1;
+}
+body #dietPage .diet-advice .pf-fold-body {background:#f5faf5;padding:14px}
+body #dietPage .diet-advice .diet-advice-more>summary,
+body #dietPage .diet-advice .diet-card-heading {display:none}
+body #dietPage .diet-advice-grid {margin:0;gap:0}
+body #dietPage .diet-advice-grid article {background:transparent;border:0;border-radius:0;padding:12px 0}
+body #dietPage .diet-advice-grid article+article {border-top:1px solid #dae6dd}
+body #dietPage .diet-advice-grid article strong {font-size:15px;color:#163f36}
+body #dietPage .diet-advice-grid article p {font-size:14px;line-height:1.55;color:#42645b}
+body #dietPage .diet-advice-source {font-size:12px;color:#42645b}
+body :is(#dietPage,dialog,#trainerContent,.diet-dialog,.app) button[data-pf-icon=remove][data-pf-action=danger] {
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:5px!important;
+  padding:0 10px!important;
+  width:auto!important;
+  min-width:68px!important;
+  flex:none!important;
+  height:44px!important;
+  border:none!important;
+  background:transparent!important;
+  border-radius:14px!important;
+  color:#9d4334!important;
+  font-size:14px!important;
+  font-weight:650!important;
+  text-decoration:none!important;
+  white-space:nowrap!important;
+  writing-mode:horizontal-tb;
+}
+body :is(#dietPage,dialog,#trainerContent,.diet-dialog,.app) button[data-pf-icon=remove]::before{
+  margin:0!important;width:17px!important;height:17px!important;
+}
+body :is(dialog,#trainerContent,.app) button[data-pf-icon=remove][data-remove-set][aria-label]{
+  min-width:44px!important;width:44px!important;font-size:0!important;padding:0!important;gap:0!important;
+}
+body :is(dialog,#trainerContent,.app) button[data-pf-icon=remove][data-remove-set]::before{
+  width:19px!important;height:19px!important;
+}
+body :is(dialog,#trainerContent,.app) button[data-pf-icon=remove]:active {background:#ffe2db!important;scale:.94}
+body #trainerContent .class-lesson-editor .class-journal-form .class-card-body .class-set-row,
+body .class-journal-form .class-set-columns {grid-template-columns:26px minmax(0,1fr) minmax(0,1fr) 44px!important}
+body #dietPage .diet-entry {display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+body #dietPage .diet-entry-main {flex:1 1 165px}
+body #dietPage .diet-entry .diet-entry-remove {margin-left:auto!important}
+body dialog.dc-journal-dialog .dc-exercise input[name=exercise_name]{min-width:0;width:100%}
+body dialog.dc-journal-dialog .dc-exercise div:has(>input[name=exercise_name]){display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center;gap:4px}
+body dialog.dc-journal-dialog .dc-set {grid-template-columns:20px minmax(0,1fr) minmax(0,1fr) 44px!important;gap:4px!important}
+body dialog.dc-journal-dialog .dc-set input{padding:0 3px!important;min-width:0!important}
+body dialog.dc-journal-dialog .dc-set button::after{content:none!important}
+body dialog.dc-journal-dialog .dc-set button{align-self:center}
+
+body #dietPage :is(.diet-advice .pf-fold,.diet-meal-entries,.pf-nutrition-fold)>summary::after,
+body dialog.dc-journal-dialog .class-exercise summary::after{
+ content:""!important;display:block!important;flex:none!important;position:static!important;
+ width:18px!important;height:18px!important;border:0!important;box-shadow:none!important;
+ background:currentColor!important;color:#235147!important;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 7l6 6 6-6' fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'/%3E%3C/svg%3E") center/contain no-repeat!important;
+ transform:none!important;rotate:0deg!important;margin:0 0 0 auto!important
+}
+body #dietPage :is(.diet-advice .pf-fold,.pf-nutrition-fold)>summary::after {color:#dafa75!important}
+body #dietPage :is(.diet-advice .pf-fold,.diet-meal-entries,.pf-nutrition-fold)[open]>summary::after {transform:rotate(180deg)!important}
+body #dietPage :is(.diet-meal-entries,.pf-nutrition-fold)>summary{display:flex!important;align-items:center!important;gap:10px!important;min-height:44px!important;font-size:14px!important}
+body #dietPage .diet-meal-entries>summary{color:#245048!important}
+body #dietPage .diet-meal-entries>summary::after{margin-left:0!important}
+body #dietPage .pf-nutrition-fold>summary{color:white!important}
+body #dietPage summary::-webkit-details-marker{display:none}
+body #dietPage summary{list-style:none!important}
+body #dietPage .diet-advice .pf-fold-status{text-align:left!important}
+body #dietPage .diet-advice .diet-advice-grid>article{border-radius:0!important;border:none!important;background:none!important;display:grid!important;grid-template-columns:32px 1fr!important;gap:5px 10px!important;padding:12px 0!important}
+body #dietPage .diet-advice .diet-advice-grid>article+article{border-top:1px solid #c9d9cf!important}
+body #dietPage .diet-advice .diet-advice-icon{grid-row:1/3;background:#e1f2c9!important;color:#224937!important;border-radius:50%!important}
+body #dietPage .diet-advice .diet-advice-grid article p{grid-column:2;margin:0!important}
+body dialog.dc-journal-dialog footer button[data-save]{padding:0 5px!important;font-size:15px!important;white-space:nowrap!important}
+body dialog.dc-journal-dialog .dc-set input{text-align:center!important;font-weight:650!important}
+body dialog.dc-journal-dialog .dc-set input:focus{outline:2px solid #87ba49!important;background:#f6ffe0!important}
+body dialog.dc-journal-dialog .dc-set input:focus-visible{outline-offset:0!important}
+body dialog.dc-journal-dialog .dc-set button::before{margin:auto!important}
+body dialog.dc-journal-dialog .dc-set button{justify-self:center}
+body dialog.dc-journal-dialog .dc-set small{font-weight:700}
+body dialog.dc-journal-dialog .dc-set input[type=number]{font-size:17px!important}
+body dialog.dc-journal-dialog .dc-set input::-webkit-inner-spin-button{display:none}
+body dialog.dc-journal-dialog .dc-set button[data-remove-set]{line-height:0!important}
+body #dietPage .diet-entry-copy>strong{word-break:keep-all}
+body #dietPage .diet-entry-copy>span{font-size:13px!important}
+body #dietPage .diet-entry-copy{min-width:0}
+body #dietPage .diet-entry-remove{align-self:flex-start}
+body #dietPage .diet-meal-entries summary::before{display:none!important}
+body #dietPage .diet-meal-entries summary::marker{content:""}
+body :is(#trainerContent,dialog.dc-dialog) .class-card-toggle i {
+  display:block!important;width:18px!important;height:18px!important;font-size:0!important;background:currentColor!important;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 7l6 6 6-6' fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'/%3E%3C/svg%3E") center/contain no-repeat!important
+}
+body :is(dialog.dc-dialog,#trainerContent) .class-card-toggle span{font-size:14px!important}
+body :is(dialog.dc-dialog,#trainerContent) .class-set-columns{font-size:13px!important}
+body dialog.dc-journal-dialog button[data-add-set]{background:#e0f0cd!important;color:#17493b!important;border:none!important;box-shadow:none!important}
+body dialog.dc-journal-dialog .dc-exercise button:active,body #dietPage button:active,body dialog.dc-journal-dialog footer button:active{scale:.96;filter:brightness(.93)}
+@media(prefers-reduced-motion:no-preference){
+body dialog.dc-journal-dialog button,body #dietPage button{transition:scale .12s ease,filter .12s ease!important}
+body #dietPage .diet-advice .pf-fold[open]>.pf-fold-body{animation:tipShow .2s ease-out}
+@keyframes tipShow{from{opacity:0;translate:0 -5px}}
+}
+body dialog.dc-journal-dialog .class-set-columns,body dialog.dc-journal-dialog .dc-set{grid-template-columns:22px minmax(0,1fr) minmax(0,1fr) 44px!important;gap:5px!important;padding-inline:0!important}
+body dialog.dc-journal-dialog .class-set-columns span{white-space:nowrap;text-align:center!important}
+body dialog.dc-journal-dialog .class-set-columns{margin-bottom:0!important}
+body dialog.dc-journal-dialog .dc-set{border-bottom:1px solid #dae7dd!important}
+body dialog.dc-journal-dialog .class-card-toggle span{white-space:nowrap}
+body dialog.dc-journal-dialog .dc-exercise button[data-add-set]{font-weight:700!important}
+@media(prefers-reduced-motion:no-preference){
+  .class-number-dialog[open],dialog.diet-saved-dialog[open],.diet-backdrop.open .diet-dialog{animation:tipShow .2s ease-out}
+  .dc-saved-success,.diet-saved-dialog section>p[role=status]:first-child{animation:recordDone .65s ease-out}
+  @keyframes recordDone{from{background:#daf977;box-shadow:0 0 0 4px #c7f75144}to{box-shadow:none}}
+}
+
+
+body #workoutCard .routine-editor>.add-search-fold>summary{
+ display:flex!important;justify-content:center;align-items:center;min-height:48px!important;
+ background:#dafa72!important;color:#123d31!important;border-radius:16px!important;font-size:16px!important;
+}
+body #workoutCard .add-search-ui {padding:12px 0!important}
+body #workoutCard .add-search-ui>label{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+body #workoutCard #addExerciseSearch{font-size:16px;min-height:46px;width:100%;box-sizing:border-box}
+body #workoutCard .add-part-chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+body #workoutCard .add-part-chips button{font-size:14px;min-height:40px;padding:6px 11px}
+body #workoutCard .add-part-chips button[aria-pressed=true],body #workoutCard button.pf-add-done{background:#164c40!important;color:white!important}
+body #workoutCard button.pf-add-done{width:100%;border-radius:14px;margin-top:10px;min-height:46px}
+body #workoutCard #addExerciseResults button{min-height:46px!important;font-size:15px!important;border:0!important;border-bottom:1px solid #cddfd6!important;box-shadow:none!important;text-align:left}
+body #workoutCard #addExerciseResults small{color:#235747!important;font-size:13px!important}
+body #workoutCard .add-search-fold{scroll-margin-top:78px}
+body #workoutCard .pf-focus-controls{scroll-margin-top:82px}
+body #workoutCard .order-tip{font-size:14px;color:#325a4a;margin:8px 0}
+body #workoutCard .order-grip{display:flex;align-items:center;gap:8px;cursor:grab;min-height:44px}
+.order-grip,.pf-review-image{touch-action:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}
+.order-grip>span{flex:none;width:12px;height:20px;background:radial-gradient(circle,#497362 1.5px,transparent 2px) 0 0/6px 7px}
+body #workoutCard .pf-review-item.pf-lift{position:relative;z-index:5;background:#f3ffd5!important;box-shadow:0 6px 22px #112f2e42!important;border-radius:16px;outline:2px solid #80b548;cursor:grabbing}
+body #workoutCard .pf-sorting .pf-review-item{transition:none!important}
+body #workoutCard .pf-focus-toolbar .pf-fast-add{background:#dafa72!important;color:#113b30!important;white-space:nowrap;font-size:14px;padding:8px!important;min-height:44px}
+body #workoutCard .pf-focus-toolbar[hidden]{display:none!important}
+body #workoutCard .pf-focus-roster[hidden]{display:none!important}
+
+
+body #workoutCard .pf-focus-toolbar>div{flex:1 0 100%!important}
+body #workoutCard .pf-focus-toolbar>button{width:auto!important;flex:1 1 0!important;min-width:0!important;white-space:nowrap!important;min-height:46px!important;font-size:14px!important}
+body #workoutCard .routine-editor>.add-search-fold>summary{padding-inline:16px!important}
+body #workoutCard .routine-editor>.add-search-fold>summary::after{margin-left:auto!important}
+body #workoutCard .add-part-chips{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))}
+body #workoutCard .add-part-chips button{padding:4px!important;min-width:0!important}
+body #workoutCard #addExerciseResults{max-height:282px;overscroll-behavior:contain}
+body #workoutCard #addExerciseResults button{padding:9px 12px!important;gap:7px}
+body #workoutCard #addExerciseHint{font-size:14px!important;color:#254839!important}
+body #workoutCard :is(.pf-add-done,[data-add-name],.pf-fast-add):active{scale:.96;filter:brightness(.93)}
+
+body #workoutCard .pf-focus-toolbar:not([hidden]){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+body #workoutCard .pf-focus-toolbar>div{grid-column:1/-1;min-width:0}
+body #workoutCard .routine-editor .add-search-fold>summary{padding-inline:14px!important;justify-content:space-between!important}
+body #workoutCard .routine-editor .add-part-chips{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}
+body #workoutCard .routine-editor .add-part-chips button:first-child{grid-row:span 2;border-radius:16px!important}
+body #workoutCard .routine-editor .add-part-chips button{min-height:44px!important;width:100%!important;font-size:14px!important}
+body #workoutCard .routine-editor .add-part-chips button::after{content:none!important}
+body #workoutCard .routine-editor #addExerciseResults{display:grid;max-height:240px!important;gap:2px!important}
+body #workoutCard .routine-editor #addExerciseResults button{border-radius:12px!important;min-height:48px!important}
+
+body #workoutCard .pf-focus-roster.pf-sorting{overflow:visible!important;overflow-anchor:none}
+body #workoutCard .pf-focus-roster.pf-sorting .pf-review-item.pf-lift{background:#effac6!important;outline:2px solid #89ae4a!important;box-shadow:0 8px 18px #143c2f33!important}
+
+body #workoutCard .pf-focus-toolbar>button{width:auto!important;min-width:0!important;white-space:nowrap!important;min-height:46px!important;font-size:14px!important}
+body #workoutCard .pf-focus-set-panel .pf-focus-pickers button{padding-inline:4px!important;min-width:0!important}
+body #workoutCard .pf-focus-set-panel .pf-focus-pickers strong{font-size:clamp(17px,5.4vw,26px)!important;white-space:nowrap!important}
+body #workoutCard .routine-editor .add-part-chips button{word-break:keep-all;letter-spacing:0!important}
+body #workoutCard .routine-editor #addExerciseResults button small{flex-shrink:0}
+body #workoutCard .routine-editor #addExerciseResults button span{overflow-wrap:anywhere;word-break:keep-all}
+body #workoutCard .routine-editor .add-search-ui #addExerciseHint{display:block!important;font-size:14px!important;color:#235847!important;margin:6px 0 8px}
+body #workoutCard .add-search-fold[open] .add-search-ui{padding-inline:0!important}
+body #workoutCard .pf-focus-roster .pf-review-image{pointer-events:auto}
+
+body #workoutCard .pf-review-item .pf-review-actions{display:grid!important;grid-template-columns:1fr 1fr;gap:6px}
+body #workoutCard .pf-review-item .pf-review-actions>button{width:100%!important;min-width:0!important;min-height:44px!important;padding:6px!important;font-size:13px!important;white-space:nowrap!important}
+body #workoutCard .pf-review-actions>[data-review-goal],body #workoutCard .pf-review-actions>.pf-exercise-tools{grid-column:1/-1}
+body #workoutCard .pf-review-item .pf-exercise-tools{margin:0}
+body #workoutCard .pf-review-item .pf-exercise-tools>summary{min-height:44px!important;display:flex;align-items:center;justify-content:center;font-size:14px!important;padding:0!important;list-style:none;gap:8px}
+body #workoutCard .pf-review-item .pf-exercise-tools>summary::-webkit-details-marker{display:none}
+body #workoutCard .pf-review-item .pf-exercise-tools>summary::after{margin:0!important}
+body #workoutCard .pf-review-item .pf-review-copy{min-width:0;word-break:keep-all;overflow-wrap:anywhere}
+body #workoutCard .pf-review-item .pf-review-image{width:clamp(52px,16vw,74px);height:clamp(52px,16vw,74px)}
+body #workoutCard .pf-review-item button:active{scale:.96}
+body #workoutCard .pf-focus-set-panel [data-focus-pick] strong{white-space:nowrap!important}
+body #workoutCard .pf-focus-controls .pf-focus-toolbar .pf-fast-add{font-weight:750!important}
+body #workoutCard .pf-focus-controls .pf-focus-toolbar>button{padding-inline:6px!important}
+
+#pfPersonalReport .pt-sheet-body{padding:16px!important;overflow-x:hidden}
+#pfPersonalReport .wr-report>header{display:block;background:none;padding:0;margin:0 0 14px}
+#pfPersonalReport .wr-report>header h2{font-size:23px;margin:4px 0;letter-spacing:-.03em}
+#pfPersonalReport .wr-times{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 6px;padding:17px 14px;color:#fff;background:#13483f;border-radius:20px;font-variant-numeric:tabular-nums}
+#pfPersonalReport .wr-times span{font-size:13px;color:#e2f0e7;word-break:keep-all}
+#pfPersonalReport .wr-times strong{display:block;font-size:clamp(18px,5.5vw,26px);letter-spacing:-.04em;line-height:1.4;color:white;word-break:keep-all}
+#pfPersonalReport .wr-times div+div strong{color:#def774}
+#pfPersonalReport .wr-times p{display:flex;justify-content:space-between;grid-column:1/-1;border-top:1px solid #ffffff47;color:#f3faf6;font-size:14px;margin:0;padding-top:9px}
+#pfPersonalReport .wr-report .wr-note{font-size:13px;line-height:1.6;color:#456358;margin:9px 0;word-break:keep-all}
+#pfPersonalReport .wr-personal-highlights{margin:18px 0 6px}
+#pfPersonalReport .wr-highlight{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:4px 8px;border-bottom:1px solid #cfddd3;padding:12px 0}
+#pfPersonalReport .wr-highlight b{overflow-wrap:anywhere;word-break:keep-all}
+#pfPersonalReport .wr-highlight strong{color:#17573f;font-size:17px}
+#pfPersonalReport .wr-highlight small{grid-column:1/-1;color:#386056;font-size:14px}
+#pfPersonalReport .wr-before-after{display:flex;justify-content:space-between;gap:6px;align-items:center}
+#pfPersonalReport .wr-before-after strong{display:block;font-size:15px}
+#pfPersonalReport .wr-record-saved{text-align:center;padding:7px;margin:0 0 10px}
+
+#pfPersonalReport .wr-highlight small:empty{display:none}
+#pfPersonalReport .wr-highlight strong{font-variant-numeric:tabular-nums}
+#pfPersonalReport .wr-before-after strong{overflow-wrap:anywhere}
+#pfPersonalReport .wr-report .wr-before-after span{min-width:0}

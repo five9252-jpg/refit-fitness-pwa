@@ -16,6 +16,11 @@
  function comparison(item,current,history){
   const old=previous(item,current,history),now=sets(item);if(!now.length)return '<p class="wr-note">유효한 세트 기록이 없어 비교하지 않았어요.</p>';
   if(!old)return `<p class="wr-first">${current.historyError?'이전 기록을 불러오지 못했어요. 다시 열어주세요.':'불러온 이전 기록에 같은 운동이 없어요. 이번 기록을 기준으로 이어가요.'}</p>`;
+  if(current.personal){
+    const a=topSet(old.item),b=topSet(item);
+    const label=assisted(item)?'보조중량':a.weight||b.weight?'최고 중량':'최다 반복';
+    return `<section class="wr-compare"><small>${esc(day(old.at))}와 비교 · ${label} 기준</small><div class="wr-before-after"><span>지난번<strong>${setText(a)}</strong></span><span aria-hidden="true">→</span><span>이번<strong>${setText(b)}</strong></span></div><p>지난번 ${old.item.sets.length}세트 · 이번 ${now.length}세트</p></section>`;
+  }
   const a=old.item.sets[0],b=now[0],assist=assisted(item),label=assist?'보조중량':'중량';
   return `<section class="wr-compare"><small>${esc(day(old.at))}와 비교 · 첫 기록 세트 기준</small><div class="wr-before-after"><span>이전<strong>${fmt(a.weight)}kg × ${a.reps}회</strong></span><span aria-hidden="true">→</span><span>오늘<strong>${fmt(b.weight)}kg × ${b.reps}회</strong></span></div><p>${esc(delta(a.weight,b.weight,'kg',label))} · ${esc(delta(a.reps,b.reps,'회','반복'))}</p><small>${esc(delta(old.item.sets.length,now.length,'세트','세트 수'))}${assist&&a.weight!==b.weight?` · ${b.weight<a.weight?'보조를 덜 받았어요':'보조를 더 받았어요'}`:''}</small>${a.weight!==b.weight&&a.reps!==b.reps?'<p class="wr-note">무게와 횟수가 함께 달라져 향상·하락으로 판정하지 않아요.</p>':''}</section>`;
  }
@@ -47,7 +52,47 @@
   ctx.save();ctx.translate(x,y);ctx.scale(w/100,h/100);for(const layer of mapLayers(model)){ctx.fillStyle=mapColors[layer.type];ctx.globalAlpha=layer.opacity;ctx.fill(new Path2D(layer.path));}ctx.restore();return model;
  }
  function bodyMap(items){const model=bodyMapModel(items),primary=model.regions.filter(r=>r.main),secondary=model.regions.filter(r=>r.assist);return `<section class="wr-body"><h3>오늘 사용한 부위</h3>${primary.length||secondary.length?`<div class="wr-anatomy" role="img" aria-label="주요 부위 ${esc(primary.map(a=>a.name).join(', '))}; 보조 부위 ${esc(secondary.map(a=>a.name).join(', '))}"><img src="./assets/ot/anatomy-front-back.png" alt="인체 앞면과 뒷면"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${mapLayers(model).map(l=>`<path class="wr-${l.type}" data-count="${l.count}" fill="${mapColors[l.type]}" fill-opacity="${l.opacity}" d="${l.path}"></path>`).join('')}</svg></div><p class="wr-legend"><span>● 주동근: ${esc(primary.map(a=>a.name).join(' · ')||'미분류')}</span><span>● 보조근: ${esc(secondary.map(a=>a.name).join(' · ')||'없음')}</span></p><p class="wr-note">빨강은 주동근, 노랑은 보조근이에요. 여러 운동에서 겹친 부위일수록 색이 진해져요.</p>`:'<p>이 운동의 부위 정보가 아직 없어요.</p>'}<p class="wr-note">운동 종류에 따른 참고 표시예요. 실제 자극량·좌우 차이·회복 상태를 측정한 값은 아니에요.${model.known<model.total?' 부위가 확인되지 않은 운동은 그림에서 제외했어요.':''}</p></section>`;}
+ function clock(seconds){
+  if(!Number.isFinite(seconds)||seconds<0)return '미기록';
+  const s=Math.round(seconds),h=Math.floor(s/3600),m=Math.floor(s/60)%60;
+  return (h?h+'시간 ':'')+m+'분 '+s%60+'초';
+ }
+ function timeSummary(data){
+  const t=data.sessionTiming;
+  const measured=Number.isFinite(t?.elapsedSeconds)&&t.elapsedSeconds>=0;
+  const minutes=Number(data.strengthMinutes);
+  const total=measured?t.elapsedSeconds:Number.isFinite(minutes)&&minutes>0?minutes*60:null;
+  const rest=measured&&Number.isFinite(t.restSeconds)&&t.restSeconds>=0&&t.restSeconds<=total?t.restSeconds:null;
+  if(!data.items?.length&&data.cardio)return '';
+  if(total===null)return '<p class="wr-note">운동 시간 미기록</p>';
+  if(rest===null)return `<section class="wr-times"><div style="grid-column:1/-1"><span>총 운동 시간</span><strong>${clock(total)}</strong></div></section><p class="wr-note">휴식 시간 미기록 · 휴식 제외 시간은 계산할 수 없어요.</p>`;
+  const active=Math.round(total)-Math.round(rest);
+  const note='휴식 화면에 머문 시간을 뺐어요. 준비·이동 시간은 포함돼요.';
+  return `<section class="wr-times" aria-label="운동 시간 요약"><div><span>총 운동 시간</span><strong>${clock(total)}</strong></div><div><span>휴식 제외 시간</span><strong>${clock(active)}</strong></div><p>휴식 시간 <b>${clock(rest)}</b></p></section><p class="wr-note">${note}${data.cardio?' 유산소 시간은 아래에 따로 표시해요.':''}</p>`;
+ }
+ function topSet(item){
+  return sets(item).reduce((best,s)=>!best||s.weight>best.weight||(s.weight===best.weight&&s.reps>best.reps)?s:best,null);
+ }
+ function setText(s){return (s.weight>0?fmt(s.weight)+'kg × ':'')+s.reps+'회';}
+ function personalChange(i,prior){
+  const a=topSet(prior),b=topSet(i);
+  if(assisted(i))return '지난번 보조중량 '+setText(a);
+  if(!a.weight||!b.weight)return '지난번 '+setText(a);
+  if(a.weight!==b.weight)return '지난번 '+setText(a)+' · 최고 중량 '+(b.weight>a.weight?'+':'−')+fmt(Math.abs(b.weight-a.weight))+'kg';
+  return '지난번 '+setText(a)+(a.reps===b.reps?' · 같은 기록':'');
+ }
+ function personalHero(data,items){
+  const count=items.reduce((n,i)=>n+i.sets.length,0);
+  const highlights=items.filter(i=>i.sets.length).map(i=>{
+   const prior=previous(i,data,data.history);
+   const note=prior?personalChange(i,prior.item):'';
+   return `<div class="wr-highlight"><b>${esc(i.name)}</b><strong>${esc(assisted(i)?'보조 ':'')}${setText(topSet(i))}</strong><small>${esc(note)}</small></div>`;
+  });
+  return timeSummary(data)+(items.length?`<section class="wr-personal-highlights"><h3>오늘 운동 ${items.length}종 · ${count}세트</h3>${highlights.join('')}</section>`:'');
+ }
+
  function performanceHero(data){
+  if(data.personal)return personalHero(data,groups(data.items));
   const items=groups(data.items),changes=items.map(i=>{const p=previous(i,data,data.history),now=sets(i);if(!p||!now.length)return null;const a=p.item.sets[0],b=now[0];return `${i.name}: ${delta(a.weight,b.weight,'kg',assisted(i)?'보조중량':'중량')} · ${delta(a.reps,b.reps,'회','반복')}`;}).filter(Boolean);
   const cardio=data.cardio;
   return `<section class="wr-performance-hero"><small>오늘 해낸 운동</small><strong>${items.length?`운동 ${items.length}종 · ${items.reduce((n,i)=>n+i.sets.length,0)}세트 기록`:cardio?`${esc(cardio.type)} ${esc(cardio.minutes)}분 기록`:'운동 기록 확인'}</strong>${changes.slice(0,2).map(c=>`<p>${esc(c)}</p>`).join('')}${!changes.length&&items.length?'<p>이번 기록을 다음 운동과 비교할 기준으로 남겼어요.</p>':''}<small>비교는 같은 운동·장비의 첫 기록 세트 기준이에요.</small></section>`;
@@ -64,7 +109,7 @@
   const guides=api.guideItems('#e='+selection.ids.join(','));
   return `<section class="wr-exercise wr-guide"><h3>오늘 운동 자세·주의점</h3>${guides.length?`<a class="wr-guide-link" href="${esc(api.guideUrl({items}))}" target="_blank" rel="noopener noreferrer">운동 자세·영상 보기 · ${guides.length}종 ↗</a><p class="wr-note">운동 이름을 누르면 핵심 안내, 링크를 누르면 자세·영상을 볼 수 있어요.</p>${guides.map(item=>{const quick=Array.isArray(item.coaching?.quick)?item.coaching.quick.filter(x=>typeof x==='string').slice(0,3).join(' '):item.movement;const warning=item.coaching?.warning||item.caution;return `<details><summary>${esc(item.name)} · 핵심 자세·주의점</summary>${quick?`<p><strong>핵심 자세</strong><br>${esc(quick)}</p>`:''}${warning?`<p><strong>주의할 점</strong><br>${esc(warning)}</p>`:''}<a class="wr-guide-link" href="${esc(api.guideUrl({items:[{name:item.name}]}))}" target="_blank" rel="noopener noreferrer">이 운동 자세·영상 보기 ↗</a></details>`;}).join('')}`:''}${selection.missing.length?`<p class="wr-note">${esc(selection.missing.join(' · '))}: 정확히 연결되는 운동 안내가 없어요. 트레이너에게 자세를 확인해주세요.</p>`:''}<p class="wr-note">안내 링크에는 운동 종류만 담아요. 회원 이름·중량·서명은 포함하지 않아요.</p></section>`;
  }
- function markup(data){const items=groups(data.items);return `<section class="wr-report"><header><small>${esc(day(data.at||data.sessionAt))} · ${data.personal?'개인운동':'PT 수업'}</small><h2>오늘의 운동 리포트</h2></header>${performanceHero(data)}${guideMarkup(data)}${bodyMap(items)}<div class="wr-stats"><strong>운동 ${items.length}종</strong><strong>총 ${items.reduce((n,i)=>n+i.sets.length,0)}세트</strong></div><h3 class="wr-performance-title">지난 기록과 비교</h3><p class="wr-note">${data.personal?'내 운동일지':'같은 트레이너의 최근 PT 일지'}에서 같은 운동·장비의 가장 최근 기록과 비교해요. 오늘 기록은 수정 시 달라질 수 있어요.</p>${items.map(i=>{const m=muscle(i);return `<article class="wr-exercise"><h3>${esc(i.name)}</h3>${i.equipment?`<small>${esc(i.equipment)}</small>`:''}${m?`<p class="wr-tags">주요 ${esc(m.main)} · 보조 ${esc(m.assist)}</p>`:'<p class="wr-note">부위 미분류</p>'}${comparison(i,data,data.history)}<details><summary>운동별 세트·횟수 보기 · ${i.sets.length}세트</summary>${i.sets.map((s,n)=>`<p>${n+1}세트 · ${assisted(i)?'보조중량 ':''}${fmt(s.weight)}kg × ${s.reps}회</p>`).join('')}</details>${assisted(i)?'<p class="wr-note">보조중량은 들어 올린 중량과 달라요. 숫자가 작을수록 도움을 덜 받아요.</p>':''}${i.note?`<p>${esc(i.note)}</p>`:''}</article>`;}).join('')}${cardioMarkup(data)}${calorieMarkup(data)}${data.summary?`<section class="wr-comment"><h3>${data.personal?'운동 메모':'트레이너 한마디'}</h3><p>${esc(data.summary)}</p></section>`:''}${data.nextSteps?`<section class="wr-comment"><h3>다음 운동에서 확인할 점</h3><p>${esc(data.nextSteps)}</p></section>`:''}</section>`;}
+ function markup(data){const items=groups(data.items);return `<section class="wr-report"><header><small>${esc(day(data.at||data.sessionAt))} · ${data.personal?'개인운동':'PT 수업'}</small><h2>오늘의 운동 리포트</h2></header>${performanceHero(data)}${data.personal?(items.length?'<p class="wr-note">최고 중량이 같으면 횟수가 많은 세트를 보여줘요.</p>':''):`${guideMarkup(data)}${bodyMap(items)}<div class="wr-stats"><strong>운동 ${items.length}종</strong><strong>총 ${items.reduce((n,i)=>n+i.sets.length,0)}세트</strong></div>`}${items.length?`<h3 class="wr-performance-title">지난 기록과 비교</h3><p class="wr-note">${data.personal?'내 운동일지':'같은 트레이너의 최근 PT 일지'}에서 같은 운동·장비의 가장 최근 기록과 비교해요. 오늘 기록은 수정 시 달라질 수 있어요.</p>`:''}${items.map(i=>{const m=muscle(i);return `<article class="wr-exercise"><h3>${esc(i.name)}</h3>${i.equipment?`<small>${esc(i.equipment)}</small>`:''}${m?`<p class="wr-tags">주요 ${esc(m.main)} · 보조 ${esc(m.assist)}</p>`:'<p class="wr-note">부위 미분류</p>'}${comparison(i,data,data.history)}<details><summary>운동별 세트·횟수 보기 · ${i.sets.length}세트</summary>${i.sets.map((s,n)=>`<p>${n+1}세트 · ${assisted(i)?'보조중량 ':''}${fmt(s.weight)}kg × ${s.reps}회</p>`).join('')}</details>${assisted(i)?'<p class="wr-note">보조중량은 들어 올린 중량과 달라요. 숫자가 작을수록 도움을 덜 받아요.</p>':''}${i.note?`<p>${esc(i.note)}</p>`:''}</article>`;}).join('')}${cardioMarkup(data)}${calorieMarkup(data)}${data.personal&&items.length?guideMarkup(data)+bodyMap(items):''}${data.summary?`<section class="wr-comment"><h3>${data.personal?'운동 메모':'트레이너 한마디'}</h3><p>${esc(data.summary)}</p></section>`:''}${data.nextSteps?`<section class="wr-comment"><h3>다음 운동에서 확인할 점</h3><p>${esc(data.nextSteps)}</p></section>`:''}</section>`;}
  root.PacefitWorkoutReport={esc,key,sets,groups,previous,comparison,muscle,bodyMap,bodyMapModel,mapLayers,mapOpacity,mapColors,paintBodyMap,guideMarkup,markup,assisted,day};
 })(typeof window==='undefined'?globalThis:window);
 
@@ -163,27 +208,41 @@
  list();}catch{if(d.isConnected)b.textContent='리포트를 불러오지 못했어요. 연결·동의 및 서버 설정을 확인하고 다시 열어주세요.';}};
 })(typeof window==='undefined'?globalThis:window);
 
-/* Personal copies stay in IndexedDB on this device; never silently upload. */
+/* Personal reports can reopen legacy copies on this device. */
 (function(root){'use strict';if(typeof document==='undefined')return;
  const api=root.PacefitPTSheet,R=root.PacefitWorkoutReport,esc=R.esc;
  const owner=()=>root.RefitAccountSession?.user?.id||'local';
  const db=()=>new Promise((resolve,reject)=>{const q=indexedDB.open('pacefit-workout-signatures-v1',1);q.onupgradeneeded=()=>q.result.createObjectStore('copies',{keyPath:'id'});q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error);});
- async function copies(action,value){const d=await db();try{return await new Promise((resolve,reject)=>{const tx=d.transaction('copies',action==='add'?'readwrite':'readonly'),s=tx.objectStore('copies'),q=action==='add'?s.add(value):s.getAll();let result;q.onsuccess=()=>result=q.result;tx.oncomplete=()=>resolve(result);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||Error('저장 중단'));});}finally{d.close();}}
+ async function savedCopies(){
+  if(typeof indexedDB.databases==='function' && !(await indexedDB.databases()).some(info=>info.name==='pacefit-workout-signatures-v1'))return [];
+  const database=await db();
+  try{
+   return await new Promise((resolve,reject)=>{
+    const tx=database.transaction('copies','readonly'),request=tx.objectStore('copies').getAll();
+    tx.oncomplete=()=>resolve(request.result);
+    tx.onabort=()=>reject(tx.error);
+   });
+  }finally{database.close();}
+ }
  function personalData(log){return {id:log.id,at:log.loggedAt||log.date,personal:true,sessionId:log.id,sessionAt:log.loggedAt||log.date,memberName:root.RefitAccountBridge?.getState()?.profile?.name||'내 운동',title:log.title||'개인운동',duration:log.strengthMinutes||0,version:log.loggedAt||log.date,summary:log.note||'',cardio:log.cardio||null,strengthMinutes:log.strengthMinutes,sessionTiming:log.sessionTiming,calorieEstimate:log.calorieEstimate,items:(log.items||[]).map(i=>({...i,sets:R.sets(i)}))};}
- const version=d=>JSON.stringify({at:d.at,title:d.title,items:d.items,summary:d.summary,cardio:d.cardio,strengthMinutes:d.strengthMinutes});
- api.personal=async logId=>{
+
+ api.personal=async (logId,justSaved=false)=>{
   const user=owner(),state=root.RefitAccountBridge?.getState(),log=state?.logs?.find(l=>l.id===logId);if(!log)return false;
-  document.querySelector('#pfPersonalReport')?.close();const d=document.createElement('dialog');d.id='pfPersonalReport';d.className='pt-sheet-dialog';d.setAttribute('aria-label','개인운동 리포트');d.innerHTML='<header><strong>개인운동 리포트</strong><button type="button" data-close aria-label="닫기">×</button></header><div class="pt-sheet-body"></div>';document.body.append(d);d.querySelector('[data-close]').onclick=()=>d.close();d.addEventListener('close',()=>d.remove(),{once:true});const ended=()=>d.close();root.addEventListener('refit:session-ended',ended);d.addEventListener('close',()=>root.removeEventListener('refit:session-ended',ended),{once:true});d.showModal();const b=d.querySelector('.pt-sheet-body'),data=personalData(log),v=version(data);data.history=(state.logs||[]).map(personalData);const guard=()=>d.isConnected&&owner()===user;
-  b.innerHTML='<p class="wr-record-saved">✓ 운동 기록 저장 완료</p>'+R.markup(data)+'<section class="pt-sheet-sign"><h3>운동 확인 서명</h3><p>서명본은 이 기기에만 저장돼요. 서버나 트레이너에게 전송하지 않아요.</p><canvas width="1200" height="280" aria-label="개인운동 확인 서명 영역"></canvas><button type="button" data-clear>서명 지우기</button><button type="button" data-sign-save disabled>서명본 저장하고 마무리</button><p role="status" data-sign-status></p></section><details class="pt-sheet-history"><summary>저장된 서명본</summary><div data-personal-copies>확인 중…</div></details>';
-  const section=b.querySelector('.pt-sheet-sign'),canvas=section.querySelector('canvas'),ctx=canvas.getContext('2d'),save=section.querySelector('[data-sign-save]'),clear=section.querySelector('[data-clear]'),status=section.querySelector('[data-sign-status]');ctx.strokeStyle='#174f47';ctx.lineWidth=5;ctx.lineCap='round';ctx.lineJoin='round';let ink=false,busy=false,pointer=null;
-  const point=e=>{const r=canvas.getBoundingClientRect();return [(e.clientX-r.left)*1200/r.width,(e.clientY-r.top)*280/r.height];};
-  canvas.onpointerdown=e=>{if(busy||pointer!==null)return;e.preventDefault();pointer=e.pointerId;canvas.setPointerCapture(pointer);const [x,y]=point(e);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+.1,y+.1);ctx.stroke();ink=true;save.disabled=false;};canvas.onpointermove=e=>{if(pointer!==e.pointerId)return;e.preventDefault();ctx.lineTo(...point(e));ctx.stroke();};const stop=e=>{if(e.pointerId===pointer)pointer=null;};canvas.onpointerup=stop;canvas.onpointercancel=stop;canvas.onlostpointercapture=stop;
-  clear.onclick=()=>{if(busy)return;ctx.clearRect(0,0,1200,280);ink=false;save.disabled=true;};
-  async function refresh(){const h=b.querySelector('[data-personal-copies]');try{const rows=(await copies('list')).filter(r=>r.owner===user&&r.logId===logId).sort((a,b)=>b.signedAt.localeCompare(a.signedAt));if(!guard())return;h.innerHTML=rows.map((r,n)=>'<button type="button" data-personal-copy="'+n+'">'+esc(R.day(r.signedAt))+' 서명본 보기'+(r.version===v?' · 현재 기록 확인':' · 이전 내용')+'</button>').join('')||'아직 저장된 서명본이 없어요.';if(rows.some(r=>r.version===v)){b.querySelector('.wr-record-saved').textContent='✓ 개인운동 완료 · 현재 기록 서명본 저장됨';section.hidden=true;}h.querySelectorAll('[data-personal-copy]').forEach(btn=>btn.onclick=()=>{const r=rows[Number(btn.dataset.personalCopy)],url=URL.createObjectURL(r.blob),view=document.createElement('dialog');view.className='pt-sheet-dialog';view.innerHTML='<header><strong>개인운동 서명 당시 기록</strong><button type="button">닫기</button></header><div class="pt-sheet-body"><p>이 기기에 보관된 서명 당시 내용이에요.</p><img class="pt-sheet-copy" alt="개인운동 서명본"></div>';view.querySelector('img').src=url;document.body.append(view);view.querySelector('button').onclick=()=>view.close();view.addEventListener('close',()=>{URL.revokeObjectURL(url);view.remove();},{once:true});d.addEventListener('close',()=>view.close(),{once:true});view.showModal();});}catch{if(guard())h.textContent='기기 서명본을 불러오지 못했어요.';}}
-  save.onclick=async()=>{if(!ink||busy||!guard())return;busy=true;save.disabled=true;clear.disabled=true;d.querySelector('[data-close]').disabled=true;status.textContent='서명본을 이 기기에 저장하는 중…';try{const current=root.RefitAccountBridge?.getState()?.logs?.find(l=>l.id===logId);if(!current||version(personalData(current))!==v)throw Error('운동 기록이 변경됐어요. 다시 열어 확인해주세요.');await document.fonts?.ready;const signedAt=new Date().toISOString(),id=crypto.randomUUID(),c=api.imageCanvas(data,canvas,signedAt,id),blob=await new Promise(r=>c.toBlob(r,'image/png'));if(!blob||blob.size>12*1024*1024)throw Error('서명본 이미지 크기를 확인해주세요.');if(!guard())return;await copies('add',{id,owner:user,logId,version:v,signedAt,blob});if(!guard())return;section.hidden=true;const done=document.createElement('div');done.innerHTML=api.completion('개인운동 완료','운동 기록과 서명본 저장을 마쳤어요.');b.prepend(done);b.scrollTop=0;await refresh();}catch(e){if(guard()){status.textContent='저장하지 못했어요. '+(e.message||'기기 저장 공간을 확인해주세요.');save.disabled=false;clear.disabled=false;}}finally{busy=false;if(guard())d.querySelector('[data-close]').disabled=false;}};
-  d.addEventListener('cancel',e=>{if(busy)e.preventDefault();});refresh();return true;
+  document.querySelector('#pfPersonalReport')?.close();const d=document.createElement('dialog');d.id='pfPersonalReport';d.className='pt-sheet-dialog';d.setAttribute('aria-label','개인운동 리포트');d.innerHTML='<header><strong>개인운동 리포트</strong><button type="button" data-close aria-label="닫기">×</button></header><div class="pt-sheet-body"></div>';document.body.append(d);d.querySelector('[data-close]').onclick=()=>d.close();d.addEventListener('close',()=>d.remove(),{once:true});const ended=()=>d.close();root.addEventListener('refit:session-ended',ended);d.addEventListener('close',()=>root.removeEventListener('refit:session-ended',ended),{once:true});d.showModal();const b=d.querySelector('.pt-sheet-body'),data=personalData(log);data.history=(state.logs||[]).map(personalData);const guard=()=>d.isConnected&&owner()===user;
+  b.innerHTML=(justSaved?'<p class="wr-record-saved">✓ 운동 기록 저장 완료</p>':'')+R.markup(data);
+  // Keep older device-only copies accessible to their original owner.
+  try{
+   const rows=(await savedCopies()).filter(r=>r.owner===user&&r.logId===logId)
+     .sort((a,b)=>b.signedAt.localeCompare(a.signedAt));
+   if(!guard()||!rows.length)return true;
+   const h=document.createElement('details');
+   h.className='pt-sheet-history';
+   h.innerHTML='<summary>이전에 저장한 서명본</summary>'+rows.map((r,n)=>'<button type="button" data-personal-copy="'+n+'">'+esc(R.day(r.signedAt))+' 서명본 보기</button>').join('');
+   b.append(h);
+   h.querySelectorAll('[data-personal-copy]').forEach(btn=>btn.onclick=()=>{const r=rows[Number(btn.dataset.personalCopy)],url=URL.createObjectURL(r.blob),view=document.createElement('dialog');view.className='pt-sheet-dialog';view.innerHTML='<header><strong>개인운동 서명 당시 기록</strong><button type="button">닫기</button></header><div class="pt-sheet-body"><p>이 기기에 보관된 서명 당시 내용이에요.</p><img class="pt-sheet-copy" alt="개인운동 서명본"></div>';view.querySelector('img').src=url;document.body.append(view);view.querySelector('button').onclick=()=>view.close();view.addEventListener('close',()=>{URL.revokeObjectURL(url);view.remove();},{once:true});d.addEventListener('close',()=>view.close(),{once:true});view.showModal();});  }catch{ /* Some browsers block access to device storage. */ }
+  return true;
  };
- root.PacefitShowWorkoutSummary=logId=>{if(!root.RefitAccountBridge?.getState()?.logs?.some(l=>l.id===logId))return false;api.personal(logId);return true;};
- function buttons(){document.querySelectorAll('#logList .log-item[data-log-id]').forEach(card=>{if(!card.dataset.logId||card.querySelector('[data-personal-report]'))return;const button=document.createElement('button');button.type='button';button.className='wr-open-report';button.dataset.personalReport=card.dataset.logId;button.textContent='운동 리포트 · 확인 서명';button.onclick=e=>{e.stopPropagation();api.personal(button.dataset.personalReport);};card.append(button);});}
+ root.PacefitShowWorkoutSummary=logId=>{if(!root.RefitAccountBridge?.getState()?.logs?.some(l=>l.id===logId))return false;api.personal(logId,true);return true;};
+ function buttons(){document.querySelectorAll('#logList .log-item[data-log-id]').forEach(card=>{if(!card.dataset.logId||card.querySelector('[data-personal-report]'))return;const button=document.createElement('button');button.type='button';button.className='wr-open-report';button.dataset.personalReport=card.dataset.logId;button.textContent='운동 리포트 보기';button.onclick=e=>{e.stopPropagation();api.personal(button.dataset.personalReport);};card.append(button);});}
  const list=document.getElementById('logList');if(list){new MutationObserver(buttons).observe(list,{childList:true,subtree:true});buttons();}
 })(typeof window==='undefined'?globalThis:window);

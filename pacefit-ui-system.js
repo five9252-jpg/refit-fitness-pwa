@@ -44,6 +44,7 @@
   function stamp(node){if(!node.matches)return;const k=role(node);if(k&&node.dataset.pfAction!==k)node.dataset.pfAction=k;
    for(const [icon,selector]of Object.entries(ICONS))if(node.matches(selector)){if(node.dataset.pfIcon!==icon)node.dataset.pfIcon=icon;break;}
    // Only fixed product control labels; saved member text is never rewritten.
+   if(node.id==="appBackButton" && node.textContent.trim()==="← 뒤로")node.textContent="뒤로";
    if(node.matches('button[aria-label$="닫기"]')&&!node.dataset.pfIcon){node.dataset.pfIcon='close';node.dataset.pfAction='quiet';}
    if(node.dataset.pfIcon==='close'&&node.textContent.trim()==='×'&&!node.children.length){if(!node.getAttribute('aria-label'))node.setAttribute('aria-label','닫기');node.textContent='';}
   }

@@ -10,5 +10,29 @@ test('unknown muscle names stay unclassified and user strings escaped',()=>{cons
 test('known report highlights shoulder/back and clarifies assistance',()=>{const html=R.markup({...current,items:[i('스미스머신 오버헤드 프레스',40,20),i('어시스트 풀업 머신',80,1)]});assert.match(html,/주요 부위 어깨, 등/);assert.match(html,/보조중량 80kg/);assert.match(html,/실제 자극량/);});
 test('history failure is not shown as first workout',()=>{assert.match(R.comparison(i('풀업',0,10),{...current,historyError:true},[]),/불러오지 못했어요/);});
 test('member API projects no private notes and underlying journal RLS stays private',()=>{const sql=fs.readFileSync('supabase/member-workout-reports.sql','utf8');assert.doesNotMatch(sql,/j\.private_notes/);assert.match(sql,/s\.member_id=\(select auth\.uid\(\)\)/);assert.doesNotMatch(sql,/create policy.*on public\.trainer_lesson_journals/);assert.match(sql,/security invoker/);assert.match(sql,/starts_with\(file_name,'PACEFIT-PT-세션지-'/);});
-test('signed completion waits for storage finalize and class status; personal saves transact before completion',()=>{assert.ok(source.indexOf("update({status:'completed'})")>source.indexOf('await upload(o,blob,id,signedAt)'));assert.match(source,/if\(!savedCopy\)/);assert.ok(source.indexOf("await copies('add'")<source.indexOf("section.hidden=true;const done"));assert.match(source,/tx\.oncomplete/);});
-
+test('PT completion still follows confirmed upload; personal reports only read archived copies',()=>{
+ assert.ok(source.indexOf("update({status:'completed'})")>source.indexOf('await upload(o,blob,id,signedAt)'));
+ assert.match(source,/if\(!savedCopy\)/);
+ const personal=source.slice(source.indexOf('/* Personal reports'));
+ assert.match(personal,/transaction\('copies','readonly'\)/);
+ assert.match(personal,/r.owner===user&&r.logId===logId/);
+ assert.doesNotMatch(personal,/data-sign-save|<canvas|readwrite|확인 서명/);
+});
+test('solo squat compares heaviest sets including warmups and preserves the corresponding reps',()=>{
+ const now={...current,personal:true,items:[{name:'스쿼트',setDetails:[{weight:40,reps:10},{weight:100,reps:3},{weight:100,reps:5}]}],
+ history:[{id:'before',at:'2026-12-18',items:[i('스쿼트',60,20)]}]};
+ const html=R.markup(now);
+ assert.match(html,/100kg × 5회/);
+ assert.match(html,/60kg × 20회/);
+ assert.match(html,/최고 중량 \+40kg/);
+ assert.doesNotMatch(html,/반복 감소|첫 기록 세트 기준|하락/);
+});
+test('solo report separates elapsed and rest, keeps missing timing unknown',()=>{
+ const show=values=>R.markup({...current,personal:true,items:[i('스쿼트',60,20)],...values});
+ const timed=show({sessionTiming:{elapsedSeconds:2880,restSeconds:1110}});
+ for(const duration of ['48분 0초','29분 30초','18분 30초'])assert.ok(timed.includes(duration));
+ assert.match(show({strengthMinutes:15}),/15분 0초/);
+ assert.match(show({sessionTiming:{elapsedSeconds:20,restSeconds:55}}),/휴식 시간 미기록/);
+ assert.doesNotMatch(show({}),/0분 0초/);
+ assert.match(show({sessionTiming:{elapsedSeconds:45,restSeconds:0}}),/0분 45초/);
+});

@@ -50,7 +50,7 @@
   document.head.append(compactStyle);
 
   const editor = $('.routine-editor');
-  editor.insertAdjacentHTML('afterbegin', `<details class="add-search-fold"><summary>운동 찾기·추가</summary><div class="add-search-ui"><label for="addExerciseSearch">운동 이름 검색</label><input id="addExerciseSearch" type="search" autocomplete="off" placeholder="예: 스쿼트, 프레스" aria-describedby="addExerciseHint"><div class="add-part-chips" role="group" aria-label="운동 부위 선택"></div><div class="add-search-results" id="addExerciseResults" aria-live="polite"></div><small class="add-search-empty" id="addExerciseHint">이름을 모르겠다면 운동할 부위를 눌러보세요.</small></div></details>`);
+  editor.insertAdjacentHTML('afterbegin', `<details class="add-search-fold"><summary>＋ 운동 추가</summary><div class="add-search-ui"><label for="addExerciseSearch">운동 이름 검색</label><input id="addExerciseSearch" type="search" autocomplete="off" placeholder="운동 이름 검색" aria-describedby="addExerciseHint"><div class="add-part-chips" role="group" aria-label="운동 부위 선택"></div><div class="add-search-results" id="addExerciseResults" aria-live="polite"></div><small class="add-search-empty" id="addExerciseHint">이름을 모르겠다면 운동할 부위를 눌러보세요.</small></div></details>`);
   const workoutOverview=$('#workoutCard .workout-overview');
   const exerciseList=$('#exerciseList');
   if(workoutOverview&&exerciseList){workoutOverview.insertAdjacentElement('afterend',editor);editor.insertAdjacentElement('afterend',exerciseList);}
@@ -58,14 +58,39 @@
   const search = $('#addExerciseSearch');
   const chips = $('.add-part-chips');
   const results = $('#addExerciseResults');
+  const fold = editor.querySelector('.add-search-fold');
+  const hint=$('#addExerciseHint');
+  hint.setAttribute('role','status');
+  results.before(hint);
+  const done = document.createElement('button');
+  done.type='button';
+  done.className='pf-add-done';
+  fold.querySelector('.add-search-ui').append(done);
+  done.onclick=()=>{fold.open=false;fold.querySelector('summary').focus({preventScroll:true});document.querySelector('.pf-focus-controls').scrollIntoView({block:'start'});};
+  fold.ontoggle=()=>{if(fold.open)searchOptions();};
   let searchLimit=8,lastSearchKey='';
   function searchOptions() {
     const source = $('#addRoutineSelect');
     const query = search.value.trim().toLocaleLowerCase('ko-KR');
     const searchKey=query+'|'+chosenCategory;if(searchKey!==lastSearchKey){lastSearchKey=searchKey;searchLimit=8;}
-    if (!query && chosenCategory === '전체') { results.innerHTML=''; $('#addExerciseHint').textContent='이름을 모르겠다면 운동할 부위를 눌러보세요.'; return; }
+    if (!fold.open) return;
+    const current = window.getCurrentRoutine(window.getPlan().split);
+    const included=new Set(current.map(row=>row.name));
+    done.textContent=current.length ? '목록 보기 · '+current.length+'개' : '닫기';
+    if (!query && chosenCategory === '전체') {
+
+      const recent = [...logs()]
+        .sort((a,b)=>String(b.date).localeCompare(String(a.date)))
+        .slice(0,20).flatMap(log=>(log.items||[]).map(item=>item.name));
+      const names = new Set([...recent,'스쿼트','체스트 프레스','랫 풀다운','레그 프레스','시티드 로우','덤벨 숄더 프레스']);
+      const available = new Set([...source.options].filter(o=>!o.disabled && o.value).map(o=>o.value));
+      const quick = [...names].filter(name=>available.has(name) && !included.has(name)).slice(0,6);
+      results.innerHTML=quick.map(name=>`<button type="button" data-add-name="${esc(name)}"><span>${esc(name)}</span><small>＋ 추가</small></button>`).join('');
+      $('#addExerciseHint').textContent=quick.length?'최근 운동과 기본 운동':'';
+      return;
+    }
     const options = [...source.querySelectorAll('optgroup')].flatMap(group => [...group.querySelectorAll('option')].map(option => ({name:option.value,category:group.label,disabled:option.disabled})));
-    const matches = options.filter(item => !item.disabled && (chosenCategory === '전체' || item.category === chosenCategory) && (!query || (window.PacefitExerciseSearch?window.PacefitExerciseSearch.matches(item.name,query):item.name.toLocaleLowerCase('ko-KR').includes(query))));
+    const matches = options.filter(item => !item.disabled && !included.has(item.name) && (chosenCategory === '전체' || item.category === chosenCategory) && (!query || (window.PacefitExerciseSearch?window.PacefitExerciseSearch.matches(item.name,query):item.name.toLocaleLowerCase('ko-KR').includes(query))));
     if(query&&window.PacefitExerciseSearch)matches.sort((a,b)=>window.PacefitExerciseSearch.score(b.name,query)-window.PacefitExerciseSearch.score(a.name,query));
     results.innerHTML = matches.slice(0,searchLimit).map(item => `<button type="button" data-add-name="${esc(item.name)}"><span>${esc(item.name)}</span><small>${esc(item.category)} · 추가</small></button>`).join('') || `<p class="add-search-empty">맞는 운동이 없어요. 다른 부위나 이름으로 찾아보세요.</p>`;
     if(matches.length>searchLimit)results.insertAdjacentHTML('beforeend','<button type="button" data-search-more>검색 결과 더 보기</button>');
@@ -76,7 +101,20 @@
   }
   chips.onclick = event => { const button=event.target.closest('[data-category]'); if(!button)return; chosenCategory=button.dataset.category; renderChips(); searchOptions(); };
   search.oninput = searchOptions;
-  results.onclick = event => { if(event.target.closest('[data-search-more]')){searchLimit+=16;searchOptions();return;}const button=event.target.closest('[data-add-name]'); if(!button)return; const select=$('#addRoutineSelect'); select.value=button.dataset.addName; $('#addRoutineExercise').click(); search.value=''; searchOptions(); editor.querySelector('.add-search-fold').open=false; requestAnimationFrame(()=>exerciseList.scrollIntoView({block:'start',behavior:'smooth'})); };
+  results.onclick = event => { if(event.target.closest('[data-search-more]')){searchLimit+=16;searchOptions();return;}const button=event.target.closest('[data-add-name]'); if(!button)return; const name=button.dataset.addName;
+    const active=document.body.classList.contains('pf-workout-focus');
+    if(window.getCurrentRoutine(window.getPlan().split).some(item=>item.name===name))return;
+    if(!window.PacefitAddExercise(name))return;
+    search.value='';
+    search.blur();
+    results.scrollTop=0;
+    searchOptions();
+    if(active||document.body.classList.contains('pf-workout-focus')){
+      fold.open=false;
+      requestAnimationFrame(()=>document.querySelector('.pf-focus-toolbar').scrollIntoView({block:'start'}));
+    }
+    else $('#addExerciseHint').textContent=name+' 추가 완료';
+  };
   const oldPlan = window.renderPlan;
   window.renderPlan = function () { oldPlan(); renderChips(); searchOptions(); };
 

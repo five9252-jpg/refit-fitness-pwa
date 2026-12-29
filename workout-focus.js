@@ -61,11 +61,12 @@
     if (currentRow()) finishedExercises.add(currentRow().dataset.name);
     stopRest();
     phase = nextExerciseIndex() >= 0 ? 'next' : 'finish';
+    if(phase==='finish') sessionEndedAt=Date.now();
   }
 
   const controls = document.createElement('div');
   controls.className = 'pf-focus-controls';
-  controls.innerHTML = '<div class="pf-focus-roster" hidden></div><button type="button" class="pf-focus-start">목록 확정 · 운동 시작</button><div class="pf-focus-toolbar" hidden><div><small class="pf-focus-progress"></small><strong class="pf-focus-title"></strong></div><button type="button" class="pf-focus-end">목록 수정</button></div>';
+  controls.innerHTML = '<div class="pf-focus-roster" hidden></div><button type="button" class="pf-focus-start">목록 확정 · 운동 시작</button><div class="pf-focus-toolbar" hidden><div><small class="pf-focus-progress"></small><strong class="pf-focus-title"></strong></div><button type="button" class="pf-fast-add">＋ 운동 추가</button><button type="button" class="pf-focus-end">목록 수정</button></div>';
   list.before(controls);
   const reason=document.createElement('details');reason.className='pf-recommend-reason';reason.innerHTML='<summary>왜 이 운동 구성인가요?</summary><ul></ul>';controls.prepend(reason);
   const startButton = controls.querySelector('.pf-focus-start');
@@ -201,6 +202,7 @@
       });
       if (useWeight && !useWeight.checked) useWeight.setAttribute('aria-label', '추천 무게 선택');
     }
+    if (begun && phase !== 'finish' && phase !== 'saved' && !saving) sessionEndedAt=0;
     document.body.classList.toggle('pf-workout-focus', started);
     document.body.classList.toggle('pf-workout-session', begun && phase !== 'saved');
     const rec=window.PacefitRecommendationStatus?.();reason.hidden=!rec;reason.querySelector('ul').replaceChildren(...(rec?.reasons||[]).map(text=>{const li=document.createElement('li');li.textContent=text;return li;}));startButton.disabled=!!rec?.blocked;
@@ -209,7 +211,7 @@
     startButton.hidden = started || !all.length;
     toolbar.hidden = !started;
     roster.hidden = started || !all.length;
-    if (!started && all.length) roster.innerHTML = `<p class="pf-review-title">오늘 운동 목록 <small>${all.length}개</small></p>${all.map((row, index) => { const media = row.querySelector('.exercise-sketch'); const src = media?.tagName==='IMG'?media.getAttribute('src'):media?.dataset?.loopPoster; return `<article class="pf-review-item" data-exercise-name="${escape(row.dataset.name || '')}">${src ? `<img class="pf-review-image" loading="lazy" src="${escape(src)}" alt="${escape(row.dataset.name || '')} 자세 이미지">` : ''}<div class="pf-review-copy"><strong>${index + 1}. ${escape(row.dataset.name || '')}</strong><small>${escape(row.querySelector('.exercise-meta')?.textContent || '')}</small><div class="pf-review-actions"><button type="button" data-review-detail="${index}">자세 보기</button><button type="button" data-review-swap="${index}">비슷한 운동</button><button type="button" data-review-goal="${index}">지난 기록·다음 목표</button><button type="button" data-review-up="${index}" ${index === 0 ? 'disabled' : ''}>위로</button><button type="button" data-review-down="${index}" ${index === all.length - 1 ? 'disabled' : ''}>아래로</button><button type="button" data-review-remove="${index}">빼기</button></div></div></article>`; }).join('')}`;
+    if (!started && all.length) roster.innerHTML = `<p class="pf-review-title">오늘 운동 목록 <small>${all.length}개</small></p>${all.length>1?'<p class="order-tip">운동 이름을 꾹 눌러 순서를 바꿔요.</p>':''}${all.map((row, index) => { const media = row.querySelector('.exercise-sketch'); const src = media?.tagName==='IMG'?media.getAttribute('src'):media?.dataset?.loopPoster; return `<article class="pf-review-item" data-exercise-name="${escape(row.dataset.name || '')}">${src ? `<img class="pf-review-image" loading="lazy" src="${escape(src)}" alt="${escape(row.dataset.name || '')} 자세 이미지">` : ''}<div class="pf-review-copy"><strong class="order-grip"><span aria-hidden="true"></span>${index + 1}. ${escape(row.dataset.name || '')}</strong><small>${escape(row.querySelector('.exercise-meta')?.textContent || '')}</small><div class="pf-review-actions"><button type="button" data-review-detail="${index}">자세 보기</button><button type="button" data-review-swap="${index}">비슷한 운동</button><button type="button" data-review-goal="${index}">지난 기록·다음 목표</button><button type="button" data-review-up="${index}" ${index === 0 ? 'disabled' : ''}>위로</button><button type="button" data-review-down="${index}" ${index === all.length - 1 ? 'disabled' : ''}>아래로</button><button type="button" data-review-remove="${index}">빼기</button></div></div></article>`; }).join('')}`;
     renderPhase();
   }
 
@@ -327,6 +329,14 @@
     if (moveUp || moveDown) { const button = moveUp || moveDown; window.PacefitMoveExercise?.(rows()[Number(button.dataset.reviewUp ?? button.dataset.reviewDown)]?.dataset.name, moveUp ? -1 : 1); return; }
     if (event.target.closest('.pf-focus-start')&&window.PacefitRecommendationStatus?.().blocked) return;
     if (event.target.closest('.pf-focus-start')) { started = true; if (!begun) { sessionStartedAt = Date.now(); sessionEndedAt = 0; accumulatedRestMs = 0; restStartedAt = 0; phase = 'set'; exerciseIndex = 0; setIndex = 0; completedSets = new WeakSet(); finishedExercises.clear(); } begun = true; update(); card.scrollIntoView({block: 'start', behavior: 'smooth'}); }
+    else if (event.target.closest('.pf-fast-add')) {
+      started=false;
+      closePicker();
+      update();
+      const picker=card.querySelector('.add-search-fold');
+      picker.open=true;
+      picker.scrollIntoView({block:'start'});
+    }
     else if (event.target.closest('.pf-focus-end')) { started = false; closePicker(); update(); card.scrollIntoView({block: 'start', behavior: 'smooth'}); }
   });
   flow.addEventListener('click', event => {
@@ -365,7 +375,7 @@
       renderPhase();
       return;
     }
-    if (event.target.closest('[data-flow-save]') && !saving) { sessionEndedAt = Date.now(); stopRest(); saving = true; renderPhase(); const radio = [...document.querySelectorAll('input[name="sessionEffort"]')].find(input => input.value === selectedEffort); if (radio) radio.checked = true; awaitSave(); }
+    if (event.target.closest('[data-flow-save]') && !saving) { sessionEndedAt ||= Date.now(); stopRest(); saving = true; renderPhase(); const radio = [...document.querySelectorAll('input[name="sessionEffort"]')].find(input => input.value === selectedEffort); if (radio) radio.checked = true; awaitSave(); }
   });
   async function awaitSave() { try { await document.getElementById('saveWorkout')?.onclick?.(); } catch { window.toast?.('저장하지 못했어요. 다시 시도해주세요.'); } finally { saving = false; if (phase !== 'saved') renderPhase(); } }
   window.addEventListener('pacefit:workout-saved', event => {

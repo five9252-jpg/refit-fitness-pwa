@@ -97,7 +97,7 @@
     nav.addEventListener('click',e=>{const b=e.target.closest('[data-diet-panel]');if(b)select(b.dataset.dietPanel);});
     nav.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const list=[...nav.querySelectorAll('button')],i=list.indexOf(document.activeElement),next=e.key==='Home'?0:e.key==='End'?list.length-1:(i+(e.key==='ArrowRight'?1:-1)+list.length)%list.length;select(list[next].dataset.dietPanel);list[next].focus();});select('today');
     page.querySelector('.diet-header .eyebrow')?.remove();
-    const intro=page.querySelector('.diet-header p');if(intro)intro.textContent='먹은 끼니부터 골라요. 음식과 분량을 남겨요.';
+    const intro=page.querySelector('.diet-header p');if(intro)intro.textContent='끼니를 고르고 먹은 양을 적어주세요.';
     const icon=document.createElement('img');icon.src='./assets/ui-refresh/nutrition.png';icon.alt='';icon.className='pf-page-mark';header.prepend(icon);
   }
   // Keep one task in view; move existing forms so their validation and handlers remain intact.
