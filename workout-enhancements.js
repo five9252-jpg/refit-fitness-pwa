@@ -142,7 +142,12 @@
   card.querySelector('.card-head p').textContent = '달력에서 날짜를 눌러 기록을 보고, 최근 7일과 운동 변화를 확인해요.';
   const journalHead=card.querySelector('.card-head');if(journalHead&&!$('#exportWorkoutImage'))journalHead.insertAdjacentHTML('beforeend','<button type="button" class="view-all" id="exportWorkoutImage" style="width:auto;margin:0;padding:8px 11px">이미지로 저장</button>');
   $('#exportWorkoutImage')?.addEventListener('click',()=>{const data=logs().slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,10);if(!data.length){alert('저장할 운동 기록이 아직 없어요.');return;}const canvas=document.createElement('canvas');canvas.width=1200;canvas.height=900;const ctx=canvas.getContext('2d');ctx.fillStyle='#f5f8f4';ctx.fillRect(0,0,1200,900);ctx.fillStyle='#174b3b';ctx.fillRect(0,0,1200,155);ctx.fillStyle='#fff';ctx.font='bold 42px sans-serif';ctx.fillText('페이스핏 · 운동 기록',64,76);ctx.font='24px sans-serif';ctx.fillText(`${data.length}회 기록 · 최근 운동 요약`,66,120);const counts=data.slice(0,7).reverse(),max=Math.max(1,...counts.map(row=>(row.items||[]).reduce((sum,item)=>sum+(Number(item.weight)||0)*(Number(item.sets)||0)*(Number(item.reps)||0),0)));counts.forEach((row,index)=>{const x=80+index*150,h=210*((row.items||[]).reduce((sum,item)=>sum+(Number(item.weight)||0)*(Number(item.sets)||0)*(Number(item.reps)||0),0)/max);ctx.fillStyle='#c4e64c';ctx.fillRect(x,385-h,72,h);ctx.fillStyle='#31584b';ctx.font='18px sans-serif';ctx.fillText(row.date.slice(5),x,415);});ctx.fillStyle='#173b32';ctx.font='bold 22px sans-serif';ctx.fillText('최근 기록',70,485);data.forEach((row,index)=>{const y=535+index*31;if(y>850)return;ctx.fillStyle=index%2?'#fff':'#eaf1eb';ctx.fillRect(65,y-22,1070,29);ctx.fillStyle='#173b32';ctx.font='17px sans-serif';const names=(row.items||[]).slice(0,3).map(item=>`${item.name} ${item.weight||0}kg`).join(' · ');ctx.fillText(`${row.date}   ${row.title||'운동 기록'}   ${names||`유산소 ${row.cardio?.minutes||0}분`}`,80,y);});const link=document.createElement('a');link.download=`페이스핏-운동기록-${today}.png`;link.href=canvas.toDataURL('image/png');link.click();});
-  card.querySelector('#journalDisclosure').insertAdjacentHTML('beforebegin', `<section class="journal-calendar" aria-label="운동일지 달력"><div class="calendar-head"><h3>운동 달력</h3><button type="button" id="calendarPrev" aria-label="이전 달">‹</button><strong id="calendarMonth"></strong><button type="button" id="calendarNext" aria-label="다음 달">›</button></div><div class="calendar-weekdays" aria-hidden="true"><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span><span>일</span></div><div class="calendar-grid" id="calendarGrid"></div><div class="calendar-day-panel" id="calendarDayLogs"></div></section>`);
+  const clipboard = '<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2"/><rect x="7" y="2" width="6" height="4" rx="1.5"/><path d="M7 10h6M7 14h4"/></svg>';
+  const lessonIcon = '<span class="day-lesson" aria-hidden="true">'+clipboard+'</span>';
+  const personalDot = '<span class="day-personal" aria-hidden="true"></span>';
+  const mealDot = '<span class="day-meal" aria-hidden="true"></span>';
+  const authorTag = trainer => '<span class="calendar-author">'+(trainer?'트레이너 수업일지':'개인운동')+'</span>';
+  card.querySelector('#journalDisclosure').insertAdjacentHTML('beforebegin', `<section class="journal-calendar" aria-label="운동일지 달력"><div class="calendar-head"><h3>운동 달력</h3><button type="button" id="calendarPrev" aria-label="이전 달">‹</button><strong id="calendarMonth"></strong><button type="button" id="calendarNext" aria-label="다음 달">›</button></div><div class="calendar-key"><span>${personalDot}개인운동</span><span>${lessonIcon}트레이너 수업일지</span><span>${mealDot}식단</span></div><div id="calendarReportStatus" role="status"></div><div class="calendar-weekdays" aria-hidden="true"><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span><span>일</span></div><div class="calendar-grid" id="calendarGrid"></div><div class="calendar-day-panel" id="calendarDayLogs"></div></section>`);
   $('#journalDisclosure').insertAdjacentHTML('afterend', `<details class="journal-performance" aria-label="운동·식단 기록 흐름"><summary>운동·식단 기록 흐름</summary><div class="performance-period" role="group" aria-label="기록 기간"><button type="button" data-performance-period="week" aria-pressed="true">주별</button><button type="button" data-performance-period="month" aria-pressed="false">월별</button></div><div class="performance-charts" id="performanceCharts" aria-live="polite"></div><details class="performance-exercise-detail"><summary>종목별 중량·횟수 자세히 보기</summary><label for="performanceExercise">비교할 운동</label><select id="performanceExercise"></select><div id="performanceExerciseCharts"></div><p class="performance-note">같은 운동·기구의 최고 무게와 횟수를 비교합니다. 자세·휴식·노력 정도가 다르면 근력 향상으로 단정하기 어려워요. <a href="./docs/운동기록-변화-근거.md" target="_blank" rel="noopener">자료와 해석 기준 보기</a></p></details></details>`);
   $('#journalDisclosure').open=false;
   const journalOverview=document.createElement("div");journalOverview.className="journal-overview";const calendarSection=card.querySelector(".journal-calendar"),performanceSection=card.querySelector(".journal-performance");card.insertBefore(journalOverview,card.querySelector("#journalDisclosure"));journalOverview.append(calendarSection,performanceSection);performanceSection.open=false;
@@ -163,17 +168,113 @@
     }).join('');
     return items;
   }
+  let calendarReports = new Map(), reportRequest = 0, lastReportLoad = 0;
+  const memberSession = () => {
+    const s=window.RefitAccountSession;
+    return s?.exerciseConsent && s.user?.id && s.client?.rpc ? s : null;
+  };
+  function clearReports(){
+    reportRequest++;
+    calendarReports.clear();
+    lastReportLoad=0;
+    $('#calendarReportStatus').replaceChildren();
+  }
+  async function refreshReports(){
+    if(document.body.dataset.view!=='journal')return;
+    const s=memberSession();
+    if(!s || !window.PacefitPTSheet?.readMember)return;
+    const request=++reportRequest;
+    const valid=()=>request===reportRequest && memberSession()===s;
+    const status=$('#calendarReportStatus');
+    lastReportLoad=Date.now();
+    try {
+      const query=s.client.rpc('member_pt_reports',{});
+      const {data,error}=await query.select('session_id,member_id,session_at,title');
+      if(!valid())return;
+      if(error||!Array.isArray(data))throw Error();
+      const next=new Map();
+      const lessonTime=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit'});
+      for(const row of data){
+        if(row.member_id!==s.user.id||!row.session_id||!Number.isFinite(Date.parse(row.session_at)))continue;
+        const date=window.PacefitWorkoutReport.day(row.session_at);
+        if(!/^\d{4}-\d{2}-\d{2}$/.test(date))continue;
+        if(!next.has(date))next.set(date,[]);
+        next.get(date).push({id:row.session_id,title:row.title||'PT 수업',time:lessonTime.format(new Date(row.session_at))});
+      }
+      calendarReports=next;
+      status.replaceChildren();
+    } catch {
+      if(!valid())return;
+      calendarReports.clear();
+      status.innerHTML='PT 수업일지를 불러오지 못했어요. <button type="button">다시 시도</button>';
+      status.querySelector('button').onclick=refreshReports;
+    }
+    const focused=$('#calendarGrid :focus')?.dataset.date;
+    renderCalendar();
+    if(focused)$('#calendarGrid [data-date="'+focused+'"]')?.focus({preventScroll:true});
+  }
+  function openJournal(){
+    clearReports();
+    renderCalendar();
+    refreshReports();
+  }
+  window.addEventListener('pacefit:view-changed',e=>{
+    if(e.detail?.view==='journal')openJournal();
+    else if(lastReportLoad||calendarReports.size){clearReports();renderCalendar();}
+  });
+  window.addEventListener('refit:session-ready',openJournal);
+  window.addEventListener('pacefit:reports-changed',openJournal);
+  window.addEventListener('refit:session-ended',()=>{clearReports();renderCalendar();});
+  window.addEventListener('focus',()=>{
+    if(document.body.dataset.view==='journal' && Date.now()-lastReportLoad>60000)refreshReports();
+  });
+  $('#calendarDayLogs').addEventListener('click',event=>{
+    const button=event.target.closest('button[data-lesson-report]');
+    if(!button)return;
+    const s=memberSession(),id=button.dataset.lessonReport;
+    if(!s||!calendarReports.get(selectedDate)?.some(row=>row.id===id))return;
+    window.PacefitPTSheet.readMember({client:s.client,memberId:s.user.id,guard:()=>memberSession()===s},id);
+  });
+
+  function dayCell(day,iso,entries){
+    const personal=entries.filter(log=>log.source!=='trainer').length;
+    const shared=entries.length-personal+(calendarReports.get(iso)?.length||0);
+    const food=dietCalendarDates.has(iso);
+    const labels=[`${shownMonth+1}월 ${day}일`];
+    if(personal)labels.push(`개인운동 ${personal}회`);
+    if(shared)labels.push(`트레이너 수업일지 ${shared}건`);
+    if(food)labels.push('식단 기록 있음');
+    return `<button type="button" class="calendar-day" data-date="${iso}" data-today="${iso===today}" aria-pressed="${iso===selectedDate}" aria-label="${labels.join(', ')}">
+      <span>${day}</span><span class="day-marks" aria-hidden="true">${personal?personalDot:''}${shared?lessonIcon:''}${food?mealDot:''}</span>
+      ${entries.length>1?`<span class="day-count">${entries.length}회</span>`:''}</button>`;
+  }
+  function reportRow(row){
+    return `<article class="calendar-shared">
+      <button type="button" data-lesson-report="${esc(row.id)}">
+        <span>${authorTag(true)}<time>${esc(row.time)}</time><strong>${esc(row.title)}</strong></span>
+        <span>일지 보기 ›</span>
+      </button></article>`;
+  }
+
+
   function renderCalendar() {
     const first=new Date(shownYear,shownMonth,1), offset=(first.getDay()+6)%7, count=new Date(shownYear,shownMonth+1,0).getDate();
     $('#calendarMonth').textContent=`${shownYear}년 ${shownMonth+1}월`;
     const byDate=new Map();
     logs().forEach(log=>{if(!byDate.has(log.date))byDate.set(log.date,[]);byDate.get(log.date).push(log)});
     $('#calendarGrid').innerHTML=Array.from({length:offset},()=>'<span class="calendar-empty"></span>').join('')+Array.from({length:count},(_,i)=>{
-      const day=i+1, iso=localISO(new Date(shownYear,shownMonth,day)), dayLogs=byDate.get(iso)||[], marked=dayLogs.length||dietCalendarDates.has(iso);
-      return `<button type="button" class="calendar-day" data-date="${iso}" data-today="${iso===today}" aria-pressed="${iso===selectedDate}" aria-label="${shownMonth+1}월 ${day}일${dayLogs.length?`, 운동 ${dayLogs.length}회`:''}${dietCalendarDates.has(iso)?', 식단 기록 있음':''}"><span>${day}</span><span class="day-face" aria-hidden="true">${marked?'●':''}</span>${dayLogs.length>1?`<span class="day-count">${dayLogs.length}회</span>`:''}</button>`;
+      const day=i+1, iso=localISO(new Date(shownYear,shownMonth,day)), dayLogs=byDate.get(iso)||[];
+      return dayCell(day,iso,dayLogs);
     }).join('');
     const dayLogs=byDate.get(selectedDate)||[];
-    $('#calendarDayLogs').innerHTML=`<h4>${parseISO(selectedDate).toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric'})} · ${dayLogs.length}회</h4>`+(dayLogs.length?dayLogs.map(log=>`<article class="calendar-session log-item" data-log-id="${esc(log.id||'')}"><div class="calendar-session-heading">${effortFace(log)} ${esc(log.title||'운동 기록')} · ${esc(log.effort||'난이도 미기록')}</div><div class="log-details">${detailRows(log)}</div>${log.cardio?`<p class="log-note">유산소 · ${esc(log.cardio.type||'기록')} ${esc(log.cardio.minutes||0)}분</p>`:''}${log.note?`<p class="log-note">${esc(log.note)}</p>`:''}${(log.photoIds||[]).length?`<details><summary>사진 보기</summary><div class="log-photo-grid">${log.photoIds.map((id,n)=>`<img data-photo-id="${esc(id)}" alt="운동 사진 ${n+1}">`).join('')}</div></details>`:''}</article>`).join(''):'<p class="add-search-empty">이날의 운동 기록이 없어요.</p>');
+    const lessons=calendarReports.get(selectedDate)||[];
+    const personal=dayLogs.filter(log=>log.source!=='trainer').length;
+    const shared=dayLogs.length-personal+lessons.length;
+    const counts=[personal&&`개인운동 ${personal}회`,shared&&`수업일지 ${shared}건`].filter(Boolean);
+    const dateText=parseISO(selectedDate).toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric'});
+
+    $('#calendarDayLogs').innerHTML=`<h4>${dateText}${counts.length?' · '+counts.join(' · '):''}</h4>`+
+      lessons.map(reportRow).join('')+(dayLogs.map(log=>`<article class="calendar-session log-item" data-log-id="${esc(log.id||'')}"><div class="calendar-session-heading">${authorTag(log.source==='trainer')}${effortFace(log)} ${esc(log.title||'운동 기록')} · ${esc(log.effort||'난이도 미기록')}</div><div class="log-details">${detailRows(log)}</div>${log.cardio?`<p class="log-note">유산소 · ${esc(log.cardio.type||'기록')} ${esc(log.cardio.minutes||0)}분</p>`:''}${log.note?`<p class="log-note">${esc(log.note)}</p>`:''}${(log.photoIds||[]).length?`<details><summary>사진 보기</summary><div class="log-photo-grid">${log.photoIds.map((id,n)=>`<img data-photo-id="${esc(id)}" alt="운동 사진 ${n+1}">`).join('')}</div></details>`:''}</article>`).join('')||(!lessons.length?'<p class="add-search-empty">이날의 운동 기록이 없어요.</p>':''));
     if (window.hydrateLogPhotos) window.hydrateLogPhotos();
   }
   $('#calendarPrev').onclick=()=>{shownMonth--;if(shownMonth<0){shownMonth=11;shownYear--;}dietCalendarDates=new Set();renderCalendar();refreshDietCalendar()};
@@ -293,6 +394,7 @@
     renderCalendar();refreshDietCalendar();renderPerformance();
   };
   window.renderPlan();window.renderLogs();
+  if(document.body.dataset.view==='journal')refreshReports();
 })();
 
 

@@ -202,10 +202,21 @@
  function dialog(title){const d=document.createElement('dialog');d.className='pt-sheet-dialog';d.setAttribute('aria-label',title);d.innerHTML='<header><strong>'+esc(title)+'</strong><button type="button" data-close aria-label="닫기">×</button></header><div class="pt-sheet-body"></div>';document.body.append(d);d.querySelector('[data-close]').onclick=()=>d.close();d.addEventListener('close',()=>d.remove(),{once:true});root.addEventListener('refit:session-ended',()=>d.close(),{once:true});d.showModal();return d;}
  const dataOf=row=>({id:row.session_id,at:row.session_at,sessionAt:row.session_at,items:row.workout_items||[],summary:row.lesson_summary||'',nextSteps:row.next_steps||''});
  api.mountMember=(host,o)=>{if(!host||host.querySelector('[data-my-pt-reports]'))return;const section=document.createElement('section');section.className='trainer-card';section.innerHTML='<h3>내 PT 운동 리포트</h3><p>운동 부위, 지난 기록과 비교, 세션지·서명본을 확인해요.</p><button type="button" class="trainer-primary" data-my-pt-reports>내 운동 리포트 보기</button>';host.prepend(section);section.querySelector('button').onclick=()=>api.readMember(o);};
- api.readMember=async o=>{if(!o.guard())return;const d=dialog('내 PT 운동 리포트'),b=d.querySelector('.pt-sheet-body');b.textContent='리포트를 불러오는 중…';try{const rows=checked(await o.client.rpc('member_pt_reports',{}))||[];if(!o.guard()||!d.isConnected){d.close();return;}
+ api.readMember=async (o,sessionId)=>{if(!o.guard())return;const d=dialog('내 PT 운동 리포트'),b=d.querySelector('.pt-sheet-body');
+ const checkOwner=()=>{if(!o.guard())d.close();};
+ root.addEventListener('refit:session-ready',checkOwner);
+ d.addEventListener('close',()=>root.removeEventListener('refit:session-ready',checkOwner),{once:true});
+ b.textContent='리포트를 불러오는 중…';try{const rows=checked(await o.client.rpc('member_pt_reports',{}))||[];if(!o.guard()||!d.isConnected){d.close();return;}
  function list(){b.innerHTML='<p class="wr-note">최근 저장된 PT 리포트 최대 100건입니다.</p>'+(rows.length?rows.map((row,n)=>'<button class="pt-sheet-session" type="button" data-report="'+n+'"><strong>'+esc(row.title)+'</strong><span>'+esc(R.day(row.session_at))+' · 운동 '+(row.workout_items||[]).length+'종</span><small>부위·이전 기록·서명본 보기 →</small></button>').join(''):'<p>아직 공개된 PT 리포트가 없어요. 수업일지 저장과 트레이너 연결·운동 정보 동의를 확인해주세요.</p>');b.querySelectorAll('[data-report]').forEach(btn=>btn.onclick=()=>show(rows[Number(btn.dataset.report)]));b.scrollTop=0;}
  async function show(row){const data=dataOf(row);data.history=rows.filter(r=>r.trainer_id===row.trainer_id).map(dataOf);b.innerHTML='<button type="button" data-list>목록으로</button>'+R.markup(data)+'<details class="pt-sheet-history"><summary>확인한 서명본 보기</summary><div data-copies>불러오는 중…</div></details><p class="wr-note">리포트는 현재 일지 기준이며 서명본은 서명 당시 내용이에요.</p>';b.querySelector('[data-list]').onclick=list;b.scrollTop=0;const h=b.querySelector('[data-copies]');try{const copies=checked(await o.client.from('trainer_lesson_media').select('id,file_name,object_path,created_at').eq('session_id',row.session_id).eq('trainer_id',row.trainer_id).eq('member_id',o.memberId).eq('status','ready').order('created_at',{ascending:false}))||[];if(!o.guard()||!h.isConnected)return;h.innerHTML=copies.filter(x=>x.file_name.startsWith(api.PREFIX)).map((x,n)=>'<button type="button" data-copy="'+n+'">'+esc(R.day(x.created_at))+' 서명본 보기</button>').join('')||'저장된 서명본이 없어요.';const safe=copies.filter(x=>x.file_name.startsWith(api.PREFIX));h.querySelectorAll('[data-copy]').forEach(btn=>btn.onclick=async()=>{btn.disabled=true;try{const item=safe[Number(btn.dataset.copy)],signed=checked(await o.client.storage.from('trainer-class-media').createSignedUrl(item.object_path,300));if(!o.guard()||!h.isConnected)return;const copy=dialog('서명 당시 세션지');copy.querySelector('.pt-sheet-body').innerHTML='<p>서명 당시 내용입니다. 이후 변경된 일지는 반영되지 않아요.</p><img class="pt-sheet-copy" alt="내 PT 세션지 서명본">';copy.querySelector('img').src=signed.signedUrl;}catch{if(h.isConnected){const p=document.createElement('p');p.setAttribute('role','alert');p.textContent='서명본을 불러오지 못했어요. 다시 시도해주세요.';h.append(p);}}finally{btn.disabled=false;}});}catch{if(h.isConnected)h.textContent='서명본 목록을 불러오지 못했어요.';}}
- list();}catch{if(d.isConnected)b.textContent='리포트를 불러오지 못했어요. 연결·동의 및 서버 설정을 확인하고 다시 열어주세요.';}};
+ if(sessionId){
+   const selected=rows.find(row=>row.session_id===sessionId&&row.member_id===o.memberId);
+   if(selected)await show(selected);
+   else{
+     b.textContent='지금은 이 수업일지를 볼 수 없어요.';
+     root.dispatchEvent(new Event('pacefit:reports-changed'));
+   }
+ }else list();}catch{if(d.isConnected)b.textContent='리포트를 불러오지 못했어요. 연결·동의 및 서버 설정을 확인하고 다시 열어주세요.';}};
 })(typeof window==='undefined'?globalThis:window);
 
 /* Personal reports can reopen legacy copies on this device. */

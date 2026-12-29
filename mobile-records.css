@@ -238,3 +238,70 @@ body #workoutCard .pf-focus-controls .pf-focus-toolbar>button{padding-inline:6px
 #pfPersonalReport .wr-highlight strong{font-variant-numeric:tabular-nums}
 #pfPersonalReport .wr-before-after strong{overflow-wrap:anywhere}
 #pfPersonalReport .wr-report .wr-before-after span{min-width:0}
+
+/* Record types share the same marks in the key and the day buttons. */
+#journalCard .calendar-key,
+#journalCard .calendar-key span,
+#journalCard .day-marks {
+  display:flex;align-items:center;justify-content:center;
+}
+#journalCard .calendar-key {
+  flex-wrap:wrap;gap:6px 14px;margin:14px 0 4px;
+  color:#234d41;font-size:13px;font-weight:650;word-break:keep-all;
+}
+#journalCard .calendar-key>span{gap:5px}
+#journalCard .day-personal,#journalCard .day-meal {
+  box-sizing:border-box;display:inline-block;flex:none;width:7px;height:7px;
+  border-radius:50%;background:#197751;
+}
+#journalCard .day-meal{background:transparent;border:2px solid #446791}
+#journalCard .day-lesson {
+  display:inline-grid;place-items:center;flex:none;width:18px;height:18px;
+  background:#d6f572;color:#143f36;border-radius:6px;
+}
+#journalCard .day-lesson svg{width:14px;height:14px}
+#calendarGrid .calendar-day{
+  display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start;
+  min-width:0!important;min-height:52px!important;padding:6px 0 3px!important;gap:2px;line-height:1.2!important;
+}
+#calendarGrid .day-marks{height:18px;gap:3px}
+#calendarGrid .calendar-day[aria-pressed=true] .day-personal{background:#80e3af}
+#calendarGrid .calendar-day[aria-pressed=true] .day-meal{border-color:#acd9ff}
+#calendarGrid .day-count{font-size:10px!important;line-height:1.15}
+#calendarDayLogs h4{word-break:keep-all;line-height:1.6}
+#calendarDayLogs .calendar-author{
+  display:inline-block;background:#d6efdf;color:#174d40;font-size:13px;
+  font-weight:750;padding:4px 9px;border-radius:9px;margin:0 6px 4px 0;
+}
+#calendarDayLogs .calendar-shared .calendar-author{background:#e1f6a4;color:#16472f}
+#calendarDayLogs .calendar-shared>button{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  width:100%!important;min-height:54px;padding:12px!important;text-align:left;
+  color:#123e36!important;background:#f7fbef!important;border-radius:14px!important;
+  border:1px solid #c1d6ae!important;box-shadow:none!important;
+}
+#calendarDayLogs .calendar-shared strong{
+  display:block;font-size:16px;overflow-wrap:anywhere;word-break:keep-all;
+}
+#calendarDayLogs .calendar-shared button>span:last-child{
+  flex:none;font-size:14px;font-weight:700;color:#1a523f;
+}
+#calendarDayLogs .calendar-shared button:active{background:#e4f7bd!important}
+#calendarReportStatus:empty{display:none}
+#calendarReportStatus{font-size:14px;color:#294f45}
+#calendarReportStatus button{min-height:44px;padding:8px 12px}
+@media(max-width:355px){
+  #journalCard .calendar-key{gap:5px 9px;font-size:12px}
+  #calendarGrid .day-marks{gap:2px}
+  #calendarGrid .day-lesson{width:16px;height:16px}
+  #calendarGrid :is(.day-personal,.day-meal){width:6px;height:6px}
+  #calendarDayLogs .calendar-shared>button{flex-wrap:wrap}
+}
+#calendarDayLogs .calendar-session.calendar-shared {
+  padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;
+}
+#calendarDayLogs .calendar-shared time{font-size:12px;color:#456457;white-space:nowrap}
+#calendarDayLogs .calendar-shared button>span:first-child{min-width:0}
+#calendarDayLogs .calendar-shared strong{margin-top:3px}
+#calendarGrid button.calendar-day .day-marks{pointer-events:none}
+
