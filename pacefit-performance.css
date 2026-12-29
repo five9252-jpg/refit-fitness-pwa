@@ -85,3 +85,8 @@ html.pf-performance body #roleEntry .role-choice strong{color:#f5f7ed!important}
 html.pf-performance body #roleEntry .role-choice>span:last-child{color:#c6d7c6!important}
 @media(prefers-reduced-motion:reduce){html.pf-performance:root body :is(*,#pf-reduce-motion),html.pf-performance:root body *::before,html.pf-performance:root body *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;translate:none!important;scale:none!important}}
 html.pf-performance body button{word-break:keep-all!important;overflow-wrap:break-word!important}
+html.pf-performance body #accountGate{background:#23483c!important;background-image:none!important}
+html.pf-performance body #accountGate .account-panel{background:#f5f7ee!important;color:#1b392c!important;border:1px solid #c4d2ba!important;border-radius:24px!important;box-shadow:0 20px 60px #0b291c35!important}
+html.pf-performance body #accountGate :is(h1,h2,h3,strong,summary){color:#1b392c!important}
+html.pf-performance body #accountGate :is(p,small,label){color:#4d6650!important}
+html.pf-performance body #accountGate :is(#signInButton,#saveProfile){background:#d6f45c!important;background-image:linear-gradient(145deg,#e3fb83,#ceef55)!important;color:#1c3524!important;border:1px solid #bbd94b!important;box-shadow:0 3px 0 #8fa435!important}
