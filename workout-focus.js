@@ -27,6 +27,33 @@
   let phase = 'set';
   let restEndsAt = 0;
   let restTicker = 0;
+  let restFinished = false;
+  let lastRestCue = 0;
+  let restAudio = null;
+  let soundEnabled = true;
+  try { soundEnabled = localStorage.getItem('pacefit-rest-sound') !== 'off'; } catch {}
+  function unlockRestAudio() {
+    if (!soundEnabled) return;
+    try { const Audio = window.AudioContext || window.webkitAudioContext; if (Audio) { restAudio ||= new Audio(); restAudio.resume()?.catch(() => {}); } } catch {}
+  }
+  function restCue(done = false) {
+    if (!soundEnabled || !restAudio || restAudio.state !== 'running' || document.hidden) return;
+    try {
+      const tone = restAudio.createOscillator(), gain = restAudio.createGain();
+      const now = restAudio.currentTime, duration = done ? .48 : .12;
+      tone.frequency.value = done ? 1050 : 780;
+      gain.gain.setValueAtTime(0, now); gain.gain.linearRampToValueAtTime(.22, now + .012);
+      gain.gain.setValueAtTime(.22, now + duration - .06); gain.gain.linearRampToValueAtTime(0, now + duration);
+      tone.connect(gain); gain.connect(restAudio.destination); tone.start(now); tone.stop(now + duration);
+      tone.onended = () => { tone.disconnect(); gain.disconnect(); };
+    } catch {}
+  }
+  function restartRest(seconds) {
+    restFinished = false; lastRestCue = 0;
+    restEndsAt = Date.now() + seconds * 1000;
+    clearInterval(restTicker); restTicker = setInterval(tickRest, 250);
+    renderPhase(); tickRest();
+  }
   let completedSets = new WeakSet();
   let finishedExercises = new Set();
   const restChoices = [30, 45, 60, 90, 120, 180, 240];
@@ -86,15 +113,21 @@
   function tickRest() {
     const clock = flow.querySelector('.pf-rest-clock');
     const text=restTimeText();if (clock&&clock.textContent!==text) clock.textContent = text;
-    if (restEndsAt <= Date.now()) {
+    const remaining = Math.max(0, Math.ceil((restEndsAt - Date.now()) / 1000));
+    if (remaining > 0 && remaining <= 3 && remaining !== lastRestCue) { lastRestCue = remaining; restCue(); }
+    if (restEndsAt <= Date.now() && !restFinished) {
+      restFinished = true; restCue(true);
       clearInterval(restTicker); restTicker = 0;
       const status = flow.querySelector('.pf-rest-status');
-      if (status) status.textContent = '휴식이 끝났어요. 준비되면 다음 세트를 시작하세요.';
+      if (status) status.textContent = '휴식 완료 · 준비되면 다음 세트를 시작하세요.';
+      flow.querySelector('[data-flow-next]')?.classList.add('pf-rest-ready');
+      const extend = flow.querySelector('[data-rest-extend]'); if (extend) extend.hidden = false;
     }
   }
   function startRest() {
     phase = 'rest';
     stopRest();
+    restFinished = false; lastRestCue = 0;
     restEndsAt = Date.now() + restSeconds(currentRow()?.dataset.name || '') * 1000;
     restStartedAt = Date.now();
     update();
@@ -106,7 +139,7 @@
     if (flow.hidden) return;
     if (phase === 'rest') {
       const selected = restSeconds(currentRow()?.dataset.name || '');
-      flow.innerHTML = `<h3>세트 사이 휴식</h3><p class="pf-rest-status" role="status">다음 세트를 준비하세요.</p><output class="pf-rest-clock" aria-label="남은 휴식 시간">${restTimeText()}</output><div class="pf-rest-choices" aria-label="휴식 시간 선택">${restChoices.map(value => `<button type="button" data-rest-seconds="${value}" aria-pressed="${value === selected}">${value}초</button>`).join('')}</div><label class="pf-rest-custom">직접 입력 · 초<input type="number" inputmode="numeric" min="5" max="600" step="1" value="${selected}"></label><div class="pf-rest-adjust"><button type="button" data-rest-adjust="-15">−15초</button><button type="button" data-rest-adjust="15">+15초</button></div><button type="button" class="pf-flow-primary" data-flow-next>다음 세트 시작</button><button type="button" class="pf-flow-quiet" data-flow-next>휴식 건너뛰기</button><button type="button" class="pf-flow-quiet" data-flow-skip-exercise>${nextExerciseIndex() >= 0 ? '다음 운동으로' : '운동 마치기'}</button>`;
+      flow.innerHTML = `<h3>세트 사이 휴식</h3><p class="pf-rest-status" role="status">${restFinished ? '휴식 완료 · 준비되면 다음 세트를 시작하세요.' : '다음 세트를 준비하세요.'}</p><button type="button" class="pf-flow-quiet" data-rest-sound aria-pressed="${soundEnabled}">소리 ${soundEnabled ? '켜짐' : '꺼짐'}</button><button type="button" class="pf-flow-quiet" data-rest-preview>소리 미리 듣기</button><output class="pf-rest-clock" aria-label="남은 휴식 시간">${restTimeText()}</output><div class="pf-rest-choices" aria-label="휴식 시간 선택">${restChoices.map(value => `<button type="button" data-rest-seconds="${value}" aria-pressed="${value === selected}">${value}초</button>`).join('')}</div><label class="pf-rest-custom">직접 입력 · 초<input type="number" inputmode="numeric" min="5" max="600" step="1" value="${selected}"></label><div class="pf-rest-adjust"><button type="button" data-rest-adjust="-15">−15초</button><button type="button" data-rest-adjust="15">+15초</button></div><button type="button" class="pf-flow-primary ${restFinished ? 'pf-rest-ready' : ''}" data-flow-next>다음 세트 시작</button><button type="button" class="pf-flow-quiet" data-rest-extend ${restFinished ? '' : 'hidden'}>30초 더 쉬기</button><button type="button" class="pf-flow-quiet" data-flow-next>휴식 건너뛰기</button><button type="button" class="pf-flow-quiet" data-flow-skip-exercise>${nextExerciseIndex() >= 0 ? '다음 운동으로' : '운동 마치기'}</button>`;
       return;
     }
     if (phase === 'next') {
@@ -317,6 +350,7 @@
   }
 
   controls.addEventListener('click', event => {
+    unlockRestAudio();
     const swap=event.target.closest('[data-review-swap]'),goal=event.target.closest('[data-review-goal]');
     if(swap){window.PacefitSwapExercise?.(rows()[Number(swap.dataset.reviewSwap)]?.dataset.name);return;}
     if(goal){openGoal(rows()[Number(goal.dataset.reviewGoal)]);return;}
@@ -340,16 +374,23 @@
     else if (event.target.closest('.pf-focus-end')) { started = false; closePicker(); update(); card.scrollIntoView({block: 'start', behavior: 'smooth'}); }
   });
   flow.addEventListener('click', event => {
+    if (event.target.closest('[data-rest-sound]')) {
+      soundEnabled = !soundEnabled;
+      try { localStorage.setItem('pacefit-rest-sound', soundEnabled ? 'on' : 'off'); } catch {}
+      unlockRestAudio(); renderPhase(); return;
+    }
+    unlockRestAudio();
+    if (event.target.closest('[data-rest-preview]')) { restAudio?.resume()?.then(() => restCue(true)).catch(() => {}); return; }
+    if (event.target.closest('[data-rest-extend]')) { restartRest(30); return; }
     const preset = event.target.closest('[data-rest-seconds]');
     if (preset) {
       const seconds = Number(preset.dataset.restSeconds);
       saveRestSeconds(currentRow()?.dataset.name || '', seconds);
-      restEndsAt = Date.now() + seconds * 1000;
-      renderPhase(); tickRest();
+      restartRest(seconds);
       return;
     }
     const adjust = event.target.closest('[data-rest-adjust]');
-    if (adjust) { restEndsAt = Math.max(Date.now(), restEndsAt + Number(adjust.dataset.restAdjust) * 1000); tickRest(); return; }
+    if (adjust) { restartRest(Math.max(0, (restEndsAt - Date.now()) / 1000) + Number(adjust.dataset.restAdjust)); return; }
     if (event.target.closest('[data-flow-detail]')) { rows()[nextExerciseIndex()]?.querySelector('[data-exercise-detail]')?.click(); return; }
     if (event.target.closest('[data-flow-skip-exercise]')) { if (completedSetsCount() < 1) return; stopRest(); finishCurrentExercise(); update(); return; }
     if (event.target.closest('[data-flow-next]')) {
@@ -395,10 +436,10 @@
     if (!event.target.matches('.pf-rest-custom input')) return;
     const value = Number(event.target.value);
     if (!saveRestSeconds(currentRow()?.dataset.name || '', value)) { window.toast?.('휴식은 5~600초 사이로 입력해주세요.'); event.target.value = restSeconds(currentRow()?.dataset.name || ''); return; }
-    restEndsAt = Date.now() + value * 1000;
-    renderPhase(); tickRest();
+    restartRest(value);
   });
   panel.addEventListener('click', event => {
+    unlockRestAudio();
     const pick = event.target.closest('[data-focus-pick]');
     if (pick) openPicker(pick.dataset.focusPick);
     else if (event.target.closest('.pf-focus-complete')) completeSet();
@@ -451,5 +492,8 @@
     }
     scheduleUpdate(); return result;
   };
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && phase === 'rest' && restEndsAt) tickRest(); });
+  window.addEventListener('pagehide', () => { restAudio?.suspend()?.catch(() => {}); });
   update();
 })();
+

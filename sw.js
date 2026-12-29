@@ -1,4 +1,4 @@
-const CACHE_NAME = 'refit-shell-v291-solo-20261229';
+const CACHE_NAME = 'refit-shell-v292-rest-audio-20261229';
 
 // Only the shell is installed eagerly. Visited feature files are cached as used.
 
@@ -141,6 +141,7 @@ self.addEventListener('notificationclick', (event) => {
   })());
 
 });
+
 
 
 

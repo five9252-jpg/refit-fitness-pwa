@@ -84,3 +84,9 @@ body.pf-workout-session #workoutCard .workout-overview{display:none!important}
 .pf-workout-focus .pf-focus-complete{min-height:56px;font-size:18px}
 @media(prefers-reduced-motion:no-preference){.class-set-row{transition:background-color .12s ease}}
 .dc-dialog.dc-journal-dialog>footer button{word-break:keep-all;overflow-wrap:normal;text-wrap:balance;font-size:13px}
+
+
+/* Rest completion remains manual; no looping effects. */
+.pf-focus-flow .pf-rest-ready{outline:3px solid #8fa83e;outline-offset:3px}
+.pf-focus-flow [data-rest-extend][hidden]{display:none!important}
+.pf-focus-flow [data-rest-sound],.pf-focus-flow [data-rest-preview]{min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
