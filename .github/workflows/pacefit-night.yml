@@ -1,0 +1,48 @@
+name: PACEFIT nightly public check
+on:
+  schedule:
+    - cron: '17 16 * * *' # 01:17 Asia/Seoul (next day)
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/pacefit-night.yml']
+permissions:
+  contents: read
+concurrency:
+  group: pacefit-public-probe
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install public test tools
+        run: |
+          npm install --prefix "$RUNNER_TEMP/pf-tools" --no-audit --no-fund --ignore-scripts playwright-core@1.57.0 lighthouse@12.8.2
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-cjk
+          google-chrome --version
+      - name: Public mobile, tablet, guide playback and range
+        id: mobile
+        env:
+          NODE_PATH: ${{ runner.temp }}/pf-tools/node_modules
+        run: node scripts/night-public.cjs >> "$GITHUB_STEP_SUMMARY"
+      - name: Exercise mapping and rotating two-pose review
+        if: always()
+        run: python3 scripts/night-library.py >> "$GITHUB_STEP_SUMMARY"
+      - name: Mobile Lighthouse performance, accessibility and search
+        if: always()
+        run: |
+          mkdir -p scripts/runs
+          "$RUNNER_TEMP/pf-tools/node_modules/.bin/lighthouse" https://myfacefit.co.kr/ --chrome-flags="--headless" --only-categories=performance,accessibility,seo --output=json --output-path=scripts/runs/lh.json --quiet
+          node -e "const r=require('./scripts/runs/lh.json');for(const [k,v] of Object.entries(r.categories))console.log(k,Math.round(v.score*100));" >> "$GITHUB_STEP_SUMMARY"
+      - name: Keep public-only evidence for seven days
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pacefit-public-${{ github.run_id }}
+          path: scripts/runs/
+          retention-days: 7
+          if-no-files-found: error

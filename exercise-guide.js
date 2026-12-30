@@ -19,6 +19,13 @@
    if(item.reviewStatus==='family-draft')content.append(el('p','동작 계열의 기본 안내예요. 개별 장비·자세는 트레이너에게 확인해주세요.','review-note'));
    const source=String(item.sourceUrl||'');if(/^https:\/\//.test(source)){const a=el('a',item.sourceLabel||'운동명 참고 자료','source');a.href=source;a.target='_blank';a.rel='noopener noreferrer';content.append(a);}
    }
+   if(/^(bf|pf)-[0-9]{3}$/.test(item.id)&&['가슴','등','어깨','팔','하체'].includes(item.category)){
+    const add=el('a','내 운동에 담기 →','primary');
+    add.href='./?pick='+item.id;
+    add.style.cssText='display:block;text-align:center;margin:12px 0;padding:14px;border-radius:16px;background:#dafa74;color:#103f33;font-weight:800;text-decoration:none';
+    const info=el('small',item.name+' · 개인 화면에서 오늘 루틴에 추가해요.');
+    media.after(add,info);
+   }
    list.append(card);
   }
  }
