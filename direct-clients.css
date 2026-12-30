@@ -10,3 +10,9 @@
 .dc-body [data-guide-preview],.pt-sheet-body [data-guide-preview]{display:block;margin:14px 0 10px;padding:13px 16px;background:#e4eddf;color:#234e3b;border-radius:12px;font-weight:700;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere;min-height:48px}
 .dc-body [data-guide-only],.pt-sheet-body [data-guide-only]{margin:4px 8px 8px 0}
 
+
+
+/* Schedule previews wrap safely on narrow mobile screens. */
+.class-repeat-preview{white-space:pre-line;overflow-wrap:anywhere;line-height:1.6;padding:10px;border-radius:12px;background:#e5efe9;color:#214c41;margin:8px 0}.class-quick-body input[type=date],.class-quick-body input[type=time]{width:100%;min-width:0;max-width:100%;box-sizing:border-box}.class-quick-body [data-quick-error]{overflow-wrap:anywhere}.class-quick-body .class-fixed-row{display:flex;align-items:center;gap:8px}
+.class-form>.class-repeat-preview{grid-column:1/-1}
+.class-quick-actions>[data-quick-error]{grid-column:1/-1;margin:0;font-size:12px;line-height:1.5;overflow-wrap:anywhere}

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'refit-shell-v297-guide-night-20261230';
+const CACHE_NAME = 'refit-shell-v298-schedule-flow-20261230';
 
 // Only the shell is installed eagerly. Visited feature files are cached as used.
 
@@ -141,6 +141,7 @@ self.addEventListener('notificationclick', (event) => {
   })());
 
 });
+
 
 
 

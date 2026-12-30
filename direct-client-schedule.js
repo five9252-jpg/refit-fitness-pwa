@@ -20,15 +20,15 @@ function copyDefaults(row){
 
 }
 
-function chooseLesson(row,{memberName='',guard=()=>true,onJournal,onCopy,onRemove,onNotice}){
+function chooseLesson(row,{memberName='',guard=()=>true,onJournal,onCopy,onRemove,onNotice,onEdit}){
 
  if(!guard())return;const d=document.createElement('dialog');d.className='dc-dialog dc-schedule-choice';d.setAttribute('aria-label','수업 작업 선택');
 
- d.innerHTML=`<header><strong>${esc(memberName)} · 수업 선택</strong><button type="button" data-close aria-label="닫기">×</button></header><div class="dc-body"><p>${esc(new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(row.session_at)))} · ${esc(row.session_type||'PT')} · ${esc(row.duration_minutes)}분</p><div class="dc-schedule-choices"><button type="button" data-choice-journal><strong>수업일지 작성·보기</strong><small>이번 수업의 운동과 기록을 열어요</small></button><button type="button" data-choice-copy><strong>일정 복사</strong><small>시간표의 빈칸을 눌러 등록하세요</small></button>${onNotice?'<button type="button" data-choice-notice><strong>일정 안내 문구</strong><small>말투 수정 · 복사 · 공유</small></button>':''}${onRemove?'<button type="button" class="dc-choice-remove" data-choice-remove><strong>일정 제거</strong><small>일정만 빼고 수업일지는 보관해요</small></button>':''}</div></div>`;
+ d.innerHTML=`<header><strong>${esc(memberName)} · 수업 선택</strong><button type="button" data-close aria-label="닫기">×</button></header><div class="dc-body"><p>${esc(new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(row.session_at)))} · ${esc(row.session_type||'PT')} · ${esc(row.duration_minutes)}분</p><div class="dc-schedule-choices"><button type="button" data-choice-journal><strong>수업일지 작성·보기</strong><small>이번 수업의 운동과 기록을 열어요</small></button>${onEdit?'<button type="button" data-choice-edit><strong>일정 수정</strong><small>날짜·시간·수업 길이 변경</small></button>':''}<button type="button" data-choice-copy><strong>일정 복사</strong><small>시간표의 빈칸을 눌러 등록하세요</small></button>${onNotice?'<button type="button" data-choice-notice><strong>일정 안내 문구</strong><small>말투 수정 · 복사 · 공유</small></button>':''}${onRemove?'<button type="button" class="dc-choice-remove" data-choice-remove><strong>수업 취소</strong><small>일정만 빼고 수업일지는 보관해요</small></button>':''}</div></div>`;
 
  const close=()=>d.close();d.querySelector('[data-close]').onclick=close;d.onclose=()=>{d.remove();root.removeEventListener('refit:session-ended',close);};root.addEventListener('refit:session-ended',close,{once:true});
 
- d.querySelector('[data-choice-journal]').onclick=()=>{close();if(guard())onJournal();};d.querySelector('[data-choice-copy]').onclick=()=>{close();if(guard())onCopy();};const notice=d.querySelector('[data-choice-notice]');if(notice)notice.onclick=()=>{close();if(guard())onNotice();};const remove=d.querySelector('[data-choice-remove]');if(remove)remove.onclick=()=>{close();if(guard())onRemove();};document.body.append(d);d.showModal();
+ d.querySelector('[data-choice-journal]').onclick=()=>{close();if(guard())onJournal();};d.querySelector('[data-choice-copy]').onclick=()=>{close();if(guard())onCopy();};const edit=d.querySelector('[data-choice-edit]');if(edit)edit.onclick=()=>{close();if(guard())onEdit();};const notice=d.querySelector('[data-choice-notice]');if(notice)notice.onclick=()=>{close();if(guard())onNotice();};const remove=d.querySelector('[data-choice-remove]');if(remove)remove.onclick=()=>{close();if(guard())onRemove();};document.body.append(d);d.showModal();
 
 }
 
@@ -98,13 +98,13 @@ class SlotCopy {
 
 function removeDialog(row,{memberName='',guard=()=>true,onRemove}){
 
- if(!guard())return;const d=document.createElement('dialog');d.className='dc-dialog dc-schedule-choice dc-remove-dialog';d.setAttribute('aria-label','일정 제거 확인');
+ if(!guard())return;const d=document.createElement('dialog');d.className='dc-dialog dc-schedule-choice dc-remove-dialog';d.setAttribute('aria-label','수업 취소 확인');
 
- d.innerHTML=`<header><strong>일정 제거</strong><button type="button" data-close aria-label="닫기">×</button></header><div class="dc-body"><p><strong>${esc(memberName)}</strong><br>${esc(new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(row.session_at)))} · ${esc(row.session_type||'PT')} · ${esc(row.duration_minutes)}분</p><p>이 일정 한 건을 시간표에서 제외해요. 기존 수업일지·필기·서명은 삭제하지 않아요.</p><p role="status" data-remove-status></p><div class="dc-remove-actions"><button type="button" data-close-remove>돌아가기</button><button type="button" class="dc-choice-remove" data-remove-confirm>일정 제거</button></div></div>`;
+ d.innerHTML=`<header><strong>수업 취소</strong><button type="button" data-close aria-label="닫기">×</button></header><div class="dc-body"><p><strong>${esc(memberName)}</strong><br>${esc(new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(row.session_at)))} · ${esc(row.session_type||'PT')} · ${esc(row.duration_minutes)}분</p><p>이 일정 한 건을 시간표에서 제외해요. 기존 수업일지·필기·서명은 삭제하지 않아요.</p><p role="status" data-remove-status></p><div class="dc-remove-actions"><button type="button" data-close-remove>돌아가기</button><button type="button" class="dc-choice-remove" data-remove-confirm>수업 취소</button></div></div>`;
 
  let busy=false;const close=()=>{if(!busy)d.close();},ended=()=>d.close();d.querySelector('[data-close]').onclick=close;d.querySelector('[data-close-remove]').onclick=close;d.oncancel=e=>{e.preventDefault();close();};d.onclose=()=>{root.removeEventListener('refit:session-ended',ended);d.remove();};root.addEventListener('refit:session-ended',ended,{once:true});
 
- d.querySelector('[data-remove-confirm]').onclick=async()=>{if(busy)return;const msg=d.querySelector('[data-remove-status]');if(!guard()){msg.textContent='화면이나 계정이 변경됐어요. 시간표를 다시 열어주세요.';return;}busy=true;const buttons=[...d.querySelectorAll('button')];buttons.forEach(b=>b.disabled=true);msg.textContent='일정을 제거하는 중…';try{await onRemove();d.close();}catch(error){msg.textContent='제거하지 못했어요. '+error.message;}finally{busy=false;buttons.forEach(b=>b.disabled=false);}};document.body.append(d);d.showModal();
+ d.querySelector('[data-remove-confirm]').onclick=async()=>{if(busy)return;const msg=d.querySelector('[data-remove-status]');if(!guard()){msg.textContent='화면이나 계정이 변경됐어요. 시간표를 다시 열어주세요.';return;}busy=true;const buttons=[...d.querySelectorAll('button')];buttons.forEach(b=>b.disabled=true);msg.textContent='수업을 취소하는 중…';try{await onRemove();d.close();}catch(error){msg.textContent='취소하지 못했어요. '+error.message;}finally{busy=false;buttons.forEach(b=>b.disabled=false);}};document.body.append(d);d.showModal();
 
 }
 
@@ -122,7 +122,23 @@ function editDialog(row,onSave,{copy=false,memberName='',guard=()=>true}={}){
 
 }
 
-root.PacefitDirectSchedule={memberKey,sessionKey,project,read,openLesson,editDialog,chooseLesson,copyDefaults,SlotCopy,removeDialog};
+function repeatDates(date,fixed,weeks){
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return [];
+ const start=new Date(date+'T12:00:00Z');if(!Number.isFinite(start.getTime())||start.toISOString().slice(0,10)!==date)return [];
+ const count=fixed?Number(weeks):1;if(!Number.isInteger(count)||count<1||count>4)return [];
+ return Array.from({length:count},(_,i)=>{const day=new Date(start);day.setUTCDate(day.getUTCDate()+i*7);return day.toISOString().slice(0,10);});
+}
+function mountRepeatPreview(host){
+ const output=document.createElement('p');output.className='trainer-note class-repeat-preview';output.setAttribute('role','status');output.setAttribute('aria-live','polite');
+ const place=host.querySelector('[data-repeat-until]')||host.querySelector('[name=repeat_weeks]')?.closest('label');if(place)place.after(output);else host.append(output);
+ const field=name=>host.querySelector('[name="'+name+'"]');
+ const update=()=>{const fixed=field('is_fixed')?.checked===true,dates=repeatDates(field('date')?.value||'',fixed,field('repeat_weeks')?.value||1),time=field('time')?.value||'';const wrap=host.querySelector('[data-repeat-until]');if(wrap)wrap.hidden=!fixed;
+ output.textContent=dates.length?(fixed?'매주 반복 · ':'이번 한 번 · ')+dates.length+'회 · '+time+'\n'+dates.join(' / '):'날짜와 반복 기간을 확인해주세요.';};
+ host.addEventListener('change',event=>{if(['date','time','is_fixed','repeat_weeks'].includes(event.target.name))update();});update();return update;
+}
+
+root.PacefitDirectSchedule={repeatDates,mountRepeatPreview,memberKey,sessionKey,project,read,openLesson,editDialog,chooseLesson,copyDefaults,SlotCopy,removeDialog};
 
 })(typeof window==='undefined'?globalThis:window);
+
 
