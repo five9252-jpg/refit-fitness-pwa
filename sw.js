@@ -1,4 +1,4 @@
-const CACHE_NAME = 'refit-shell-v295-teaching-picks-20261229';
+const CACHE_NAME = 'refit-shell-v296-signup-journal-validation-20261230';
 
 // Only the shell is installed eagerly. Visited feature files are cached as used.
 
