@@ -7,7 +7,7 @@ test('direct journal persistence does not depend on PDF/canvas rendering',async(
 });
 test('failed direct journal write retains draft and does not return a saved record',async()=>{
  const s=fs.readFileSync('direct-clients.js','utf8'),start=s.indexOf('let saving=false;async function save()'),end=s.indexOf('footer.querySelector(\'[data-save]\').onclick',start),d={dataset:{dirty:'true'}},msg={scrollIntoView(){}};
- const context={f:{},d,footer:{querySelectorAll:()=>[]},pendingStroke:null,collect:()=>({}),ink:[],version:'v1',store:()=>({saveLesson:async()=>{throw Error('offline');}}),o:{},c:{id:'sample'},id:'lesson',active:()=>true,status:(n,t)=>n.textContent=t,msg};
+ const context={f:{querySelector:()=>null},d,footer:{querySelectorAll:()=>[]},pendingStroke:null,collect:()=>({}),ink:[],version:'v1',store:()=>({saveLesson:async()=>{throw Error('offline');}}),o:{},c:{id:'sample'},id:'lesson',active:()=>true,status:(n,t)=>n.textContent=t,msg};
  vm.runInNewContext(s.slice(start,end)+';this.runSave=save;',context);assert.equal(await context.runSave(),null);assert.equal(d.dataset.dirty,'true');assert.match(msg.textContent,/offline/);
 });
 function workout(rows){

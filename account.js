@@ -47,6 +47,7 @@
     document.body.appendChild(gate); return gate;
   }
   function mountLocalNotice() {
+    if(background)return;
     const profileBackdrop=document.getElementById('profileBackdrop');if(profileBackdrop)profileBackdrop.classList.remove('open');
     const gate = document.getElementById('accountGate') || mountGate();
     show(gate, `<section class="account-panel" role="dialog" aria-modal="true" aria-labelledby="localNoticeTitle">
@@ -361,12 +362,18 @@
     catch(error){if(accountEpoch!==epoch)return;pill.textContent='기기에 저장됨 · 서버 저장 실패';globalThis.dispatchEvent?.(new CustomEvent('pacefit:save-failed',{detail:{scope:'server'}}));console.warn('Refit cloud sync failed',error);}
     finally{syncBusy=false;if(pendingSync){pendingSync=false;scheduleSync();}}
   }
-  async function loadCloudState() {
+  function editingScreen(){
+    return document.hidden || Array.from(document.querySelectorAll('dialog[open],.backdrop.open,#dietBackdrop.open,#profileBackdrop.open,#trainerOverlay:not([hidden]),[aria-modal="true"]:not([hidden])')).some(node=>node.getClientRects().length)
+      || Boolean(document.activeElement?.matches('input,textarea,select,[contenteditable=true]'))
+      || Boolean(document.body.dataset.view && document.body.dataset.view!=='home');
+  }
+  async function loadCloudState(background=false) {
     if(!currentUser)return;
     const ownerId=currentUser.id,revision=editRevision,epoch=accountEpoch;
     const {data,error}=await client.from('user_app_data').select('payload,updated_at').eq('user_id',ownerId).maybeSingle();
     if(accountEpoch!==epoch||currentUser?.id!==ownerId)return;
     if(error)throw error;
+    if(background&&(editingScreen()||localDirty))return;
     if(localDirty&&editRevision!==revision){pill.textContent='새 변경이 있어 서버 불러오기를 멈췄어요';return;}
     cloudOwner=ownerId;cloudVersion=data?.updated_at||null;lastCloudUpdatedAt=Date.parse(cloudVersion)||0;
     if(data&&data.payload){const payload=data.payload;if(!cloudExerciseConsent){payload.logs=[];if(payload.profile)payload.profile={name:payload.profile.name,experience:payload.profile.experience,experienceOther:payload.profile.experienceOther,goal:payload.profile.goal,goalOther:payload.profile.goalOther,days:payload.profile.days};}Object.assign(payload,window.PacefitMemberInsights?.cloudBodyFields(payload,cloudExerciseConsent,currentUser?.id)||{bodyMetricsV1:[],sharedBodyReportsV1:[]});loadingCloud=true;try{bridge.replaceState(payload);}finally{loadingCloud=false;}lastCloudUpdatedAt=Date.parse(data.updated_at)||0;localDirty=false;}
@@ -383,7 +390,7 @@
     void refreshAdminButton(currentUser.id);
   }
   async function refreshCloudIfNewer() {
-    if(!currentUser||refreshBusy||syncBusy||document.hidden||Date.now()-lastRefreshAt<3000)return;
+    if(!currentUser||refreshBusy||syncBusy||editingScreen()||Date.now()-lastRefreshAt<3000)return;
     refreshBusy=true;lastRefreshAt=Date.now();
     try {
       const ownerId=currentUser.id;
@@ -391,7 +398,7 @@
       if(error)throw error;
       if(currentUser?.id!==ownerId||!data||data.updated_at===cloudVersion)return;
       if(localDirty){pill.textContent='다른 기기 기록 확인 필요';return;}
-      await loadCloudState();
+      await loadCloudState(true);
       pill.textContent=cloudExerciseConsent?'다른 기기 기록 반영됨':'프로필만 서버 반영';
     } catch(error) {console.warn('Refit cloud refresh failed',error);}
     finally {refreshBusy=false;}

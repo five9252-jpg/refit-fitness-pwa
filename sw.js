@@ -1,4 +1,4 @@
-const CACHE_NAME = 'refit-shell-v298-schedule-flow-20261230';
+const CACHE_NAME = 'refit-shell-v299-edit-continuity';
 
 // Only the shell is installed eagerly. Visited feature files are cached as used.
 

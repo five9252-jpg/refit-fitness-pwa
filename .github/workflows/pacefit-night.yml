@@ -29,6 +29,11 @@ jobs:
         env:
           NODE_PATH: ${{ runner.temp }}/pf-tools/node_modules
         run: node scripts/night-public.cjs >> "$GITHUB_STEP_SUMMARY"
+      - name: Editing continuity and fourth exercise tap
+        if: always()
+        env:
+          NODE_PATH: ${{ runner.temp }}/pf-tools/node_modules
+        run: node scripts/night-edit.cjs >> "$GITHUB_STEP_SUMMARY"
       - name: Exercise mapping and rotating two-pose review
         if: always()
         run: python3 scripts/night-library.py >> "$GITHUB_STEP_SUMMARY"
