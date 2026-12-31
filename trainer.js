@@ -384,7 +384,7 @@
       trainerScheduleView();
     };
   }  let scheduleViewMode='week';
-  async function trainerScheduleView(anchorValue, modeValue) {
+  async function trainerScheduleView(anchorValue, modeValue, recovery) {
     const epoch=++viewEpoch,s=session(); if(!s)return localView();
     if(scheduleCopy?.owner!==s.user.id)scheduleCopy=null;
     const anchor= new Date(`${anchorValue||seoulDay(new Date())}T12:00:00`);
@@ -440,7 +440,9 @@
       const mediaRows=mediaQuery.error?[]:(mediaQuery.data||[]);
       const existingMedia=await Promise.all(mediaRows.map(async item=>{const signed=await s.client.storage.from('trainer-class-media').createSignedUrl(item.object_path,600);return {...item,previewUrl:signed.error?'':signed.data?.signedUrl||''};}));
       if(!sameSession(s)||editorEpoch!==viewEpoch)return;
-      const pendingMedia=[],itemsMarkup=(savedItems.length?savedItems:[{sets:[{}]}]).map(exerciseEntry).join('');
+      const resumed=recovery?.meta.id===row.id?recovery:null;
+      if(resumed&&(journal.updated_at||null)!==resumed.meta.version)throw Error('다른 기기에서 수정된 기록이에요.');
+      const pendingMedia=[],itemsMarkup=(resumed?resumed.extra:savedItems.length?savedItems:[{sets:[{}]}]).map(exerciseEntry).join('');
       const mediaError=mediaQuery.error?'<p class="trainer-error">첨부 자료를 불러오지 못했어요. Supabase 저장소 설정을 확인해주세요.</p>':'';
       show(shell('수업일지 작성','운동·세트와 수업 내용을 기록해요.',`<div class="class-lesson-editor">${editorHeader(row,'수업일지')}<form class="class-journal-form" data-journal-session="${esc(row.id)}">${exerciseOptions}<section class="class-editor-section"><div class="class-editor-section-head"><h4>오늘 진행한 운동</h4><p>무게와 횟수부터 입력하세요. 다음 세트는 세트 추가를 눌러요.</p></div><div class="class-exercises">${itemsMarkup}</div><button type="button" class="class-add-exercise" data-add-exercise>+ 운동 추가</button></section><section class="class-editor-section"><div class="class-editor-section-head"><h4>수업 요약</h4><p>글 또는 펜 입력 중 편한 방식을 선택하세요.</p></div><div class="class-summary-mode"><button type="button" class="trainer-subtle" data-summary-mode="text" aria-pressed="true">키보드로 작성</button><button type="button" class="trainer-subtle" data-summary-mode="pen" aria-pressed="false">펜으로 작성</button></div><label class="trainer-field" data-summary-text>글 요약<textarea name="lesson_summary" maxlength="2000" placeholder="오늘 진행한 수업과 회원의 반응을 간단히 정리해요">${esc(journal.lesson_summary||'')}</textarea></label><div class="class-summary-pen" data-summary-pen hidden><div class="class-ink-template-actions"><button type="button" class="trainer-subtle" data-use-lesson-template>저장한 배경 적용</button><button type="button" class="trainer-subtle" data-blank-lesson-template>빈 종이 사용</button><small class="trainer-note" data-lesson-template-status></small></div><canvas id="classInkCanvas" width="1200" height="440" aria-label="수업 요약 펜 입력 영역"></canvas><div class="class-ink-actions"><button type="button" class="trainer-subtle" data-clear-ink>지우기</button><button type="button" class="trainer-subtle" data-attach-ink>필기 요약 첨부</button><small class="trainer-note">펜으로 작성한 내용은 이미지로 수업일지에 저장됩니다.</small></div></div></section><section class="class-editor-section"><div class="class-editor-section-head"><h4>사진·필기 첨부</h4><p>사진·영상·필기는 일지 저장 시 함께 업로드해요.</p></div>${mediaError}<label class="trainer-field">사진·영상 추가<input type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime" multiple data-class-media><small class="trainer-note">JPG·PNG·WebP·MP4·WebM·MOV, 파일당 12MB 이하 · 최대 5개</small></label><div class="class-media-grid" data-class-media-list></div></section><section class="class-editor-section class-trainer-memo"><label class="trainer-field">트레이너 메모<textarea name="private_notes" maxlength="2000" placeholder="복사·붙여넣기 가능한 개인 메모: 컨디션, 자세 관찰, 상담 포인트">${esc(journal.private_notes||'')}</textarea></label><small class="trainer-note">트레이너 전용 메모이며 회원에게 공개되지 않습니다.</small></section><p class="trainer-error" data-journal-error role="alert" hidden></p><div class="class-journal-actions"><button class="trainer-primary" type="submit">수업일지 저장</button><small class="trainer-note">먼저 일지를 저장하세요. 다음 수업 계획은 저장 뒤에 정리해요.</small></div></form></div>`));
       bindBack();
@@ -499,6 +501,9 @@
       };
       const deleteMedia=async id=>{const item=existingMedia.find(row=>row.id===id);if(!item)return;const button=mediaList.querySelector(`[data-delete-media="${CSS.escape(id)}"]`);if(button)button.disabled=true;const removed=await s.client.storage.from('trainer-class-media').remove([item.object_path]);if(removed.error){showError('첨부 사진을 삭제하지 못했어요.');if(button)button.disabled=false;return;}const {error}=await s.client.from('trainer_lesson_media').delete().eq('id',id).eq('trainer_id',s.user.id);if(error){showError('파일은 삭제됐지만 첨부 목록 정리가 필요해요. 화면을 새로고침해 확인해주세요.');return;}const index=existingMedia.findIndex(row=>row.id===id);if(index>=0)existingMedia.splice(index,1);renderMedia();};
       form.oninput=event=>{const target=event.target,entry=target.closest('[data-exercise-entry]');if(!entry)return;const setList=entry.querySelector('.class-set-list'),same=entry.querySelector('[data-same-weight]');if(target===same&&same.checked){const first=setList.querySelector('[name=set_weight]')?.value||'';setList.querySelectorAll('[name=set_weight]').forEach(input=>{input.value=first;});}if(target.name==='set_weight'&&same?.checked)setList.querySelectorAll('[name=set_weight]').forEach(input=>{if(input!==target){input.value=target.value;}});};
+      const recoveryMeta={id:row.id,day:selected,version:journal.updated_at||null};
+      window.PacefitDrafts?.watch(form,'linked','linked:'+row.id,recoveryMeta,()=>window.PacefitDrafts.lessonRows(form));
+      if(resumed)window.PacefitDrafts.restore(form,resumed);
       form.onsubmit=async event=>{
         event.preventDefault();showError('');
         if(!form.querySelector('[data-summary-pen]').hidden&&inkDirty){
@@ -527,6 +532,7 @@
           }
           if(pendingMedia.length){renderMedia();save.disabled=false;showError('일지 내용은 저장했지만 첨부를 모두 저장하지 못했어요. 남은 첨부를 다시 시도해주세요.');return;}
           if(!sameSession(s)||epoch!==viewEpoch)return;
+          recoveryMeta.version=savedVersion;window.PacefitDrafts?.clear(form);
           window.PacefitUI?.success('수업일지를 저장했어요');
           save.disabled=false;
           let report=form.querySelector('[data-saved-report]');
@@ -535,6 +541,10 @@
         }catch(error){save.disabled=false;showError(error?.message||'수업일지를 저장하지 못했어요.');}
       };
     };
+    if(recovery){
+      const row=result.sessions.find(item=>item.id===recovery.meta.id);if(!row)throw Error('수업을 찾지 못했어요.');
+      await openLessonEditor(row);return;
+    }
     const openNextPlanEditor=row=>{
       const journal=result.journals[row.id]||{};
       show(shell('다음 수업 계획','다음 수업에서 할 일과 준비할 것을 적어두세요.',`<div class="class-lesson-editor">${editorHeader(row,'다음 수업 계획')}<form class="class-next-plan-editor" data-next-plan-session="${esc(row.id)}"><section class="class-editor-section"><label class="trainer-field">다음 수업 계획<textarea name="next_steps" maxlength="1000" placeholder="다음 목표, 준비할 운동, 확인할 내용을 적어요">${esc(journal.next_steps||'')}</textarea></label></section><button class="trainer-primary" type="submit">계획 저장</button></form></div>`));
@@ -949,7 +959,8 @@ resultBox.innerHTML=`<section class="trainer-report-card" id="trainerPeriodRepor
   window.addEventListener('refit:session-ended',()=>{overlay.hidden=true;entry.hidden=true;activeRole=null;scheduleCopy=null;scheduleNotice='';viewEpoch++;Object.assign(directoryState,{query:'',filter:'all',group:'all',page:1});overlay.innerHTML='';directoryRows=[];directoryOwner=null;memberPeriods.clear();syncWorkspace();button.textContent='트레이너 연결'});
   try { if (JSON.parse(localStorage.getItem('refit-local-consent-v2')||'null')?.acceptedAt && !window.REFIT_CONFIG?.supabaseUrl && !window.REFIT_CONFIG?.supabasePublishableKey) showEntry(); } catch {}
   window.setInterval?.(()=>{if(!document.hidden&&session()?.exerciseConsent&&activeRole!=='trainer')refreshTrainerEntries();},5000);
-  window.PacefitTrainerNavigation={schedule:()=>{activeRole='trainer';entry.hidden=true;return trainerScheduleView(seoulDay(new Date()),'today');},settings:lessonSettingsView,isActive:()=>activeRole==='trainer'&&!overlay.hidden};
+  window.PacefitDrafts?.register('linked','수업일지',async data=>{activeRole='trainer';entry.hidden=true;await trainerScheduleView(data.meta.day,'today',data);});
+  window.PacefitTrainerNavigation={resumePersonal:()=>{activeRole='personal';entry.hidden=true;overlay.hidden=true;syncWorkspace();},schedule:()=>{activeRole='trainer';entry.hidden=true;return trainerScheduleView(seoulDay(new Date()),'today');},settings:lessonSettingsView,isActive:()=>activeRole==='trainer'&&!overlay.hidden};
   let lastRefresh=0;
   window.addEventListener('focus',()=>{if(session()&&Date.now()-lastRefresh>60000){lastRefresh=Date.now();refreshTrainerEntries()}});
 })();

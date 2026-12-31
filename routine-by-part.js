@@ -312,6 +312,18 @@
     });
   };
 
+  const draftCard=document.getElementById('workoutCard');
+  const bindRecovery=()=>window.PacefitDrafts?.watch(draftCard,'routine','routine',{},()=>{
+    captureDrafts();return {split:window.getPlan().split,exercises:[...document.querySelectorAll('#exerciseList .exercise')].map(el=>el.dataset.name),rows:[...document.querySelectorAll('#exerciseList .exercise')].map(el=>draftKey(window.getPlan().split,el.dataset.name)).filter(key=>draft.has(key)).map(key=>[key,draft.get(key)]),focus:window.PacefitFocusDraft?.read()};
+  });
+  window.addEventListener('refit:session-ready',bindRecovery);
+  window.addEventListener('pacefit:workout-saved',()=>window.PacefitDrafts?.clear(draftCard));
+  window.PacefitDrafts?.register('routine','진행 중인 개인운동',data=>{
+    window.PacefitDrafts.personal('workout');
+    if(window.getPlan().split!==data.extra.split||JSON.stringify([...document.querySelectorAll('#exerciseList .exercise')].map(el=>el.dataset.name))!==JSON.stringify(data.extra.exercises))throw Error('루틴이 변경됐어요.');
+    draft.clear();for(const [key,value] of data.extra.rows)draft.set(key,value);
+    window.renderPlan();bindRecovery();window.PacefitFocusDraft?.restore(data.extra.focus);window.PacefitDrafts.restore(draftCard,data);
+  });
   const exerciseList = document.getElementById('exerciseList');
   exerciseList.addEventListener('click', event => {
     if (event.target.closest('[data-use-recommendation]')) {

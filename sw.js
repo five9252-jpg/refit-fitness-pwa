@@ -1,4 +1,4 @@
-const CACHE_NAME = 'refit-shell-v299-edit-continuity';
+const CACHE_NAME = 'refit-shell-v300-editor-drafts';
 
 // Only the shell is installed eagerly. Visited feature files are cached as used.
 

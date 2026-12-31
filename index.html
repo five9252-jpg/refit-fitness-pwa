@@ -423,7 +423,7 @@ body[data-view=journal] .progress-more summary{font-size:12px}
       document.getElementById('manualDate').value=todayISO();backdrop.classList.add('open')};document.getElementById('cancelDialog').onclick=()=>backdrop.classList.remove('open');backdrop.onclick=e=>{if(e.target===backdrop)backdrop.classList.remove('open')};document.getElementById('saveManual').onclick=async()=>{
       if(backdrop.dataset.savedManual){window.PacefitShowWorkoutSummary?.(backdrop.dataset.savedManual);return;}
       const name=document.getElementById('manualExercise').value,equipment=document.getElementById('manualEquipment').value.trim(),date=document.getElementById('manualDate').value,rawWeight=document.getElementById('manualWeight').value.trim(),weight=Number(rawWeight),rawReps=document.getElementById('manualReps').value.trim(),match=rawReps.match(/^(\d+)\s*(?:세트\s*)?[×x*]\s*(\d+)\s*(?:회)?$/i),sets=match?Number(match[1]):null,reps=match?Number(match[2]):null,rawRir=document.getElementById('manualRir').value,rir=rawRir===''?null:Number(rawRir),formOk=document.getElementById('manualFormOk').checked,note=document.getElementById('manualNote').value.trim(),effort=document.querySelector('input[name="manualEffort"]:checked').value;if(!isValidDate(date)||date>todayISO()){toast('오늘 또는 이전 날짜를 선택해주세요.');return}if(rawWeight===''||!Number.isFinite(weight)||weight<0||weight>1000){toast('무게를 0~1000kg 사이로 입력해주세요.');return}if(!match||!Number.isInteger(sets)||sets<1||sets>30||!Number.isInteger(reps)||reps<1||reps>100){toast('세트와 횟수를 예: 3세트 × 10회 형식으로 입력해주세요.');return}const photos=await savePendingPhotos('manual'),log={id:`log-${Date.now()}-${Math.random().toString(36).slice(2,8)}`,loggedAt:new Date().toISOString(),date,title:'자유 운동 · '+name,effort,note,photoIds:photos.ids,items:[{name,equipment,weight,sets,reps,rir,formOk}]},profile=state.sampleProfile?null:state.profile,onboardingSkipped=state.sampleProfile?false:state.onboardingSkipped,realLogs=state.demo?[]:state.logs,saved=commitState({...state,demo:false,sampleProfile:false,profile,onboardingSkipped,logs:[...realLogs,log]},'운동일지에 저장했어요.');if(saved){
-      backdrop.dataset.savedManual=log.id;
+      window.PacefitDrafts?.clear(backdrop);backdrop.dataset.savedManual=log.id;
       for(const control of backdrop.querySelectorAll('input,select,textarea,button')){
         if(control.disabled||['saveManual','cancelDialog'].includes(control.id))continue;
         control.disabled=true;control.dataset.savedManualLock='';
@@ -445,6 +445,7 @@ body[data-view=journal] .progress-more summary{font-size:12px}
 <script src="./exercise-visuals.js?v=20261228-fast-start-1" defer></script>
 <link rel="stylesheet" href="./exercise-picks.css?v=20261229-picks1"><script src="./exercise-picks.js?v=20261229-picks1" defer></script><script src="./exercise-library-ui.js?v=20261229-picks1" defer></script>
 <script src="./recommendation-core.js?v=20261221-1" defer></script>
+<script src="./editor-drafts.js?v=1" defer></script>
 <script src="./routine-by-part.js?v=20261229-quick1" defer></script>
 <script src="./workout-enhancements.js?v=20261229-picks1" defer></script>
 <script src="./exercise-image-loader.js?v=20261228-fast-start-1" defer></script>

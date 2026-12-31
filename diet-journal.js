@@ -178,7 +178,11 @@
     form.querySelectorAll('[data-meal-saved-lock]').forEach(control=>{control.disabled=false;delete control.dataset.mealSavedLock;});
     form.querySelector('[data-meal-receipt]')?.remove();
     delete form.dataset.mealSaved; form.querySelector('[data-diet-form-status]')?.remove();clearTimeout(searchTimer);searchSeq++;form.reset(); selectedPhoto=null;selectedFood=null;refreshAmountUnit();draftFoods=[];$('dietSearchResults').innerHTML='';$('dietSelectedFoods').innerHTML='';renderDraftFoods();$('dietAiConsent').checked=consent().ai; if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl='';$('dietPhotoPreview').innerHTML='';$('dietPhotoPreview').hidden=true;refreshAnalyze(); }
-  function openForm(meal) { reset();$('dietMeal').value=meals.includes(meal)?meal:'간식';backdrop.classList.add('open');backdrop.setAttribute('aria-hidden','false');$('dietFoodSearch').focus(); }
+  window.PacefitDrafts?.register('meal','식단',data=>{
+    window.PacefitDrafts.personal('diet');openForm('간식');draftFoods=data.extra.foods;selectedFood=data.extra.selected;
+    renderDraftFoods();window.PacefitDrafts.restore(form,data);
+  });
+  function openForm(meal) { reset();window.PacefitDrafts?.watch(form,'meal','meal',{},()=>({foods:draftFoods,selected:selectedFood}));$('dietMeal').value=meals.includes(meal)?meal:'간식';backdrop.classList.add('open');backdrop.setAttribute('aria-hidden','false');$('dietFoodSearch').focus(); }
   function closeForm(){backdrop.classList.remove('open');backdrop.setAttribute('aria-hidden','true');reset();}
   const preparePhoto = async file => { if(!window.createImageBitmap)return file; try{const bmp=await createImageBitmap(file),scale=Math.min(1,1600/Math.max(bmp.width,bmp.height)),canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(bmp.width*scale));canvas.height=Math.max(1,Math.round(bmp.height*scale));canvas.getContext('2d').drawImage(bmp,0,0,canvas.width,canvas.height);bmp.close?.();return await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.82))||file;}catch{return file;} };
   function plannedNutrition(meal){
@@ -228,7 +232,7 @@
         let photoPath=null;if(photo){const blob=await preparePhoto(photo);assertCurrent(context);photoPath=`${context.id}/${today()}/${id}.jpg`;const {error:uploadError}=await context.client.storage.from('diet-photos').upload(photoPath,blob,{contentType:blob.type||'image/jpeg',upsert:false});assertCurrent(context);if(uploadError)throw uploadError;}
         assertCurrent(context);const {error}=await context.client.from('diet_entries').insert({id,user_id:context.id,entry_date:row.date,meal:row.meal,food_name:row.food,amount_g:row.amount||null,note:row.note||null,food_code:row.foodCode,source_name:row.source,nutrients:row.nutrients,photo_path:photoPath});assertCurrent(context);if(error){if(photoPath)await context.client.storage.from('diet-photos').remove([photoPath]);throw error;}
       }else{if(photo){row.photoId=`photo-${id}`;const blob=await preparePhoto(photo);assertCurrent(context);await photoPut(row.photoId,blob,context.id);assertCurrent(context);}assertCurrent(context);write([...read(context.id),row],context.id);}
-      assertCurrent(context);window.PacefitUI?.success(saveToCloud?'식단을 계정에 저장했어요':'식단을 이 기기에 저장했어요');form.dataset.mealSaved='true';
+      assertCurrent(context);window.PacefitUI?.success(saveToCloud?'식단을 계정에 저장했어요':'식단을 이 기기에 저장했어요');window.PacefitDrafts?.clear(form);form.dataset.mealSaved='true';
       for(const control of form.querySelectorAll('input,select,textarea,button')){
         if(control.disabled||control.id==='dietClose')continue;
         control.disabled=true;control.dataset.mealSavedLock='';

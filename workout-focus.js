@@ -199,6 +199,10 @@
 
   function closePicker() { takeDirectControl(); direct.blur(); dialog.hidden = true; pickerInput = null; clearTimeout(scrollTimer); }
   function completedSetsCount() { return sets().filter(set => completedSets.has(set)).length; }
+  window.PacefitFocusDraft={
+    read:()=>({started,begun,exerciseIndex,setIndex,sessionStartedAt,accumulatedRestMs,checkpoint:Date.now(),completed:rows().map(row=>Array.from(row.querySelectorAll('.set-entry'),set=>completedSets.has(set))),finished:[...finishedExercises]}),
+    restore:saved=>{if(!saved)return;started=saved.started;begun=saved.begun;exerciseIndex=saved.exerciseIndex;setIndex=saved.setIndex;sessionStartedAt=saved.sessionStartedAt?saved.sessionStartedAt+Math.max(0,Date.now()-saved.checkpoint):0;accumulatedRestMs=saved.accumulatedRestMs;phase='set';completedSets=new WeakSet();rows().forEach((row,i)=>row.querySelectorAll('.set-entry').forEach((set,j)=>{if(saved.completed[i]?.[j])completedSets.add(set);}));finishedExercises.clear();for(const key of saved.finished)finishedExercises.add(key);update();}
+  };
   function update() {
     const all = rows();
     if (begun && phase === 'finish' && nextExerciseIndex() >= 0) phase = 'next';
